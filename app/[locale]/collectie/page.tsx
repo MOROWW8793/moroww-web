@@ -52,7 +52,7 @@ export default async function CollectiePage({
         }}
       >
         <p className="text-audit text-white/80">{isNl ? 'de collectie' : 'the collection'}</p>
-        <h1 className="mt-mw-3 text-display font-light text-white max-w-[14ch] drop-shadow-md">
+        <h1 className="mt-mw-3 text-[clamp(2.4rem,5vw,4.75rem)] leading-[1.02] tracking-[-0.02em] font-semibold text-white max-w-[18ch] drop-shadow-md">
           {isNl ? 'verblijven die kloppen.' : 'stays that are right.'}
         </h1>
         <p className="mt-mw-4 text-body-lg text-white/90 max-w-[56ch]">

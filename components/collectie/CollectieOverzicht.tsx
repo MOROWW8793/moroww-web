@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import { Check, Minus } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { lw, lwArr, sortForCollectie, type Locale, type Woning } from '@/lib/woningen'
+import { lw, sortForCollectie, type Locale, type Woning } from '@/lib/woningen'
 import { kenmerkenVan, KENMERK_LABELS, type Kenmerk } from '@/lib/kenmerken'
-import { KaartBeelden, GlasChip } from './KaartBeelden'
+import { WoningKaarten } from '@/components/sections/WoningKaarten'
 
-// Collectie-overzicht (nov 2026): per woning in één oogopslag wat ze te
-// bieden heeft, plus een tabel om alles naast elkaar te leggen.
+// Collectie-overzicht (nov 2026): dezelfde pandkaarten als op de homepage,
+// plus een tabel om alles naast elkaar te leggen.
 
 const T = {
   nl: {
@@ -42,54 +42,6 @@ function feitenLijn(w: Woning, locale: Locale) {
 }
 
 const TEKSTLINK = 'inline-flex items-center min-h-[44px] text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-dark/30 hover:decoration-moroww-dark transition-colors'
-
-// Raster (collectiepagina): een paar foto's om door te swipen, collectie
-// en prijs als glas op het beeld, daaronder naam, slogan en feiten.
-function Kaart({ w, locale, priority }: { w: Woning; locale: Locale; priority: boolean }) {
-  const t = T[locale]
-  const kenmerken = kenmerkenVan(w).map((k) => KENMERK_LABELS[k][locale])
-  const alts = w.fotoAlts ? lwArr(w.fotoAlts, locale) : []
-  const heroIndex = Math.max(0, w.fotos.indexOf(w.heroFoto))
-  const fotos = [heroIndex, ...w.fotos.map((_, i) => i).filter((i) => i !== heroIndex)]
-    .slice(0, 5)
-    .map((i) => ({ src: w.fotos[i] ?? w.heroFoto, alt: alts[i] || w.naam }))
-  return (
-    <article className="flex flex-col">
-      <KaartBeelden
-        id={w.id}
-        naam={w.naam}
-        fotos={fotos}
-        priority={priority}
-        labels={{ vorige: t.vorige, volgende: t.volgende }}
-        links={<GlasChip>{w.collectie}{w.nieuw ? ` · ${t.nieuw}` : ''}</GlasChip>}
-        rechts={w.prijs ? <GlasChip>{t.vanaf} <span className="ml-1 font-semibold">€{w.prijs}</span></GlasChip> : undefined}
-      />
-      <p className="mt-mw-4 text-audit text-moroww-ink-2">{w.locatie}</p>
-      <h2 className="mt-1 text-h2 font-light text-moroww-dark">
-        <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className="hover:underline underline-offset-[6px] decoration-1">
-          {w.naam}
-        </Link>
-      </h2>
-      <p className="mt-mw-2 text-body-lg text-moroww-dark max-w-[40ch]">{lw(w.slogan, locale)}</p>
-      <p className="mt-mw-3 text-body text-moroww-ink-2">{feitenLijn(w, locale)}</p>
-      {kenmerken.length > 0 && (
-        <ul className="mt-mw-3 flex flex-wrap gap-2">
-          {kenmerken.map((k) => (
-            <li key={k} className="rounded-full border border-moroww-rule bg-white/60 px-3 py-1 text-audit text-moroww-ink-2">{k}</li>
-          ))}
-        </ul>
-      )}
-      <div className="mt-mw-4">
-        <Link
-          href={{ pathname: '/collectie/[id]', params: { id: w.id }, hash: 'boeken' }}
-          className="inline-flex items-center min-h-[44px] rounded-full border border-moroww-dark/20 px-mw-4 text-[0.9375rem] text-moroww-dark hover:bg-moroww-dark hover:text-white transition-colors"
-        >
-          {w.prijs ? `${t.vanaf} €${w.prijs} ${t.nacht}  ·  ${t.boek} →` : `${t.boek} →`}
-        </Link>
-      </div>
-    </article>
-  )
-}
 
 // Verhaal (homepage): elk huis als een hoofdstuk. Groot beeld, naam in
 // de dunne letter, de slogan van het huis, feiten in één regel.
@@ -191,16 +143,13 @@ export function CollectieOverzicht({ woningen, locale, tabel = true, variant = '
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-mw-6 gap-y-mw-8">
-          {lijst.map((w, i) => (
-            <Kaart key={w.id} w={w} locale={locale} priority={i < 2} />
-          ))}
-        </div>
+        // Zelfde kaart en zelfde raster als op de homepage.
+        <WoningKaarten woningen={woningen} locale={locale} />
       )}
 
       {tabel && (
-      <section className="mt-mw-8 lg:mt-mw-10 rounded-3xl bg-white/70 border border-white p-mw-4 md:p-mw-6 shadow-[0_30px_60px_-40px_rgba(26,26,26,0.35)]" aria-labelledby="tabel-kop">
-        <h2 id="tabel-kop" className="text-h2 font-light text-moroww-dark">{t.tabelKop}</h2>
+      <section className="mt-mw-10 border-t border-moroww-label pt-mw-6" aria-labelledby="tabel-kop">
+        <h2 id="tabel-kop" className="text-h2 text-moroww-dark">{t.tabelKop}</h2>
         <p className="mt-mw-2 text-body text-moroww-ink-2">{t.tabelIntro}</p>
         <div className="mt-mw-5 overflow-x-auto -mx-mw-4 px-mw-4 md:mx-0 md:px-0">
           <table className="w-full min-w-[56rem] text-left text-body">

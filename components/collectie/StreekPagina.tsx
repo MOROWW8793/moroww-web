@@ -33,7 +33,7 @@ export async function StreekPagina({ streek, locale }: { streek: 'the shore' | '
         }}
       >
         <p className="text-audit text-white/80">{t('hero_label')}</p>
-        <h1 className="mt-mw-3 text-display font-light text-white max-w-[14ch] drop-shadow-md">{t('hero_h1')}</h1>
+        <h1 className="mt-mw-3 text-[clamp(2.4rem,5vw,4.75rem)] leading-[1.02] tracking-[-0.02em] font-semibold text-white max-w-[18ch] drop-shadow-md">{t('hero_h1')}</h1>
         <p className="mt-mw-4 text-body-lg text-white/90 max-w-[56ch]">
           {t('hero_intro', { countWord: countWord(panden.length, loc, true) })}
         </p>
