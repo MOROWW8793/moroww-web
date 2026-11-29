@@ -111,7 +111,7 @@ export function VacationRentalJsonLd({
           '@type': 'LodgingBusiness',
           name,
           description,
-          image: `https://www.moroww.com${image}`,
+          image: image.startsWith('http') ? image : `https://www.moroww.com${image}`,
           url,
           ...(pricePerNight ? { priceRange: `€${pricePerNight}` } : {}),
           ...(maxOccupancy ? { maximumAttendeeCapacity: maxOccupancy } : {}),

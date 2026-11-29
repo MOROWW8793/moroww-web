@@ -62,8 +62,7 @@ export async function WoningKaarten({
       {labelWoningen.map((w) => (
         <PandKaart
           key={w.id}
-          href="/"
-          externeHref={w.eigenBoekingsUrl}
+          href={{ pathname: '/collectie/[id]', params: { id: w.id } }}
           beeld={w.heroFoto}
           beeldAlt={w.naam}
           titel={w.naam}
@@ -75,7 +74,6 @@ export async function WoningKaarten({
             w.soort === 'b&b'
               ? (w.maxGasten ? (locale === 'en' ? `rooms for ${w.maxGasten}` : `kamers voor ${w.maxGasten}`) : '')
               : (w.maxGasten ? `${w.maxGasten} ${gastenLabel}` : ''),
-            locale === 'en' ? 'book with the owner ↗' : 'boek bij de eigenaar ↗',
           ]}
           label={w.gekeurd ? (locale === 'en' ? `moroww label ${w.gekeurd}` : `moroww-label ${w.gekeurd}`) : 'moroww-label'}
         />

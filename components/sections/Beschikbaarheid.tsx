@@ -216,7 +216,11 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <Image src={w.foto} alt={w.naam} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                     </div>
-                    <p className="mt-mw-3 text-h3 font-normal text-moroww-dark">{w.naam}</p>
+                    <p className="mt-mw-3 text-h3 font-normal text-moroww-dark">
+                      {w.externUrl ? (
+                        <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className="hover:underline underline-offset-[6px] decoration-1">{w.naam}</Link>
+                      ) : w.naam}
+                    </p>
                     <p className="text-[0.9375rem] text-moroww-ink-2">
                       {w.locatie}
                       {w.prijs ? ` · ${c.vanaf} €${w.prijs} ${c.perNacht}` : ''}

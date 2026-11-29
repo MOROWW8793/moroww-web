@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { liveWoningen } from '@/lib/woningen'
+import { labelPaginaIds } from '@/lib/labelPagina'
 import { alleGemeenten } from '@/lib/kennis/verblijfsbelasting'
 import { supabase } from '@/lib/supabase'
 
@@ -104,7 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Pandpagina's — NL en EN paarsgewijs met hreflang-alternates. Wachtende
   // panden (status='wacht_op_beeld') hebben geen pagina en dus geen entry.
-  for (const w of liveWoningen()) {
+  for (const w of [...liveWoningen(), ...labelPaginaIds().map((id) => ({ id }))]) {
     const languages = {
       nl: `${BASE}/collectie/${w.id}`,
       en: `${BASE}/en/collection/${w.id}`,

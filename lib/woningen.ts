@@ -62,6 +62,9 @@ export interface Woning {
   fotoNaBeschrijving?: string | null
   fotoNaBuurt?: string | null
   boekUrl: string
+  /** Alleen bij labelhuizen (lib/labelPagina.ts): de gast boekt op de website
+   *  van de eigenaar. De pagina toont dan een link in plaats van de boekwidget. */
+  externBoeken?: string
   /** Publicatiestatus. `undefined` of 'live' = zichtbaar in het raster
    *  en op de sitemap. 'wacht_op_beeld' = geauditeerd en opgenomen,
    *  wacht op de fotoshoot: telt mee in de "binnenkort"-teller op

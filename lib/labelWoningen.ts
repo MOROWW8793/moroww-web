@@ -1,6 +1,6 @@
 // Huizen met het moroww-label waarvan de eigenaar (of zijn beheerder) zelf verhuurt.
-// Ze staan in de collectie, maar de kaart linkt rechtstreeks naar de eigen
-// boekingswebsite van de eigenaar in plaats van naar een pandpagina.
+// Ze staan in de collectie met een eigen pagina (inhoud in lib/labelInhoud.ts);
+// boeken gebeurt op de eigen boekingswebsite van de eigenaar.
 //
 // Nieuw labelhuis toevoegen: kopieer een item hieronder en vul de gegevens in.
 // De iCal-link voor de beschikbaarheid hoort in lib/labelKalender.ts (alleen
@@ -34,8 +34,9 @@ export interface LabelWoning {
 
 // Beeld komt voorlopig van de boekingssite van de eigenaar. Eigen beeld hoort
 // in /public/images/label/<id>/; vervang dan heroFoto door dat pad.
-const beeld = (pad: string) =>
+export const labelBeeld = (pad: string) =>
   `https://bookingenginecdn.hostaway.com/listing/${pad}?width=1600&quality=75&format=jpeg&v=2`
+const beeld = labelBeeld
 
 const SPANJE = { nl: 'Spanje', en: 'Spain' }
 const FRANKRIJK = { nl: 'Frankrijk', en: 'France' }
@@ -208,6 +209,7 @@ const alle: LabelWoning[] = [
     collectie: 'the shore',
     heroFoto: beeld('141736-457368-Yn92d6I3updZiBuQS8DYCflBfkb085pOLs--de4n6iYw-692576855b893'),
     eigenBoekingsUrl: 'https://seafrontescape.holidayfuture.com/listings/457368',
+    oppervlakte: '135m²',
     slaapkamers: 2,
     badkamers: 2,
     maxGasten: 4,
