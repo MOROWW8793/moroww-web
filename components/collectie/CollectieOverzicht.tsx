@@ -1,12 +1,10 @@
 import Image from 'next/image'
-import { Check, Minus } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { lw, sortForCollectie, type Locale, type Woning } from '@/lib/woningen'
-import { kenmerkenVan, KENMERK_LABELS, type Kenmerk } from '@/lib/kenmerken'
+import { kenmerkenVan, KENMERK_LABELS } from '@/lib/kenmerken'
 import { WoningKaarten } from '@/components/sections/WoningKaarten'
 
-// Collectie-overzicht (nov 2026): dezelfde pandkaarten als op de homepage,
-// plus een tabel om alles naast elkaar te leggen.
+// Collectie-overzicht (nov 2026): dezelfde pandkaarten als op de homepage.
 
 const T = {
   nl: {
@@ -29,7 +27,6 @@ const T = {
   },
 }
 
-const TABEL_KENMERKEN: Kenmerk[] = ['zeezicht', 'zwembad', 'buiten', 'parking']
 
 function feitenLijn(w: Woning, locale: Locale) {
   const t = T[locale]
@@ -125,7 +122,7 @@ function Scherm({ w, locale, i }: { w: Woning; locale: Locale; i: number }) {
   )
 }
 
-export function CollectieOverzicht({ woningen, locale, tabel = true, variant = 'raster' }: { woningen: Woning[]; locale: Locale; tabel?: boolean; variant?: 'raster' | 'verhaal' | 'scherm' }) {
+export function CollectieOverzicht({ woningen, locale, variant = 'raster' }: { woningen: Woning[]; locale: Locale; variant?: 'raster' | 'verhaal' | 'scherm' }) {
   const t = T[locale]
   const lijst = sortForCollectie(woningen)
   return (
@@ -145,65 +142,6 @@ export function CollectieOverzicht({ woningen, locale, tabel = true, variant = '
       ) : (
         // Zelfde kaart en zelfde raster als op de homepage.
         <WoningKaarten woningen={woningen} locale={locale} />
-      )}
-
-      {tabel && (
-      <section className="mt-mw-10 border-t border-moroww-label pt-mw-6" aria-labelledby="tabel-kop">
-        <h2 id="tabel-kop" className="text-h2 text-moroww-dark">{t.tabelKop}</h2>
-        <p className="mt-mw-2 text-body text-moroww-ink-2">{t.tabelIntro}</p>
-        <div className="mt-mw-5 overflow-x-auto -mx-mw-4 px-mw-4 md:mx-0 md:px-0">
-          <table className="w-full min-w-[56rem] text-left text-body">
-            <thead>
-              <tr className="border-b border-moroww-dark/30 text-[0.875rem] text-moroww-ink-2">
-                <th scope="col" className="py-3 pr-4 font-normal">{t.kol.woning}</th>
-                <th scope="col" className="py-3 pr-4 font-normal">{t.kol.streek}</th>
-                <th scope="col" className="py-3 pr-4 font-normal">{t.kol.m2}</th>
-                <th scope="col" className="py-3 pr-4 font-normal">{t.kol.slk}</th>
-                <th scope="col" className="py-3 pr-4 font-normal">{t.kol.badk}</th>
-                <th scope="col" className="py-3 pr-4 font-normal">{t.kol.gasten}</th>
-                {TABEL_KENMERKEN.map((k) => (
-                  <th key={k} scope="col" className="py-3 pr-4 font-normal">{KENMERK_LABELS[k][locale]}</th>
-                ))}
-                <th scope="col" className="py-3 font-normal text-right">{t.kol.prijs}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lijst.map((w) => {
-                const k = kenmerkenVan(w)
-                return (
-                  <tr key={w.id} className="border-b border-moroww-dark/10">
-                    <th scope="row" className="py-3 pr-4 font-normal">
-                      <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className="text-moroww-dark underline underline-offset-[5px] decoration-moroww-dark/25 hover:decoration-moroww-dark">
-                        {w.naam}
-                      </Link>
-                      <span className="block text-[0.875rem] text-moroww-ink-2">{w.locatie}</span>
-                    </th>
-                    <td className="py-3 pr-4 text-moroww-ink-2">{w.collectie}</td>
-                    <td className="py-3 pr-4">{w.oppervlakte ?? '–'}</td>
-                    <td className="py-3 pr-4">{w.slaapkamers ?? '–'}</td>
-                    <td className="py-3 pr-4">{w.badkamers ?? '–'}</td>
-                    <td className="py-3 pr-4">{w.maxGasten ?? '–'}</td>
-                    {TABEL_KENMERKEN.map((kk) => (
-                      <td key={kk} className="py-3 pr-4">
-                        {k.includes(kk) ? (
-                          <Check aria-label={t.ja} className="h-4 w-4 text-moroww-dark" strokeWidth={1.75} />
-                        ) : (
-                          <Minus aria-label={t.nee} className="h-4 w-4 text-moroww-dark/25" strokeWidth={1.5} />
-                        )}
-                      </td>
-                    ))}
-                    <td className="py-3 text-right">
-                      {w.prijs ? `€${w.prijs}` : (
-                        <Link href={{ pathname: '/collectie/[id]', params: { id: w.id }, hash: 'boeken' }} className="text-[0.9375rem] underline underline-offset-[5px] decoration-moroww-dark/25">{t.opAanvraag}</Link>
-                      )}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </section>
       )}
     </>
   )

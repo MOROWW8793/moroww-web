@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { liveWoningen } from '@/lib/woningen'
+import { alleWoningen } from '@/lib/collectie'
 import { StreekPagina } from '@/components/collectie/StreekPagina'
 import { siteMetadata } from '@/lib/seo/siteMetadata'
 import { countWord } from '@/lib/getallen'
@@ -13,7 +13,7 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'thefields' })
   const isNl = locale === 'nl'
-  const fieldsCount = liveWoningen().filter((w) => w.collectie === 'the fields').length
+  const fieldsCount = alleWoningen(locale).filter((w) => w.collectie === 'the fields').length
   return siteMetadata({
     titel: t('meta_title'),
     beschrijving: t('meta_description', {

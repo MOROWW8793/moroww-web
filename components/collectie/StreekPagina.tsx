@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { liveWoningen, sortForCollectie, type Locale } from '@/lib/woningen'
+import { sortForCollectie, type Locale } from '@/lib/woningen'
+import { alleWoningen } from '@/lib/collectie'
 import { countWord } from '@/lib/getallen'
 import { Register } from '@/components/Register'
 import { SneakPeek } from '@/components/sections/SneakPeek'
@@ -16,7 +17,7 @@ export async function StreekPagina({ streek, locale }: { streek: 'the shore' | '
   const t = await getTranslations(ns)
   const isNl = locale !== 'en'
   const loc: Locale = isNl ? 'nl' : 'en'
-  const panden = sortForCollectie(liveWoningen().filter((w) => w.collectie === streek))
+  const panden = sortForCollectie(alleWoningen(locale).filter((w) => w.collectie === streek))
   const slides = panden.map((w) => ({ id: w.id, src: w.heroFoto, naam: w.naam, plaats: w.locatie }))
   // Het streekbeeld is een tweede foto van het eerste huis, zodat het niet
   // dezelfde is als de eerste dia.
@@ -42,7 +43,7 @@ export async function StreekPagina({ streek, locale }: { streek: 'the shore' | '
 
       <section className="w-full px-6 md:px-12 mt-mw-8 mb-mw-8 lg:mb-mw-10">
         <div className="mx-auto max-w-7xl">
-          <CollectieOverzicht woningen={panden} locale={loc} tabel={false} />
+          <CollectieOverzicht woningen={panden} locale={loc} />
         </div>
       </section>
 
