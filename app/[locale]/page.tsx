@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -23,6 +24,19 @@ function beeldOfNull(publicPad: string): string | undefined {
 
 // De mooiste beelden uit de collectie, in deze volgorde in de slideshow.
 // Liggende foto's van minstens 1600 px breed.
+// De selectie op de homepage, in deze volgorde. De rest van de collectie
+// staat op /collectie. Een id dat niet (meer) bestaat, valt gewoon weg.
+const UITGELICHT = [
+  'zeedijk-nieuwpoort',
+  'nosso-knokke',
+  'the-lodge',
+  'le-beaulieu',
+  'bastide-garriga',
+  'hulstehof',
+  'the-millhouse',
+  'ter-winterbeke',
+]
+
 const HERO_SLIDES: HeroSlide[] = [
   { src: '/images/woningen/knokke-new/2026-AmelieBauwens-Moroww-V2-132.jpg', alt: 'leefruimte en keuken van Nosso Logies in Knokke', naam: 'Nosso Logies', plaats: 'Knokke' },
   { src: '/images/woningen/nieuwpoort/the-eight-01.jpg', alt: 'leefruimte met zicht op zee in The Eighth, Nieuwpoort', naam: 'The Eighth', plaats: 'Nieuwpoort-Bad' },
@@ -64,6 +78,8 @@ export default async function HomePage({
   // Prefix voor de Deur-hrefs: NL zonder prefix, EN met /en. Deur gebruikt
   // een gewone next/link (geen next-intl Link) en verwacht een absoluut pad.
   const prefix = isNl ? '' : '/en'
+  const collectie = alleWoningen(locale)
+  const uitgelicht = UITGELICHT.map((id) => collectie.find((w) => w.id === id)).filter((w) => w !== undefined)
 
   return (
     <>
@@ -86,7 +102,15 @@ export default async function HomePage({
           data-mw-reveal zorgt dat het raster zacht in beeld komt. */}
       <section className="w-full px-6 md:px-12 mt-mw-10" data-mw-reveal>
         <div className="mx-auto max-w-7xl">
-          <WoningKaarten woningen={alleWoningen(locale)} locale={locale as Locale} plekVoorEigenaar slideshow />
+          <WoningKaarten woningen={uitgelicht} locale={locale as Locale} plekVoorEigenaar vasteVolgorde />
+          <p className="mt-mw-8 flex justify-center">
+            <Link
+              href={`${prefix}${isNl ? '/collectie' : '/collection'}`}
+              className="inline-flex items-center min-h-[52px] rounded-full bg-moroww-orange px-mw-6 py-3 font-semibold text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
+            >
+              {isNl ? `bekijk alle ${collectie.length} huizen →` : `see all ${collectie.length} homes →`}
+            </Link>
+          </p>
         </div>
       </section>
 

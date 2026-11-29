@@ -3,7 +3,6 @@ import { type Locale, type Woning, sortForCollectie } from '@/lib/woningen'
 import { PandKaart } from '@/components/PandKaart'
 import { labelPlaats, type LabelWoning } from '@/lib/labelWoningen'
 import { Link } from '@/i18n/navigation'
-import { KaartenSlideshow } from './KaartenSlideshow'
 
 /**
  * Rendert een raster van pandkaarten zonder filter-tabs. Gebruikt op
@@ -17,7 +16,7 @@ export async function WoningKaarten({
   labelWoningen = [],
   locale,
   plekVoorEigenaar = false,
-  slideshow = false,
+  vasteVolgorde = false,
 }: {
   woningen: Woning[]
   locale: Locale
@@ -25,9 +24,9 @@ export async function WoningKaarten({
   labelWoningen?: LabelWoning[]
   /** Toont na de huizen een lege kaart "jouw huis hier?" die naar het label leidt. */
   plekVoorEigenaar?: boolean
-  /** Kaarten naast elkaar in één rij om door te bladeren, in plaats van een
-   *  raster onder elkaar. Voor de homepage. */
-  slideshow?: boolean
+  /** Toon de huizen in de volgorde waarin ze binnenkomen, zonder te sorteren.
+   *  Voor de selectie op de homepage. */
+  vasteVolgorde?: boolean
 }) {
   const t = await getTranslations('collectie')
   const vanaf = t('from')
@@ -35,9 +34,8 @@ export async function WoningKaarten({
   const gastenLabel = t('guests')
   const bedroomsLabel = t('bedrooms')
 
-  const sorted = sortForCollectie(items)
-  // In de slideshow staat de eigenaarstegel gewoon als laatste kaart in de rij.
-  const breed = !slideshow && (sorted.length + labelWoningen.length) % 2 === 0
+  const sorted = vasteVolgorde ? items : sortForCollectie(items)
+  const breed = (sorted.length + labelWoningen.length) % 2 === 0
 
   const kaarten = (
     <>
@@ -124,20 +122,6 @@ export async function WoningKaarten({
       )}
     </>
   )
-
-  if (slideshow) {
-    return (
-      <KaartenSlideshow
-        labels={{
-          vorige: locale === 'en' ? 'previous homes' : 'vorige huizen',
-          volgende: locale === 'en' ? 'next homes' : 'volgende huizen',
-          huizen: locale === 'en' ? 'the homes' : 'de huizen',
-        }}
-      >
-        {kaarten}
-      </KaartenSlideshow>
-    )
-  }
 
   return <div className="grid grid-cols-1 md:grid-cols-2 gap-8">{kaarten}</div>
 }
