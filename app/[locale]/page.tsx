@@ -11,6 +11,7 @@ import { HomeHero, type HeroSlide } from "@/components/sections/HomeHero";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
 import { liveWoningen, type Locale } from "@/lib/woningen";
 import { liveLabelWoningen } from "@/lib/labelWoningen";
+import { alleWoningen } from "@/lib/collectie";
 
 // Server-side check: als het bestand in /public niet bestaat, geef undefined
 // terug zodat de Deur alleen de placeholder-tegel toont. Zo staat er nooit
@@ -85,7 +86,7 @@ export default async function HomePage({
           data-mw-reveal zorgt dat het raster zacht in beeld komt. */}
       <section className="w-full px-6 md:px-12 mt-mw-10" data-mw-reveal>
         <div className="mx-auto max-w-7xl">
-          <WoningKaarten woningen={liveWoningen()} labelWoningen={liveLabelWoningen()} locale={locale as Locale} plekVoorEigenaar slideshow />
+          <WoningKaarten woningen={alleWoningen(locale)} locale={locale as Locale} plekVoorEigenaar slideshow />
         </div>
       </section>
 

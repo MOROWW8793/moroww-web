@@ -6,7 +6,7 @@ import { BadgeCheck, Bath, BedDouble, CalendarCheck, Check, Handshake, Maximize2
 import { woningen, liveWoningen, lw, lwArr, type Locale } from "@/lib/woningen";
 import { boekbareWoning, boekPaginaUrl } from "@/lib/boeking";
 import { labelAlsWoning, labelPaginaIds } from "@/lib/labelPagina";
-import { liveLabelWoningen, labelPlaats } from "@/lib/labelWoningen";
+import { alleWoningen } from "@/lib/collectie";
 import { BoekWidget } from "./BoekWidget";
 import { MobielBoekBalk, NaarBoekenKnop } from "./MobielBoekBalk";
 import { GalerijProvider, FotoKnop, HeroDiashow, FotoCarrousel } from "./WoningGalerij";
@@ -319,17 +319,10 @@ export default async function WoningDetailPage({ params }: Props) {
 
   // Twee andere huizen uit dezelfde collectie; is die te klein, aangevuld
   // met de andere collectie.
-  const anderen = liveWoningen().filter((w) => w.id !== woning.id)
+  const anderen = alleWoningen(locale).filter((w) => w.id !== woning.id)
   const verwant = [
     ...anderen.filter((w) => w.collectie === woning.collectie),
     ...anderen.filter((w) => w.collectie !== woning.collectie),
-  ].slice(0, 2)
-
-  // Labelhuis: eerst huizen in dezelfde plaats, dan de rest van het label.
-  const labelAnderen = woning.externBoeken ? liveLabelWoningen().filter((w) => w.id !== woning.id) : []
-  const labelVerwant = [
-    ...labelAnderen.filter((w) => w.stad === woning.stad),
-    ...labelAnderen.filter((w) => w.stad !== woning.stad),
   ].slice(0, 2)
 
   const reviews = woning.reviews ?? []
@@ -383,9 +376,9 @@ export default async function WoningDetailPage({ params }: Props) {
           }}
         >
           <p className="text-audit text-white/80">
-            {woning.externBoeken
-              ? (isNl ? 'moroww-label' : 'moroww label')
-              : woning.nieuw ? t('new_in', { collection: woning.collectie }) : woning.collectie} · {woning.locatie}
+            {woning.buitenland
+              ? woning.locatie
+              : <>{woning.nieuw ? t('new_in', { collection: woning.collectie }) : woning.collectie} · {woning.locatie}</>}
           </p>
           <h1
             className="mt-mw-2 font-semibold text-white leading-[0.98] tracking-[-0.03em] drop-shadow-md"
@@ -681,36 +674,13 @@ export default async function WoningDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* Labelhuis: twee andere huizen met het label als volgende stap. */}
-      {woning.externBoeken && labelVerwant.length > 0 && (
-        <section className="mx-auto max-w-7xl px-6 md:px-12 mt-mw-10 pb-mw-10">
-          <h2 className="text-h2 text-moroww-dark">{isNl ? 'ook met het moroww-label' : 'also with the moroww label'}</h2>
-          <div className="mt-mw-5 grid grid-cols-1 md:grid-cols-2 gap-8">
-            {labelVerwant.map((w) => (
-              <PandKaart
-                key={w.id}
-                href={{ pathname: '/collectie/[id]', params: { id: w.id } }}
-                beeld={w.heroFoto}
-                beeldAlt={w.naam}
-                titel={w.naam}
-                plaats={labelPlaats(w, locale)}
-                auditItems={[
-                  w.soort === 'b&b' ? 'b&b' : '',
-                  w.soort !== 'b&b' && w.slaapkamers ? `${w.slaapkamers} ${t('bedrooms')}` : '',
-                  w.soort !== 'b&b' && w.maxGasten ? `${w.maxGasten} ${t('guests')}` : '',
-                  w.prijs ? `${t('from_label')} €${w.prijs} ${t('per_night')}` : '',
-                ]}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Wie deze data of dit huis niet vindt, krijgt een volgende stap
           binnen dezelfde collectie in plaats van een doodlopend einde. */}
-      {!woning.externBoeken && verwant.length > 0 && (
+      {verwant.length > 0 && (
         <section className="mx-auto max-w-7xl px-6 md:px-12 mt-mw-10 pb-mw-10">
-          <h2 className="text-h2 text-moroww-dark">{t('more_in', { collection: woning.collectie })}</h2>
+          <h2 className="text-h2 text-moroww-dark">
+            {woning.buitenland ? (isNl ? 'ook in de collectie' : 'also in the collection') : t('more_in', { collection: woning.collectie })}
+          </h2>
           <div className="mt-mw-5 grid grid-cols-1 md:grid-cols-2 gap-8">
             {verwant.map((w) => (
               <PandKaart
@@ -721,6 +691,7 @@ export default async function WoningDetailPage({ params }: Props) {
                 titel={w.naam}
                 plaats={w.locatie}
                 auditItems={[
+                  w.soort === 'b&b' ? 'b&b' : '',
                   w.slaapkamers ? `${w.slaapkamers} ${t('bedrooms')}` : '',
                   w.maxGasten ? `${w.maxGasten} ${t('guests')}` : '',
                   w.prijs ? `${t('from_label')} €${w.prijs} ${t('per_night')}` : '',

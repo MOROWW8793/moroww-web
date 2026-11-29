@@ -65,6 +65,10 @@ export interface Woning {
   /** Alleen bij labelhuizen (lib/labelPagina.ts): de gast boekt op de website
    *  van de eigenaar. De pagina toont dan een link in plaats van de boekwidget. */
   externBoeken?: string
+  /** B&B: gasten en slaapkamers gelden per kamer; de kaart toont 'b&b'. */
+  soort?: 'b&b'
+  /** Buiten België. De pandpagina toont dan de plaats zonder streekcollectie. */
+  buitenland?: boolean
   /** Publicatiestatus. `undefined` of 'live' = zichtbaar in het raster
    *  en op de sitemap. 'wacht_op_beeld' = geauditeerd en opgenomen,
    *  wacht op de fotoshoot: telt mee in de "binnenkort"-teller op

@@ -6,10 +6,9 @@ import { StreekNav } from "@/components/collectie/StreekNav";
 import { SneakPeek } from "@/components/sections/SneakPeek";
 import { Register } from "@/components/Register";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
-import { liveWoningen, sortForCollectie, type Locale } from "@/lib/woningen";
+import { sortForCollectie, type Locale } from "@/lib/woningen";
 import { countWord } from "@/lib/getallen";
-import { liveLabelWoningen } from "@/lib/labelWoningen";
-import { WoningKaarten } from "@/components/sections/WoningKaarten";
+import { alleWoningen } from "@/lib/collectie";
 
 export async function generateMetadata({
   params,
@@ -38,7 +37,7 @@ export default async function CollectiePage({
   setRequestLocale(locale)
   const isNl = locale === 'nl'
   const loc: Locale = isNl ? 'nl' : 'en'
-  const woningen = liveWoningen()
+  const woningen = alleWoningen(locale)
   const aantal = countWord(woningen.length, loc, false)
   const slides = sortForCollectie(woningen).map((w) => ({ id: w.id, src: w.heroFoto, naam: w.naam, plaats: w.locatie }))
   return (
@@ -58,8 +57,8 @@ export default async function CollectiePage({
         </h1>
         <p className="mt-mw-4 text-body-lg text-white/90 max-w-[56ch]">
           {isNl
-            ? `We bouwen de plek waar je overal ter wereld een verblijf vindt dat klopt. We beginnen in België: ${aantal} karaktervolle huizen, elk persoonlijk bezocht.`
-            : `We are building the place where you find a stay that is right, anywhere in the world. We start in Belgium: ${aantal} homes with character, each visited in person.`}
+            ? `We bouwen de plek waar je overal ter wereld een verblijf vindt dat klopt. Vandaag: ${aantal} karaktervolle huizen onder één label, van de Belgische kust tot de Provence en Spanje.`
+            : `We are building the place where you find a stay that is right, anywhere in the world. Today: ${aantal} homes with character under one label, from the Belgian coast to Provence and Spain.`}
         </p>
         <StreekNav actief="alles" isNl={isNl} />
       </CollectieHero>
@@ -70,24 +69,6 @@ export default async function CollectiePage({
           <CollectieOverzicht woningen={woningen} locale={loc} />
         </div>
       </section>
-
-      {/* ── HUIZEN MET HET LABEL ── de eigenaar verhuurt zelf, de kaart linkt
-          naar zijn boekingswebsite. */}
-      {liveLabelWoningen().length > 0 && (
-        <section className="w-full px-6 md:px-12 mb-mw-8 lg:mb-mw-10" aria-labelledby="label-kop">
-          <div className="mx-auto max-w-7xl">
-            <h2 id="label-kop" className="text-h2 font-light text-moroww-dark">
-              {isNl ? 'huizen met het moroww-label' : 'homes with the moroww label'}
-            </h2>
-            <p className="mt-mw-2 mb-mw-6 text-body-lg text-moroww-ink-2 max-w-[56ch]">
-              {isNl
-                ? 'Deze huizen dragen het label. Je boekt ze rechtstreeks bij de eigenaar.'
-                : 'These homes carry the label. You book them directly with the owner.'}
-            </p>
-            <WoningKaarten woningen={[]} labelWoningen={liveLabelWoningen()} locale={loc} />
-          </div>
-        </section>
-      )}
 
       {/* Sneak peek: twee panden die nog niet boekbaar zijn. */}
       <SneakPeek locale={locale} />

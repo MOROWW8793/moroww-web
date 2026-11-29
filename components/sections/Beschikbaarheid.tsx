@@ -36,7 +36,7 @@ const COPY = {
     onbekend: 'kalender even niet beschikbaar',
     fout: 'Kies een aankomst- en vertrekdag.',
     allesLink: 'of bekijk de hele collectie →',
-    label: 'moroww-label · boeking en voorwaarden bij de eigenaar',
+    label: 'boeking en voorwaarden bij de eigenaar',
     boekExtern: 'boek bij de eigenaar ↗',
   },
   en: {
@@ -49,7 +49,7 @@ const COPY = {
     onbekend: 'calendar briefly unavailable',
     fout: 'Choose an arrival and a departure date.',
     allesLink: 'or see the whole collection →',
-    label: 'moroww label · booking and terms with the owner',
+    label: 'booking and terms with the owner',
     boekExtern: 'book with the owner ↗',
   },
 }

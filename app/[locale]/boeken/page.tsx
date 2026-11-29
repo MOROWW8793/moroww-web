@@ -15,7 +15,7 @@ const COPY = {
   nl: {
     eyebrow: 'boeken',
     h1: 'plan je verblijf.',
-    lead: 'Kies je data en met hoeveel je bent. We tonen meteen welke huizen vrij zijn. Onze eigen collectie boek je rechtstreeks bij ons, huizen met het moroww-label bij de eigenaar.',
+    lead: 'Kies je data en met hoeveel je bent. We tonen meteen welke huizen vrij zijn. Je boekt rechtstreeks: bij ons of bij de eigenaar, dat staat bij elk huis.',
     zeker: [
       'rechtstreeks bij moroww, zonder servicekosten',
       'kosteloos annuleren tot 30 dagen voor aankomst',
@@ -26,7 +26,7 @@ const COPY = {
   en: {
     eyebrow: 'book',
     h1: 'plan your stay.',
-    lead: 'Choose your dates and how many of you there are. We show right away which homes are free. You book our own collection directly with us, homes with the moroww label with the owner.',
+    lead: 'Choose your dates and how many of you there are. We show right away which homes are free. You book directly: with us or with the owner, as shown for each home.',
     zeker: [
       'directly with moroww, no service fees',
       'free cancellation up to 30 days before arrival',
@@ -85,7 +85,7 @@ export default async function BoekenPagina({
       foto: w.heroFoto,
       boekbaar: !w.comingSoon && listingIdVoor(w) !== null,
     }))
-  // Labelhuizen komen na de eigen collectie; de gast boekt bij de eigenaar.
+  // Huizen waar de gast op de website van de eigenaar boekt.
   const label: ZoekWoning[] = liveLabelWoningen()
     .filter((w) => w.maxGasten)
     .map((w) => ({

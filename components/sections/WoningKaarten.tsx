@@ -46,6 +46,7 @@ export async function WoningKaarten({
         // Collectie zit al in de sortering (shore vóór fields) en in de
         // pagina-context; niet ook nog eens op de kaart.
         const auditItems = [
+          w.soort === 'b&b' ? 'b&b' : '',
           w.oppervlakte ?? '',
           w.slaapkamers ? `${w.slaapkamers} ${bedroomsLabel}` : '',
           w.maxGasten ? `${w.maxGasten} ${gastenLabel}` : '',

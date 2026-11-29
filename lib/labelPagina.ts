@@ -45,5 +45,7 @@ export function labelAlsWoning(id: string, locale: string): Woning | null {
     fotoNaBuurt: inhoud.buurt ? (fotos[5] ?? fotos[fotos.length - 1] ?? null) : null,
     boekUrl: w.eigenBoekingsUrl,
     externBoeken: w.eigenBoekingsUrl,
+    soort: w.soort,
+    buitenland: !!w.land,
   }
 }
