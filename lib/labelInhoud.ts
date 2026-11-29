@@ -2,7 +2,8 @@ import type { BilingualText } from '@/lib/woningen'
 
 // Inhoud voor de eigen pagina van elk labelhuis (/collectie/<id>).
 // Feiten en beeld komen van de boekingssite van de eigenaar; de tekst is
-// herschreven in de toon van moroww. Eigen beeld of een keuring: pas het
+// uitgeschreven in de toon van moroww. De buurtteksten vullen aan met
+// algemeen bekende feiten over de plaats. Eigen beeld of een keuring: pas het
 // hier aan, per huis.
 
 export interface LabelInhoud {
@@ -10,6 +11,10 @@ export interface LabelInhoud {
   introductie: BilingualText
   volledigeBeschrijving: BilingualText
   hoogtepunten: BilingualText[]
+  /** De omgeving. Leeg = de sectie 'de buurt' verschijnt niet. */
+  buurt?: BilingualText
+  /** Korte voorzieningen, als labels onder 'praktische info'. */
+  tags: BilingualText[]
   /** Uur zoals het op de pagina staat, bv. '15:00'. Leeg = niet tonen. */
   inCheckin: string
   uitCheckin: string
@@ -23,8 +28,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "een zwarte architectenwoning in de duinen van oostduinkerke.", en: "a black architect-designed house in the dunes of oostduinkerke." },
     introductie: { nl: "The Lodge staat op een duin in Oostduinkerke. Je wandelt de straat uit en staat op het strand.", en: "The Lodge sits on a dune in Oostduinkerke. Walk to the end of the street and you are on the beach." },
     volledigeBeschrijving: {
-      nl: "Vier slaapkamers, elk met een eigen badkamer.\n\nBeneden zit je in het salon met gashaard, met grote ramen op de duinentuin. Achter schuifdeuren zit een bar in zwarte zelliges en donker hout.\n\nEen verdieping hoger liggen de woonkeuken en de eetkamer, met zicht op de duinen en de zee, en een terras ernaast.",
-      en: "Four bedrooms, each with its own bathroom.\n\nDownstairs is the living room with a gas fire and large windows onto the dune garden. Behind sliding doors there is a bar in black zellige tiles and dark wood.\n\nOne floor up are the kitchen and dining room, looking out over the dunes and the sea, with a terrace alongside.",
+      nl: "The Lodge is geen gewone kustvilla. Een gitzwarte architectenwoning in houtskelet, nieuw gebouwd op een duin. Je wandelt de straat uit en staat met je voeten in het zand.\n\nBeneden kom je binnen in het salon met gashaard. De grote ramen kijken uit op de glooiende duinentuin. Achter schuifdeuren zit een bar in zwarte zelliges en donker hout: voor het aperitief, of voor wie even rustig wil vergaderen.\n\nEen verdieping hoger liggen de woonkeuken en de eetkamer. Ook hier veel warm hout, en ramen zo groot als de kamer. Je kijkt over de duinen, de villa’s en de zee. Op het terras ernaast staan loungesets, met een zicht van kilometers.\n\nSlapen doe je in de duin. De vier slaapkamers hebben elk een eigen badkamer, in gedempt licht.\n\nAlles is maatwerk, tot de vestiaire in de hal. Er is een infraroodsauna, een petanqueveld en een lift tussen de verdiepingen.",
+      en: "The Lodge is no ordinary coastal villa. A jet-black, timber-frame architect’s house, newly built on a dune. Walk to the end of the street and your feet are in the sand.\n\nDownstairs you step into the living room with its gas fire. The large windows look onto the rolling dune garden. Behind sliding doors there is a bar in black zellige tiles and dark wood: for an aperitif, or for a quiet meeting.\n\nOne floor up are the kitchen and the dining room. Warm wood here too, and windows as large as the room. You look out over the dunes, the villas and the sea. The terrace alongside has lounge sets and a view for miles.\n\nYou sleep in the dune. The four bedrooms each have their own bathroom, in soft light.\n\nEverything is made to measure, down to the cloakroom in the hall. There is an infrared sauna, a pétanque court and a lift between the floors.",
     },
     hoogtepunten: [
       { nl: "Vier slaapkamers, elk met badkamer", en: "Four bedrooms, each with a bathroom" },
@@ -33,6 +38,20 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Terras met zicht op duinen en zee", en: "Terrace overlooking dunes and sea" },
       { nl: "Duinentuin met barbecue", en: "Dune garden with barbecue" },
       { nl: "Laadpaal", en: "EV charger" },
+    ],
+    buurt: {
+      nl: "Oostduinkerke is het dorp van de garnaalvissers te paard, een traditie die door UNESCO erkend is als immaterieel erfgoed. Het strand is breed en de duinen beginnen aan het einde van de straat. Natuurgebied Ter Yde ligt vlakbij, voor wie wil wandelen. Met de kusttram ben je snel in Nieuwpoort of Koksijde.",
+      en: "Oostduinkerke is the village of the shrimp fishers on horseback, a tradition recognised by UNESCO as intangible heritage. The beach is wide and the dunes begin at the end of the street. The Ter Yde nature reserve is close by for walks. The coastal tram takes you quickly to Nieuwpoort or Koksijde.",
+    },
+    tags: [
+      { nl: "Infraroodsauna", en: "Infrared sauna" },
+      { nl: "Lift", en: "Lift" },
+      { nl: "Laadpaal", en: "EV charger" },
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Gashaard", en: "Gas fire" },
+      { nl: "Barbecue", en: "Barbecue" },
+      { nl: "Petanque", en: "Pétanque" },
+      { nl: "Kinderbed", en: "Cot" },
     ],
     inCheckin: "15:00",
     uitCheckin: "11:00",
@@ -66,8 +85,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "een huis voor tien op 500 meter van het strand.", en: "a house for ten, 500 metres from the beach." },
     introductie: { nl: "Le Beaulieu ligt in Oostduinkerke, op 500 meter van het strand en vlak bij natuurgebied Ter Yde.", en: "Le Beaulieu is in Oostduinkerke, 500 metres from the beach and right by the Ter Yde nature reserve." },
     volledigeBeschrijving: {
-      nl: "De grote woon- en zitruimte heeft een pelletkachel. In de keuken staat alles om voor tien te koken.\n\nDe tuin is afgesloten en ligt op de zon, met verschillende terrassen, een barbecue en een petanquebaan.\n\nDe tram stopt op 250 meter. Parkeren is gratis.",
-      en: "The large living room has a pellet stove. The kitchen has everything to cook for ten.\n\nThe garden is enclosed and faces the sun, with several terraces, a barbecue and a pétanque court.\n\nThe tram stops 250 metres away. Parking is free.",
+      nl: "Le Beaulieu is een huis voor tien, op wandelafstand van het strand.\n\nDe grote woon- en zitruimte is warm ingericht, met een pelletkachel voor de avonden na het strand. In de volledig uitgeruste keuken kook je met plezier voor de hele groep.\n\nBuiten ligt een afgesloten tuin op de zon. Er zijn verschillende terrassen, zodat je de hele dag een plek in de zon of in de schaduw vindt. De barbecue staat klaar, en er is een petanquebaan voor wie nog een partij wil spelen.\n\nVijf slaapkamers en drie badkamers, met zachte bedden. Er is een bad en een kinderbed. Huisdieren zijn welkom.\n\nParkeren is gratis.",
+      en: "Le Beaulieu is a house for ten, within walking distance of the beach.\n\nThe large living room is warmly furnished, with a pellet stove for the evenings after the beach. In the fully equipped kitchen, cooking for the whole group is a pleasure.\n\nOutside is an enclosed garden facing the sun. There are several terraces, so you find a spot in the sun or the shade all day long. The barbecue is ready, and there is a pétanque court for one more game.\n\nFive bedrooms and three bathrooms, with soft beds. There is a bath and a cot. Pets are welcome.\n\nParking is free.",
     },
     hoogtepunten: [
       { nl: "Vijf slaapkamers, drie badkamers", en: "Five bedrooms, three bathrooms" },
@@ -76,6 +95,19 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Pelletkachel", en: "Pellet stove" },
       { nl: "Gratis parkeren", en: "Free parking" },
       { nl: "Huisdieren welkom", en: "Pets welcome" },
+    ],
+    buurt: {
+      nl: "Het strand ligt op 500 meter, de tramhalte op 250 meter. Natuurgebied Ter Yde begint vlakbij. In de buurt vind je golfterrein Ter Hille, manège Ter Duinen en tennis, padel en minigolf bij Tip-Top. Winkels en supermarkten zijn dichtbij.",
+      en: "The beach is 500 metres away, the tram stop 250 metres. The Ter Yde nature reserve starts close by. Nearby you find the Ter Hille golf course, the Ter Duinen riding school, and tennis, padel and minigolf at Tip-Top. Shops and supermarkets are close.",
+    },
+    tags: [
+      { nl: "Pelletkachel", en: "Pellet stove" },
+      { nl: "Barbecue", en: "Barbecue" },
+      { nl: "Petanque", en: "Pétanque" },
+      { nl: "Huisdieren welkom", en: "Pets welcome" },
+      { nl: "Kinderbed", en: "Cot" },
+      { nl: "Gratis parkeren", en: "Free parking" },
+      { nl: "Wasmachine en droogkast", en: "Washer and dryer" },
     ],
     inCheckin: "15:00",
     uitCheckin: "11:00",
@@ -116,8 +148,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "midden in knokke, tussen de zee en de lippenslaan.", en: "in the middle of knokke, between the sea and the lippenslaan." },
     introductie: { nl: "Newstreet10 is een pas gerenoveerde woning in het hart van Knokke-Heist, vlak bij de zee en de Lippenslaan.", en: "Newstreet10 is a newly renovated home in the heart of Knokke-Heist, close to the sea and the Lippenslaan." },
     volledigeBeschrijving: {
-      nl: "Twee slaapkamers en een eigen keuken, voor vier gasten.\n\nAirco en snelle wifi in het hele huis.",
-      en: "Two bedrooms and a kitchen of your own, for four guests.\n\nAir conditioning and fast wifi throughout.",
+      nl: "Newstreet10 is net gerenoveerd en ligt in het hart van Knokke-Heist. De zee en de Lippenslaan zijn vlakbij.\n\nHet huis is ingericht voor vier. Twee slaapkamers, een eigen keuken met oven en microgolf, en een eetruimte. De badkamer heeft een regendouche.\n\nEr is airco en snelle wifi, en een smart-tv voor de avond. Voor de kleinsten staat een kinderbed klaar. Bedlinnen en handdoeken zijn voorzien.\n\nJe komt aan wanneer het jou past: inchecken kan op elk uur.",
+      en: "Newstreet10 is newly renovated and sits in the heart of Knokke-Heist. The sea and the Lippenslaan are close by.\n\nThe house is furnished for four. Two bedrooms, a kitchen of your own with oven and microwave, and a dining area. The bathroom has a rain shower.\n\nThere is air conditioning and fast wifi, and a smart TV for the evening. A cot is ready for the little ones. Bed linen and towels are provided.\n\nYou arrive when it suits you: check-in is possible at any hour.",
     },
     hoogtepunten: [
       { nl: "Twee slaapkamers", en: "Two bedrooms" },
@@ -125,6 +157,18 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Airco", en: "Air conditioning" },
       { nl: "Snelle wifi", en: "Fast wifi" },
       { nl: "Kinderbed aanwezig", en: "Cot available" },
+    ],
+    buurt: {
+      nl: "Knokke-Heist is de meest mondaine badplaats van de kust. Op de Lippenslaan en de Kustlaan vind je boetieks, galerijen en terrassen. Het strand loopt van Heist tot Het Zoute. Wie wil wandelen of vogels kijken, gaat naar het Zwin Natuur Park aan de Nederlandse grens.",
+      en: "Knokke-Heist is the most cosmopolitan resort on the coast. On the Lippenslaan and the Kustlaan you find boutiques, galleries and terraces. The beach runs from Heist to Het Zoute. For walks or birdwatching, head to the Zwin nature park on the Dutch border.",
+    },
+    tags: [
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Snelle wifi", en: "Fast wifi" },
+      { nl: "Smart-tv", en: "Smart TV" },
+      { nl: "Regendouche", en: "Rain shower" },
+      { nl: "Kinderbed", en: "Cot" },
+      { nl: "Inchecken op elk uur", en: "Check-in at any hour" },
     ],
     inCheckin: "15:00",
     uitCheckin: "10:00",
@@ -157,8 +201,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "slapen in een molen, tussen gent en antwerpen.", en: "sleeping in a mill, between ghent and antwerp." },
     introductie: { nl: "The Millhouse is een historische molen in Belsele, verbouwd tot een appartement voor twee.", en: "The Millhouse is a historic mill in Belsele, converted into an apartment for two." },
     volledigeBeschrijving: {
-      nl: "De ronde ruimte van de molen bepaalt de indeling. Je hebt een volledig uitgeruste keuken, een slaapkamer en een eigen badkamer.\n\nBelsele is een rustig dorp naast Sint-Niklaas, met bakkers, winkels en fietsroutes. Er staan fietsen klaar. Gent en Antwerpen liggen elk op een korte rit.\n\nJe checkt zelf in met een code, of je wordt persoonlijk ontvangen als je dat liever hebt.",
-      en: "The round shape of the mill sets the layout. You have a fully equipped kitchen, a bedroom and a private bathroom.\n\nBelsele is a quiet village next to Sint-Niklaas, with bakeries, shops and cycle routes. Bicycles are ready for you. Ghent and Antwerp are each a short drive away.\n\nYou check in yourself with a code, or you are welcomed in person if you prefer.",
+      nl: "The Millhouse is een historische molen in het hart van Belsele. De molen is recent verbouwd tot een appartement voor twee.\n\nJe verblijft in de ronde romp. De indeling volgt de vorm van de molen, en dat maakt de plek anders dan alles waar je eerder sliep.\n\nEr is een volledig uitgeruste keuken met kookeiland, oven en vaatwasser. De slaapkamer heeft een eigen badkamer met regendouche. Er is airco, een smart-tv en snelle wifi. Wasmachine en droogkast zijn aanwezig.\n\nJe checkt zelf in met een code, discreet en op je eigen tempo. Word je liever persoonlijk ontvangen, met een rondleiding, dan kan dat ook.\n\nEr staan fietsen voor je klaar.",
+      en: "The Millhouse is a historic mill in the heart of Belsele. The mill was recently converted into an apartment for two.\n\nYou stay inside the round tower. The layout follows the shape of the mill, and that makes the place unlike anywhere you have slept before.\n\nThere is a fully equipped kitchen with island, oven and dishwasher. The bedroom has its own bathroom with a rain shower. There is air conditioning, a smart TV and fast wifi. A washer and dryer are available.\n\nYou check in yourself with a code, discreetly and at your own pace. If you would rather be welcomed in person, with a tour, that is possible too.\n\nBicycles are ready for you.",
     },
     hoogtepunten: [
       { nl: "Historische molen", en: "Historic mill" },
@@ -167,6 +211,19 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Airco", en: "Air conditioning" },
       { nl: "Fietsen ter beschikking", en: "Bicycles available" },
       { nl: "Zelf inchecken met code", en: "Self check-in with a code" },
+    ],
+    buurt: {
+      nl: "Belsele is een klein dorp naast Sint-Niklaas, met bakkers, lokale winkels, tuinen en fietswegen. Het ligt tussen Gent en Antwerpen. Je blijft een dag in het dorp, wandelt of neemt de fiets. De andere dagen rijd je naar een van beide steden, voor mode, eten en architectuur.",
+      en: "Belsele is a small village next to Sint-Niklaas, with bakeries, local shops, gardens and cycle paths. It lies between Ghent and Antwerp. Spend a day in the village, walking or cycling. On the other days, drive to either city for fashion, food and architecture.",
+    },
+    tags: [
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Kookeiland", en: "Kitchen island" },
+      { nl: "Fietsen", en: "Bicycles" },
+      { nl: "Zelf inchecken", en: "Self check-in" },
+      { nl: "Regendouche", en: "Rain shower" },
+      { nl: "Wasmachine en droogkast", en: "Washer and dryer" },
+      { nl: "Snelle wifi", en: "Fast wifi" },
     ],
     inCheckin: "15:00",
     uitCheckin: "11:00",
@@ -207,8 +264,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "een hoeve bij poperinge, met tuin en boerderijdieren.", en: "a farmstead near poperinge, with a garden and farm animals." },
     introductie: { nl: "Ter Winterbeke ligt net buiten Poperinge, met een grote tuin, een terras en dieren op het erf.", en: "Ter Winterbeke is just outside Poperinge, with a large garden, a terrace and animals on the farm." },
     volledigeBeschrijving: {
-      nl: "Twee slaapkamers en twee badkamers met douche en bad, voor zes gasten. Woonkamer met zithoek en eethoek, keuken met vaatwasser en oven.\n\nBuiten staat een barbecue. Binnen liggen boeken en spellen klaar, ook voor kinderen.\n\nBeddengoed is voorzien. Handdoeken breng je zelf mee. Ieper ligt op 17 km.",
-      en: "Two bedrooms and two bathrooms with shower and bath, for six guests. Living room with seating and dining area, kitchen with dishwasher and oven.\n\nThere is a barbecue outside. Inside you find books and games, for children too.\n\nBed linen is provided. Bring your own towels. Ypres is 17 km away.",
+      nl: "Ter Winterbeke ligt op een steenworp van Poperinge, op het platteland. Een hoeve met een grote tuin, een terras en boerderijdieren op het erf.\n\nBinnen is er een woonkamer met zithoek, eethoek en een haard. De keuken heeft een vaatwasser en een oven, en de kruiden staan klaar. Er liggen boeken en gezelschapsspellen, en er staat een platenspeler. Ook aan kinderen is gedacht, met kinderboeken en een kinderstoel.\n\nTwee slaapkamers en twee badkamers, met douche en bad. Het huis is er voor zes gasten.\n\nBuiten kook je in de buitenkeuken of op de barbecue.\n\nBeddengoed is voorzien. Handdoeken breng je zelf mee. Parkeren doe je gratis op het erf.",
+      en: "Ter Winterbeke is a stone’s throw from Poperinge, in the countryside. A farmstead with a large garden, a terrace and farm animals on the grounds.\n\nInside there is a living room with seating, a dining area and a fireplace. The kitchen has a dishwasher and an oven, and the spices are ready. There are books and board games, and a record player. Children are thought of too, with children’s books and a high chair.\n\nTwo bedrooms and two bathrooms, with shower and bath. The house is for six guests.\n\nOutside you cook in the outdoor kitchen or on the barbecue.\n\nBed linen is provided. Bring your own towels. Parking is free on the grounds.",
     },
     hoogtepunten: [
       { nl: "Grote tuin met terras", en: "Large garden with terrace" },
@@ -216,6 +273,19 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Twee badkamers met douche en bad", en: "Two bathrooms with shower and bath" },
       { nl: "Barbecue", en: "Barbecue" },
       { nl: "Haard", en: "Fireplace" },
+      { nl: "Gratis parkeren", en: "Free parking" },
+    ],
+    buurt: {
+      nl: "Poperinge is de hoppestad van de Westhoek, met hopvelden en brouwerijen rond de stad. Ieper en de Menenpoort liggen op 17 km. Het landschap is open en rustig, gemaakt om te fietsen. Plopsaland De Panne ligt op 38 km.",
+      en: "Poperinge is the hop town of the Westhoek, with hop fields and breweries around it. Ypres and the Menin Gate are 17 km away. The landscape is open and quiet, made for cycling. Plopsaland De Panne is 38 km away.",
+    },
+    tags: [
+      { nl: "Haard", en: "Fireplace" },
+      { nl: "Buitenkeuken", en: "Outdoor kitchen" },
+      { nl: "Barbecue", en: "Barbecue" },
+      { nl: "Platenspeler", en: "Record player" },
+      { nl: "Kinderstoel", en: "High chair" },
+      { nl: "Gezelschapsspellen", en: "Board games" },
       { nl: "Gratis parkeren", en: "Free parking" },
     ],
     inCheckin: "15:00",
@@ -257,8 +327,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "zeven kamers in het groen, voor achttien.", en: "seven rooms in the green, for eighteen." },
     introductie: { nl: "Het Klaverhof ligt in de natuur bij Poperinge. Een huis voor een familieweekend, een teambuilding of een feest.", en: "Het Klaverhof lies in the countryside near Poperinge. A house for a family weekend, a team retreat or a celebration." },
     volledigeBeschrijving: {
-      nl: "Zeven slaapkamers, elk met een eigen badkamer. Boven zes kamers: drie voor twee, twee voor drie en een familiekamer voor vier. Op het gelijkvloers nog een kamer voor twee.\n\nBed- en badlinnen zijn inbegrepen.",
-      en: "Seven bedrooms, each with its own bathroom. Six rooms upstairs: three for two, two for three and a family room for four. One more room for two on the ground floor.\n\nBed and bath linen are included.",
+      nl: "Het Klaverhof ligt in de natuur bij Poperinge. Het is een plek om samen te komen: een familieweekend, een teambuilding, een huwelijk of een ander feest.\n\nZeven slaapkamers, elk met een eigen badkamer. Boven liggen er zes: drie voor twee personen, twee voor drie en een familiekamer voor vier. Op het gelijkvloers is er nog een kamer voor twee. Samen slapen er achttien gasten.\n\nDe keuken is uitgerust om voor een grote groep te koken, met oven, vaatwasser en ijsmachine. Er is een aparte eetkamer. Voor de avond: een pooltafel, gezelschapsspellen en een geluidsinstallatie.\n\nBuiten is de tuin omheind. Er staat tuinmeubilair, een barbecue en een vuurschaal.\n\nBed- en badlinnen zijn inbegrepen. Voor de kleinsten zijn er een kinderbed, een kinderstoel en kinderboeken.",
+      en: "Het Klaverhof lies in the countryside near Poperinge. It is a place to come together: a family weekend, a team retreat, a wedding or another celebration.\n\nSeven bedrooms, each with its own bathroom. Six are upstairs: three for two people, two for three and a family room for four. On the ground floor there is one more room for two. Eighteen guests sleep here in all.\n\nThe kitchen is equipped to cook for a large group, with oven, dishwasher and ice maker. There is a separate dining room. For the evening: a pool table, board games and a sound system.\n\nOutside, the garden is fenced. There is garden furniture, a barbecue and a fire pit.\n\nBed and bath linen are included. For the little ones there is a cot, a high chair and children’s books.",
     },
     hoogtepunten: [
       { nl: "Zeven slaapkamers, elk met badkamer", en: "Seven bedrooms, each with a bathroom" },
@@ -266,6 +336,20 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Tuin met barbecue", en: "Garden with barbecue" },
       { nl: "Geschikt voor evenementen", en: "Suitable for events" },
       { nl: "Bed- en badlinnen inbegrepen", en: "Bed and bath linen included" },
+      { nl: "Gratis parkeren", en: "Free parking" },
+    ],
+    buurt: {
+      nl: "Poperinge is de hoppestad van de Westhoek. Rond de stad liggen hopvelden en brouwerijen, in de stad het Talbot House uit de Eerste Wereldoorlog. Ieper is dichtbij. Het landschap is open en rustig, met fietsroutes in alle richtingen.",
+      en: "Poperinge is the hop town of the Westhoek. Around it lie hop fields and breweries, in town the Talbot House from the First World War. Ypres is close. The landscape is open and quiet, with cycle routes in every direction.",
+    },
+    tags: [
+      { nl: "Geschikt voor evenementen", en: "Suitable for events" },
+      { nl: "Pooltafel", en: "Pool table" },
+      { nl: "Vuurschaal", en: "Fire pit" },
+      { nl: "Barbecue", en: "Barbecue" },
+      { nl: "IJsmachine", en: "Ice maker" },
+      { nl: "Omheinde tuin", en: "Fenced garden" },
+      { nl: "Kinderbed en kinderstoel", en: "Cot and high chair" },
       { nl: "Gratis parkeren", en: "Free parking" },
     ],
     inCheckin: "15:00",
@@ -307,8 +391,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "een gerenoveerde boerderij met zwembad in zarren.", en: "a renovated farmhouse with a pool in zarren." },
     introductie: { nl: "Hulstehof is een gerenoveerde boerderij in Zarren, voor groepen tot achttien, met een privézwembad in de tuin.", en: "Hulstehof is a renovated farmhouse in Zarren, for groups of up to eighteen, with a private pool in the garden." },
     volledigeBeschrijving: {
-      nl: "Acht slaapkamers en acht badkamers. Volledig uitgeruste keuken, eethoek en een terras met zicht op het zwembad.\n\nIn de tuin staan een barbecue en een speeltuin. Binnen is er een speelruimte met pooltafel.\n\nBeddengoed en handdoeken zijn voorzien. Ieper ligt op 19 km.",
-      en: "Eight bedrooms and eight bathrooms. Fully equipped kitchen, dining area and a terrace overlooking the pool.\n\nThe garden has a barbecue and a playground. Inside there is a games room with a pool table.\n\nBed linen and towels are provided. Ypres is 19 km away.",
+      nl: "Hulstehof is een gerenoveerde boerderij in Zarren, in de Westhoek. Een huis voor grote gezelschappen, tot achttien gasten.\n\nAcht slaapkamers en acht badkamers: iedereen heeft zijn eigen plek. Er is airco in huis.\n\nBeneden vind je een volledig uitgeruste keuken, een eethoek en een leefruimte met smart-tv. Er is een speelruimte met pooltafel en gezelschapsspellen.\n\nBuiten ligt het privézwembad, in een omheinde tuin. Vanop het terras kijk je uit op het water. Er staan een barbecue en tuinmeubilair om buiten te eten. Kinderen hebben een eigen speeltuin.\n\nBeddengoed en handdoeken zijn voorzien. Parkeren is gratis en privé. Huisdieren zijn welkom op aanvraag.",
+      en: "Hulstehof is a renovated farmhouse in Zarren, in the Westhoek. A house for large parties, up to eighteen guests.\n\nEight bedrooms and eight bathrooms: everyone has a place of their own. The house has air conditioning.\n\nDownstairs you find a fully equipped kitchen, a dining area and a living room with smart TV. There is a games room with a pool table and board games.\n\nOutside is the private pool, in a fenced garden. From the terrace you look out over the water. There is a barbecue and garden furniture for eating outdoors. Children have a playground of their own.\n\nBed linen and towels are provided. Parking is free and private. Pets are welcome on request.",
     },
     hoogtepunten: [
       { nl: "Privé buitenzwembad", en: "Private outdoor pool" },
@@ -316,6 +400,20 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Airco", en: "Air conditioning" },
       { nl: "Speeltuin en pooltafel", en: "Playground and pool table" },
       { nl: "Barbecue", en: "Barbecue" },
+      { nl: "Gratis parkeren", en: "Free parking" },
+    ],
+    buurt: {
+      nl: "Zarren ligt in het open landschap van de Westhoek, bij Diksmuide. Ieper en de Menenpoort liggen op 19 km. De streek is bekend om haar erfgoed uit de Eerste Wereldoorlog en om haar fietsroutes. Boudewijn Seapark in Brugge ligt op 34 km.",
+      en: "Zarren lies in the open landscape of the Westhoek, near Diksmuide. Ypres and the Menin Gate are 19 km away. The region is known for its First World War heritage and its cycle routes. Boudewijn Seapark in Bruges is 34 km away.",
+    },
+    tags: [
+      { nl: "Privézwembad", en: "Private pool" },
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Pooltafel", en: "Pool table" },
+      { nl: "Speeltuin", en: "Playground" },
+      { nl: "Barbecue", en: "Barbecue" },
+      { nl: "Omheinde tuin", en: "Fenced garden" },
+      { nl: "Huisdieren op aanvraag", en: "Pets on request" },
       { nl: "Gratis parkeren", en: "Free parking" },
     ],
     inCheckin: "16:00",
@@ -357,8 +455,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "oude charme in het hart van geraardsbergen.", en: "old charm in the heart of geraardsbergen." },
     introductie: { nl: "De Curiositeit is een vakantiewoning voor één tot zes gasten in het centrum van Geraardsbergen, begin 2025 volledig gerenoveerd.", en: "De Curiositeit is a holiday home for one to six guests in the centre of Geraardsbergen, fully renovated in early 2025." },
     volledigeBeschrijving: {
-      nl: "Het pand houdt zijn geschiedenis en kreeg er alle moderne voorzieningen bij.\n\nRuime slaapkamers, een badkamer in marmerlook, een leefruimte vol zon en een volledig uitgeruste keuken.",
-      en: "The building keeps its history and gained every modern comfort.\n\nSpacious bedrooms, a marble-look bathroom, a living space full of sun and a fully equipped kitchen.",
+      nl: "De Curiositeit ligt in het hart van Geraardsbergen. Een pand met geschiedenis, begin 2025 tot in de puntjes gerenoveerd.\n\nDe oude charme is gebleven. Het comfort is van nu. De inrichting is karaktervol, de leefruimte baadt in het zonlicht.\n\nDe keuken is volledig uitgerust, met oven, vaatwasser en alles voor wie graag kookt. Het huis is er voor één tot zes gasten.\n\nTwee ruime slaapkamers. De badkamer is afgewerkt in marmerlook, met bad en regendouche. Er is airco, een geluidsinstallatie en wifi.\n\nJe wordt persoonlijk ontvangen. Huisdieren zijn welkom op aanvraag. Privéparking is mogelijk tegen betaling.",
+      en: "De Curiositeit is in the heart of Geraardsbergen. A building with history, renovated down to the last detail in early 2025.\n\nThe old charm has stayed. The comfort is of today. The interior has character, and the living space is bathed in sunlight.\n\nThe kitchen is fully equipped, with oven, dishwasher and everything for those who love to cook. The house is for one to six guests.\n\nTwo spacious bedrooms. The bathroom is finished in a marble look, with bath and rain shower. There is air conditioning, a sound system and wifi.\n\nYou are welcomed in person. Pets are welcome on request. Private parking is available for a fee.",
     },
     hoogtepunten: [
       { nl: "Gerenoveerd in 2025", en: "Renovated in 2025" },
@@ -367,6 +465,18 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Airco", en: "Air conditioning" },
       { nl: "Huisdieren welkom", en: "Pets welcome" },
       { nl: "In het centrum", en: "In the town centre" },
+    ],
+    buurt: {
+      nl: "Geraardsbergen is de stad van de Muur, de kasseihelling uit de Ronde van Vlaanderen. Je proeft er mattentaart en vindt er een eigen Manneken Pis op de Markt. Rond de stad liggen de heuvels van de Vlaamse Ardennen, voor wandelaars en fietsers.",
+      en: "Geraardsbergen is the town of the Muur, the cobbled climb from the Tour of Flanders. You taste mattentaart here and find the town’s own Manneken Pis on the market square. Around it lie the hills of the Flemish Ardennes, for walkers and cyclists.",
+    },
+    tags: [
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Bad en regendouche", en: "Bath and rain shower" },
+      { nl: "Persoonlijk onthaal", en: "Welcome in person" },
+      { nl: "Huisdieren op aanvraag", en: "Pets on request" },
+      { nl: "Betalende privéparking", en: "Paid private parking" },
+      { nl: "Geluidsinstallatie", en: "Sound system" },
     ],
     inCheckin: "15:00",
     uitCheckin: "11:00",
@@ -407,8 +517,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "een b&b met uitzicht over de vlaamse ardennen.", en: "a b&b with a view over the flemish ardennes." },
     introductie: { nl: "Au Porte Bonheur is een bed and breakfast in Zwalm, midden in de Vlaamse Ardennen. Vier kamers, elk met een eigen karakter.", en: "Au Porte Bonheur is a bed and breakfast in Zwalm, in the middle of the Flemish Ardennes. Four rooms, each with a character of its own." },
     volledigeBeschrijving: {
-      nl: "’s Ochtends krijg je een ontbijt met lokale producten, met zicht op het landschap.\n\nEen plek voor koppels die er even tussenuit willen.",
-      en: "In the morning you have breakfast made with local produce, looking out over the landscape.\n\nA place for couples who want to get away for a while.",
+      nl: "Au Porte Bonheur is een bed and breakfast in Zwalm, in het hart van de Vlaamse Ardennen. Het huis kijkt uit over het landschap.\n\nEr zijn vier kamers, elk met een eigen karakter. Een plek voor koppels die er even samen tussenuit willen.\n\n’s Ochtends staat het ontbijt klaar, bereid met lokale producten. Je eet met zicht op de heuvels.\n\nDaarna is er tijd. Voor het zwembad, de sauna en de jacuzzi. Voor de tuin, met tuinmeubilair en een vuurschaal. Er is ook een fitnessruimte.\n\nParkeren is gratis en er is een laadpaal voor de wagen.",
+      en: "Au Porte Bonheur is a bed and breakfast in Zwalm, in the heart of the Flemish Ardennes. The house looks out over the landscape.\n\nThere are four rooms, each with a character of its own. A place for couples who want to get away together for a while.\n\nIn the morning breakfast is ready, made with local produce. You eat with a view of the hills.\n\nAfter that there is time. For the pool, the sauna and the jacuzzi. For the garden, with its furniture and fire pit. There is a gym as well.\n\nParking is free and there is a charger for the car.",
     },
     hoogtepunten: [
       { nl: "Ontbijt met lokale producten", en: "Breakfast with local produce" },
@@ -417,6 +527,20 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Tuin", en: "Garden" },
       { nl: "Gratis parkeren", en: "Free parking" },
       { nl: "Laadpaal", en: "EV charger" },
+    ],
+    buurt: {
+      nl: "De Zwalmstreek is een van de groenste hoeken van de Vlaamse Ardennen. Glooiende heuvels, de Zwalmbeek met haar watermolens en kleine dorpen. Je wandelt of fietst er vanaf de voordeur. Oudenaarde ligt dichtbij.",
+      en: "The Zwalm region is one of the greenest corners of the Flemish Ardennes. Rolling hills, the Zwalm stream with its watermills, and small villages. You walk or cycle from the front door. Oudenaarde is close.",
+    },
+    tags: [
+      { nl: "Ontbijt", en: "Breakfast" },
+      { nl: "Zwembad", en: "Pool" },
+      { nl: "Sauna", en: "Sauna" },
+      { nl: "Jacuzzi", en: "Jacuzzi" },
+      { nl: "Vuurschaal", en: "Fire pit" },
+      { nl: "Fitnessruimte", en: "Gym" },
+      { nl: "Laadpaal", en: "EV charger" },
+      { nl: "Gratis parkeren", en: "Free parking" },
     ],
     inCheckin: "16:00",
     uitCheckin: "11:00",
@@ -457,8 +581,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "vijf gastensuites op een kwartier wandelen van het centrum van brugge.", en: "five guest suites a fifteen-minute walk from the centre of bruges." },
     introductie: { nl: "Bridgerton is een gerenoveerd huis in een rustige zijstraat in Brugge, met vijf gastensuites voor twee, elk anders ingericht.", en: "Bridgerton is a renovated house in a quiet side street in Bruges, with five guest suites for two, each furnished differently." },
     volledigeBeschrijving: {
-      nl: "Elke suite draagt de naam van een personage uit de reeks Bridgerton.\n\nEr is een gemeenschappelijke leefruimte waar je eten kan opwarmen en koel bewaren. Koken kan niet. Op de kamer staan een Nespresso-machine en een waterkoker.\n\nJe checkt zelf in. Wie met een groep komt, boekt meerdere suites in hetzelfde huis.",
-      en: "Each suite is named after a character from the series Bridgerton.\n\nThere is a shared living space where you can heat and chill food. Cooking is not possible. In the room you find a Nespresso machine and a kettle.\n\nYou check in yourself. Groups can book several suites in the same house.",
+      nl: "Bridgerton is een karaktervol, volledig gerenoveerd huis in een rustige zijstraat in Brugge. Het historische centrum ligt op een kwartier wandelen. Dicht bij alles, en toch weg van de drukte.\n\nHet huis telt vijf gastensuites voor twee. Elke suite is anders ingericht en draagt de naam van een personage uit de reeks Bridgerton. De suites zijn ruim en licht, met een tweepersoonsbed, een bureautje en een eigen badkamer met inloopdouche en toilet. Er is airco, wifi en een smart-tv.\n\nBeneden is er een gedeelde leefruimte met zithoek en eettafel. Je kan er eten opwarmen en koel bewaren. Koken kan niet. Op de kamer staan een Nespresso-machine met cups en een waterkoker.\n\nDe bedden zijn opgemaakt met katoenen lakens. Handdoeken, shampoo, douchegel en een haardroger liggen klaar.\n\nJe checkt zelf in. Kom je met een groep, dan boek je meerdere suites in hetzelfde huis. Het huis heeft geen lift. De citytaks is niet inbegrepen.",
+      en: "Bridgerton is a fully renovated house with character, in a quiet side street in Bruges. The historic centre is a fifteen-minute walk away. Close to everything, and still away from the crowds.\n\nThe house has five guest suites for two. Each suite is furnished differently and named after a character from the series Bridgerton. The suites are spacious and light, with a double bed, a small desk and a private bathroom with walk-in shower and toilet. There is air conditioning, wifi and a smart TV.\n\nDownstairs is a shared living space with seating and a dining table. You can heat and chill food there. Cooking is not possible. In the room you find a Nespresso machine with capsules and a kettle.\n\nThe beds are made up with cotton sheets. Towels, shampoo, shower gel and a hairdryer are ready.\n\nYou check in yourself. If you come as a group, you book several suites in the same house. The house has no lift. City tax is not included.",
     },
     hoogtepunten: [
       { nl: "Vijf suites voor twee", en: "Five suites for two" },
@@ -467,6 +591,19 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Zelf inchecken", en: "Self check-in" },
       { nl: "Gemeenschappelijke leefruimte", en: "Shared living space" },
       { nl: "Rustige zijstraat", en: "Quiet side street" },
+    ],
+    buurt: {
+      nl: "Brood haal je bij bakkerij Lucas of Desloovere. Voor een glas ga je naar Café du Gaz, De Republiek of Avenue. Eten doe je bij Petit Aneth, La Tâche of Cantine Copine. De Delhaize op Sint-Pieters ligt op minder dan een kilometer. Bij het huis zijn drie privéparkeerplaatsen, betalend en op reservatie. Op straat parkeer je met de blauwe schijf, maximaal vier uur.",
+      en: "Get your bread at the Lucas or Desloovere bakery. For a drink, go to Café du Gaz, De Republiek or Avenue. Eat at Petit Aneth, La Tâche or Cantine Copine. The Delhaize at Sint-Pieters is less than a kilometre away. The house has three private parking spaces, paid and by reservation. On the street you park with a blue disc, for four hours at most.",
+    },
+    tags: [
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Zelf inchecken", en: "Self check-in" },
+      { nl: "Eigen badkamer", en: "Private bathroom" },
+      { nl: "Nespresso", en: "Nespresso" },
+      { nl: "Smart-tv", en: "Smart TV" },
+      { nl: "Betalende privéparking", en: "Paid private parking" },
+      { nl: "Geen lift", en: "No lift" },
     ],
     inCheckin: "16:00",
     uitCheckin: "10:00",
@@ -507,8 +644,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "provence, met vrij zicht op de pont du gard.", en: "provence, with an open view of the pont du gard." },
     introductie: { nl: "Basti’de Garriga is een privédomein tussen de olijfbomen bij Uzès, ingericht door interieurarchitecte Ilse De Meulemeester.", en: "Basti’de Garriga is a private estate among the olive trees near Uzès, designed by interior architect Ilse De Meulemeester." },
     volledigeBeschrijving: {
-      nl: "Zeven slaapkamers en zeven badkamers, voor vijftien gasten.\n\nBuiten: verwarmd zwembad, terrassen, moestuin, buitenbar, barbecue, jacuzzi, hammam en een petanquebaan. ’s Avonds is de hele tuin verlicht en zie je de Pont du Gard oplichten.\n\nHet middeleeuwse dorp Castillon-du-Gard ligt op 1 km. Uzès op 15 km, Avignon, Arles en Nîmes op 25 km.",
-      en: "Seven bedrooms and seven bathrooms, for fifteen guests.\n\nOutside: heated pool, terraces, kitchen garden, outdoor bar, barbecue, jacuzzi, hammam and a pétanque court. In the evening the whole garden is lit and you watch the Pont du Gard light up.\n\nThe medieval village of Castillon-du-Gard is 1 km away. Uzès is 15 km, Avignon, Arles and Nîmes 25 km.",
+      nl: "Basti’de Garriga is een privédomein in de Provence, tussen de olijfbomen. Je wordt wakker met vrij zicht op de Pont du Gard.\n\nHet huis is ingericht door interieurarchitecte Ilse De Meulemeester. Zeven slaapkamers en zeven badkamers, voor vijftien gasten. Overal airco. Muziek via Sonos en een installatie van B&O. Er staat een piano.\n\nBuiten leef je de hele dag. Het zwembad is verwarmd. Er zijn terrassen, een moestuin, een buitenkeuken met barbecue en een buitenbar. Daarna de jacuzzi, de hammam of een partij petanque.\n\n’s Avonds is de hele tuin verlicht, per zone te bedienen. Je ziet de Pont du Gard oplichten. En na het laatste glas kijk je omhoog, naar de sterren.\n\nNaast de Pont du Gard zie je ook de molen van Maître Cornille. Er is een landingsplaats voor helikopters. Huisdieren zijn welkom.",
+      en: "Basti’de Garriga is a private estate in Provence, among the olive trees. You wake up to an open view of the Pont du Gard.\n\nThe house was designed by interior architect Ilse De Meulemeester. Seven bedrooms and seven bathrooms, for fifteen guests. Air conditioning throughout. Music through Sonos and a B&O system. There is a piano.\n\nYou live outside all day. The pool is heated. There are terraces, a kitchen garden, an outdoor kitchen with barbecue and an outdoor bar. Then the jacuzzi, the hammam or a game of pétanque.\n\nIn the evening the whole garden is lit, zone by zone. You watch the Pont du Gard light up. And after the last glass, you look up at the stars.\n\nBesides the Pont du Gard you also see the mill of Maître Cornille. There is a landing spot for helicopters. Pets are welcome.",
     },
     hoogtepunten: [
       { nl: "Vrij zicht op de Pont du Gard", en: "Open view of the Pont du Gard" },
@@ -517,6 +654,20 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Zeven slaapkamers, zeven badkamers", en: "Seven bedrooms, seven bathrooms" },
       { nl: "Airco", en: "Air conditioning" },
       { nl: "Petanquebaan en buitenbar", en: "Pétanque court and outdoor bar" },
+    ],
+    buurt: {
+      nl: "Het middeleeuwse dorp Castillon-du-Gard ligt op 1 km, met een viertal restaurants, waaronder Le Vieux Castillon. Uzès ligt op 15 km. Avignon, Arles en Nîmes liggen op 25 km.",
+      en: "The medieval village of Castillon-du-Gard is 1 km away, with some four restaurants, among them Le Vieux Castillon. Uzès is 15 km away. Avignon, Arles and Nîmes are 25 km away.",
+    },
+    tags: [
+      { nl: "Verwarmd zwembad", en: "Heated pool" },
+      { nl: "Jacuzzi", en: "Jacuzzi" },
+      { nl: "Hammam", en: "Hammam" },
+      { nl: "Buitenkeuken", en: "Outdoor kitchen" },
+      { nl: "Petanque", en: "Pétanque" },
+      { nl: "Piano", en: "Piano" },
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Huisdieren welkom", en: "Pets welcome" },
     ],
     inCheckin: "15:00",
     uitCheckin: "09:00",
@@ -557,8 +708,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "een villa aan de costa del sol, met zeezicht vanuit de jacuzzi.", en: "a villa on the costa del sol, with a sea view from the jacuzzi." },
     introductie: { nl: "Colina Del Mar is een strandvilla aan de Costa del Sol, gerenoveerd in 2021, op 7 km van het centrum van Estepona.", en: "Colina Del Mar is a beach villa on the Costa del Sol, renovated in 2021, 7 km from the centre of Estepona." },
     volledigeBeschrijving: {
-      nl: "Drie slaapkamers, allemaal met airco. Drie douches, waarvan één buiten.\n\nBinnen een keuken met twee ovens, grote koelkast en ingebouwde wijnkast. Op het terras een teppanyaki.\n\nBuiten een omheind zwembad, en vooraan een privéjacuzzi met zeezicht. De jachthaven ligt op 4 km. Parkeren kan op 100 meter.",
-      en: "Three bedrooms, all with air conditioning. Three showers, one of them outdoors.\n\nInside, a kitchen with two ovens, a large fridge and a built-in wine cabinet. On the terrace, a teppanyaki.\n\nOutside, a fenced pool, and at the front a private jacuzzi with a sea view. The marina is 4 km away. Parking is 100 metres from the house.",
+      nl: "Colina Del Mar is een strandvilla aan de Costa del Sol, gerenoveerd in 2021. Het huis heeft een eigen toegang tot het strand. Dichter bij de zee kom je niet.\n\nAlle kamers kijken recht op zee. Vanuit je bed zie en hoor je de golven. Er zijn drie slaapkamers, allemaal met airco, en drie douches, waarvan één buiten.\n\nDrie terrassen liggen elk anders georiënteerd, zodat je de hele dag zon of schaduw kiest. Bovenop ligt het dakterras van 70 m², met 180 graden zeezicht en een rechtstreekse toegang tot de keuken en de leefruimte. Vooraan staat een privéjacuzzi, ook met zicht op zee.\n\nDe keuken heeft twee ovens, een grote inductiekookplaat, een grote koelkast en een ingebouwde, gekoelde wijnkast. Op het terras staat een professionele teppanyaki. Er is een wasruimte met wasmachine en droogkast.\n\nHet buitenzwembad is ruim en volledig omheind. In elke slaapkamer, in de leefruimte en in de keuken hangt een tv. Luidsprekers zitten in de plafonds.\n\nBij aankomst word je aan de poort ontvangen. Parkeren doe je op 100 meter.",
+      en: "Colina Del Mar is a beach villa on the Costa del Sol, renovated in 2021. The house has its own access to the beach. You cannot get closer to the sea.\n\nEvery room faces the sea. From your bed you see and hear the waves. There are three bedrooms, all with air conditioning, and three showers, one of them outdoors.\n\nThree terraces each face a different way, so you choose sun or shade all day long. On top is the 70 m² roof terrace, with a 180-degree sea view and direct access to the kitchen and living room. At the front is a private jacuzzi, also with a sea view.\n\nThe kitchen has two ovens, a large induction hob, a large fridge and a built-in, refrigerated wine cabinet. On the terrace is a professional teppanyaki. There is a laundry room with washer and dryer.\n\nThe outdoor pool is spacious and fully fenced. There is a TV in every bedroom, in the living room and in the kitchen. Speakers are built into the ceilings.\n\nOn arrival you are welcomed at the gate. Parking is 100 metres away.",
     },
     hoogtepunten: [
       { nl: "Omheind buitenzwembad", en: "Fenced outdoor pool" },
@@ -567,6 +718,20 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Airco in alle kamers", en: "Air conditioning in every room" },
       { nl: "Ingebouwde wijnkast", en: "Built-in wine cabinet" },
       { nl: "Drie slaapkamers", en: "Three bedrooms" },
+    ],
+    buurt: {
+      nl: "De jachthaven ligt op 4 km, het centrum van Estepona op 7 km. Estepona heeft zijn Spaanse karakter bewaard: bloempotten in de smalle straten, tapasbars, brede zandstranden met strandbars en een vissershaven. Marbella ligt op 20 minuten rijden, de luchthaven van Málaga op 70 km. Ronda, Benahavís, Sotogrande en Tarifa zijn uitstappen voor een dag.",
+      en: "The marina is 4 km away, the centre of Estepona 7 km. Estepona has kept its Spanish character: flower pots in the narrow streets, tapas bars, wide sandy beaches with beach bars and a fishing port. Marbella is a 20-minute drive, Málaga airport 70 km. Ronda, Benahavís, Sotogrande and Tarifa are day trips.",
+    },
+    tags: [
+      { nl: "Eigen toegang tot het strand", en: "Own beach access" },
+      { nl: "Dakterras 70 m²", en: "Roof terrace 70 m²" },
+      { nl: "Privéjacuzzi", en: "Private jacuzzi" },
+      { nl: "Omheind zwembad", en: "Fenced pool" },
+      { nl: "Teppanyaki", en: "Teppanyaki" },
+      { nl: "Wijnkast", en: "Wine cabinet" },
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Buitendouche", en: "Outdoor shower" },
     ],
     inCheckin: "15:00",
     uitCheckin: "11:00",
@@ -607,8 +772,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "een penthouse met een terras van 27 meter lang.", en: "a penthouse with a terrace 27 metres long." },
     introductie: { nl: "Penthouse Mi Manera is een nieuwbouwpenthouse bij Estepona, met vier slaapkamers en een terras van 245 m².", en: "Penthouse Mi Manera is a new-build penthouse near Estepona, with four bedrooms and a terrace of 245 m²." },
     volledigeBeschrijving: {
-      nl: "Het strand ligt op een kwartier wandelen. Estepona op 10 minuten, Puerto Banús op 12 minuten.\n\nHet gebouw heeft een gemeenschappelijk zwembad, een fitnessruimte en een lift.",
-      en: "The beach is a fifteen-minute walk away. Estepona is 10 minutes, Puerto Banús 12 minutes.\n\nThe building has a communal pool, a gym and a lift.",
+      nl: "Penthouse Mi Manera is een nieuwbouwpenthouse bij Estepona. Het terras is 27 meter lang en 245 m² groot, met een breed zicht op zee.\n\nVier slaapkamers en twee badkamers, voor acht gasten. Alles ligt op één verdieping. Er is airco, een volledig uitgeruste keuken met oven en vaatwasser, en een eetruimte.\n\nIn de residentie vind je een gemeenschappelijk zwembad, een fitnessruimte en een lift. Je parkeert privé, in de garage. Er is een laadpaal.\n\nVoor de kleinsten staan een kinderbed en een kinderstoel klaar. Huisdieren zijn welkom. Je wordt persoonlijk ontvangen.",
+      en: "Penthouse Mi Manera is a new-build penthouse near Estepona. The terrace is 27 metres long and 245 m² in size, with a wide view of the sea.\n\nFour bedrooms and two bathrooms, for eight guests. Everything is on one floor. There is air conditioning, a fully equipped kitchen with oven and dishwasher, and a dining area.\n\nThe residence has a communal pool, a gym and a lift. You park privately, in the garage. There is an EV charger.\n\nFor the little ones a cot and a high chair are ready. Pets are welcome. You are welcomed in person.",
     },
     hoogtepunten: [
       { nl: "Terras van 245 m²", en: "Terrace of 245 m²" },
@@ -617,6 +782,20 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Fitnessruimte", en: "Gym" },
       { nl: "Airco", en: "Air conditioning" },
       { nl: "Gratis parkeren", en: "Free parking" },
+    ],
+    buurt: {
+      nl: "Het strand ligt op een kwartier wandelen. Estepona bereik je in 10 minuten, Puerto Banús in 12. Rondom vind je stranden, strandbars en restaurants.",
+      en: "The beach is a fifteen-minute walk away. Estepona is 10 minutes away, Puerto Banús 12. All around you find beaches, beach bars and restaurants.",
+    },
+    tags: [
+      { nl: "Terras 245 m²", en: "Terrace 245 m²" },
+      { nl: "Zeezicht", en: "Sea view" },
+      { nl: "Zwembad", en: "Pool" },
+      { nl: "Fitnessruimte", en: "Gym" },
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Laadpaal", en: "EV charger" },
+      { nl: "Privéparking", en: "Private parking" },
+      { nl: "Huisdieren welkom", en: "Pets welcome" },
     ],
     inCheckin: "17:00",
     uitCheckin: "11:00",
@@ -657,8 +836,8 @@ export const labelInhoud: Record<string, LabelInhoud> = {
     slogan: { nl: "eerste lijn aan de oceaan, in palm-mar.", en: "front line on the ocean, in palm-mar." },
     introductie: { nl: "Seafront Escape is een appartement van 135 m² in Palm-Mar op Tenerife, op de eerste lijn, met open zicht op de Atlantische Oceaan.", en: "Seafront Escape is a 135 m² apartment in Palm-Mar on Tenerife, on the front line, with an open view of the Atlantic Ocean." },
     volledigeBeschrijving: {
-      nl: "Twee slaapkamers met tweepersoonsbed en ingebouwde kasten. Twee badkamers: één met bad en douche, één met inloopdouche. Open keuken, leefruimte met zeezicht, airco in het hele appartement.\n\nOp het terras ontbijt je in de zon met de oceaan voor je.\n\nOp het dak van de residentie: zwembad, jacuzzi en fitnessruimte. Er is een lift en een eigen parkeerplaats.",
-      en: "Two bedrooms with double beds and built-in wardrobes. Two bathrooms: one with bath and shower, one with a walk-in shower. Open kitchen, living area with sea view, air conditioning throughout.\n\nOn the terrace you have breakfast in the sun with the ocean in front of you.\n\nOn the roof of the residence: pool, jacuzzi and gym. There is a lift and a private parking space.",
+      nl: "Seafront Escape ligt op de eerste lijn in Palm-Mar, op Tenerife. Een appartement van 135 m², met open zicht op de Atlantische Oceaan. Je wordt wakker met het geluid van de golven.\n\nDe leefruimte kijkt uit op zee. De open keuken is volledig uitgerust. Er is airco in het hele appartement.\n\nTwee slaapkamers, elk met een tweepersoonsbed en ingebouwde kasten. Twee badkamers: één met bad en douche, één met inloopdouche.\n\nHet terras is ruim. Je ontbijt er in de zon en drinkt er een glas wijn bij zonsondergang, met de oceaan voor je.\n\nOp het dak van de residentie liggen een zwembad, een jacuzzi en een fitnessruimte. Er is een lift en een eigen parkeerplaats.",
+      en: "Seafront Escape is on the front line in Palm-Mar, on Tenerife. An apartment of 135 m², with an open view of the Atlantic Ocean. You wake up to the sound of the waves.\n\nThe living area looks out to sea. The open kitchen is fully equipped. There is air conditioning throughout the apartment.\n\nTwo bedrooms, each with a double bed and built-in wardrobes. Two bathrooms: one with bath and shower, one with a walk-in shower.\n\nThe terrace is spacious. You have breakfast there in the sun and a glass of wine at sunset, with the ocean in front of you.\n\nOn the roof of the residence are a pool, a jacuzzi and a gym. There is a lift and a private parking space.",
     },
     hoogtepunten: [
       { nl: "135 m²", en: "135 m²" },
@@ -666,6 +845,15 @@ export const labelInhoud: Record<string, LabelInhoud> = {
       { nl: "Dakzwembad en jacuzzi", en: "Rooftop pool and jacuzzi" },
       { nl: "Twee badkamers", en: "Two bathrooms" },
       { nl: "Airco", en: "Air conditioning" },
+      { nl: "Eigen parkeerplaats", en: "Private parking space" },
+    ],
+    tags: [
+      { nl: "Oceaanzicht", en: "Ocean view" },
+      { nl: "Dakzwembad", en: "Rooftop pool" },
+      { nl: "Jacuzzi", en: "Jacuzzi" },
+      { nl: "Fitnessruimte", en: "Gym" },
+      { nl: "Airco", en: "Air conditioning" },
+      { nl: "Lift", en: "Lift" },
       { nl: "Eigen parkeerplaats", en: "Private parking space" },
     ],
     inCheckin: "15:00",

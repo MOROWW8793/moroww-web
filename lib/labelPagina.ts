@@ -29,7 +29,7 @@ export function labelAlsWoning(id: string, locale: string): Woning | null {
     badkamers: huis ? w.badkamers : undefined,
     maxGasten: huis ? w.maxGasten : undefined,
     oppervlakte: w.oppervlakte,
-    tags: [],
+    tags: inhoud.tags,
     slogan: inhoud.slogan,
     introductie: inhoud.introductie,
     beschrijving: inhoud.introductie,
@@ -39,7 +39,9 @@ export function labelAlsWoning(id: string, locale: string): Woning | null {
     uitCheckin: inhoud.uitCheckin,
     heroFoto: fotos[0] ?? w.heroFoto,
     fotos: fotos.length > 0 ? fotos : [w.heroFoto],
-    fotoNaBuurt: null,
+    buurt: inhoud.buurt,
+    // Achter de buurttekst: een latere foto uit de reeks, niet de herofoto.
+    fotoNaBuurt: inhoud.buurt ? (fotos[5] ?? fotos[fotos.length - 1] ?? null) : null,
     boekUrl: w.eigenBoekingsUrl,
     externBoeken: w.eigenBoekingsUrl,
   }
