@@ -5,6 +5,7 @@ import { Register } from '@/components/Register'
 import { Beschikbaarheid, type ZoekWoning, type ZoekBegin } from '@/components/sections/Beschikbaarheid'
 import { liveWoningen, sortForCollectie } from '@/lib/woningen'
 import { listingIdVoor } from '@/lib/boeking'
+import { liveLabelWoningen, labelPlaats } from '@/lib/labelWoningen'
 import { siteMetadata } from '@/lib/seo/siteMetadata'
 
 // Boeken op data, over de hele collectie (nov 2026). Eigen pagina zodat de
@@ -14,7 +15,7 @@ const COPY = {
   nl: {
     eyebrow: 'boeken',
     h1: 'plan je verblijf.',
-    lead: 'Kies je data en met hoeveel je bent. We tonen meteen welke huizen vrij zijn, en je boekt rechtstreeks bij ons.',
+    lead: 'Kies je data en met hoeveel je bent. We tonen meteen welke huizen vrij zijn. Onze eigen collectie boek je rechtstreeks bij ons, huizen met het moroww-label bij de eigenaar.',
     zeker: [
       'rechtstreeks bij moroww, zonder servicekosten',
       'kosteloos annuleren tot 30 dagen voor aankomst',
@@ -25,7 +26,7 @@ const COPY = {
   en: {
     eyebrow: 'book',
     h1: 'plan your stay.',
-    lead: 'Choose your dates and how many of you there are. We show right away which homes are free, and you book directly with us.',
+    lead: 'Choose your dates and how many of you there are. We show right away which homes are free. You book our own collection directly with us, homes with the moroww label with the owner.',
     zeker: [
       'directly with moroww, no service fees',
       'free cancellation up to 30 days before arrival',
@@ -63,7 +64,7 @@ export default async function BoekenPagina({
   const een = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined)
   const stadIn = een('stad')
   const begin: ZoekBegin = {
-    stad: stadIn && liveWoningen().some((w) => w.stad === stadIn) ? stadIn : undefined,
+    stad: stadIn && (liveWoningen().some((w) => w.stad === stadIn) || liveLabelWoningen().some((w) => w.stad === stadIn)) ? stadIn : undefined,
     aankomst: een('aankomst') && ISO.test(een('aankomst')!) ? een('aankomst') : undefined,
     vertrek: een('vertrek') && ISO.test(een('vertrek')!) ? een('vertrek') : undefined,
     gasten: een('gasten') && /^\d{1,2}$/.test(een('gasten')!) ? Number(een('gasten')) : undefined,
@@ -71,7 +72,7 @@ export default async function BoekenPagina({
   setRequestLocale(locale)
   const c = locale === 'nl' ? COPY.nl : COPY.en
 
-  const woningen: ZoekWoning[] = sortForCollectie(liveWoningen())
+  const eigen: ZoekWoning[] = sortForCollectie(liveWoningen())
     .filter((w) => w.maxGasten && w.heroFoto)
     .map((w) => ({
       id: w.id,
@@ -84,6 +85,21 @@ export default async function BoekenPagina({
       foto: w.heroFoto,
       boekbaar: !w.comingSoon && listingIdVoor(w) !== null,
     }))
+  // Labelhuizen komen na de eigen collectie; de gast boekt bij de eigenaar.
+  const label: ZoekWoning[] = liveLabelWoningen()
+    .filter((w) => w.maxGasten)
+    .map((w) => ({
+      id: w.id,
+      naam: w.naam,
+      locatie: labelPlaats(w, locale),
+      stad: w.stad,
+      collectie: w.collectie,
+      maxGasten: w.maxGasten as number,
+      foto: w.heroFoto,
+      boekbaar: true,
+      externUrl: w.eigenBoekingsUrl,
+    }))
+  const woningen = [...eigen, ...label]
 
   return (
     <Register kant="gast">

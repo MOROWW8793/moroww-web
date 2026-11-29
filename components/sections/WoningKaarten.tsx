@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { type Locale, type Woning, sortForCollectie } from '@/lib/woningen'
 import { PandKaart } from '@/components/PandKaart'
-import type { LabelWoning } from '@/lib/labelWoningen'
+import { labelPlaats, type LabelWoning } from '@/lib/labelWoningen'
 import { Link } from '@/i18n/navigation'
 
 /**
@@ -67,11 +67,14 @@ export async function WoningKaarten({
           beeld={w.heroFoto}
           beeldAlt={w.naam}
           titel={w.naam}
-          plaats={w.locatie}
+          plaats={labelPlaats(w, locale)}
           auditItems={[
+            w.soort === 'b&b' ? 'b&b' : '',
             w.oppervlakte ?? '',
-            w.slaapkamers ? `${w.slaapkamers} ${bedroomsLabel}` : '',
-            w.maxGasten ? `${w.maxGasten} ${gastenLabel}` : '',
+            w.soort !== 'b&b' && w.slaapkamers ? `${w.slaapkamers} ${bedroomsLabel}` : '',
+            w.soort === 'b&b'
+              ? (w.maxGasten ? (locale === 'en' ? `rooms for ${w.maxGasten}` : `kamers voor ${w.maxGasten}`) : '')
+              : (w.maxGasten ? `${w.maxGasten} ${gastenLabel}` : ''),
             locale === 'en' ? 'book with the owner ↗' : 'boek bij de eigenaar ↗',
           ]}
           label={w.gekeurd ? (locale === 'en' ? `moroww label ${w.gekeurd}` : `moroww-label ${w.gekeurd}`) : 'moroww-label'}

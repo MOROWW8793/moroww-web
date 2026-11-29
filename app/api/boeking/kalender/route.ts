@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCalendar, GuestyBookingError } from "@/lib/guesty-booking";
 import { boekbareWoning, type KalenderDag } from "@/lib/boeking";
+import { isLabelWoning, labelKalender, LabelKalenderFout } from "@/lib/labelKalender";
 
 const DAGEN_VOORUIT = 365;
 
@@ -9,7 +10,25 @@ function iso(d: Date) {
 }
 
 export async function GET(req: NextRequest) {
-  const woning = boekbareWoning(req.nextUrl.searchParams.get("woning"));
+  const id = req.nextUrl.searchParams.get("woning");
+  const woning = boekbareWoning(id);
+
+  // Labelhuizen: geen Guesty, wel de iCal-feed van de eigenaar.
+  if (!woning && isLabelWoning(id)) {
+    try {
+      const kalender = await labelKalender(id, iso(new Date()), DAGEN_VOORUIT);
+      return NextResponse.json(kalender, {
+        headers: { "Cache-Control": "s-maxage=900, stale-while-revalidate=1800" },
+      });
+    } catch (err) {
+      if (err instanceof LabelKalenderFout) {
+        console.error("[boeking/kalender]", err.message);
+        return NextResponse.json({ error: "kalender niet beschikbaar" }, { status: 503 });
+      }
+      throw err;
+    }
+  }
+
   if (!woning) return NextResponse.json({ error: "onbekende woning" }, { status: 404 });
 
   const van = new Date();

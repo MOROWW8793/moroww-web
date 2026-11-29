@@ -8,6 +8,8 @@ import { Register } from "@/components/Register";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
 import { liveWoningen, sortForCollectie, type Locale } from "@/lib/woningen";
 import { countWord } from "@/lib/getallen";
+import { liveLabelWoningen } from "@/lib/labelWoningen";
+import { WoningKaarten } from "@/components/sections/WoningKaarten";
 
 export async function generateMetadata({
   params,
@@ -68,6 +70,24 @@ export default async function CollectiePage({
           <CollectieOverzicht woningen={woningen} locale={loc} />
         </div>
       </section>
+
+      {/* ── HUIZEN MET HET LABEL ── de eigenaar verhuurt zelf, de kaart linkt
+          naar zijn boekingswebsite. */}
+      {liveLabelWoningen().length > 0 && (
+        <section className="w-full px-6 md:px-12 mb-mw-8 lg:mb-mw-10" aria-labelledby="label-kop">
+          <div className="mx-auto max-w-7xl">
+            <h2 id="label-kop" className="text-h2 font-light text-moroww-dark">
+              {isNl ? 'huizen met het moroww-label' : 'homes with the moroww label'}
+            </h2>
+            <p className="mt-mw-2 mb-mw-6 text-body-lg text-moroww-ink-2 max-w-[56ch]">
+              {isNl
+                ? 'Deze huizen dragen het label. Je boekt ze rechtstreeks bij de eigenaar.'
+                : 'These homes carry the label. You book them directly with the owner.'}
+            </p>
+            <WoningKaarten woningen={[]} labelWoningen={liveLabelWoningen()} locale={loc} />
+          </div>
+        </section>
+      )}
 
       {/* Sneak peek: twee panden die nog niet boekbaar zijn. */}
       <SneakPeek locale={locale} />

@@ -32,6 +32,8 @@ const nextConfig = {
       { protocol: "https", hostname: "assets.guesty.com" },
       { protocol: "https", hostname: "res.cloudinary.com" },
       { protocol: "https", hostname: "cdn.guesty.com" },
+      // Labelhuizen: beeld van de boekingssite van de eigenaar (Hostaway).
+      { protocol: "https", hostname: "bookingenginecdn.hostaway.com" },
     ],
   },
   async redirects() {

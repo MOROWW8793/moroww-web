@@ -21,6 +21,8 @@ export type ZoekWoning = {
   prijs?: number
   foto: string
   boekbaar: boolean
+  /** Labelhuis: de gast boekt op de website van de eigenaar, in een nieuw tabblad. */
+  externUrl?: string
 }
 
 const COPY = {
@@ -34,6 +36,8 @@ const COPY = {
     onbekend: 'kalender even niet beschikbaar',
     fout: 'Kies een aankomst- en vertrekdag.',
     allesLink: 'of bekijk de hele collectie →',
+    label: 'moroww-label · boeking en voorwaarden bij de eigenaar',
+    boekExtern: 'boek bij de eigenaar ↗',
   },
   en: {
     streek: 'where', alles: 'the whole collection', aankomst: 'arrival', vertrek: 'departure', gasten: 'guests',
@@ -45,6 +49,8 @@ const COPY = {
     onbekend: 'calendar briefly unavailable',
     fout: 'Choose an arrival and a departure date.',
     allesLink: 'or see the whole collection →',
+    label: 'moroww label · booking and terms with the owner',
+    boekExtern: 'book with the owner ↗',
   },
 }
 
@@ -215,7 +221,19 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
                       {w.locatie}
                       {w.prijs ? ` · ${c.vanaf} €${w.prijs} ${c.perNacht}` : ''}
                     </p>
-                    {status === 'vrij' ? (
+                    {w.externUrl && <p className="text-[0.875rem] text-moroww-ink-2">{c.label}</p>}
+                    {w.externUrl ? (
+                      <a
+                        href={w.externUrl}
+                        target="_blank"
+                        rel="noopener"
+                        className={status === 'vrij'
+                          ? 'mt-mw-3 inline-flex items-center min-h-[48px] px-mw-4 py-3 bg-moroww-orange text-moroww-dark text-[0.9375rem] font-semibold hover:bg-moroww-orange/85 transition-colors'
+                          : 'mt-mw-3 inline-flex items-center min-h-[48px] py-3 text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-dark/30'}
+                      >
+                        {status === 'vrij' ? `${c.boekExtern} · ${c.nachten(n)}` : `${c.boekExtern} · ${c.onbekend}`}
+                      </a>
+                    ) : status === 'vrij' ? (
                       <Link
                         href={{ pathname: '/collectie/[id]/boeken', params: { id: w.id }, query: { aankomst, vertrek, gasten: String(gasten) } }}
                         className="mt-mw-3 inline-flex items-center min-h-[48px] px-mw-4 py-3 bg-moroww-orange text-moroww-dark text-[0.9375rem] font-semibold hover:bg-moroww-orange/85 transition-colors"
