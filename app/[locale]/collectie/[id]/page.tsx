@@ -175,6 +175,13 @@ async function BoekingsPaneel({
     return (
       <div className="bg-white border border-moroww-rule rounded-3xl p-mw-5 shadow-[0_30px_60px_-40px_rgba(26,26,26,0.45)]">
         <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : 'moroww label'}</p>
+        {woning.prijs ? (
+          <p className="mt-mw-3 text-h3 text-moroww-dark">
+            <span className="text-body text-moroww-ink-2">{t('from_label')} </span>
+            <span className="font-semibold">€{woning.prijs}</span>
+            <span className="text-body text-moroww-ink-2"> {t('per_night')}</span>
+          </p>
+        ) : null}
         <p className="mt-mw-3 text-body text-moroww-dark">
           {nl
             ? 'Dit huis draagt het moroww-label. Je boekt het rechtstreeks bij de eigenaar.'
@@ -412,6 +419,13 @@ export default async function WoningDetailPage({ params }: Props) {
                   />
                 </span>
               )}
+              {woning.externBoeken && woning.prijs ? (
+                <span className="text-body text-white md:ml-mw-2 md:pl-mw-4 md:border-l md:border-white/25">
+                  <span className="text-white/70">{t('from_label')} </span>
+                  <span className="font-semibold">€{woning.prijs}</span>
+                  <span className="text-white/70"> {t('per_night')}</span>
+                </span>
+              ) : null}
               {woning.externBoeken && (
                 <a
                   href={woning.externBoeken}
@@ -680,9 +694,11 @@ export default async function WoningDetailPage({ params }: Props) {
                 beeldAlt={w.naam}
                 titel={w.naam}
                 plaats={labelPlaats(w, locale)}
-                auditItems={w.soort === 'b&b' ? ['b&b'] : [
-                  w.slaapkamers ? `${w.slaapkamers} ${t('bedrooms')}` : '',
-                  w.maxGasten ? `${w.maxGasten} ${t('guests')}` : '',
+                auditItems={[
+                  w.soort === 'b&b' ? 'b&b' : '',
+                  w.soort !== 'b&b' && w.slaapkamers ? `${w.slaapkamers} ${t('bedrooms')}` : '',
+                  w.soort !== 'b&b' && w.maxGasten ? `${w.maxGasten} ${t('guests')}` : '',
+                  w.prijs ? `${t('from_label')} €${w.prijs} ${t('per_night')}` : '',
                 ]}
               />
             ))}

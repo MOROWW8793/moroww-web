@@ -95,6 +95,7 @@ export default async function BoekenPagina({
       stad: w.stad,
       collectie: w.collectie,
       maxGasten: w.maxGasten as number,
+      prijs: w.prijs,
       foto: w.heroFoto,
       boekbaar: true,
       externUrl: w.eigenBoekingsUrl,

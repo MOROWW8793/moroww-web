@@ -25,6 +25,9 @@ export interface LabelWoning {
   badkamers?: number
   /** Voor een b&b: gasten per kamer. */
   maxGasten?: number
+  /** Basisprijs per nacht op de boekingssite van de eigenaar, getoond als 'vanaf'.
+   *  Bij een b&b: per kamer. */
+  prijs?: number
   oppervlakte?: string
   /** Jaar van de laatste keuring, getoond op de kaart. */
   gekeurd?: number
@@ -51,6 +54,7 @@ const alle: LabelWoning[] = [
     collectie: 'the shore',
     heroFoto: beeld('141736-361593-aoY9ZaCdLrOXmdx1XUxha-6fJ-TfD--GnUMIEj2zEgow-67b1ab1a02ed7'),
     eigenBoekingsUrl: 'https://lebeaulieu.holidayfuture.com/listings/361593',
+    prijs: 600,
     slaapkamers: 4,
     badkamers: 4,
     maxGasten: 8,
@@ -63,6 +67,7 @@ const alle: LabelWoning[] = [
     collectie: 'the shore',
     heroFoto: beeld('141736-361594-IzAEmKDkeMb2F--4ypkrT8CTqMR5h6hxjywEXHWOvLmI-67b1ab0735979'),
     eigenBoekingsUrl: 'https://lebeaulieu.holidayfuture.com/listings/361594',
+    prijs: 550,
     slaapkamers: 5,
     badkamers: 3,
     maxGasten: 10,
@@ -75,6 +80,7 @@ const alle: LabelWoning[] = [
     collectie: 'the shore',
     heroFoto: beeld('141736-429120-SUYnIsRpT-h--0WFjRgv5AR8AeLpbjPM5hgw5o1Mk--Oc-68b71f271d792'),
     eigenBoekingsUrl: 'https://newstreet10.holidayfuture.com/listings/429120',
+    prijs: 175,
     slaapkamers: 2,
     badkamers: 1,
     maxGasten: 4,
@@ -87,6 +93,7 @@ const alle: LabelWoning[] = [
     collectie: 'the fields',
     heroFoto: beeld('141736-356304-178jC29Yi9JjVyvQUuvk--DJgpjSC4tllhDhG5BW5--Is-679c991e58f4e'),
     eigenBoekingsUrl: 'https://themillhouse.holidayfuture.com/listings/356304',
+    prijs: 99,
     slaapkamers: 1,
     badkamers: 1,
     maxGasten: 2,
@@ -99,6 +106,7 @@ const alle: LabelWoning[] = [
     collectie: 'the fields',
     heroFoto: beeld('141736-386614-mE5HbfgG80ETmA2CoowoKaw2kTeh83BG6c-iZz--1Qh8-6841a0b624870'),
     eigenBoekingsUrl: 'https://terwinterbeke.holidayfuture.com/listings/386614',
+    prijs: 175,
     slaapkamers: 2,
     badkamers: 2,
     maxGasten: 6,
@@ -111,6 +119,7 @@ const alle: LabelWoning[] = [
     collectie: 'the fields',
     heroFoto: beeld('141736-480437-mFwOrI0p7R7nmQdriEi1o53tUYZ29RQWlIqaG3omaEU-69787ed4272b6'),
     eigenBoekingsUrl: 'https://klaverhof.holidayfuture.com/listings/480437',
+    prijs: 1300,
     slaapkamers: 7,
     badkamers: 7,
     maxGasten: 18,
@@ -123,6 +132,7 @@ const alle: LabelWoning[] = [
     collectie: 'the fields',
     heroFoto: beeld('141736-461088-wDsy49c7VFqtf0v6A0h06xH-otk90qQzOT8JCKWOipo-6930434e50a62'),
     eigenBoekingsUrl: 'https://hulstehof.holidayfuture.com/listings/461088',
+    prijs: 430,
     slaapkamers: 8,
     badkamers: 8,
     maxGasten: 18,
@@ -135,6 +145,7 @@ const alle: LabelWoning[] = [
     collectie: 'the fields',
     heroFoto: beeld('141736-410333-tTRrWC1e94MTL1Xo716u-1T6uobChPak-0VVoKRqsKo-686bab2d6ce37'),
     eigenBoekingsUrl: 'https://decuriositeit.holidayfuture.com/listings/410333',
+    prijs: 195,
     slaapkamers: 2,
     badkamers: 1,
     maxGasten: 6,
@@ -148,6 +159,7 @@ const alle: LabelWoning[] = [
     soort: 'b&b',
     heroFoto: beeld('141736-382686-JqFCTGamBsfrCWun3w1L6dFjnFtbJ--aDwIaITyibqak-680103909d092'),
     eigenBoekingsUrl: 'https://auportebonheur.holidayfuture.com/',
+    prijs: 165,
     maxGasten: 2,
   },
   {
@@ -159,6 +171,7 @@ const alle: LabelWoning[] = [
     soort: 'b&b',
     heroFoto: beeld('141736-535724-K3sjeQP8--UhaoII4056DsNzhEKhc5DqExEoOL8ocnAU-6a0daa60e07e3'),
     eigenBoekingsUrl: 'https://bridgerton.holidayfuture.com/',
+    prijs: 95,
     maxGasten: 2,
   },
   {
@@ -170,6 +183,7 @@ const alle: LabelWoning[] = [
     collectie: 'the fields',
     heroFoto: beeld('141736-590036-dxBOqqAnBBaQRqOyyvQ5pQqBD5Cl9towsOsL13uGVac-6abfa7256441b'),
     eigenBoekingsUrl: 'https://bastidegarriga.holidayfuture.com/listings/590036',
+    prijs: 2600,
     slaapkamers: 7,
     badkamers: 7,
     maxGasten: 15,
@@ -183,6 +197,7 @@ const alle: LabelWoning[] = [
     collectie: 'the shore',
     heroFoto: beeld('141736-356311-IeCmqNXdZmpJYTt3rXzL4Zs5xY1smuf0i-NPfi--y9nw-679cb700e1fd8'),
     eigenBoekingsUrl: 'https://collineshomes.holidayfuture.com/listings/356311',
+    prijs: 430,
     slaapkamers: 3,
     badkamers: 2,
     maxGasten: 6,
@@ -196,6 +211,7 @@ const alle: LabelWoning[] = [
     collectie: 'the shore',
     heroFoto: beeld('141736-497970-A2iZMPg--wY2i4rzQyg2j0ZCzicaOnL0cErPERMtYpU-69ccfdf6e926c'),
     eigenBoekingsUrl: 'https://mimanera.holidayfuture.com/listings/497970',
+    prijs: 350,
     slaapkamers: 4,
     badkamers: 2,
     maxGasten: 8,
@@ -209,6 +225,7 @@ const alle: LabelWoning[] = [
     collectie: 'the shore',
     heroFoto: beeld('141736-457368-Yn92d6I3updZiBuQS8DYCflBfkb085pOLs--de4n6iYw-692576855b893'),
     eigenBoekingsUrl: 'https://seafrontescape.holidayfuture.com/listings/457368',
+    prijs: 320,
     oppervlakte: '135m²',
     slaapkamers: 2,
     badkamers: 2,

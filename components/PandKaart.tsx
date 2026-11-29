@@ -40,9 +40,11 @@ interface Props {
   /** Labelhuizen die de eigenaar zelf verhuurt: de kaart linkt rechtstreeks
    *  naar de eigen boekingswebsite, in een nieuw tabblad. */
   externeHref?: string
+  /** Kleinere kaart voor het dichte raster op de homepage (tot vier naast elkaar). */
+  dicht?: boolean
 }
 
-export function PandKaart({ href, beeld, beeldAlt, titel, plaats, auditItems, priority, label, externeHref }: Props) {
+export function PandKaart({ href, beeld, beeldAlt, titel, plaats, auditItems, priority, label, externeHref, dicht }: Props) {
   const items = auditItems.filter((it) => typeof it === 'string' && it.trim() !== '')
 
   const inhoud = (
@@ -53,7 +55,7 @@ export function PandKaart({ href, beeld, beeldAlt, titel, plaats, auditItems, pr
           alt={beeldAlt}
           fill
           className="object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100 motion-reduce:transition-none"
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes={dicht ? '(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw' : '(max-width: 768px) 100vw, 50vw'}
           priority={priority}
         />
         {label && (
@@ -62,12 +64,12 @@ export function PandKaart({ href, beeld, beeldAlt, titel, plaats, auditItems, pr
           </span>
         )}
       </div>
-      <div className="mt-mw-4">
-        <h3 className="text-h3 text-moroww-dark underline-offset-4 decoration-1 group-hover:underline">{titel}</h3>
-        <p className="mt-1 text-body text-moroww-ink-2">{plaats}</p>
+      <div className={dicht ? 'mt-mw-3' : 'mt-mw-4'}>
+        <h3 className={`${dicht ? 'text-[1.0625rem] font-semibold leading-snug md:text-h3' : 'text-h3'} text-moroww-dark underline-offset-4 decoration-1 group-hover:underline`}>{titel}</h3>
+        <p className={`mt-1 ${dicht ? 'text-[0.9375rem] md:text-body' : 'text-body'} text-moroww-ink-2`}>{plaats}</p>
       </div>
       {items.length > 0 && (
-        <div className="mt-mw-4">
+        <div className={dicht ? 'mt-mw-3' : 'mt-mw-4'}>
           <AuditLijn density="quiet" items={items} />
         </div>
       )}
