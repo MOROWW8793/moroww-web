@@ -3,6 +3,7 @@ import { type Locale, type Woning, sortForCollectie } from '@/lib/woningen'
 import { PandKaart } from '@/components/PandKaart'
 import { labelPlaats, type LabelWoning } from '@/lib/labelWoningen'
 import { Link } from '@/i18n/navigation'
+import { KaartenSlideshow } from './KaartenSlideshow'
 
 /**
  * Rendert een raster van pandkaarten zonder filter-tabs. Gebruikt op
@@ -16,7 +17,7 @@ export async function WoningKaarten({
   labelWoningen = [],
   locale,
   plekVoorEigenaar = false,
-  dicht = false,
+  slideshow = false,
 }: {
   woningen: Woning[]
   locale: Locale
@@ -24,9 +25,9 @@ export async function WoningKaarten({
   labelWoningen?: LabelWoning[]
   /** Toont na de huizen een lege kaart "jouw huis hier?" die naar het label leidt. */
   plekVoorEigenaar?: boolean
-  /** Dicht raster: twee kaarten naast elkaar op mobiel, drie op tablet, vier op
-   *  een breed scherm. Voor de homepage, waar alle huizen in één oogopslag horen. */
-  dicht?: boolean
+  /** Kaarten naast elkaar in één rij om door te bladeren, in plaats van een
+   *  raster onder elkaar. Voor de homepage. */
+  slideshow?: boolean
 }) {
   const t = await getTranslations('collectie')
   const vanaf = t('from')
@@ -35,8 +36,11 @@ export async function WoningKaarten({
   const bedroomsLabel = t('bedrooms')
 
   const sorted = sortForCollectie(items)
-  return (
-    <div className={dicht ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10' : 'grid grid-cols-1 md:grid-cols-2 gap-8'}>
+  // In de slideshow staat de eigenaarstegel gewoon als laatste kaart in de rij.
+  const breed = !slideshow && (sorted.length + labelWoningen.length) % 2 === 0
+
+  const kaarten = (
+    <>
       {sorted.map((w, i) => {
         // Vaste volgorde: m² · X slk. · X gasten · vanaf €X / nacht.
         // Collectie zit al in de sortering (shore vóór fields) en in de
@@ -59,8 +63,7 @@ export async function WoningKaarten({
             label={w.nieuw ? t('new_label') : undefined}
             // Eerste rij (2 kaarten op desktop, 1 op mobiel — we prioriteren
             // de eerste twee) laadt eager, zonder lazy-fade of vertraging.
-            priority={i < (dicht ? 4 : 2)}
-            dicht={dicht}
+            priority={i < 2}
           />
         )
       })}
@@ -81,19 +84,18 @@ export async function WoningKaarten({
               : (w.maxGasten ? `${w.maxGasten} ${gastenLabel}` : ''),
             w.prijs ? `${vanaf} €${w.prijs} ${perNacht}` : '',
           ]}
-          dicht={dicht}
           label={w.gekeurd ? (locale === 'en' ? `moroww label ${w.gekeurd}` : `moroww-label ${w.gekeurd}`) : 'moroww-label'}
         />
       ))}
       {plekVoorEigenaar && (
-        // In het dichte raster is dit een gewone tegel; anders neemt ze op
-        // desktop de volle breedte als ze alleen op haar rij staat.
+        // Staat de kaart alleen op haar rij (even aantal huizen), dan neemt ze
+        // op desktop de volle breedte in plaats van een lege helft te laten.
         <Link
           href="/het-label"
-          className={`group block ${!dicht && (sorted.length + labelWoningen.length) % 2 === 0 ? 'md:col-span-2' : ''}`}
+          className={`group block ${breed ? 'md:col-span-2' : ''}`}
         >
-          <div className={`relative ${!dicht && (sorted.length + labelWoningen.length) % 2 === 0 ? 'aspect-[4/5] md:aspect-[21/9]' : 'aspect-[4/5]'} flex flex-col items-center justify-center gap-mw-3 border-2 border-dashed border-moroww-dark/25 group-hover:border-moroww-orange transition-colors duration-300 text-center ${dicht ? 'px-mw-3' : 'px-mw-6'}`}>
-            <svg aria-hidden viewBox="0 0 64 40" className={`${dicht ? 'w-10 md:w-14' : 'w-16'} h-auto text-moroww-orange opacity-80 group-hover:opacity-100 transition-opacity motion-reduce:transition-none`}>
+          <div className={`relative ${breed ? 'aspect-[4/5] md:aspect-[21/9]' : 'aspect-[4/5]'} flex flex-col items-center justify-center gap-mw-4 border-2 border-dashed border-moroww-dark/25 group-hover:border-moroww-orange transition-colors duration-300 text-center px-mw-6`}>
+            <svg aria-hidden viewBox="0 0 64 40" className="w-16 h-auto text-moroww-orange opacity-80 group-hover:opacity-100 transition-opacity motion-reduce:transition-none">
               <g fill="currentColor">
                 <ellipse cx="32" cy="12" rx="5" ry="11" />
                 <ellipse cx="32" cy="12" rx="5" ry="11" transform="rotate(-38 32 30)" />
@@ -102,23 +104,39 @@ export async function WoningKaarten({
                 <ellipse cx="32" cy="12" rx="4.5" ry="10" transform="rotate(76 32 30)" />
               </g>
             </svg>
-            <p className={`${dicht ? 'text-[1.0625rem] font-semibold md:text-h3' : 'text-h3'} text-moroww-dark`}>
+            <p className="text-h3 text-moroww-dark">
               {locale === 'en' ? 'your home here?' : 'jouw huis hier?'}
             </p>
-            <p className={`text-body text-moroww-ink-2 max-w-[30ch] ${dicht ? 'hidden lg:block text-[0.9375rem]' : ''}`}>
+            <p className="text-body text-moroww-ink-2 max-w-[30ch]">
               {locale === 'en'
                 ? 'With the moroww label, your home joins the collection, with a direct link to your own booking site.'
                 : 'Met het moroww-label staat je huis in de collectie, met een rechtstreekse link naar je eigen boekingssite.'}
             </p>
           </div>
-          <div className={dicht ? 'mt-mw-3' : 'mt-mw-4'}>
-            <h3 className={`${dicht ? 'text-[1.0625rem] font-semibold md:text-h3' : 'text-h3'} text-moroww-dark`}>{locale === 'en' ? 'for owners' : 'voor eigenaars'}</h3>
-            <p className={`mt-1 ${dicht ? 'text-[0.9375rem] md:text-body' : 'text-body'} text-moroww-ink-2 underline underline-offset-4 decoration-moroww-label group-hover:decoration-moroww-dark`}>
+          <div className="mt-mw-4">
+            <h3 className="text-h3 text-moroww-dark">{locale === 'en' ? 'for owners' : 'voor eigenaars'}</h3>
+            <p className="mt-1 text-body text-moroww-ink-2 underline underline-offset-4 decoration-moroww-label group-hover:decoration-moroww-dark">
               {locale === 'en' ? 'about the label' : 'over het label'}
             </p>
           </div>
         </Link>
       )}
-    </div>
+    </>
   )
+
+  if (slideshow) {
+    return (
+      <KaartenSlideshow
+        labels={{
+          vorige: locale === 'en' ? 'previous homes' : 'vorige huizen',
+          volgende: locale === 'en' ? 'next homes' : 'volgende huizen',
+          huizen: locale === 'en' ? 'the homes' : 'de huizen',
+        }}
+      >
+        {kaarten}
+      </KaartenSlideshow>
+    )
+  }
+
+  return <div className="grid grid-cols-1 md:grid-cols-2 gap-8">{kaarten}</div>
 }

@@ -85,7 +85,7 @@ export default async function HomePage({
           data-mw-reveal zorgt dat het raster zacht in beeld komt. */}
       <section className="w-full px-6 md:px-12 mt-mw-10" data-mw-reveal>
         <div className="mx-auto max-w-7xl">
-          <WoningKaarten woningen={liveWoningen()} labelWoningen={liveLabelWoningen()} locale={locale as Locale} plekVoorEigenaar dicht />
+          <WoningKaarten woningen={liveWoningen()} labelWoningen={liveLabelWoningen()} locale={locale as Locale} plekVoorEigenaar slideshow />
         </div>
       </section>
 
