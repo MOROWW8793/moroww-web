@@ -168,6 +168,7 @@ async function BoekingsPaneel({
 }) {
   const t = await getTranslations({ locale, namespace: 'property' })
   const boekbaar = boekbareWoning(woning.id)
+  const opAanvraag = !!woning.opAanvraag && !woning.comingSoon && !!woning.maxGasten
 
   // Labelhuis: de eigenaar verhuurt zelf, dus geen boekwidget maar een link.
   if (woning.externBoeken) {
@@ -229,6 +230,28 @@ async function BoekingsPaneel({
           <span className="text-body text-moroww-ink-2"> {t('per_night')}</span>
         </p>
       ) : null}
+      {opAanvraag && (
+        <>
+          <p className="mt-mw-3 text-body text-moroww-dark">
+            {locale === 'nl'
+              ? 'Dit huis boek je op aanvraag. Kies je data en stuur je aanvraag: wij brengen je in contact met de eigenaars.'
+              : 'This home is booked on request. Choose your dates and send your request: we put you in touch with the owners.'}
+          </p>
+          <BoekWidget woningId={woning.id} maxGasten={woning.maxGasten as number} aanvraag={{ naam: woning.naam }} />
+          <ul className="mt-mw-4 space-y-mw-2 border-t border-moroww-rule pt-mw-4 text-sm text-moroww-ink-2">
+            <li className="flex gap-3">
+              <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+              {locale === 'nl' ? 'Prijs en voorwaarden bij de eigenaars' : 'Price and terms with the owners'}
+            </li>
+            {auditMaand && (
+              <li className="flex gap-3">
+                <BadgeCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+                {t('trust_audit', { month: auditMaand })}
+              </li>
+            )}
+          </ul>
+        </>
+      )}
       {boekbaar && (
         <BoekWidget
           woningId={boekbaar.id}
@@ -278,6 +301,8 @@ export default async function WoningDetailPage({ params }: Props) {
   ]
 
   const boekbaar = boekbareWoning(woning.id)
+  const opAanvraag = !!woning.opAanvraag && !woning.comingSoon && !!woning.maxGasten
+  const kiesData = !!boekbaar || opAanvraag
   const auditMaand = maandLang(woning.geauditeerdOp, locale)
   const prijsLabel = woning.prijs ? `${t('from_label')} €${woning.prijs} ${t('per_night')}` : null
 
@@ -388,15 +413,15 @@ export default async function WoningDetailPage({ params }: Props) {
           </h1>
           <p className="mt-mw-3 max-w-[46ch] text-body-lg text-white/90">{lw(woning.slogan, locale)}</p>
 
-          {(kerncijfers.length > 0 || boekbaar || woning.externBoeken) && (
-            <div className={`${GLAS} pointer-events-auto mt-mw-5 inline-flex max-w-full flex-wrap items-center gap-x-mw-4 gap-y-2 rounded-[28px] md:rounded-full py-1.5 pl-mw-5 ${boekbaar || woning.externBoeken ? 'pr-1.5' : 'pr-mw-5'} shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]`}>
+          {(kerncijfers.length > 0 || kiesData || woning.externBoeken) && (
+            <div className={`${GLAS} pointer-events-auto mt-mw-5 inline-flex max-w-full flex-wrap items-center gap-x-mw-4 gap-y-2 rounded-[28px] md:rounded-full py-1.5 pl-mw-5 ${kiesData || woning.externBoeken ? 'pr-1.5' : 'pr-mw-5'} shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]`}>
               {kerncijfers.map(({ Icoon, tekst }) => (
                 <span key={tekst} className="flex items-center gap-2 py-2 text-body text-white">
                   <Icoon className="h-[18px] w-[18px] text-white/70" strokeWidth={1.5} aria-hidden />
                   {tekst}
                 </span>
               ))}
-              {boekbaar && (
+              {kiesData && (
                 <span className="flex items-center gap-mw-3 md:ml-mw-2 md:pl-mw-4 md:border-l md:border-white/25">
                   {woning.prijs ? (
                     <span className="text-body text-white">
@@ -628,7 +653,7 @@ export default async function WoningDetailPage({ params }: Props) {
 
       {/* Afsluiter — wie tot hier leest, krijgt de beslissing nog één keer
           aangereikt in plaats van terug te moeten scrollen. */}
-      {boekbaar && (
+      {kiesData && (
         <section className="mx-auto max-w-7xl px-6 md:px-12 mt-mw-10">
           <div className="relative overflow-hidden rounded-[32px]">
             <Image src={woning.heroFoto} alt="" fill sizes="(max-width: 1280px) 100vw, 80rem" className="object-cover" />
@@ -636,7 +661,7 @@ export default async function WoningDetailPage({ params }: Props) {
               <div className={`${GLAS_LICHT} max-w-lg rounded-3xl p-mw-5 md:p-mw-6`}>
                 <h2 className="text-h2 text-moroww-dark">{t('closing_title', { name: woning.naam })}</h2>
                 <p className="mt-mw-3 text-body text-moroww-ink-2">
-                  {[prijsLabel, t('trust_cancel')].filter(Boolean).join(' · ')}
+                  {[prijsLabel, opAanvraag ? (isNl ? 'op aanvraag' : 'on request') : t('trust_cancel')].filter(Boolean).join(' · ')}
                 </p>
                 <NaarBoekenKnop
                   doelIds={['boeken', 'boeken-mobiel']}
@@ -702,7 +727,7 @@ export default async function WoningDetailPage({ params }: Props) {
         </section>
       )}
 
-      {boekbaar && (
+      {kiesData && (
         <MobielBoekBalk doelId="boeken-mobiel" prijsLabel={prijsLabel} knopLabel={t('mobile_cta')} />
       )}
     </Register>

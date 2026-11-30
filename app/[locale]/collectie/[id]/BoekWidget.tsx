@@ -33,10 +33,13 @@ export function BoekWidget({
   woningId,
   maxGasten,
   uitwegUrl,
+  aanvraag,
 }: {
   woningId: string
   maxGasten: number
-  uitwegUrl: string
+  uitwegUrl?: string
+  /** Huis op aanvraag: geen prijs en geen boeking, wel een aanvraag naar moroww. */
+  aanvraag?: { naam: string }
 }) {
   const t = useTranslations('booking')
   const locale = useLocale()
@@ -49,6 +52,11 @@ export function BoekWidget({
   const [offerte, setOfferte] = useState<Offerte | null>(null)
   const [offerteStatus, setOfferteStatus] = useState<'idle' | 'laden' | 'fout'>('idle')
   const [melding, setMelding] = useState<string | null>(null)
+  const [verzend, setVerzend] = useState<'idle' | 'bezig' | 'klaar' | 'fout'>('idle')
+  const nl = locale === 'nl'
+  // Op aanvraag en de iCal antwoordt niet: de gast kan toch data kiezen, de
+  // eigenaar bevestigt de beschikbaarheid.
+  const zonderKalender = !!aanvraag && kalenderFout
 
   useEffect(() => {
     fetch(`/api/boeking/kalender?woning=${woningId}`)
@@ -59,7 +67,7 @@ export function BoekWidget({
 
   useEffect(() => {
     setOfferte(null)
-    if (!aankomst || !vertrek) return
+    if (aanvraag || !aankomst || !vertrek) return
     setOfferteStatus('laden')
     const ctrl = new AbortController()
     fetch('/api/boeking/offerte', {
@@ -80,7 +88,7 @@ export function BoekWidget({
         if (e?.name !== 'AbortError') setOfferteStatus('fout')
       })
     return () => ctrl.abort()
-  }, [woningId, aankomst, vertrek, gasten])
+  }, [woningId, aankomst, vertrek, gasten, aanvraag])
 
   const vandaag = new Date().toISOString().slice(0, 10)
   const nu = new Date()
@@ -95,6 +103,7 @@ export function BoekWidget({
   const weekdagen = locale === 'nl' ? ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'] : ['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su']
 
   function kanAankomen(datum: string) {
+    if (zonderKalender) return datum >= vandaag
     const d = kalender?.get(datum)
     return !!d && d.vrij && !d.geenAankomst && datum >= vandaag
   }
@@ -103,6 +112,7 @@ export function BoekWidget({
   // minimumduur van de aankomstdag halen. De vertrekdag zelf mag bezet zijn
   // (dan komt er die dag een nieuwe gast).
   function vertrekProbleem(van: string, tot: string): string | null {
+    if (zonderKalender) return null
     const d = kalender?.get(tot)
     if (d?.geenVertrek) return t('no_checkout_day')
     for (let x = van; x < tot; x = plusDagen(x, 1)) {
@@ -113,8 +123,43 @@ export function BoekWidget({
     return null
   }
 
+  async function stuurAanvraag(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!aanvraag || !aankomst || !vertrek) return
+    const f = new FormData(e.currentTarget)
+    const veld = (k: string) => String(f.get(k) ?? '')
+    setVerzend('bezig')
+    try {
+      const r = await fetch('/api/aanvraag', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          merk: 'moroww',
+          soort: `boekingsaanvraag ${aanvraag.naam}`,
+          naam: veld('naam'),
+          email: veld('email'),
+          telefoon: veld('telefoon'),
+          bericht: veld('bericht'),
+          website_url: veld('website_url'),
+          extra: {
+            huis: aanvraag.naam,
+            aankomst,
+            vertrek,
+            nachten: String(nachten(aankomst, vertrek)),
+            gasten: String(gasten),
+            taal: locale,
+          },
+        }),
+      })
+      setVerzend(r.ok ? 'klaar' : 'fout')
+    } catch {
+      setVerzend('fout')
+    }
+  }
+
   function kies(datum: string) {
     setMelding(null)
+    if (verzend !== 'bezig') setVerzend('idle')
     if (aankomst && !vertrek && datum > aankomst) {
       const probleem = vertrekProbleem(aankomst, datum)
       if (!probleem) {
@@ -148,7 +193,7 @@ export function BoekWidget({
     }).format(n)
 
   // Antwoordt de kalender niet, dan nog altijd een weg naar een boeking.
-  if (kalenderFout) {
+  if (kalenderFout && !aanvraag) {
     return (
       <div className="mt-mw-4">
         <p className="text-body text-moroww-ink-2">{t('calendar_fallback')}</p>
@@ -191,20 +236,20 @@ export function BoekWidget({
           <span key={w} className="py-1">{w}</span>
         ))}
       </div>
-      <div className="grid grid-cols-7 text-center" aria-busy={!kalender}>
+      <div className="grid grid-cols-7 text-center" aria-busy={!kalender && !zonderKalender}>
         {raster.map((datum, i) => {
           if (!datum) return <span key={`leeg-${i}`} />
           const gekozen = datum === aankomst || datum === vertrek
           const binnen = aankomst && vertrek && datum > aankomst && datum < vertrek
           const klikbaar =
-            !!kalender &&
+            (!!kalender || zonderKalender) &&
             (kanAankomen(datum) || (!!aankomst && !vertrek && datum > aankomst && !vertrekProbleem(aankomst, datum)))
           return (
             <button
               key={datum}
               type="button"
               onClick={() => kies(datum)}
-              disabled={!kalender || datum < vandaag}
+              disabled={(!kalender && !zonderKalender) || datum < vandaag}
               aria-pressed={gekozen}
               className={[
                 'h-9 text-sm tabular-nums transition-colors',
@@ -262,7 +307,67 @@ export function BoekWidget({
         </div>
       )}
 
-      {aankomst && vertrek && offerte ? (
+      {aanvraag ? (
+        verzend === 'klaar' ? (
+          <p className="mt-mw-4 border-t border-moroww-rule pt-mw-4 text-body text-moroww-dark" role="status">
+            {nl
+              ? `Je aanvraag is verstuurd. We brengen je in contact met de eigenaars van ${aanvraag.naam}. Zij bevestigen de beschikbaarheid, de prijs en de voorwaarden.`
+              : `Your request has been sent. We put you in touch with the owners of ${aanvraag.naam}. They confirm availability, price and terms.`}
+          </p>
+        ) : aankomst && vertrek ? (
+          <form onSubmit={stuurAanvraag} className="mt-mw-4 space-y-mw-3">
+            <input type="text" name="website_url" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+            {[
+              { naam: 'naam', label: nl ? 'Naam' : 'Name', type: 'text', auto: 'name', verplicht: true },
+              { naam: 'email', label: t('email'), type: 'email', auto: 'email', verplicht: true },
+              { naam: 'telefoon', label: t('phone'), type: 'tel', auto: 'tel', verplicht: false },
+            ].map((v) => (
+              <label key={v.naam} className="block text-sm text-moroww-ink-2">
+                {v.label}
+                <input
+                  name={v.naam}
+                  type={v.type}
+                  required={v.verplicht}
+                  autoComplete={v.auto}
+                  className="mt-1 block w-full border border-moroww-rule bg-white px-3 py-2 text-body text-moroww-dark"
+                  style={{ borderRadius: 4 }}
+                />
+              </label>
+            ))}
+            <label className="block text-sm text-moroww-ink-2">
+              {nl ? 'Je vraag of gelegenheid (optioneel)' : 'Your question or occasion (optional)'}
+              <textarea
+                name="bericht"
+                rows={3}
+                maxLength={5000}
+                className="mt-1 block w-full border border-moroww-rule bg-white px-3 py-2 text-body text-moroww-dark"
+                style={{ borderRadius: 4 }}
+              />
+            </label>
+            <p className="text-sm text-moroww-ink-2">
+              {nl ? 'De eigenaars bevestigen of je data vrij zijn.' : 'The owners confirm whether your dates are free.'}
+            </p>
+            {verzend === 'fout' && (
+              <p className="text-sm text-moroww-dark" role="alert">
+                {nl
+                  ? 'Je aanvraag is niet verstuurd. Probeer opnieuw of mail naar info@moroww.com.'
+                  : 'Your request was not sent. Try again or email info@moroww.com.'}
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={verzend === 'bezig'}
+              className="flex w-full justify-center rounded-full px-mw-4 py-3 font-semibold bg-moroww-orange text-moroww-dark hover:bg-moroww-orange/85 transition-colors disabled:opacity-60"
+            >
+              {verzend === 'bezig' ? t('processing') : nl ? 'verstuur je aanvraag' : 'send your request'}
+            </button>
+          </form>
+        ) : (
+          <p className="mt-mw-4 text-audit text-moroww-ink-2 text-center">
+            {aankomst ? t('pick_checkout') : t('pick_checkin')}
+          </p>
+        )
+      ) : aankomst && vertrek && offerte ? (
         <Link
           href={{
             pathname: '/collectie/[id]/boeken',

@@ -83,7 +83,8 @@ export default async function BoekenPagina({
       maxGasten: w.maxGasten as number,
       prijs: w.prijs,
       foto: w.heroFoto,
-      boekbaar: !w.comingSoon && listingIdVoor(w) !== null,
+      boekbaar: !w.comingSoon && (listingIdVoor(w) !== null || !!w.opAanvraag),
+      opAanvraag: !!w.opAanvraag,
     }))
   // Huizen waar de gast op de website van de eigenaar boekt.
   const label: ZoekWoning[] = liveLabelWoningen()

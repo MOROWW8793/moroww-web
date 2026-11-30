@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCalendar, GuestyBookingError } from "@/lib/guesty-booking";
 import { boekbareWoning, type KalenderDag } from "@/lib/boeking";
 import { isLabelWoning, labelKalender, LabelKalenderFout } from "@/lib/labelKalender";
+import { aanvraagKalender, isAanvraagWoning } from "@/lib/aanvraagKalender";
 
 const DAGEN_VOORUIT = 365;
 
@@ -13,10 +14,13 @@ export async function GET(req: NextRequest) {
   const id = req.nextUrl.searchParams.get("woning");
   const woning = boekbareWoning(id);
 
-  // Labelhuizen: geen Guesty, wel de iCal-feed van de eigenaar.
-  if (!woning && isLabelWoning(id)) {
+  // Labelhuizen en huizen op aanvraag: geen Guesty, wel de iCal-feed van de eigenaar.
+  const opAanvraag = isAanvraagWoning(id);
+  if (opAanvraag || (!woning && isLabelWoning(id))) {
     try {
-      const kalender = await labelKalender(id, iso(new Date()), DAGEN_VOORUIT);
+      const kalender = opAanvraag
+        ? await aanvraagKalender(id, iso(new Date()), DAGEN_VOORUIT)
+        : await labelKalender(id as string, iso(new Date()), DAGEN_VOORUIT);
       return NextResponse.json(kalender, {
         headers: { "Cache-Control": "s-maxage=900, stale-while-revalidate=1800" },
       });

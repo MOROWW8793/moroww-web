@@ -65,6 +65,10 @@ export interface Woning {
   /** Alleen bij labelhuizen (lib/labelPagina.ts): de gast boekt op de website
    *  van de eigenaar. De pagina toont dan een link in plaats van de boekwidget. */
   externBoeken?: string
+  /** Op aanvraag: geen boeking of prijsberekening op de site. De gast kiest
+   *  data in de iCal-kalender van de eigenaar en stuurt een aanvraag naar
+   *  moroww, dat doorverwijst naar de eigenaar (lib/aanvraagKalender.ts). */
+  opAanvraag?: boolean
   /** B&B: gasten en slaapkamers gelden per kamer; de kaart toont 'b&b'. */
   soort?: 'b&b'
   /** Buiten België. De pandpagina toont dan de plaats zonder streekcollectie. */
@@ -917,7 +921,9 @@ const _woningenRaw: Woning[] = [
       { nl: 'Vrouw schrijft in een boek aan tafel.',
         en: 'Woman writing in a book at the table.' },
     ],
-    boekUrl: 'https://book.moroww.com/nl/properties/6a14520e75302900153585ce?minOccupancy=1',
+    // Losgekoppeld van Guesty (nov 2026): prijs, voorwaarden en boeking bij de zussen.
+    boekUrl: '',
+    opAanvraag: true,
     comingSoon: false,
     amenities: ['Smart lock', 'Wifi'],
   },

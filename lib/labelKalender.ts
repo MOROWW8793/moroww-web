@@ -50,7 +50,11 @@ export function isLabelWoning(id: unknown): id is string {
 export async function labelKalender(id: string, van: string, dagen: number): Promise<KalenderDag[]> {
   const url = feedVoor(id)
   if (!url) throw new LabelKalenderFout(`geen iCal-feed ingesteld voor ${id}`)
+  return kalenderUitFeed(id, url, van, dagen)
+}
 
+/** Leest één iCal-feed en zet die om naar kalenderdagen. */
+export async function kalenderUitFeed(id: string, url: string, van: string, dagen: number): Promise<KalenderDag[]> {
   let ics: string
   try {
     const r = await fetch(url, { next: { revalidate: 900 }, signal: AbortSignal.timeout(8000) })

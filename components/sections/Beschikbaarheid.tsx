@@ -23,6 +23,8 @@ export type ZoekWoning = {
   boekbaar: boolean
   /** Labelhuis: de gast boekt op de website van de eigenaar, in een nieuw tabblad. */
   externUrl?: string
+  /** Op aanvraag: geen checkout, de gast stuurt een aanvraag op de pandpagina. */
+  opAanvraag?: boolean
 }
 
 const COPY = {
@@ -32,7 +34,7 @@ const COPY = {
     vrij: (n: number, t: number) => `${n} van ${t} huizen vrij op die data`,
     geen: 'Op die data is er geen huis vrij dat bij je gezelschap past. Probeer een paar dagen vroeger of later.',
     nachten: (n: number) => (n === 1 ? '1 nacht' : `${n} nachten`),
-    vanaf: 'vanaf', perNacht: '/ nacht', boek: 'boek dit huis', bekijk: 'bekijk de data',
+    vanaf: 'vanaf', perNacht: '/ nacht', boek: 'boek dit huis', vraagAan: 'vraag dit huis aan', opAanvraag: 'beschikbaarheid op aanvraag', bekijk: 'bekijk de data',
     onbekend: 'kalender even niet beschikbaar',
     fout: 'Kies een aankomst- en vertrekdag.',
     allesLink: 'of bekijk de hele collectie →',
@@ -45,7 +47,7 @@ const COPY = {
     vrij: (n: number, t: number) => `${n} of ${t} homes available on those dates`,
     geen: 'No home that fits your party is free on those dates. Try a few days earlier or later.',
     nachten: (n: number) => (n === 1 ? '1 night' : `${n} nights`),
-    vanaf: 'from', perNacht: '/ night', boek: 'book this home', bekijk: 'see the dates',
+    vanaf: 'from', perNacht: '/ night', boek: 'book this home', vraagAan: 'request this home', opAanvraag: 'availability on request', bekijk: 'see the dates',
     onbekend: 'calendar briefly unavailable',
     fout: 'Choose an arrival and a departure date.',
     allesLink: 'or see the whole collection →',
@@ -143,7 +145,7 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
   }, [])
 
   const n = aankomst && vertrek && vertrek > aankomst ? nachten(aankomst, vertrek) : 0
-  const vrijeAantal = uitslag?.lijst.filter((u) => u.status === 'vrij').length ?? 0
+  const vrijeAantal = uitslag?.lijst.filter((u) => u.status === 'vrij' && !u.woning.opAanvraag).length ?? 0
 
   return (
     <div>
@@ -237,6 +239,13 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
                       >
                         {status === 'vrij' ? `${c.boekExtern} · ${c.nachten(n)}` : `${c.boekExtern} · ${c.onbekend}`}
                       </a>
+                    ) : status === 'vrij' && w.opAanvraag ? (
+                      <Link
+                        href={{ pathname: '/collectie/[id]', params: { id: w.id } }}
+                        className="mt-mw-3 inline-flex items-center min-h-[48px] px-mw-4 py-3 bg-moroww-orange text-moroww-dark text-[0.9375rem] font-semibold hover:bg-moroww-orange/85 transition-colors"
+                      >
+                        {c.vraagAan} · {c.opAanvraag}
+                      </Link>
                     ) : status === 'vrij' ? (
                       <Link
                         href={{ pathname: '/collectie/[id]/boeken', params: { id: w.id }, query: { aankomst, vertrek, gasten: String(gasten) } }}
