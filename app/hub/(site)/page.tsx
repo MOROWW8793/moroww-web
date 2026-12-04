@@ -25,7 +25,7 @@ const opgevolgd = [
 // De prijs van de hub, op één plek. Excl. btw.
 const prijs = {
   bedrag: '29,99 euro',
-  kort: 'vanaf 29,99 euro per maand per listing',
+  kort: 'vanaf 29,99 euro per maand per listing, excl. btw',
   voet: 'Excl. btw. Korting vanaf 5 listings.',
 };
 
