@@ -39,13 +39,12 @@ ${huizen}
 
 ## Voor eigenaars
 
-- [Het label](${BASE}/het-label): persoonlijk bezoek, het label aan de deur en op de listings, een plaats in de collectie, elk jaar opnieuw bezocht. De eigenaar blijft zelf verhuren of via een beheerder.
 - [Volledig beheer](${BASE}/beheer): moroww neemt listings, prijzen, gasten, schoonmaak en onderhoud over.
 - [moroww advisory](${BASE}/advisory): per vraag een plan op papier, voor wie start of vastloopt (vergunning, opstart, prijzen, een eigen boekingswebsite).
-- [moroww hub](${BASE}/hub): voor eigenaars, beheerders en hotels met het label: vakmensen via moroww, merken in de huizen en de academy.
+- [moroww hub](${BASE}/hub): voor eigenaars, beheerders, B&B's en hotels: vakmensen via moroww, merken in de huizen en de academy. Vanaf 29,99 euro per maand per listing, excl. btw.
 - [Voor eigenaars](${BASE}/voor-eigenaars): overzicht van alle wegen.
 
-Tarieven voor eigenaars worden niet publiek vermeld; die volgen na een eerste gesprek.
+Tarieven voor advisory en volledig beheer volgen na een eerste gesprek.
 
 ## Kennisbank
 

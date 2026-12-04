@@ -7,7 +7,7 @@ const ingangen = [
   {
     naam: 'eigenaars',
     kop: 'jij vraagt, wij regelen.',
-    tekst: 'Je huis draagt het label. Wat het tussen twee verblijven nodig heeft, vraag je in de hub, via WhatsApp of telefoon.',
+    tekst: 'Wat je huis tussen twee verblijven nodig heeft, vraag je in de hub, via WhatsApp of telefoon.',
     href: '/hub/aanmelden',
     cta: 'meld je aan',
     punten: ['extra diensten op vraag, met een foto als bewijs', 'merken in je huis, door ons geplaatst', 'korting bij de merken die je in je huis zet'],
@@ -15,10 +15,10 @@ const ingangen = [
   {
     naam: 'beheerders',
     kop: 'al je huizen, één lijn.',
-    tekst: 'Eén plek voor de vragen van al je huizen, het label voor je beste huizen, en de academy voor je team.',
+    tekst: 'Eén plek voor de vragen van al je huizen, en de academy voor je team.',
     href: '/hub/property-managers',
     cta: 'voor beheerders',
-    punten: ['één aanspreekpunt voor je hele portefeuille', 'het label voor je beste huizen', 'academy-sessies voor je team'],
+    punten: ['één aanspreekpunt voor je hele portefeuille', 'al je huizen in één overzicht', 'academy-sessies voor je team'],
   },
   {
     naam: 'merken',

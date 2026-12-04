@@ -115,7 +115,7 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
                 <br />
                 <a href={`tel:${site.contact.telefoon.replace(/\s/g, '')}`}>{site.contact.telefoon}</a>
                 <br />
-                <Link href="/het-label" className="z-link" style={{ fontSize: 15 }}>liever zelf verhuren, met het label?</Link>
+                <Link href="/hub" className="z-link" style={{ fontSize: 15 }}>liever zelf verhuren? naar moroww hub</Link>
               </p>
             }
           >

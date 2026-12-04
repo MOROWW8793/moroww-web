@@ -96,7 +96,7 @@ const NL = {
   quoteEyebrow: 'wat een gast zei',
   quote: '"Het is een enorm smaakvol appartement, tot in de puntjes afgewerkt. Ruim, licht en heel luxe. Het ligt heel dicht aan zee maar toch enorm veel rust en geen enkel geluidsoverlast."',
   gastLink: 'bekijk de collectie →',
-  eigenaarLink: 'eigenaar? haalt jouw huis de standaard →',
+  eigenaarLink: 'eigenaar? bekijk wat moroww voor je doet →',
 }
 
 const EN: typeof NL = {
@@ -176,7 +176,7 @@ const EN: typeof NL = {
   quoteEyebrow: 'what a guest said',
   quote: '"A very tasteful apartment, finished down to the last detail. Spacious, light and very luxurious. It sits very close to the sea and still there is complete calm — no noise at all."',
   gastLink: 'see the collection →',
-  eigenaarLink: 'owner? does your home meet the standard →',
+  eigenaarLink: 'owner? see what moroww does for you →',
 }
 
 const LINK = 'text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-dark/30 hover:decoration-moroww-dark transition-colors'
@@ -326,7 +326,7 @@ export default async function DeStandaardPage({
           </div>
           <ul className="lg:col-span-4 lg:col-start-9 self-end space-y-mw-4">
             <li><Link href="/collectie" className={LINK}>{c.gastLink}</Link></li>
-            <li><Link href="/eigenaar-worden" className={LINK}>{c.eigenaarLink}</Link></li>
+            <li><Link href="/voor-eigenaars" className={LINK}>{c.eigenaarLink}</Link></li>
           </ul>
         </div>
       </section>

@@ -8,7 +8,7 @@ export const metadata: Metadata = { alternates: { canonical: '/hub/partner-worde
 
 const stappen = [
   { titel: 'kennismaking', tekst: 'We bekijken of je aanbod past bij het label, en testen het in de huizen van de collectie.' },
-  { titel: 'voordeel voor leden', tekst: 'Een korting of extra voor eigenaars met het label.' },
+  { titel: 'voordeel voor leden', tekst: 'Een korting of extra voor de leden van de hub.' },
   { titel: 'in de hub', tekst: 'Een partnerprofiel voor de leden, en de badge voor je eigen site.' },
   { titel: 'aan het werk', tekst: 'Een merk komt in de huizen van de leden. Een vakman krijgt opdrachten via moroww.' },
 ];

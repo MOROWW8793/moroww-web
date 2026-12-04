@@ -24,7 +24,7 @@ const praktisch: [string, string][] = [
 
 const inhoud = [
   { titel: 'waarom een label', tekst: 'Hotels hebben sterren. Vakantiewoningen hebben foto\'s. Waarom wij daar een standaard tegenover zetten.' },
-  { titel: 'label, hub en advisory', tekst: 'Wat er vandaag staat: het label voor je huis, de hub voor wat het nodig heeft, advisory als je ergens op vastloopt.' },
+  { titel: 'label, hub en advisory', tekst: 'Wat er vandaag staat: het label als kwaliteitsmerk van de collectie, de hub voor wat je huis nodig heeft, advisory als je ergens op vastloopt.' },
   { titel: 'waar we naartoe gaan', tekst: 'Wat we in 2027 willen bereiken, en wat dat betekent voor wie verhuurt.' },
   { titel: 'jouw vragen', tekst: 'Na het verhaal is er tijd voor vragen. Stel ze live, of geef ze mee bij je aanmelding.' },
 ]

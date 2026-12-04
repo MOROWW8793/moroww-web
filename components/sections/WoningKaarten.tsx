@@ -22,7 +22,7 @@ export async function WoningKaarten({
   locale: Locale
   /** Labelhuizen die de eigenaar zelf verhuurt; komen na de eigen collectie. */
   labelWoningen?: LabelWoning[]
-  /** Toont na de huizen een lege kaart "jouw huis hier?" die naar het label leidt. */
+  /** Toont na de huizen een lege kaart "jouw huis hier?" die naar de eigenaarspagina leidt. */
   plekVoorEigenaar?: boolean
   /** Toon de huizen in de volgorde waarin ze binnenkomen, zonder te sorteren.
    *  Voor de selectie op de homepage. */
@@ -90,7 +90,7 @@ export async function WoningKaarten({
         // Staat de kaart alleen op haar rij (even aantal huizen), dan neemt ze
         // op desktop de volle breedte in plaats van een lege helft te laten.
         <Link
-          href="/het-label"
+          href="/voor-eigenaars"
           className={`group block ${breed ? 'md:col-span-2' : ''}`}
         >
           <div className={`relative ${breed ? 'aspect-[4/5] md:aspect-[21/9]' : 'aspect-[4/5]'} flex flex-col items-center justify-center gap-mw-4 border-2 border-dashed border-moroww-dark/25 group-hover:border-moroww-orange transition-colors duration-300 text-center px-mw-6`}>
@@ -108,14 +108,14 @@ export async function WoningKaarten({
             </p>
             <p className="text-body text-moroww-ink-2 max-w-[30ch]">
               {locale === 'en'
-                ? 'With the moroww label, your home joins the collection, with a direct link to your own booking site.'
-                : 'Met het moroww-label staat je huis in de collectie, met een rechtstreekse link naar je eigen boekingssite.'}
+                ? 'Do you rent out a home yourself? See what moroww does for owners.'
+                : 'Verhuur je zelf een huis? Bekijk wat moroww voor eigenaars doet.'}
             </p>
           </div>
           <div className="mt-mw-4">
             <h3 className="text-h3 text-moroww-dark">{locale === 'en' ? 'for owners' : 'voor eigenaars'}</h3>
             <p className="mt-1 text-body text-moroww-ink-2 underline underline-offset-4 decoration-moroww-label group-hover:decoration-moroww-dark">
-              {locale === 'en' ? 'about the label' : 'over het label'}
+              {locale === 'en' ? 'what moroww does for owners' : 'wat moroww voor eigenaars doet'}
             </p>
           </div>
         </Link>

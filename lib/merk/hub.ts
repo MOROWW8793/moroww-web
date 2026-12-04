@@ -81,7 +81,7 @@ export const publiekeMerken = partnerCategorieen
 export const hoeWeKiezen: [string, string][] = [
   ['het past bij het label', 'Wat een partner doet, moet een gast in een moroww-huis merken. Of net niet merken.'],
   ['we gebruiken het zelf', 'Een partner werkt eerst in de huizen van de collectie, voor hij in de hub komt.'],
-  ['een voordeel voor leden', 'Elke partner geeft eigenaars met het label iets wat anderen niet krijgen.'],
+  ['een voordeel voor leden', 'Elke partner geeft leden van de hub iets wat anderen niet krijgen.'],
   ['één aanspreekpunt', 'Leden weten wie ze moeten bellen, en krijgen snel antwoord.'],
 ];
 

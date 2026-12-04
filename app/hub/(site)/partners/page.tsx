@@ -7,21 +7,21 @@ import { partnerCategorieen, hoeWeKiezen } from '@/lib/merk/hub';
 export const metadata: Metadata = {
   alternates: { canonical: '/hub/partners' },
   title: 'partners',
-  description: 'Merken, tools en vakmensen voor eigenaars en beheerders met het moroww-label. Met een voordeel voor leden.',
+  description: 'Merken, tools en vakmensen voor eigenaars en beheerders in moroww hub. Met een voordeel voor leden.',
 };
 
 export default function Partners() {
   return (
     <div className="wrap">
       <ZHeld
-        nr="hub partners · voor eigenaars en beheerders met het label"
+        nr="hub partners · voor eigenaars en beheerders"
         titel={<>wat wij gebruiken,<br />voor jouw huis.</>}
         fotos={[
           { src: '/images/partners/nuki-smart-lock.jpg', alt: 'Een Nuki smart lock aan de deur' },
           { src: '/images/partners/moro-essentials-sfeer.jpg', alt: 'Producten van MORO Essentials' },
           { src: '/images/standaard/V2-36.jpg', alt: 'Handen wassen aan een stenen wastafel' },
         ]}
-        lead="De merken, tools en vakmensen achter elk moroww-huis. Wie het label draagt, krijgt er een voordeel bij, ook als je zelf verhuurt. Zet je de producten van onze merken in je huis, dan krijg je korting bij die merken."
+        lead="De merken, tools en vakmensen achter elk moroww-huis. Als lid krijg je er een voordeel bij, ook als je zelf verhuurt. Zet je de producten van onze merken in je huis, dan krijg je korting bij die merken."
         acties={<Link href="/hub/lid-worden" className="z-knop">lid worden</Link>}
       />
 
@@ -66,8 +66,8 @@ export default function Partners() {
       <section className="z-sectie" data-mw-reveal>
         <div className="z-tegels">
           <div className="z-tegel-accent">
-            <span className="z-h3">de partners horen bij het label.</span>
-            <span className="z-tekst">Je krijgt je toegang na ons bezoek aan je huis.</span>
+            <span className="z-h3">de partners horen bij de hub.</span>
+            <span className="z-tekst">Je krijgt toegang zodra je aanmelding is goedgekeurd.</span>
             <Link href="/hub/lid-worden" className="z-knop z-knop-donker" style={{ alignSelf: 'flex-start' }}>lid worden</Link>
           </div>
           <div>

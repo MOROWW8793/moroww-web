@@ -7,7 +7,6 @@ export type NavHref =
   | '/the-shore'
   | '/the-fields'
   | '/eigenaar-worden'
-  | '/het-label'
   | '/beheer'
   | '/voor-eigenaars'
   | '/partners'
@@ -71,11 +70,11 @@ export interface EigenaarDropdownItem {
 // onderaan het paneel (→ /kennis), net als in de voettekst.
 export const eigenaarDropdown: EigenaarDropdownItem[] = [
   {
-    titel: 'het label',
-    toelichting: 'persoonlijk bezoek, collectie en boekingen voor je huis',
-    toelichtingEn: 'a personal visit, collection and bookings for your home',
-    href: '/het-label',
-    kleur: '#fea05e',
+    titel: 'moroww hub',
+    toelichting: 'partners, academy en market',
+    toelichtingEn: 'partners, academy and market',
+    href: '/hub',
+    kleur: '#7fa0c9',
   },
   {
     titel: 'moroww advisory',
@@ -85,11 +84,11 @@ export const eigenaarDropdown: EigenaarDropdownItem[] = [
     kleur: '#F2C94C',
   },
   {
-    titel: 'moroww hub',
-    toelichting: 'partners, academy en market',
-    toelichtingEn: 'partners, academy and market',
-    href: '/hub',
-    kleur: '#7fa0c9',
+    titel: 'volledig beheer',
+    toelichting: 'wij verhuren je huis voor je',
+    toelichtingEn: 'we rent out your home for you',
+    href: '/beheer',
+    kleur: '#fea05e',
   },
 ]
 
@@ -162,7 +161,6 @@ export const footerKolommen: FooterKolom[] = [
   {
     titelKey: 'column_for_owners',
     links: [
-      { labelKey: 'the_label',            href: '/het-label' },
       { labelKey: 'management',           href: '/beheer' },
       { labelKey: 'knowledge_for_owners', href: '/kennis' },
       {
@@ -192,7 +190,6 @@ export const footerJuridisch: FooterLink[] = [
 // NL-only pagina's: taalwissel-knop is verborgen op deze pagina's, want
 // een taalwissel die naar een 404 of home leidt suggereert dat er iets stuk is.
 export const nlOnlyRoutes: NavHref[] = [
-  '/het-label',
   '/beheer',
   '/voor-eigenaars',
   '/vergelijking',
@@ -208,6 +205,6 @@ export function isDarkHeroPath(pathname: string): boolean {
   // /collectie heeft net als de pandpagina's een slideshow onder de navbar.
   if (/\/(collectie|collection)\/?$/.test(pathname)) return true
   // Streekpagina's en de eigenaarspagina's openen met een foto over de volle breedte.
-  if (/^\/(the-shore|the-fields|het-label|voor-eigenaars|beheer)\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))) return true
+  if (/^\/(the-shore|the-fields|voor-eigenaars|beheer)\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))) return true
   return /\/(collectie|collection)\/[^/]+(\/(boeken|book|bevestigd|confirmed))?\/?$/.test(pathname)
 }

@@ -63,7 +63,7 @@ export default function Academy() {
                 </div>
               </div>
             ))}
-            <p className="z-klein">Voor leden met het label. Externe hosts zijn welkom: vraag naar de voorwaarden.</p>
+            <p className="z-klein">Voor leden van de hub. Externe hosts zijn welkom: vraag naar de voorwaarden.</p>
           </>
         }
       >

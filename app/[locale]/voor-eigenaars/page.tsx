@@ -9,9 +9,9 @@ import '@/components/merk/merk.css'
 import '@/components/merk/zwitsers.css'
 
 export const metadata: Metadata = {
-  title: 'Voor eigenaars · label, advisory, hub en beheer',
+  title: 'Voor eigenaars · hub, advisory en beheer',
   description:
-    'Wat moroww voor eigenaars doet: het label voor je huis, moroww advisory voor de vraag waar je op vastloopt, en moroww hub met partners, merken en de academy.',
+    'Wat moroww voor eigenaars en beheerders doet: moroww hub regelt wat je huis nodig heeft, moroww advisory helpt bij de vraag waar je op vastloopt, en wie wil, geeft het beheer uit handen.',
   alternates: { canonical: 'https://www.moroww.com/voor-eigenaars' },
 }
 
@@ -19,13 +19,13 @@ type Tak = { merk: ReactNode; kleur: string; titel: string; tekst: string; punte
 
 const takken: Tak[] = [
   {
-    merk: <Logo height={22} />,
-    kleur: BLAADJES.moroww,
-    titel: 'jouw huis met het label.',
-    tekst: 'We komen persoonlijk langs, kennen het label toe en zetten je huis in de collectie op moroww.com, met een rechtstreekse link naar je eigen boekingssite.',
-    punten: ['persoonlijk bezoek en rapport', 'het label aan de deur en op je listings', 'elk jaar opnieuw bezocht'],
-    href: '/het-label',
-    knop: 'over het label',
+    merk: <MerkTeken merk="hub" op="licht" size={26} />,
+    kleur: BLAADJES.hub,
+    titel: 'jij vraagt, wij regelen.',
+    tekst: 'Een extra schoonmaak, de ramen, een herstelling: moroww zoekt een partner in de buurt en volgt op tot het klaar is. Met merken in je huis en de academy.',
+    punten: ['vraag het moroww, met een foto als bewijs', 'korting bij de merken in je huis', 'de academy en de ledenbrief'],
+    href: '/hub',
+    knop: 'naar moroww hub',
   },
   {
     merk: <MerkTeken merk="advisory" op="licht" size={26} />,
@@ -37,23 +37,22 @@ const takken: Tak[] = [
     knop: 'naar moroww advisory',
   },
   {
-    merk: <MerkTeken merk="hub" op="licht" size={26} />,
-    kleur: BLAADJES.hub,
-    titel: 'jij vraagt, wij regelen.',
-    tekst: 'Een extra schoonmaak, de ramen, een herstelling: moroww zoekt een partner in de buurt en volgt op tot het klaar is. Met merken in je huis en de academy.',
-    punten: ['vraag het moroww, met een foto als bewijs', 'korting bij de merken in je huis', 'de academy en de ledenbrief'],
-    href: '/hub',
-    knop: 'naar moroww hub',
+    merk: <Logo height={22} />,
+    kleur: BLAADJES.moroww,
+    titel: 'liever alles uit handen?',
+    tekst: 'Listings, prijzen, gasten, schoonmaak en onderhoud. moroww verhuurt je huis voor je.',
+    punten: ['listings en prijzen', 'gasten, schoonmaak en onderhoud', 'je cijfers in een eigen portaal'],
+    href: '/beheer',
+    knop: 'over volledig beheer',
   },
 ]
 
 const situaties = [
-  { titel: 'gasten moeten zien dat mijn huis klopt.', tekst: 'Het label: een persoonlijk bezoek, een plaats in de collectie en elk jaar opnieuw.', href: '/het-label' },
+  { titel: 'tussen twee gasten moet er iets gebeuren.', tekst: 'In moroww hub vraag je het; wij plannen een partner in en volgen op.', href: '/hub' },
   { titel: 'mag ik hier wel verhuren?', tekst: 'moroww advisory zoekt uit wat geldt voor jouw adres en wat eerst moet.', href: '/advisory' },
   { titel: 'ik wil rechtstreeks boekingen.', tekst: 'Een eigen boekingswebsite voor je huis, in jouw naam, zonder platformcommissie.', href: '/advisory/website' },
-  { titel: 'tussen twee gasten moet er iets gebeuren.', tekst: 'In moroww hub vraag je het; wij plannen een partner in en volgen op.', href: '/hub' },
   { titel: 'ik wil het niet zelf doen.', tekst: 'Gasten, prijzen, schoonmaak en onderhoud: moroww kan het volledige beheer van je huis overnemen. Wat dat inhoudt en kost, bespreken we in een eerste gesprek.', href: '/beheer' },
-  { titel: 'ik beheer huizen voor anderen.', tekst: 'De hub voor beheerders: één aanspreekpunt, het label voor je beste huizen, de academy voor je team.', href: '/hub/property-managers' },
+  { titel: 'ik beheer huizen voor anderen.', tekst: 'De hub voor beheerders: één aanspreekpunt voor al je huizen, en de academy voor je team.', href: '/hub/property-managers' },
   { titel: 'ik wil eerst zelf lezen.', tekst: 'Regels en belasting, wat een nacht kost, verzekering, de manieren om te verhuren. In gewone taal.', href: '/kennis' },
 ]
 
@@ -69,7 +68,7 @@ export default async function VoorEigenaarsPage({ params }: { params: Promise<{ 
             nr="voor eigenaars en beheerders"
             titel={<>drie manieren<br />waarop moroww je helpt.</>}
             fotos={sortForCollectie(liveWoningen()).slice(0, 5).map((w) => ({ src: w.heroFoto, alt: `${w.naam}, ${w.locatie}` }))}
-            lead="Het label laat gasten zien dat je huis klopt. moroww advisory helpt als je start of ergens op vastloopt. moroww hub regelt wat je huis nodig heeft. Kies wat past, of combineer."
+            lead="moroww hub regelt wat je huis nodig heeft. moroww advisory helpt als je start of ergens op vastloopt. En wie het niet zelf wil doen, geeft het beheer uit handen. Kies wat past, of combineer."
             acties={
               <>
                 <a href="#takken" className="z-knop">bekijk de drie</a>
@@ -78,7 +77,7 @@ export default async function VoorEigenaarsPage({ params }: { params: Promise<{ 
             }
           />
 
-          <ZSectie id="takken" nr="één naam, drie takken" titel="label, advisory, hub.">
+          <ZSectie id="takken" nr="één naam, drie takken" titel="hub, advisory, beheer.">
             <div className="z-tegels">
               {takken.map((t) => (
                 <Link key={t.href} href={t.href} style={{ borderTop: `4px solid ${t.kleur}`, gap: 16, minHeight: 420 }}>
@@ -98,7 +97,7 @@ export default async function VoorEigenaarsPage({ params }: { params: Promise<{ 
             </div>
           </ZSectie>
 
-          <ZSectieTwee nr="waar sta je?" titel="welke past bij jou." tekst="Zeven vragen waar eigenaars mee komen, en waar je antwoord ligt.">
+          <ZSectieTwee nr="waar sta je?" titel="welke past bij jou." tekst="Zes vragen waar eigenaars mee komen, en waar je antwoord ligt.">
             <ZRegister items={situaties} />
           </ZSectieTwee>
 
@@ -109,12 +108,6 @@ export default async function VoorEigenaarsPage({ params }: { params: Promise<{ 
                 <span className="z-h3">liever eerst praten?</span>
                 <span className="z-tekst">Over je huis en wat je wil bereiken. Je spreekt met Noam.</span>
                 <a href="https://calendar.app.google/BH8wYeA9AGf6KrUz7" target="_blank" rel="noopener noreferrer" className="z-knop z-knop-donker" style={{ alignSelf: 'flex-start' }}>plan een gesprek</a>
-              </div>
-              <div>
-                <span className="z-nr">volledig beheer</span>
-                <span className="z-h3">liever alles uit handen?</span>
-                <span className="z-tekst">Listings, prijzen, gasten, schoonmaak en onderhoud. moroww verhuurt je huis voor je.</span>
-                <Link href="/beheer" className="z-link" style={{ fontSize: 16 }}>over volledig beheer →</Link>
               </div>
               <div>
                 <span className="z-nr">kennisbank</span>

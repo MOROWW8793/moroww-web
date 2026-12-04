@@ -49,7 +49,9 @@ const nextConfig = {
       { source: "/en/vergelijking", destination: "/vergelijking", permanent: true },
       { source: "/en/privacy", destination: "/privacy", permanent: true },
       // Merkfamilie (nov 2026): het label, how en hub zijn NL-only.
-      { source: "/en/het-label", destination: "/het-label", permanent: false },
+      // Het label wordt niet meer aan eigenaars aangeboden (dec 2026): de pagina verwijst naar de hub.
+      { source: "/het-label", destination: "/hub", permanent: false },
+      { source: "/en/het-label", destination: "/hub", permanent: false },
       { source: "/en/voor-eigenaars", destination: "/voor-eigenaars", permanent: false },
       { source: "/en/beheer", destination: "/beheer", permanent: false },
       { source: "/en/webinar", destination: "/webinar", permanent: false },

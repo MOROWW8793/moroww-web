@@ -43,7 +43,7 @@ export default function Website() {
           { src: '/images/collectie-3.jpg', alt: 'Living van een vakantiewoning' },
           { src: '/images/woningen/nieuwpoort/the-eight-01.jpg', alt: 'Woonkamer met zicht op de Noordzee' },
         ]}
-        lead="Voor eigenaars die zelf verhuren. Wij bouwen een website voor je huis waar gasten rechtstreeks boeken, zonder platformcommissie. Draag je het moroww-label, dan staat je huis ook in de collectie op moroww.com, met een link naar jouw site."
+        lead="Voor eigenaars die zelf verhuren. Wij bouwen een website voor je huis waar gasten rechtstreeks boeken, zonder platformcommissie."
         acties={
           <>
             <a href="#aanvraag" className="z-knop">vraag een website aan</a>
@@ -79,12 +79,6 @@ export default function Website() {
 
       <section className="z-sectie" data-mw-reveal>
         <div className="z-tegels">
-          <div>
-            <span className="z-nr">met het label</span>
-            <span className="z-h3">in de collectie op moroww.com</span>
-            <p className="z-tekst">Je huis verschijnt in de collectie, met een rechtstreekse link naar je eigen boekingswebsite.</p>
-            <Link href="/het-label" className="z-link" style={{ fontSize: 16 }}>over het label →</Link>
-          </div>
           <div>
             <span className="z-nr">de tools erachter</span>
             <span className="z-h3">kalender, prijzen, gastberichten</span>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/hub/property-managers' },
   title: 'voor beheerders',
   description:
-    'moroww hub voor beheerders van vakantiewoningen: de partners van moroww voor je hele portefeuille, het moroww-label voor je beste huizen en de academy voor je team.',
+    'moroww hub voor beheerders van vakantiewoningen: de partners van moroww voor je hele portefeuille en de academy voor je team.',
 };
 
 const aanbod = [
@@ -18,12 +18,6 @@ const aanbod = [
     tekst: 'Een extra schoonmaak, de ramen of een herstelling in een van je huizen? Vraag het in de hub. moroww plant de partner in, volgt op en toont het resultaat met een foto.',
     href: '/hub/partners',
     voet: 'bekijk de partners',
-  },
-  {
-    titel: 'het label',
-    tekst: 'Elk huis wordt persoonlijk bezocht. Wie geselecteerd wordt, draagt het moroww-label en staat in de collectie op moroww.com, met een link naar jouw boekingssite. Jij blijft de beheerder.',
-    href: '/het-label',
-    voet: 'over het label',
   },
   {
     titel: 'de academy',
@@ -41,7 +35,6 @@ const aanbod = [
 
 const afspraken = [
   { titel: 'één aanspreekpunt', tekst: 'Een vaste lijn voor jouw kantoor, voor elk huis in je portefeuille.' },
-  { titel: 'het label per huis', tekst: 'Elk huis wordt apart bezocht. Het label hoort bij het huis, niet bij de portefeuille.' },
   { titel: 'jij blijft de beheerder', tekst: 'De boeking via de collectie komt bij jou. Je eigenaars blijven jouw eigenaars.' },
   { titel: 'één lijn naar de partners', tekst: 'Je hoeft niet per huis opnieuw te zoeken wie wat doet.' },
 ];
@@ -57,7 +50,7 @@ export default function PropertyManagers() {
           { src: '/images/collectie-4.jpg', alt: 'Interieur van een moroww-huis' },
           { src: '/images/woningen/nieuwpoort/the-eight-01.jpg', alt: 'Woonkamer met zicht op de Noordzee' },
         ]}
-        lead="In de hub vraag je wat je huizen nodig hebben, en moroww regelt het met de partners die we zelf gebruiken. Plus het label voor je beste huizen, en de academy voor je team. Eén aanspreekpunt, voor je hele portefeuille."
+        lead="In de hub vraag je wat je huizen nodig hebben, en moroww regelt het met de partners die we zelf gebruiken. Plus de academy voor je team. Eén aanspreekpunt, voor je hele portefeuille."
         acties={
           <>
             <a href="#kennismaking" className="z-knop">vraag een kennismaking</a>
@@ -66,7 +59,7 @@ export default function PropertyManagers() {
         }
       />
 
-      <ZSectie nr="wat je krijgt" titel="vier dingen, één aanspreekpunt.">
+      <ZSectie nr="wat je krijgt" titel="drie dingen, één aanspreekpunt.">
         <ZRaster items={aanbod} />
       </ZSectie>
 
