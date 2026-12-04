@@ -166,13 +166,13 @@ export default function Hub() {
 
       <section id="lid" className="z-sectie" data-mw-reveal>
         <div className="z-sectie-kop">
-          <h2 className="z-h2">{prijs.bedrag} per maand, per listing.</h2>
+          <h2 className="z-h2">vanaf {prijs.bedrag} per maand, per listing.</h2>
           <span className="z-nr">lid worden</span>
         </div>
         <ZRaster items={waarom.map(([titel, tekst]) => ({ titel, tekst }))} />
         <div className="z-tegels" style={{ marginTop: 16 }}>
           <div className="z-tegel-accent">
-            <span className="z-h3">{prijs.bedrag} per maand, per listing</span>
+            <span className="z-h3">vanaf {prijs.bedrag} per maand, per listing</span>
             <span className="z-tekst">{prijs.voet}</span>
             <Link href="/hub/aanmelden" className="z-knop z-knop-donker" style={{ alignSelf: 'flex-start' }}>lid worden</Link>
           </div>
