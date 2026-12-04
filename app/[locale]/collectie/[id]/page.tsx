@@ -13,6 +13,7 @@ import { GalerijProvider, FotoKnop, HeroDiashow, FotoCarrousel } from "./WoningG
 import { PandKaart } from "@/components/PandKaart";
 import { VacationRentalJsonLd, BreadcrumbListJsonLd } from "@/components/JsonLd";
 import { Register } from "@/components/Register";
+import { PandDetails } from "@/components/pand/PandDetails";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
 
 interface Props { params: Promise<{ locale: string; id: string }> }
@@ -576,6 +577,12 @@ export default async function WoningDetailPage({ params }: Props) {
                     t('atmosphere_alt_suffix'),
                   )}
               </section>
+
+              <PandDetails
+                id={woning.id}
+                locale={locale}
+                labels={{ kamers: t('rooms_title'), voorzieningen: t('amenities_title'), ligging: t('location_title'), parkeren: t('parking_label') }}
+              />
 
               {/* Praktisch */}
               <section className="mt-mw-10">
