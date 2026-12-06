@@ -47,8 +47,8 @@ const FRANKRIJK = { nl: 'Frankrijk', en: 'France' }
 // Volgorde: eerst België, dan het buitenland.
 const alle: LabelWoning[] = [
   {
-    id: 'the-lodge',
-    naam: 'The Lodge',
+    id: 'the-black-dune',
+    naam: 'The Black Dune',
     locatie: 'Oostduinkerke',
     stad: 'Oostduinkerke',
     collectie: 'the shore',
@@ -60,8 +60,8 @@ const alle: LabelWoning[] = [
     maxGasten: 8,
   },
   {
-    id: 'le-beaulieu',
-    naam: 'Le Beaulieu',
+    id: 'the-five-hundred',
+    naam: 'The Five Hundred',
     locatie: 'Oostduinkerke',
     stad: 'Oostduinkerke',
     collectie: 'the shore',
@@ -73,8 +73,8 @@ const alle: LabelWoning[] = [
     maxGasten: 10,
   },
   {
-    id: 'newstreet10',
-    naam: 'Newstreet10',
+    id: 'the-tenth',
+    naam: 'The Tenth',
     locatie: 'Knokke',
     stad: 'Knokke',
     collectie: 'the shore',
@@ -86,8 +86,8 @@ const alle: LabelWoning[] = [
     maxGasten: 4,
   },
   {
-    id: 'the-millhouse',
-    naam: 'The Millhouse',
+    id: 'the-mill-for-two',
+    naam: 'The Mill for Two',
     locatie: 'Belsele',
     stad: 'Belsele',
     collectie: 'the fields',
@@ -99,8 +99,8 @@ const alle: LabelWoning[] = [
     maxGasten: 2,
   },
   {
-    id: 'ter-winterbeke',
-    naam: 'Ter Winterbeke',
+    id: 'the-open-yard',
+    naam: 'The Open Yard',
     locatie: 'Poperinge',
     stad: 'Poperinge',
     collectie: 'the fields',
@@ -112,8 +112,8 @@ const alle: LabelWoning[] = [
     maxGasten: 6,
   },
   {
-    id: 'het-klaverhof',
-    naam: 'Het Klaverhof',
+    id: 'the-seven-keys',
+    naam: 'The Seven Keys',
     locatie: 'Poperinge',
     stad: 'Poperinge',
     collectie: 'the fields',
@@ -125,8 +125,8 @@ const alle: LabelWoning[] = [
     maxGasten: 18,
   },
   {
-    id: 'hulstehof',
-    naam: 'Hulstehof',
+    id: 'the-full-house',
+    naam: 'The Full House',
     locatie: 'Zarren',
     stad: 'Zarren',
     collectie: 'the fields',
@@ -138,8 +138,8 @@ const alle: LabelWoning[] = [
     maxGasten: 18,
   },
   {
-    id: 'de-curiositeit',
-    naam: 'De Curiositeit',
+    id: 'the-new-chapter',
+    naam: 'The New Chapter',
     locatie: 'Geraardsbergen',
     stad: 'Geraardsbergen',
     collectie: 'the fields',
@@ -151,8 +151,8 @@ const alle: LabelWoning[] = [
     maxGasten: 6,
   },
   {
-    id: 'au-porte-bonheur',
-    naam: 'Au Porte Bonheur',
+    id: 'the-four-doors',
+    naam: 'The Four Doors',
     locatie: 'Zwalm',
     stad: 'Zwalm',
     collectie: 'the fields',
@@ -163,8 +163,8 @@ const alle: LabelWoning[] = [
     maxGasten: 2,
   },
   {
-    id: 'bridgerton',
-    naam: 'Bridgerton',
+    id: 'the-quiet-street',
+    naam: 'The Quiet Street',
     locatie: 'Brugge',
     stad: 'Brugge',
     collectie: 'the fields',
@@ -175,8 +175,8 @@ const alle: LabelWoning[] = [
     maxGasten: 2,
   },
   {
-    id: 'bastide-garriga',
-    naam: 'Basti’de Garriga',
+    id: 'the-aqueduct',
+    naam: 'The Aqueduct',
     locatie: 'Castillon-du-Gard',
     stad: 'Castillon-du-Gard',
     land: FRANKRIJK,
@@ -189,8 +189,8 @@ const alle: LabelWoning[] = [
     maxGasten: 15,
   },
   {
-    id: 'colina-del-mar',
-    naam: 'Colina Del Mar',
+    id: 'the-half-circle',
+    naam: 'The Half Circle',
     locatie: 'Costa del Sol',
     stad: 'Costa del Sol',
     land: SPANJE,
@@ -203,8 +203,8 @@ const alle: LabelWoning[] = [
     maxGasten: 6,
   },
   {
-    id: 'penthouse-mi-manera',
-    naam: 'Penthouse Mi Manera',
+    id: 'the-long-terrace',
+    naam: 'The Long Terrace',
     locatie: 'Estepona',
     stad: 'Costa del Sol',
     land: SPANJE,
@@ -217,8 +217,8 @@ const alle: LabelWoning[] = [
     maxGasten: 8,
   },
   {
-    id: 'seafront-escape',
-    naam: 'Seafront Escape',
+    id: 'the-first-line',
+    naam: 'The First Line',
     locatie: 'Palm-Mar, Tenerife',
     stad: 'Tenerife',
     land: SPANJE,

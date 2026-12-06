@@ -2,6 +2,24 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 
+// Labelhuizen kregen in december 2026 een eigen moroww-naam; de oude adressen blijven werken.
+const HERNOEMDE_HUIZEN = {
+  'the-lodge': 'the-black-dune',
+  'le-beaulieu': 'the-five-hundred',
+  'newstreet10': 'the-tenth',
+  'the-millhouse': 'the-mill-for-two',
+  'ter-winterbeke': 'the-open-yard',
+  'het-klaverhof': 'the-seven-keys',
+  'hulstehof': 'the-full-house',
+  'de-curiositeit': 'the-new-chapter',
+  'au-porte-bonheur': 'the-four-doors',
+  'bridgerton': 'the-quiet-street',
+  'bastide-garriga': 'the-aqueduct',
+  'colina-del-mar': 'the-half-circle',
+  'penthouse-mi-manera': 'the-long-terrace',
+  'seafront-escape': 'the-first-line',
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   compress: true,
@@ -39,6 +57,10 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/about", destination: "/over-moroww", permanent: true },
+      ...Object.entries(HERNOEMDE_HUIZEN).flatMap(([oud, nieuw]) => [
+        { source: `/collectie/${oud}`, destination: `/collectie/${nieuw}`, permanent: true },
+        { source: `/en/collection/${oud}`, destination: `/en/collection/${nieuw}`, permanent: true },
+      ]),
       { source: "/nl", destination: "/", permanent: true },
       { source: "/nl/:path*", destination: "/:path*", permanent: true },
       // /en/eigenaar-worden was NL-only en 301'de naar de NL-URL. Sinds

@@ -29,12 +29,12 @@ function beeldOfNull(publicPad: string): string | undefined {
 const UITGELICHT = [
   'zeedijk-nieuwpoort',
   'nosso-knokke',
-  'the-lodge',
-  'le-beaulieu',
-  'bastide-garriga',
-  'hulstehof',
-  'the-millhouse',
-  'ter-winterbeke',
+  'the-black-dune',
+  'the-five-hundred',
+  'the-aqueduct',
+  'the-full-house',
+  'the-mill-for-two',
+  'the-open-yard',
 ]
 
 const HERO_SLIDES: HeroSlide[] = [
