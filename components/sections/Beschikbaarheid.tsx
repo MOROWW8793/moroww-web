@@ -40,6 +40,10 @@ const COPY = {
     allesLink: 'of bekijk de hele collectie →',
     label: 'boeking en voorwaarden bij de eigenaar',
     boekExtern: 'boek bij de eigenaar ↗',
+    kiesData: 'Kies je data: dan zie je welke huizen vrij zijn.',
+    passen: (n: number) => (n === 1 ? '1 huis past bij je gezelschap' : `${n} huizen passen bij je gezelschap`),
+    gastenMax: (n: number) => `tot ${n} gasten`,
+    bekijkHuis: 'bekijk het huis',
   },
   en: {
     streek: 'where', alles: 'the whole collection', aankomst: 'arrival', vertrek: 'departure', gasten: 'guests',
@@ -53,6 +57,10 @@ const COPY = {
     allesLink: 'or see the whole collection →',
     label: 'booking and terms with the owner',
     boekExtern: 'book with the owner ↗',
+    kiesData: 'Choose your dates to see which homes are free.',
+    passen: (n: number) => (n === 1 ? '1 home fits your party' : `${n} homes fit your party`),
+    gastenMax: (n: number) => `up to ${n} guests`,
+    bekijkHuis: 'see the home',
   },
 }
 
@@ -74,8 +82,11 @@ function vrijOp(kal: Map<string, KalenderDag>, van: string, tot: string) {
 
 type Uitslag = { woning: ZoekWoning; status: 'vrij' | 'onbekend' }
 
-const VELD = 'w-full bg-transparent border-0 border-b border-moroww-dark/25 rounded-none py-3 text-base text-moroww-dark focus:outline-none focus:border-moroww-dark transition-colors'
-const LABEL = 'text-[0.875rem] text-moroww-ink-2'
+const VELD = 'w-full bg-transparent border-0 rounded-none py-1.5 text-base text-moroww-dark focus:outline-none'
+const LABEL = 'text-[0.8125rem] text-moroww-ink-2'
+const KNOP = 'inline-flex items-center justify-center min-h-[48px] rounded-full px-mw-4 py-3 bg-moroww-orange text-moroww-dark text-[0.9375rem] font-semibold hover:bg-moroww-orange/85 transition-colors'
+const LINK = 'inline-flex items-center min-h-[48px] py-3 text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-label hover:decoration-moroww-dark'
+const VAK = 'flex flex-col gap-0.5 rounded-2xl px-4 py-2.5 hover:bg-white/60 focus-within:bg-white/80 transition-colors'
 
 export type ZoekBegin = { stad?: string; aankomst?: string; vertrek?: string; gasten?: number }
 
@@ -147,10 +158,29 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
   const n = aankomst && vertrek && vertrek > aankomst ? nachten(aankomst, vertrek) : 0
   const vrijeAantal = uitslag?.lijst.filter((u) => u.status === 'vrij' && !u.woning.opAanvraag).length ?? 0
 
+  // Voor er gezocht is: de huizen die bij het gezelschap en de streek passen.
+  const passend = woningen.filter((w) => w.maxGasten >= gasten && (stad === 'alles' || w.stad === stad))
+
+  const kaart = (w: ZoekWoning, actie: React.ReactNode) => (
+    <li key={w.id} className="group">
+      <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className="block">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+          <Image src={w.foto} alt={w.naam} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+        </div>
+        <p className="mt-mw-3 text-h3 text-moroww-dark">{w.naam}</p>
+      </Link>
+      <p className="text-[0.9375rem] text-moroww-ink-2">
+        {w.locatie} · {c.gastenMax(w.maxGasten)}
+        {w.prijs ? ` · ${c.vanaf} €${w.prijs} ${c.perNacht}` : ''}
+      </p>
+      {actie}
+    </li>
+  )
+
   return (
     <div>
-      <form onSubmit={zoek} className="grid grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.7fr_auto] gap-x-mw-5 gap-y-mw-4 items-end">
-        <label className="col-span-2 lg:col-span-1 flex flex-col gap-1">
+      <form onSubmit={zoek} className="grid grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_0.7fr_auto] items-center gap-1 rounded-[28px] lg:rounded-full border border-white/70 bg-white/70 p-2 shadow-[0_30px_60px_-40px_rgba(26,26,26,0.45)] backdrop-blur-xl">
+        <label className={`col-span-2 lg:col-span-1 ${VAK}`}>
           <span className={LABEL}>{c.streek}</span>
           <select value={stad} onChange={(e) => setStad(e.target.value)} className={VELD}>
             <option value="alles">{c.alles}</option>
@@ -159,7 +189,7 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1">
+        <label className={VAK}>
           <span className={LABEL}>{c.aankomst}</span>
           <input
             type="date"
@@ -173,7 +203,7 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
             required
           />
         </label>
-        <label className="flex flex-col gap-1">
+        <label className={VAK}>
           <span className={LABEL}>{c.vertrek}</span>
           <input
             type="date"
@@ -184,7 +214,7 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
             required
           />
         </label>
-        <label className="col-span-2 lg:col-span-1 flex flex-col gap-1">
+        <label className={`col-span-2 lg:col-span-1 ${VAK}`}>
           <span className={LABEL}>{c.gasten}</span>
           <select value={gasten} onChange={(e) => setGasten(Number(e.target.value))} className={VELD}>
             {Array.from({ length: maxGasten }, (_, i) => i + 1).map((g) => (
@@ -192,84 +222,71 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
             ))}
           </select>
         </label>
-        <button
-          type="submit"
-          disabled={bezig}
-          className="col-span-2 lg:col-span-1 min-h-[52px] px-mw-5 py-4 bg-moroww-dark text-moroww-paper border border-moroww-dark text-[0.9375rem] hover:bg-transparent hover:text-moroww-dark transition-colors duration-500 disabled:opacity-60"
-        >
+        <button type="submit" disabled={bezig} className={`col-span-2 lg:col-span-1 ${KNOP} px-mw-5 disabled:opacity-60`}>
           {bezig ? c.zoeken : c.zoek}
         </button>
       </form>
 
       {melding && <p className="mt-mw-3 text-body text-moroww-dark" role="alert">{melding}</p>}
 
-      <div aria-live="polite">
-        {uitslag && (
-          <div className="mt-mw-6">
-            <p className="text-[0.9375rem] text-moroww-ink-2">
+      <div aria-live="polite" className="mt-mw-8">
+        {uitslag ? (
+          <>
+            <p className="text-body text-moroww-ink-2">
               {vrijeAantal > 0 ? c.vrij(vrijeAantal, uitslag.totaal) : ''}
             </p>
             {uitslag.lijst.length === 0 ? (
               <p className="mt-mw-3 text-body-lg text-moroww-dark max-w-[52ch]">{c.geen}</p>
             ) : (
-              <ul className="mt-mw-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-mw-5">
-                {uitslag.lijst.map(({ woning: w, status }) => (
-                  <li key={w.id}>
-                    <div className="relative aspect-[4/3] overflow-hidden">
-                      <Image src={w.foto} alt={w.naam} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                    </div>
-                    <p className="mt-mw-3 text-h3 font-normal text-moroww-dark">
-                      {w.externUrl ? (
-                        <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className="hover:underline underline-offset-[6px] decoration-1">{w.naam}</Link>
-                      ) : w.naam}
-                    </p>
-                    <p className="text-[0.9375rem] text-moroww-ink-2">
-                      {w.locatie}
-                      {w.prijs ? ` · ${c.vanaf} €${w.prijs} ${c.perNacht}` : ''}
-                    </p>
-                    {w.externUrl && <p className="text-[0.875rem] text-moroww-ink-2">{c.label}</p>}
-                    {w.externUrl ? (
-                      <a
-                        href={w.externUrl}
-                        target="_blank"
-                        rel="noopener"
-                        className={status === 'vrij'
-                          ? 'mt-mw-3 inline-flex items-center min-h-[48px] px-mw-4 py-3 bg-moroww-orange text-moroww-dark text-[0.9375rem] font-semibold hover:bg-moroww-orange/85 transition-colors'
-                          : 'mt-mw-3 inline-flex items-center min-h-[48px] py-3 text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-dark/30'}
-                      >
+              <ul className="mt-mw-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-mw-5 gap-y-mw-7">
+                {uitslag.lijst.map(({ woning: w, status }) =>
+                  kaart(
+                    w,
+                    w.externUrl ? (
+                      <a href={w.externUrl} target="_blank" rel="noopener" className={status === 'vrij' ? `mt-mw-3 ${KNOP}` : `mt-mw-2 ${LINK}`}>
                         {status === 'vrij' ? `${c.boekExtern} · ${c.nachten(n)}` : `${c.boekExtern} · ${c.onbekend}`}
                       </a>
                     ) : status === 'vrij' && w.opAanvraag ? (
-                      <Link
-                        href={{ pathname: '/collectie/[id]', params: { id: w.id } }}
-                        className="mt-mw-3 inline-flex items-center min-h-[48px] px-mw-4 py-3 bg-moroww-orange text-moroww-dark text-[0.9375rem] font-semibold hover:bg-moroww-orange/85 transition-colors"
-                      >
-                        {c.vraagAan} · {c.opAanvraag}
+                      <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className={`mt-mw-3 ${KNOP}`}>
+                        {c.vraagAan} · {c.nachten(n)}
                       </Link>
                     ) : status === 'vrij' ? (
                       <Link
                         href={{ pathname: '/collectie/[id]/boeken', params: { id: w.id }, query: { aankomst, vertrek, gasten: String(gasten) } }}
-                        className="mt-mw-3 inline-flex items-center min-h-[48px] px-mw-4 py-3 bg-moroww-orange text-moroww-dark text-[0.9375rem] font-semibold hover:bg-moroww-orange/85 transition-colors"
+                        className={`mt-mw-3 ${KNOP}`}
                       >
                         {c.boek} · {c.nachten(n)}
                       </Link>
                     ) : (
-                      <Link
-                        href={{ pathname: '/collectie/[id]', params: { id: w.id } }}
-                        className="mt-mw-3 inline-flex items-center min-h-[48px] py-3 text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-dark/30"
-                      >
+                      <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className={`mt-mw-2 ${LINK}`}>
                         {c.bekijk} · {c.onbekend}
                       </Link>
-                    )}
-                  </li>
-                ))}
+                    ),
+                  ),
+                )}
               </ul>
             )}
-            <p className="mt-mw-5">
-              <Link href="/collectie" className="text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-dark/30 hover:decoration-moroww-dark">{c.allesLink}</Link>
+          </>
+        ) : (
+          <>
+            <p className="text-body text-moroww-ink-2">
+              {c.passen(passend.length)}. {c.kiesData}
             </p>
-          </div>
+            <ul className="mt-mw-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-mw-5 gap-y-mw-7">
+              {passend.map((w) =>
+                kaart(
+                  w,
+                  <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className={`mt-mw-2 ${LINK}`}>
+                    {w.opAanvraag ? c.vraagAan : c.bekijkHuis}
+                  </Link>,
+                ),
+              )}
+            </ul>
+          </>
         )}
+        <p className="mt-mw-7">
+          <Link href="/collectie" className={LINK}>{c.allesLink}</Link>
+        </p>
       </div>
     </div>
   )

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import { Link } from '@/i18n/navigation'
 import { Register } from '@/components/Register'
 import { Beschikbaarheid, type ZoekWoning, type ZoekBegin } from '@/components/sections/Beschikbaarheid'
 import { liveWoningen, sortForCollectie } from '@/lib/woningen'
 import { listingIdVoor } from '@/lib/boeking'
 import { liveLabelWoningen, labelPlaats } from '@/lib/labelWoningen'
 import { siteMetadata } from '@/lib/seo/siteMetadata'
+import { boekbaarLabelHuis, labelAanvraagHuis } from '@/lib/labelBoeken'
 
 // Boeken op data, over de hele collectie (nov 2026). Eigen pagina zodat de
 // homepage rustig blijft; de knop 'maak een boeking' in het menu landt hier.
@@ -15,24 +15,22 @@ const COPY = {
   nl: {
     eyebrow: 'boeken',
     h1: 'plan je verblijf.',
-    lead: 'Kies je data en met hoeveel je bent. We tonen meteen welke huizen vrij zijn. Je boekt rechtstreeks: bij ons of bij de eigenaar, dat staat bij elk huis.',
+    lead: 'Kies je data en met hoeveel je bent. Je ziet meteen welke huizen vrij zijn, en je boekt of vraagt aan via moroww.',
     zeker: [
-      'rechtstreeks bij moroww, zonder servicekosten',
-      'kosteloos annuleren tot 30 dagen voor aankomst',
-      'elk huis persoonlijk bezocht, elk jaar opnieuw',
+      'elk huis persoonlijk bezocht en gekeurd',
+      'via moroww, zonder servicekosten',
+      'meteen boeken of een aanvraag: dat zie je bij elk huis',
     ],
-    collectie: 'liever eerst rondkijken? bekijk de collectie →',
   },
   en: {
     eyebrow: 'book',
     h1: 'plan your stay.',
-    lead: 'Choose your dates and how many of you there are. We show right away which homes are free. You book directly: with us or with the owner, as shown for each home.',
+    lead: 'Choose your dates and how many of you there are. You see right away which homes are free, and you book or request through moroww.',
     zeker: [
-      'directly with moroww, no service fees',
-      'free cancellation up to 30 days before arrival',
-      'every home visited in person, every year again',
+      'every home visited and checked in person',
+      'through moroww, no service fees',
+      'book straight away or send a request: shown for each home',
     ],
-    collectie: 'rather look around first? see the collection →',
   },
 }
 
@@ -99,36 +97,30 @@ export default async function BoekenPagina({
       prijs: w.prijs,
       foto: w.heroFoto,
       boekbaar: true,
-      externUrl: w.eigenBoekingsUrl,
+      // Afrekenen via moroww als dat aan staat; anders een aanvraag via moroww
+      // (huizen van de beheerder), en enkel voor de rest de site van de eigenaar.
+      ...(boekbaarLabelHuis(w.id) ? {} : labelAanvraagHuis(w.id) ? { opAanvraag: true } : { externUrl: w.eigenBoekingsUrl }),
     }))
   const woningen = [...eigen, ...label]
 
   return (
     <Register kant="gast">
-      <section className="w-full px-6 md:px-12 pt-mw-8 lg:pt-mw-10">
+      <section className="w-full px-6 md:px-12 pt-28 md:pt-36">
         <div className="mx-auto max-w-7xl">
-          <p className="mw-in text-[0.9375rem] text-moroww-ink-2">{c.eyebrow}</p>
-          <h1 className="mw-in mt-mw-4 text-display font-light text-moroww-dark max-w-[14ch]">{c.h1}</h1>
-          <p className="mw-in-2 mt-mw-6 text-body-lg text-moroww-dark max-w-[52ch]">{c.lead}</p>
-        </div>
-      </section>
-
-      <section className="w-full px-6 md:px-12 mt-mw-6 lg:mt-mw-8">
-        <div className="mx-auto max-w-7xl bg-white/60 p-mw-5 md:p-mw-6">
-          <Beschikbaarheid woningen={woningen} locale={locale} begin={begin} />
-        </div>
-      </section>
-
-      <section className="w-full px-6 md:px-12 mt-mw-6 lg:mt-mw-8 mb-mw-8 lg:mb-mw-12">
-        <div className="mx-auto max-w-7xl">
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-mw-4">
+          <p className="mw-in text-audit text-moroww-label-tekst">{c.eyebrow}</p>
+          <h1 className="mw-in mt-mw-3 text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[1] tracking-[-0.03em] text-moroww-dark max-w-[14ch]">{c.h1}</h1>
+          <p className="mw-in-2 mt-mw-4 text-body-lg text-moroww-ink-2 max-w-[52ch]">{c.lead}</p>
+          <ul className="mw-in-2 mt-mw-5 flex flex-wrap gap-2">
             {c.zeker.map((z) => (
-              <li key={z} className="border-t border-moroww-dark/20 pt-mw-3 text-body text-moroww-dark">{z}</li>
+              <li key={z} className="rounded-full border border-white/70 bg-white/50 px-3 py-1.5 text-sm text-moroww-dark">{z}</li>
             ))}
           </ul>
-          <p className="mt-mw-6">
-            <Link href="/collectie" className="text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-dark/30 hover:decoration-moroww-dark transition-colors">{c.collectie}</Link>
-          </p>
+        </div>
+      </section>
+
+      <section className="w-full px-6 md:px-12 mt-mw-6 mb-mw-10 lg:mb-mw-12">
+        <div className="mx-auto max-w-7xl">
+          <Beschikbaarheid woningen={woningen} locale={locale} begin={begin} />
         </div>
       </section>
     </Register>
