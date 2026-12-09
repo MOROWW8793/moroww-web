@@ -138,6 +138,16 @@ const ERVARING: Record<string, HoofdstukInvoer[]> = {
     h('slapen', 10, 'Vijf slaapkamers, zachte bedden.', 'Drie badkamers, een bad, en een kinderbed voor de kleinsten. Huisdieren zijn welkom.',
       'Five bedrooms, soft beds.', 'Three bathrooms, a bathtub, and a cot for the little ones. Pets are welcome.'),
   ],
+  'chez-marraine': [
+    h('aankomen', 1, 'Een herenhuis in het centrum van Wenduine.', 'Volledig gerenoveerd, vlak bij het strand en de zee.',
+      'A townhouse in the centre of Wenduine.', 'Fully renovated, close to the beach and the sea.'),
+    h('overdag', 4, 'De keuken gaat open naar de tuin.', 'Beneden een grote leefruimte en een volledig uitgeruste keuken, met de tuin en het terras erachter.',
+      'The kitchen opens onto the garden.', 'Downstairs a large living room and a fully equipped kitchen, with the garden and terrace behind.'),
+    h('avond', 14, 'Boven een tweede leefruimte.', 'Een extra leef- en speelruimte met tv, voor de kinderen of wie even apart wil zitten.',
+      'A second living room upstairs.', 'An extra living and play room with a TV, for the children or anyone who wants a quiet corner.'),
+    h('slapen', 10, 'Vijf slaapkamers voor tien.', 'Vier met een douche en een lavabo, één met een bad en een balkon.',
+      'Five bedrooms for ten.', 'Four with a shower and a washbasin, one with a bath and a balcony.'),
+  ],
   newstreet10: [
     h('aankomen', 2, 'Midden in Knokke-Heist.', 'Net gerenoveerd, met de zee en de Lippenslaan vlakbij. Inchecken kan op elk uur.',
       'In the middle of Knokke-Heist.', 'Newly renovated, with the sea and the Lippenslaan close by. Check-in at any hour.'),

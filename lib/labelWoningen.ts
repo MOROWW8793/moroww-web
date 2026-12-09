@@ -76,6 +76,17 @@ const alle: LabelWoning[] = [
     maxGasten: 10,
   },
   {
+    id: 'chez-marraine',
+    naam: 'Chez Marraine',
+    locatie: 'Wenduine, De Haan',
+    stad: 'De Haan',
+    collectie: 'the shore',
+    heroFoto: beeld('141736-648968-0qjaA9cQN--XxzRhwyyLi6MtVB8Ha4Cc8-UiduGNwcyA-6b12eca9623fa'),
+    eigenBoekingsUrl: 'https://rippple.holidayfuture.com/listings/648968',
+    slaapkamers: 5,
+    maxGasten: 10,
+  },
+  {
     id: 'newstreet10',
     naam: 'Newstreet10',
     locatie: 'Knokke',

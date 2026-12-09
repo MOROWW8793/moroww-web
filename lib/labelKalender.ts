@@ -16,6 +16,7 @@ export const HOSTAWAY_LISTINGS: Record<string, number> = {
   'colina-del-mar': 356311,
   'the-lodge': 361593,
   'le-beaulieu': 361594,
+  'chez-marraine': 648968,
   // B&B's: de feed is die van één kamer, niet van het hele huis.
   'au-porte-bonheur': 382686,
   'ter-winterbeke': 386614,

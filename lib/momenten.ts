@@ -49,6 +49,11 @@ const MOMENTEN: Record<string, MomentInvoer[]> = {
     m(29, 'Een partijtje petanque voor het eten.', 'A game of pétanque before dinner.'),
     m(5, 'Een lange tafel naast de kachel.', 'A long table by the stove.'),
   ],
+  'chez-marraine': [
+    m(3, 'Een lange tafel voor tien, naast de open keuken.', 'A long table for ten, next to the open kitchen.'),
+    m(20, 'Stapelbedden voor de kinderen.', 'Bunk beds for the children.'),
+    m(22, 'Eén slaapkamer met een bad en een balkon.', 'One bedroom with a bath and a balcony.'),
+  ],
   'newstreet10': [
     m(0, 'Een lichte living in Knokke.', 'A bright living room in Knokke.'),
     m(10, 'Een balkon voor de eerste koffie.', 'A balcony for the first coffee.'),
