@@ -21,7 +21,6 @@ const HOSTAWAY: Record<string, number> = {
   'the-open-yard': 386614,
   'the-new-chapter': 410333,
   'the-tenth': 429120,
-  'the-first-line': 457368,
   'the-full-house': 461088,
   'the-seven-keys': 480437,
   'the-long-terrace': 497970,

@@ -216,21 +216,6 @@ const alle: LabelWoning[] = [
     badkamers: 2,
     maxGasten: 8,
   },
-  {
-    id: 'the-first-line',
-    naam: 'The First Line',
-    locatie: 'Palm-Mar, Tenerife',
-    stad: 'Tenerife',
-    land: SPANJE,
-    collectie: 'the shore',
-    heroFoto: beeld('141736-457368-Yn92d6I3updZiBuQS8DYCflBfkb085pOLs--de4n6iYw-692576855b893'),
-    eigenBoekingsUrl: 'https://seafrontescape.holidayfuture.com/listings/457368',
-    prijs: 320,
-    oppervlakte: '135m²',
-    slaapkamers: 2,
-    badkamers: 2,
-    maxGasten: 4,
-  },
   // Visserskapel: iCal staat klaar in lib/labelKalender.ts, maar het huis heeft
   // nog geen boekingswebsite en geen beeld. Toevoegen zodra die er zijn.
 ]

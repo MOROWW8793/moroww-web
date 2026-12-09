@@ -17,7 +17,6 @@ const HERNOEMDE_HUIZEN = {
   'bastide-garriga': 'the-aqueduct',
   'colina-del-mar': 'the-half-circle',
   'penthouse-mi-manera': 'the-long-terrace',
-  'seafront-escape': 'the-first-line',
 };
 
 /** @type {import('next').NextConfig} */
@@ -98,6 +97,9 @@ const nextConfig = {
       // Samenwerking Lammersdamhoeve stopgezet (okt 2026): oude pand-URL's naar the fields.
       { source: "/collectie/lammersdamhoeve", destination: "/the-fields", permanent: true },
       { source: "/en/collection/lammersdamhoeve", destination: "/en/the-fields", permanent: true },
+      // Tenerife van de site (dec 2026): vergunning vervallen.
+      { source: "/collectie/:id(the-first-line|seafront-escape)", destination: "/the-shore", permanent: false },
+      { source: "/en/collection/:id(the-first-line|seafront-escape)", destination: "/en/the-shore", permanent: false },
     ]
   },
   // Basisbeveiliging voor elke pagina. Geen volledige CSP: Stripe, Vercel
