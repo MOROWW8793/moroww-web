@@ -20,6 +20,8 @@ export type ZoekWoning = {
   maxGasten: number
   prijs?: number
   foto: string
+  /** Pas in de collectie: label 'nieuw' op de foto. */
+  nieuw?: boolean
   boekbaar: boolean
   /** Labelhuis: de gast boekt op de website van de eigenaar, in een nieuw tabblad. */
   externUrl?: string
@@ -29,6 +31,7 @@ export type ZoekWoning = {
 
 const COPY = {
   nl: {
+    nieuw: 'nieuw',
     streek: 'waar', alles: 'de hele collectie', aankomst: 'aankomst', vertrek: 'vertrek', gasten: 'gasten',
     zoek: 'bekijk beschikbaarheid', zoeken: 'even kijken…',
     vrij: (n: number, t: number) => `${n} van ${t} huizen vrij op die data`,
@@ -44,8 +47,10 @@ const COPY = {
     passen: (n: number) => (n === 1 ? '1 huis past bij je gezelschap' : `${n} huizen passen bij je gezelschap`),
     gastenMax: (n: number) => `tot ${n} gasten`,
     bekijkHuis: 'bekijk het huis',
+    vrijKort: 'vrij', opAanvraagKort: 'op aanvraag', bijEigenaar: 'boeken bij de eigenaar',
   },
   en: {
+    nieuw: 'new',
     streek: 'where', alles: 'the whole collection', aankomst: 'arrival', vertrek: 'departure', gasten: 'guests',
     zoek: 'check availability', zoeken: 'checking…',
     vrij: (n: number, t: number) => `${n} of ${t} homes available on those dates`,
@@ -61,6 +66,7 @@ const COPY = {
     passen: (n: number) => (n === 1 ? '1 home fits your party' : `${n} homes fit your party`),
     gastenMax: (n: number) => `up to ${n} guests`,
     bekijkHuis: 'see the home',
+    vrijKort: 'available', opAanvraagKort: 'on request', bijEigenaar: 'book with the owner',
   },
 }
 
@@ -161,21 +167,43 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
   // Voor er gezocht is: de huizen die bij het gezelschap en de streek passen.
   const passend = woningen.filter((w) => w.maxGasten >= gasten && (stad === 'alles' || w.stad === stad))
 
-  const kaart = (w: ZoekWoning, actie: React.ReactNode) => (
-    <li key={w.id} className="group">
-      <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className="block">
+  // Eén kaart, zoals in de collectie: de hele kaart is de link. Na het zoeken
+  // komt er enkel een rustige regel bij met wat er op die data kan.
+  type Doel = { pathname: '/collectie/[id]'; params: { id: string } } | { pathname: '/collectie/[id]/boeken'; params: { id: string }; query: Record<string, string> }
+  const kaart = (w: ZoekWoning, doel: Doel | null, extern: string | null, regel?: { tekst: string; vrij: boolean }) => {
+    const binnen = (
+      <>
         <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
           <Image src={w.foto} alt={w.naam} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+          {w.nieuw && (
+            <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-audit text-moroww-dark shadow-sm backdrop-blur">
+              {c.nieuw}
+            </span>
+          )}
         </div>
         <p className="mt-mw-3 text-h3 text-moroww-dark">{w.naam}</p>
-      </Link>
-      <p className="text-[0.9375rem] text-moroww-ink-2">
-        {w.locatie} · {c.gastenMax(w.maxGasten)}
-        {w.prijs ? ` · ${c.vanaf} €${w.prijs} ${c.perNacht}` : ''}
-      </p>
-      {actie}
-    </li>
-  )
+        <p className="text-[0.9375rem] text-moroww-ink-2">
+          {w.locatie} · {c.gastenMax(w.maxGasten)}
+          {w.prijs ? ` · ${c.vanaf} €${w.prijs} ${c.perNacht}` : ''}
+        </p>
+        {regel && (
+          <p className="mt-1 flex items-center gap-2 text-[0.9375rem] text-moroww-dark">
+            <span aria-hidden className={`h-2 w-2 rounded-full ${regel.vrij ? 'bg-moroww-label' : 'bg-moroww-dark/25'}`} />
+            {regel.tekst}
+          </p>
+        )}
+      </>
+    )
+    return (
+      <li key={w.id} className="group">
+        {extern ? (
+          <a href={extern} target="_blank" rel="noopener" className="block">{binnen}</a>
+        ) : (
+          <Link href={doel ?? { pathname: '/collectie/[id]', params: { id: w.id } }} className="block">{binnen}</Link>
+        )}
+      </li>
+    )
+  }
 
   return (
     <div>
@@ -238,32 +266,19 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
             {uitslag.lijst.length === 0 ? (
               <p className="mt-mw-3 text-body-lg text-moroww-dark max-w-[52ch]">{c.geen}</p>
             ) : (
-              <ul className="mt-mw-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-mw-5 gap-y-mw-7">
-                {uitslag.lijst.map(({ woning: w, status }) =>
-                  kaart(
+              <ul className="mt-mw-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-mw-5 gap-y-mw-6">
+                {uitslag.lijst.map(({ woning: w, status }) => {
+                  const pand = { pathname: '/collectie/[id]' as const, params: { id: w.id } }
+                  if (status !== 'vrij') return kaart(w, pand, null, { tekst: c.onbekend, vrij: false })
+                  if (w.externUrl) return kaart(w, null, w.externUrl, { tekst: `${c.vrijKort} · ${c.nachten(n)} · ${c.bijEigenaar}`, vrij: true })
+                  if (w.opAanvraag) return kaart(w, pand, null, { tekst: `${c.vrijKort} · ${c.nachten(n)} · ${c.opAanvraagKort}`, vrij: true })
+                  return kaart(
                     w,
-                    w.externUrl ? (
-                      <a href={w.externUrl} target="_blank" rel="noopener" className={status === 'vrij' ? `mt-mw-3 ${KNOP}` : `mt-mw-2 ${LINK}`}>
-                        {status === 'vrij' ? `${c.boekExtern} · ${c.nachten(n)}` : `${c.boekExtern} · ${c.onbekend}`}
-                      </a>
-                    ) : status === 'vrij' && w.opAanvraag ? (
-                      <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className={`mt-mw-3 ${KNOP}`}>
-                        {c.vraagAan} · {c.nachten(n)}
-                      </Link>
-                    ) : status === 'vrij' ? (
-                      <Link
-                        href={{ pathname: '/collectie/[id]/boeken', params: { id: w.id }, query: { aankomst, vertrek, gasten: String(gasten) } }}
-                        className={`mt-mw-3 ${KNOP}`}
-                      >
-                        {c.boek} · {c.nachten(n)}
-                      </Link>
-                    ) : (
-                      <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className={`mt-mw-2 ${LINK}`}>
-                        {c.bekijk} · {c.onbekend}
-                      </Link>
-                    ),
-                  ),
-                )}
+                    { pathname: '/collectie/[id]/boeken', params: { id: w.id }, query: { aankomst, vertrek, gasten: String(gasten) } },
+                    null,
+                    { tekst: `${c.vrijKort} · ${c.nachten(n)}`, vrij: true },
+                  )
+                })}
               </ul>
             )}
           </>
@@ -272,19 +287,12 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
             <p className="text-body text-moroww-ink-2">
               {c.passen(passend.length)}. {c.kiesData}
             </p>
-            <ul className="mt-mw-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-mw-5 gap-y-mw-7">
-              {passend.map((w) =>
-                kaart(
-                  w,
-                  <Link href={{ pathname: '/collectie/[id]', params: { id: w.id } }} className={`mt-mw-2 ${LINK}`}>
-                    {w.opAanvraag ? c.vraagAan : c.bekijkHuis}
-                  </Link>,
-                ),
-              )}
+            <ul className="mt-mw-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-mw-5 gap-y-mw-6">
+              {passend.map((w) => kaart(w, null, null))}
             </ul>
           </>
         )}
-        <p className="mt-mw-7">
+        <p className="mt-mw-8">
           <Link href="/collectie" className={LINK}>{c.allesLink}</Link>
         </p>
       </div>

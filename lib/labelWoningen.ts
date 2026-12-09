@@ -34,6 +34,9 @@ export interface LabelWoning {
   /** Registratienummer van het logies (Toerisme Vlaanderen, of het lokale
    *  register in het buitenland). Verplicht te vermelden; leeg = niet tonen. */
   registratienummer?: string
+  /** Dag waarop het huis in de collectie kwam (JJJJ-MM-DD). Tot zes weken
+   *  daarna draagt de kaart het label 'nieuw'; zie lib/nieuw.ts. */
+  opgenomen?: string
   /** Alleen zichtbaar op preview-deploys, nooit op moroww.com. */
   voorbeeld?: boolean
 }
@@ -51,6 +54,7 @@ const FRANKRIJK = { nl: 'Frankrijk', en: 'France' }
 const alle: LabelWoning[] = [
   {
     id: 'the-lodge',
+    opgenomen: '2026-11-29',
     naam: 'The Lodge',
     locatie: 'Oostduinkerke',
     stad: 'Oostduinkerke',
@@ -64,6 +68,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'le-beaulieu',
+    opgenomen: '2026-11-29',
     naam: 'Le Beaulieu',
     locatie: 'Oostduinkerke',
     stad: 'Oostduinkerke',
@@ -77,6 +82,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'chez-marraine',
+    opgenomen: '2026-12-09',
     naam: 'Chez Marraine',
     locatie: 'Wenduine, De Haan',
     stad: 'De Haan',
@@ -88,6 +94,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'newstreet10',
+    opgenomen: '2026-11-29',
     naam: 'Newstreet10',
     locatie: 'Knokke',
     stad: 'Knokke',
@@ -101,6 +108,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'the-millhouse',
+    opgenomen: '2026-11-29',
     naam: 'The Millhouse',
     locatie: 'Belsele',
     stad: 'Belsele',
@@ -114,6 +122,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'ter-winterbeke',
+    opgenomen: '2026-11-29',
     naam: 'Ter Winterbeke',
     locatie: 'Poperinge',
     stad: 'Poperinge',
@@ -127,6 +136,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'het-klaverhof',
+    opgenomen: '2026-11-29',
     naam: 'Het Klaverhof',
     locatie: 'Poperinge',
     stad: 'Poperinge',
@@ -140,6 +150,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'hulstehof',
+    opgenomen: '2026-11-29',
     naam: 'Hulstehof',
     locatie: 'Zarren',
     stad: 'Zarren',
@@ -153,6 +164,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'de-curiositeit',
+    opgenomen: '2026-11-29',
     naam: 'De Curiositeit',
     locatie: 'Geraardsbergen',
     stad: 'Geraardsbergen',
@@ -166,6 +178,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'au-porte-bonheur',
+    opgenomen: '2026-11-29',
     naam: 'Au Porte Bonheur',
     locatie: 'Zwalm',
     stad: 'Zwalm',
@@ -178,6 +191,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'bridgerton',
+    opgenomen: '2026-11-29',
     naam: 'Bridgerton',
     locatie: 'Brugge',
     stad: 'Brugge',
@@ -190,6 +204,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'bastide-garriga',
+    opgenomen: '2026-11-29',
     naam: 'Basti’de Garriga',
     locatie: 'Castillon-du-Gard',
     stad: 'Castillon-du-Gard',
@@ -204,6 +219,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'colina-del-mar',
+    opgenomen: '2026-11-29',
     naam: 'Colina Del Mar',
     locatie: 'Costa del Sol',
     stad: 'Costa del Sol',
@@ -218,6 +234,7 @@ const alle: LabelWoning[] = [
   },
   {
     id: 'penthouse-mi-manera',
+    opgenomen: '2026-11-29',
     naam: 'Penthouse Mi Manera',
     locatie: 'Estepona',
     stad: 'Costa del Sol',

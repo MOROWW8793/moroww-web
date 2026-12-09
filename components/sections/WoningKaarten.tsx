@@ -3,6 +3,7 @@ import { type Locale, type Woning, sortForCollectie } from '@/lib/woningen'
 import { PandKaart } from '@/components/PandKaart'
 import { labelPlaats, type LabelWoning } from '@/lib/labelWoningen'
 import { Link } from '@/i18n/navigation'
+import { isNieuw } from '@/lib/nieuw'
 
 /**
  * Rendert een raster van pandkaarten zonder filter-tabs. Gebruikt op
@@ -82,7 +83,7 @@ export async function WoningKaarten({
               : (w.maxGasten ? `${w.maxGasten} ${gastenLabel}` : ''),
             w.prijs ? `${vanaf} €${w.prijs} ${perNacht}` : '',
           ]}
-          label={w.gekeurd ? (locale === 'en' ? `moroww label ${w.gekeurd}` : `moroww-label ${w.gekeurd}`) : 'moroww-label'}
+          label={isNieuw(w.opgenomen) ? t('new_label') : w.gekeurd ? (locale === 'en' ? `moroww label ${w.gekeurd}` : `moroww-label ${w.gekeurd}`) : 'moroww-label'}
         />
       ))}
       {plekVoorEigenaar && (

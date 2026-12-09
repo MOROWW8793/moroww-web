@@ -1,3 +1,4 @@
+import { isNieuw } from '@/lib/nieuw'
 export type Locale = 'nl' | 'en'
 export type BilingualText = { nl: string; en: string }
 
@@ -90,8 +91,10 @@ export interface Woning {
    *  die vertelt dat er wél een geluidsniveau-meting is, en dat er geen
    *  geluid wordt opgenomen. Absent = geen regel. */
   geluidssensor?: boolean
-  /** Pas opgenomen in de collectie. Toont een label op de kaart en in de
-   *  hero van de pandpagina; weghalen zodra het pand niet meer nieuw is. */
+  /** Dag waarop het pand in de collectie kwam (JJJJ-MM-DD). Tot zes weken
+   *  daarna geldt het als nieuw; zie lib/nieuw.ts. */
+  opgenomen?: string
+  /** Afgeleid van `opgenomen`, niet zelf invullen. Toont 'nieuw' op de kaart. */
   nieuw?: boolean
 }
 
@@ -1057,7 +1060,7 @@ const _woningenRaw: Woning[] = [
         en: 'The residence seen from behind the dune grass.' },
     ],
     boekUrl: 'https://book.moroww.com/properties/6ab65d3568ceea00136f518d',
-    nieuw: true,
+    opgenomen: '2026-09-27',
   },
   {
     id: 'penthouse-v8b',
@@ -1207,7 +1210,7 @@ const _woningenRaw: Woning[] = [
     boekUrl: 'https://book.moroww.com/nl/properties/6abd205fc20c4200490cb1b9?minOccupancy=1',
     vergunningsnummer: '412717',
     amenities: ['Smart lock', 'Wifi', 'Eigen parking'],
-    nieuw: true,
+    opgenomen: '2026-10-07',
   },
   {
     id: 'house-1783-11',
@@ -1324,13 +1327,13 @@ const _woningenRaw: Woning[] = [
     fotoNaBuurt: '/images/woningen/knokke-1783-11/house-1783-11-30.jpg',
     boekUrl: 'https://book.moroww.com/nl/properties/6a663d11b38fe00011852366?minOccupancy=1',
     vergunningsnummer: 'LD 416036',
-    nieuw: true,
+    opgenomen: '2026-10-12',
   },
 ]
 
 // Runtime-validatie: kap fotos-array af naar MAX_PHOTOS_PER_PAND met een
 // warning. Voorkomt dat 31+ foto's er ongemerkt in glippen bij een volgend pand.
-export const woningen: Woning[] = _woningenRaw.map((w) => {
+export const woningen: Woning[] = _woningenRaw.map((w) => ({ ...w, nieuw: isNieuw(w.opgenomen) })).map((w) => {
   if (w.fotos.length > MAX_PHOTOS_PER_PAND) {
     console.warn(
       `[woningen] "${w.id}": ${w.fotos.length} fotos ingesteld, afgekapt naar ${MAX_PHOTOS_PER_PAND}. ` +

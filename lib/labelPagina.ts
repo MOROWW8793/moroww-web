@@ -1,3 +1,4 @@
+import { isNieuw } from '@/lib/nieuw'
 import type { Woning } from '@/lib/woningen'
 import { liveLabelWoningen, labelPlaats, labelBeeld } from '@/lib/labelWoningen'
 import { labelInhoud } from '@/lib/labelInhoud'
@@ -40,6 +41,7 @@ export function labelAlsWoning(id: string, locale: string): Woning | null {
     inCheckin: inhoud.inCheckin,
     uitCheckin: inhoud.uitCheckin,
     heroFoto: fotos[0] ?? w.heroFoto,
+    nieuw: isNieuw(w.opgenomen),
     fotos: fotos.length > 0 ? fotos : [w.heroFoto],
     buurt: inhoud.buurt,
     // Achter de buurttekst: een latere foto uit de reeks, niet de herofoto.

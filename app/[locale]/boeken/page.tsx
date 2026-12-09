@@ -7,6 +7,7 @@ import { listingIdVoor } from '@/lib/boeking'
 import { liveLabelWoningen, labelPlaats } from '@/lib/labelWoningen'
 import { siteMetadata } from '@/lib/seo/siteMetadata'
 import { boekbaarLabelHuis, labelAanvraagHuis } from '@/lib/labelBoeken'
+import { isNieuw } from '@/lib/nieuw'
 
 // Boeken op data, over de hele collectie (nov 2026). Eigen pagina zodat de
 // homepage rustig blijft; de knop 'maak een boeking' in het menu landt hier.
@@ -81,6 +82,7 @@ export default async function BoekenPagina({
       maxGasten: w.maxGasten as number,
       prijs: w.prijs,
       foto: w.heroFoto,
+      nieuw: !!w.nieuw,
       boekbaar: !w.comingSoon && (listingIdVoor(w) !== null || !!w.opAanvraag),
       opAanvraag: !!w.opAanvraag,
     }))
@@ -96,6 +98,7 @@ export default async function BoekenPagina({
       maxGasten: w.maxGasten as number,
       prijs: w.prijs,
       foto: w.heroFoto,
+      nieuw: isNieuw(w.opgenomen),
       boekbaar: true,
       // Afrekenen via moroww als dat aan staat; anders een aanvraag via moroww
       // (huizen van de beheerder), en enkel voor de rest de site van de eigenaar.
