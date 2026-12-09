@@ -64,21 +64,23 @@ export function CollectieHero({
           />
         </div>
       ))}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/70" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/80" aria-hidden />
 
       <div className="relative z-10 min-h-[82svh] flex flex-col justify-end px-6 md:px-12 pt-28 pb-mw-4 md:pb-mw-5">
         <div className="mx-auto max-w-7xl w-full">
           {children}
-          <div className="mt-mw-6 md:mt-mw-8 flex items-center justify-end sm:justify-between gap-mw-4 text-white/85">
+          <div className="mt-mw-6 md:mt-mw-8 flex items-center justify-between gap-mw-4 text-white/85">
             <Link
               href={{ pathname: '/collectie/[id]', params: { id: huidig.id } }}
-              className="hidden sm:inline text-audit hover:text-white underline-offset-4 hover:underline"
+              className="min-w-0 truncate text-audit hover:text-white underline-offset-4 hover:underline"
               aria-live="polite"
             >
               {huidig.naam}, {huidig.plaats} →
             </Link>
             {slides.length > 1 && (
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
+                {/* Op een gsm passen geen twintig streepjes: een teller. */}
+                <span className="sm:hidden text-audit tabular-nums">{actief + 1} / {slides.length}</span>
                 {slides.map((s, n) => (
                   <button
                     key={s.id}
@@ -86,7 +88,7 @@ export function CollectieHero({
                     onClick={() => { setActief(n); setGepauzeerd(true) }}
                     aria-label={`${labels.dia} ${n + 1}: ${s.naam}`}
                     aria-current={n === actief}
-                    className="p-2 -m-1"
+                    className="hidden sm:block p-2 -m-1"
                   >
                     <span className={`block h-[3px] w-5 sm:w-8 origin-left bg-white transition-[transform,opacity] duration-300 motion-reduce:transition-none ${n === actief ? 'scale-x-100 opacity-100' : 'scale-x-50 opacity-45'}`} />
                   </button>

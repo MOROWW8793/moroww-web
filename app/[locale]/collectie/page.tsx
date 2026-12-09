@@ -44,7 +44,7 @@ export default async function CollectiePage({
   const isNl = locale === 'nl'
   const loc: Locale = isNl ? 'nl' : 'en'
   const woningen = alleWoningen(locale)
-  const aantal = countWord(woningen.length, loc, false)
+  const aantalHoofd = countWord(woningen.length, loc, true)
   const slides = sortForCollectie(woningen).map((w) => ({ id: w.id, src: w.heroFoto, naam: w.naam, plaats: w.locatie }))
   return (
     <Register kant="gast">
@@ -61,10 +61,16 @@ export default async function CollectiePage({
         <h1 className="mt-mw-3 text-[clamp(2.4rem,5vw,4.75rem)] leading-[1.02] tracking-[-0.02em] font-semibold text-white max-w-[18ch] drop-shadow-md">
           {isNl ? 'verblijven die kloppen.' : 'stays that are right.'}
         </h1>
-        <p className="mt-mw-4 text-body-lg text-white/90 max-w-[56ch]">
+        <p className="mt-mw-4 text-body-lg text-white/90 max-w-[56ch] drop-shadow">
+          {/* Op een gsm enkel het tweede deel: korter, en leesbaar op de foto. */}
+          <span className="hidden sm:inline">
+            {isNl
+              ? 'We bouwen de plek waar je overal ter wereld een verblijf vindt dat klopt. '
+              : 'We are building the place where you find a stay that is right, anywhere in the world. '}
+          </span>
           {isNl
-            ? `We bouwen de plek waar je overal ter wereld een verblijf vindt dat klopt. Vandaag: ${aantal} karaktervolle huizen onder één label, van de Belgische kust tot de Provence en Spanje.`
-            : `We are building the place where you find a stay that is right, anywhere in the world. Today: ${aantal} homes with character under one label, from the Belgian coast to Provence and Spain.`}
+            ? `${aantalHoofd} karaktervolle huizen onder één label, van de Belgische kust tot de Provence en Spanje.`
+            : `${aantalHoofd} homes with character under one label, from the Belgian coast to Provence and Spain.`}
         </p>
         <StreekNav actief="alles" isNl={isNl} />
       </CollectieHero>
