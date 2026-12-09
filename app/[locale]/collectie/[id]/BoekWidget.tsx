@@ -1,5 +1,6 @@
 'use client'
 
+import { FoutMelden } from '@/components/fout/FoutMelden'
 import { useEffect, useMemo, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
@@ -200,6 +201,7 @@ export function BoekWidget({
     return (
       <div className="mt-mw-4">
         <p className="text-body text-moroww-ink-2">{t('calendar_fallback')}</p>
+        <FoutMelden fout="kalender niet beschikbaar" context={`boekwidget ${woningId}`} taal={locale} className="mt-2" />
         <a
           href={uitwegUrl}
           className="mt-mw-4 flex w-full justify-center rounded-full px-mw-4 py-3 font-semibold bg-moroww-orange text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
@@ -304,7 +306,12 @@ export function BoekWidget({
             </button>
           </p>
           {offerteStatus === 'laden' && <p className="mt-1 text-moroww-ink-2">{t('calculating')}</p>}
-          {offerteStatus === 'fout' && <p className="mt-1 text-moroww-ink-2">{t('quote_error')}</p>}
+          {offerteStatus === 'fout' && (
+            <>
+              <p className="mt-1 text-moroww-ink-2">{t('quote_error')}</p>
+              <FoutMelden fout="prijs niet berekend" context={`boekwidget ${woningId}`} taal={locale} className="mt-1" />
+            </>
+          )}
           {offerte && (
             <>
               {viaMoroww &&
@@ -383,6 +390,9 @@ export function BoekWidget({
                   ? 'Je aanvraag is niet verstuurd. Probeer opnieuw of mail naar info@moroww.com.'
                   : 'Your request was not sent. Try again or email info@moroww.com.'}
               </p>
+            )}
+            {verzend === 'fout' && (
+              <FoutMelden fout="aanvraag niet verstuurd" context={`boekwidget ${woningId}`} taal={locale} />
             )}
             <button
               type="submit"

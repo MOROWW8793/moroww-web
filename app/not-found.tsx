@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { FoutMelden } from '@/components/fout/FoutMelden'
 
 export default function NotFound() {
   return (
@@ -32,6 +33,10 @@ export default function NotFound() {
           >
             terug naar home
           </Link>
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <FoutMelden fout="pagina niet gevonden" context="404" />
         </div>
 
       </div>

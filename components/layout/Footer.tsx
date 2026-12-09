@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import { MeldKnop } from '@/components/fout/MeldKnop'
 import { Link } from '@/i18n/navigation'
 import {
   footerKolommen,
@@ -53,6 +54,7 @@ function FooterLinkItem({
 
 export function Footer() {
   const t = useTranslations('footer')
+  const locale = useLocale()
 
   // Open-state per kolom. Op desktop altijd open, op mobiel start dicht.
   const [open, setOpen] = useState<boolean[]>(() => footerKolommen.map(() => true))
@@ -157,6 +159,7 @@ export function Footer() {
             >
               {t('cookie_settings')}
             </button>
+            <MeldKnop taal={locale} className="text-left hover:text-white transition-colors" />
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white transition-colors">

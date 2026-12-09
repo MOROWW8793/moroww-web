@@ -572,9 +572,9 @@ export default async function WoningDetailPage({ params }: Props) {
               {/* Drie momenten: een foto en één zin. Zonder ingevulde momenten
                   (lib/momenten.ts) de drie eerste hoogtepunten als lijst. */}
               {momentenVan(woning.id, woning.fotos).length > 0 ? (
-                <ul className="mt-mw-5 grid grid-cols-1 gap-mw-3 border-b border-moroww-rule pb-mw-5 sm:grid-cols-3">
+                <ul className="mt-mw-5 -mx-6 flex snap-x snap-mandatory gap-mw-3 overflow-x-auto scrollbar-hide border-b border-moroww-rule px-6 pb-mw-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
                   {momentenVan(woning.id, woning.fotos).map((m) => (
-                    <li key={m.foto}>
+                    <li key={m.foto} className="w-[72%] shrink-0 snap-start sm:w-auto">
                       <FotoKnop index={woning.fotos.indexOf(m.foto)} sizes="(max-width: 640px) 100vw, 20vw" className="aspect-[4/5] w-full rounded-2xl" />
                       <p className="mt-mw-2 text-body text-moroww-dark">{lw(m.tekst, locale)}</p>
                     </li>

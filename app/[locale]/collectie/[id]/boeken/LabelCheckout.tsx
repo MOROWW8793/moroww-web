@@ -1,5 +1,6 @@
 'use client'
 
+import { FoutMelden } from '@/components/fout/FoutMelden'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { useLocale } from 'next-intl'
@@ -262,6 +263,7 @@ export function LabelCheckout({
               {nl ? 'Betalen lukt even niet. Probeer zo opnieuw of mail naar info@moroww.com.' : 'Payment is unavailable right now. Try again shortly or email info@moroww.com.'}
             </p>
           )}
+          {status === 'fout' && <FoutMelden fout="betalen niet gestart" context={`afrekenen ${woning.id}`} taal={nl ? 'nl' : 'en'} />}
 
           <button
             type="submit"

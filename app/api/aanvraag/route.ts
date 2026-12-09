@@ -40,7 +40,10 @@ export async function POST(request: NextRequest) {
   const extra: Record<string, string> = {}
   for (const [k, v] of Object.entries(extraIn).slice(0, 30)) extra[k.slice(0, 50)] = tekst(v, 1000)
 
-  if (!MERKEN.includes(merk) || !soort || !naam || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  // Een foutmelding mag zonder e-mail: wie iets meldt, wil niet altijd een antwoord.
+  const foutmelding = soort === 'foutmelding'
+  const geldig = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (foutmelding && !email)
+  if (!MERKEN.includes(merk) || !soort || !naam || !geldig) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
 
@@ -68,7 +71,7 @@ export async function POST(request: NextRequest) {
       const { error } = await resend.emails.send({
         from: 'moroww <info@moroww.com>',
         to: ONTVANGER,
-        replyTo: email,
+        replyTo: email || undefined,
         subject: `nieuwe aanvraag · ${merkNaam[merk]} · ${soort} · ${naam}`,
         text:
           rijen.map(([k, v]) => `${k}: ${v}`).join('\n') +
