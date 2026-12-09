@@ -17,7 +17,7 @@ import '@/components/merk/merk.css';
 
 export const metadata: Metadata = {
   title: { default: 'moroww hub · voor wie huizen verhuurt of beheert', template: '%s · moroww hub' },
-  description: 'moroww hub is de plek voor eigenaars, beheerders en hotels met het moroww-label: je vraagt wat je huis nodig heeft, moroww regelt het met een vakman in de buurt. Met merken, events en de academy.',
+  description: 'moroww hub brengt eigenaars, beheerders en hotels samen met de professionals en de software die hun huis versterken en de opbrengst verhogen, en met merken die een locatie zoeken voor shoots en productbeleving. Een vraag tussen twee gasten? moroww lost het op.',
 };
 
 export default function HubLayout({ children }: { children: React.ReactNode }) {

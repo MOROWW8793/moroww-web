@@ -41,13 +41,13 @@ export default function Hub() {
     <div className="wrap">
       <ZHeld
         nr="voor eigenaars, beheerders en hotels"
-        titel={<>één aanspreekpunt voor alles rond je vakantiewoning.</>}
+        titel={<>de juiste partners rond je vakantiewoning.</>}
         fotos={[
           { src: '/images/hub/huis-moro-badkamer.jpg', alt: 'Handdoek en MORO-producten in een badkamer van een moroww-huis' },
           { src: '/images/standaard/V2-12.jpg', alt: 'Handdoeken worden klaargelegd op het bed', positie: 'center 70%' },
           { src: '/images/standaard/V2-40.jpg', alt: 'Een gast leest in bed in een moroww-huis' },
         ]}
-        lead="Schoonmaak, een herstelling, linnen of de tuin: je vraagt het aan moroww en wij regelen het met een professional in de buurt. Binnen de 2 uur weet je waar je staat."
+        lead="De hub brengt je samen met de professionals en de software die je huis versterken en je opbrengst verhogen, en met merken die een plek zoeken voor een shoot of om hun product te laten beleven. Moet er tussen twee gasten iets gebeuren? Wij lossen het op."
         acties={
           <>
             <Link href="/hub/aanmelden" className="z-knop">lid worden</Link>
@@ -103,6 +103,7 @@ export default function Hub() {
             <p className="z-tekst" style={{ fontSize: 18 }}>
               Gasten gebruiken je product in de badkamer, de keuken of aan de voordeur van een huis uit de collectie. Tijdens hun verblijf, niet in een winkelrek.
             </p>
+            <p className="z-tekst" style={{ fontSize: 18 }}>Zoek je een locatie voor een shoot, of een huis waar gasten je product beleven? moroww brengt je in contact met de juiste eigenaars.</p>
             <p className="z-tekst" style={{ fontSize: 18, fontWeight: 500 }}>Zet je als eigenaar hun producten in je huis, dan krijg je korting bij die merken.</p>
             <div style={{ borderTop: '1px solid var(--line)' }}>
               <span className="z-nr" style={{ display: 'block', padding: '14px 0 6px' }}>hoe we kiezen</span>
@@ -131,12 +132,13 @@ export default function Hub() {
             </div>
             <div style={{ borderTop: '1px solid var(--line)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, alignItems: 'baseline', padding: '14px 0' }}>
-                <span style={{ fontSize: 20, fontWeight: 500 }}>en de vakmensen</span>
+                <span style={{ fontSize: 20, fontWeight: 500 }}>en de vakmensen en software</span>
                 <span className="z-nr">via moroww</span>
               </div>
               {[
                 ['schoonmaak en dieptereiniging', 'Voor wat tussen twee verblijven moet gebeuren.'],
                 ['interieurfotografie', 'Foto\'s volgens de moroww-standaard, voor je listings en je eigen site.'],
+                ['softwarepartners', 'Tools die je verhuur makkelijker maken en je opbrengst verhogen, via moroww.'],
               ].map(([naam, tekst]) => (
                 <div key={naam} style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 24px', padding: '14px 0', borderBottom: '1px solid var(--line)' }}>
                   <span style={{ flex: '1 1 220px', fontSize: 18 }}>{naam}</span>
