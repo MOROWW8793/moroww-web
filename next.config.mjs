@@ -35,6 +35,11 @@ const nextConfig = {
   // dus matchen we alle user-agents.
   htmlLimitedBots: '.*',
   images: {
+    // Dec 2026: de beeldoptimalisatie van Vercel zat aan haar limiet (402,
+    // OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED): op een gsm vroegen nieuwe
+    // formaten een beeld op dat niet kwam. De foto's gaan nu rechtstreeks mee;
+    // de grote bestanden zijn verkleind tot maximaal 2400 px.
+    unoptimized: true,
     // AVIF weer aan. GHSA-2xp9-vwfh-vxw4 is gedicht in next >= 15.5.24;
     // deze branch draait op 15.5.26 (zie package.json), dus veilig om
     // AVIF terug te serveren.
