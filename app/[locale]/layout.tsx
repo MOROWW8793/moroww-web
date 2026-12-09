@@ -42,7 +42,9 @@ export default async function LocaleLayout({
   const htmlLang = locale === 'nl' ? 'nl-BE' : 'en'
 
   return (
-    <html lang={htmlLang}>
+    // data-thema="v1": look uit het brandbook (verloop, glow, korrel) (app/thema-v1.css).
+    // Weghalen = effen vlakken.
+    <html lang={htmlLang} data-thema="v1">
       <body className="antialiased font-sans bg-moroww-blush text-moroww-black">
         {/* Zet html.mw-js vóór de rest van de body rendert zodat data-mw-reveal
             zijn initial hidden-state kan aannemen zonder flash. */}

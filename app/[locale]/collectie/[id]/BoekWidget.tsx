@@ -34,12 +34,15 @@ export function BoekWidget({
   maxGasten,
   uitwegUrl,
   aanvraag,
+  viaMoroww,
 }: {
   woningId: string
   maxGasten: number
   uitwegUrl?: string
   /** Huis op aanvraag: geen prijs en geen boeking, wel een aanvraag naar moroww. */
-  aanvraag?: { naam: string }
+  aanvraag?: { naam: string; viaMoroww?: boolean }
+  /** Labelhuis dat de gast via moroww boekt en betaalt (Stripe Checkout). */
+  viaMoroww?: boolean
 }) {
   const t = useTranslations('booking')
   const locale = useLocale()
@@ -286,18 +289,41 @@ export function BoekWidget({
 
       {aankomst && vertrek && (
         <div className="mt-mw-4 border-t border-moroww-rule pt-mw-3 text-body text-moroww-dark">
-          <p className="text-moroww-ink-2">
-            {t('nights', { count: nachten(aankomst, vertrek) })}
+          <p className="flex justify-between text-moroww-ink-2">
+            <span>{t('nights', { count: nachten(aankomst, vertrek) })}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setAankomst(null)
+                setVertrek(null)
+                setMelding(null)
+              }}
+              className="text-sm underline underline-offset-2 hover:text-moroww-dark"
+            >
+              {nl ? 'andere data' : 'change dates'}
+            </button>
           </p>
           {offerteStatus === 'laden' && <p className="mt-1 text-moroww-ink-2">{t('calculating')}</p>}
           {offerteStatus === 'fout' && <p className="mt-1 text-moroww-ink-2">{t('quote_error')}</p>}
           {offerte && (
             <>
+              {viaMoroww &&
+                offerte.regels.map((r) => (
+                  <p key={r.code} className="mt-1 flex justify-between text-moroww-ink-2">
+                    <span>{r.titel}</span>
+                    <span className="tabular-nums">{fmt(r.bedrag, offerte.valuta)}</span>
+                  </p>
+                ))}
               <p className="mt-1 flex justify-between font-semibold">
                 <span>{t('total')}</span>
                 <span>{fmt(offerte.totaal, offerte.valuta)}</span>
               </p>
-              {annulerenTot > vandaag && (
+              {viaMoroww && (
+                <p className="mt-1 text-sm text-moroww-ink-2">
+                  {nl ? 'Alles inbegrepen. Geen servicekosten.' : 'Everything included. No service fees.'}
+                </p>
+              )}
+              {!viaMoroww && annulerenTot > vandaag && (
                 <p className="mt-mw-2 text-sm text-moroww-ink-2">
                   {t('free_cancel_until', { date: kort(annulerenTot) })}
                 </p>
@@ -310,9 +336,13 @@ export function BoekWidget({
       {aanvraag ? (
         verzend === 'klaar' ? (
           <p className="mt-mw-4 border-t border-moroww-rule pt-mw-4 text-body text-moroww-dark" role="status">
-            {nl
-              ? `Je aanvraag is verstuurd. We brengen je in contact met de eigenaars van ${aanvraag.naam}. Zij bevestigen de beschikbaarheid, de prijs en de voorwaarden.`
-              : `Your request has been sent. We put you in touch with the owners of ${aanvraag.naam}. They confirm availability, price and terms.`}
+            {aanvraag.viaMoroww
+              ? nl
+                ? `Je aanvraag voor ${aanvraag.naam} is verstuurd. moroww bevestigt de beschikbaarheid, de prijs en de voorwaarden per mail.`
+                : `Your request for ${aanvraag.naam} has been sent. moroww confirms availability, price and terms by email.`
+              : nl
+                ? `Je aanvraag is verstuurd. We brengen je in contact met de eigenaars van ${aanvraag.naam}. Zij bevestigen de beschikbaarheid, de prijs en de voorwaarden.`
+                : `Your request has been sent. We put you in touch with the owners of ${aanvraag.naam}. They confirm availability, price and terms.`}
           </p>
         ) : aankomst && vertrek ? (
           <form onSubmit={stuurAanvraag} className="mt-mw-4 space-y-mw-3">
@@ -376,7 +406,7 @@ export function BoekWidget({
           }}
           className="mt-mw-4 flex w-full justify-center rounded-full px-mw-4 py-3 font-semibold bg-moroww-orange text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
         >
-          {t('continue')}
+          {viaMoroww ? (nl ? 'boek dit verblijf' : 'book this stay') : t('continue')}
         </Link>
       ) : (
         <p className="mt-mw-4 text-audit text-moroww-ink-2 text-center">

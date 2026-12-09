@@ -26,6 +26,10 @@ export const routing = defineRouting({
       nl: '/boeken',
       en: '/book',
     },
+    '/account': {
+      nl: '/account',
+      en: '/account',
+    },
     '/over-moroww': {
       nl: '/over-moroww',
       en: '/about',
@@ -79,6 +83,10 @@ export const routing = defineRouting({
     '/voorwaarden': {
       nl: '/voorwaarden',
       en: '/terms',
+    },
+    '/boekingsvoorwaarden': {
+      nl: '/boekingsvoorwaarden',
+      en: '/booking-terms',
     },
     '/privacy': {
       nl: '/privacy',

@@ -1,0 +1,252 @@
+// ALLEEN SERVER: importeer dit bestand nooit in een client component.
+//
+// Hostaway Public API van de beheerder van de labelhuizen (Studio Rippple).
+// moroww leest er beschikbaarheid en prijs uit en zet er na betaling de
+// reservatie in, als directe boeking (kanaal 2000).
+//
+// Omgevingsvariabelen (.env.local en Vercel, nooit in git):
+//   HOSTAWAY_ACCOUNT_ID    numeriek account-id uit Hostaway → Settings → Hostaway API
+//   HOSTAWAY_API_KEY       de API-sleutel die daar wordt aangemaakt
+//   HOSTAWAY_ACCESS_TOKEN  optioneel: een al uitgegeven token (geldt 24 maanden).
+//                          Staat het er, dan vragen we geen nieuw token aan.
+//
+// Documentatie: https://api.hostaway.com/documentation
+
+import type { KalenderDag, Offerte } from '@/lib/boeking'
+import { demoAan, demoKalender, demoPrijs, demoReservaties } from '@/lib/demo'
+import { HOSTAWAY_LISTINGS } from '@/lib/labelKalender'
+import { liveLabelWoningen } from '@/lib/labelWoningen'
+
+/** Prijs per nacht van een labelhuis, voor de demomodus. */
+function demoNachtprijs(listingId: number): number {
+  const id = Object.entries(HOSTAWAY_LISTINGS).find(([, l]) => l === listingId)?.[0]
+  return liveLabelWoningen().find((w) => w.id === id)?.prijs ?? 200
+}
+
+const BASIS = 'https://api.hostaway.com/v1'
+
+/** Kanaal 'direct' in Hostaway: de enige waarmee een externe partij boekt. */
+const KANAAL_DIRECT = 2000
+
+export class HostawayFout extends Error {
+  constructor(
+    public status: number,
+    public body: unknown,
+  ) {
+    super(`Hostaway ${status}: ${typeof body === 'string' ? body : JSON.stringify(body)}`)
+  }
+}
+
+export function hostawayIngesteld(): boolean {
+  if (demoAan()) return true
+  return !!process.env.HOSTAWAY_ACCESS_TOKEN || (!!process.env.HOSTAWAY_ACCOUNT_ID && !!process.env.HOSTAWAY_API_KEY)
+}
+
+// Een token geldt 24 maanden. Per serverinstantie één keer aanvragen volstaat.
+let tokenCache: string | null = null
+
+async function token(): Promise<string> {
+  if (process.env.HOSTAWAY_ACCESS_TOKEN) return process.env.HOSTAWAY_ACCESS_TOKEN
+  if (tokenCache) return tokenCache
+  const r = await fetch(`${BASIS}/accessTokens`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Cache-control': 'no-cache' },
+    body: new URLSearchParams({
+      grant_type: 'client_credentials',
+      client_id: process.env.HOSTAWAY_ACCOUNT_ID ?? '',
+      client_secret: process.env.HOSTAWAY_API_KEY ?? '',
+      scope: 'general',
+    }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(10_000),
+  })
+  const body = await r.json().catch(() => null)
+  if (!r.ok || !body?.access_token) throw new HostawayFout(r.status, body)
+  tokenCache = body.access_token as string
+  return tokenCache
+}
+
+async function api<T>(pad: string, init: RequestInit & { next?: { revalidate: number } } = {}): Promise<T> {
+  const r = await fetch(`${BASIS}${pad}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${await token()}`,
+      'Content-Type': 'application/json',
+      'Cache-control': 'no-cache',
+      ...(init.headers ?? {}),
+    },
+    signal: AbortSignal.timeout(15_000),
+  })
+  const body = await r.json().catch(() => null)
+  if (r.status === 403 && !process.env.HOSTAWAY_ACCESS_TOKEN) tokenCache = null
+  if (!r.ok || body?.status === 'fail') throw new HostawayFout(r.status, body)
+  return body.result as T
+}
+
+interface HostawayDag {
+  date: string
+  isAvailable: number | boolean
+  status: string
+  price: number
+  minimumStay: number
+  closedOnArrival: number | boolean | null
+  closedOnDeparture: number | boolean | null
+}
+
+/** Kalender in dezelfde vorm als die van de eigen collectie. */
+export async function hostawayKalender(listingId: number, van: string, tot: string): Promise<KalenderDag[]> {
+  if (demoAan()) return demoKalender(listingId, van, tot)
+  const q = new URLSearchParams({ startDate: van, endDate: tot })
+  const dagen = await api<HostawayDag[]>(`/listings/${listingId}/calendar?${q}`, { next: { revalidate: 300 } })
+  return dagen.map((d) => ({
+    datum: d.date,
+    vrij: !!d.isAvailable && d.status === 'available',
+    minNachten: Math.max(1, d.minimumStay || 1),
+    geenAankomst: !!d.closedOnArrival,
+    geenVertrek: !!d.closedOnDeparture,
+  }))
+}
+
+/** Zijn alle nachten van aankomst tot vertrek vrij, en klopt de minimumduur? */
+export async function hostawayVrij(listingId: number, aankomst: string, vertrek: string): Promise<boolean> {
+  const dagen = await hostawayKalender(listingId, aankomst, vertrek)
+  const perDatum = new Map(dagen.map((d) => [d.datum, d]))
+  const eerste = perDatum.get(aankomst)
+  if (!eerste || eerste.geenAankomst) return false
+  if (perDatum.get(vertrek)?.geenVertrek) return false
+  const nachten = Math.round((Date.parse(vertrek) - Date.parse(aankomst)) / 86_400_000)
+  if (nachten < eerste.minNachten) return false
+  for (let i = 0; i < nachten; i++) {
+    const d = new Date(`${aankomst}T00:00:00Z`)
+    d.setUTCDate(d.getUTCDate() + i)
+    if (!perDatum.get(d.toISOString().slice(0, 10))?.vrij) return false
+  }
+  return true
+}
+
+interface PrijsComponent {
+  type: 'price' | 'tax' | 'fee' | 'discount'
+  name: string
+  title: string
+  total: number
+  isIncludedInTotalPrice: number
+}
+
+/** Prijs zoals Hostaway ze berekent, met alle verplichte kosten en taksen. */
+export async function hostawayPrijs(
+  listingId: number,
+  aankomst: string,
+  vertrek: string,
+  gasten: number,
+): Promise<Offerte> {
+  if (demoAan()) return demoPrijs(demoNachtprijs(listingId), aankomst, vertrek)
+  const res = await api<{ totalPrice: number; components: PrijsComponent[] }>(
+    `/listings/${listingId}/calendar/priceDetails`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ startingDate: aankomst, endingDate: vertrek, numberOfGuests: gasten, version: 2 }),
+      cache: 'no-store',
+    },
+  )
+  const regels = (res.components ?? [])
+    .filter((c) => c.isIncludedInTotalPrice && c.total)
+    .map((c) => ({ code: c.name, titel: c.title, bedrag: c.type === 'discount' ? -Math.abs(c.total) : c.total }))
+  return {
+    quoteId: '',
+    ratePlanId: '',
+    valuta: 'EUR',
+    totaal: Math.round(res.totalPrice * 100) / 100,
+    regels,
+    korting: null,
+  }
+}
+
+export interface NieuweReservatie {
+  listingId: number
+  aankomst: string
+  vertrek: string
+  gasten: number
+  voornaam: string
+  achternaam: string
+  email: string
+  telefoon: string
+  totaal: number
+}
+
+/** Zet een betaalde directe boeking in Hostaway. Geeft het reservatie-id terug. */
+export async function hostawayReservatie(r: NieuweReservatie): Promise<number> {
+  if (demoAan()) return 800000 + r.listingId
+  const res = await api<{ id: number }>('/reservations', {
+    method: 'POST',
+    cache: 'no-store',
+    body: JSON.stringify({
+      channelId: KANAAL_DIRECT,
+      listingMapId: r.listingId,
+      isManuallyChecked: 0,
+      isInitial: 0,
+      guestName: `${r.voornaam} ${r.achternaam}`,
+      guestFirstName: r.voornaam,
+      guestLastName: r.achternaam,
+      guestEmail: r.email,
+      phone: r.telefoon,
+      numberOfGuests: r.gasten,
+      adults: r.gasten,
+      arrivalDate: r.aankomst,
+      departureDate: r.vertrek,
+      totalPrice: r.totaal,
+      isPaid: 1,
+      currency: 'EUR',
+    }),
+  })
+  return res.id
+}
+
+/** Annuleert een reservatie, bijvoorbeeld als de betaling teruggaat. */
+export async function hostawayAnnuleer(reservatieId: number): Promise<void> {
+  if (demoAan()) return
+  await api(`/reservations/${reservatieId}/statuses/cancelled`, {
+    method: 'PUT',
+    cache: 'no-store',
+    body: JSON.stringify({ cancelledBy: 'host' }),
+  })
+}
+
+export interface HostawayReservatie {
+  id: number
+  listingMapId: number
+  channelId: number
+  channelName: string | null
+  status: string
+  guestName: string | null
+  guestEmail: string | null
+  phone: string | null
+  numberOfGuests: number | null
+  arrivalDate: string
+  departureDate: string
+  totalPrice: number | null
+  currency: string | null
+  isPaid: number | null
+  reservationDate: string | null
+}
+
+/** Alle reservaties (alle kanalen) die overlappen met de periode, voor het overzicht. */
+export async function hostawayReservaties(van: string, tot: string): Promise<HostawayReservatie[]> {
+  if (demoAan()) {
+    const listings = liveLabelWoningen()
+      .filter((w) => HOSTAWAY_LISTINGS[w.id])
+      .map((w) => ({ listingId: HOSTAWAY_LISTINGS[w.id], prijs: w.prijs ?? 200 }))
+    return demoReservaties(listings, van, tot)
+  }
+  const uit: HostawayReservatie[] = []
+  let afterId: number | null = null
+  // Hostaway pagineert met afterId; 10 pagina's van 200 is ruim voor het overzicht.
+  for (let pagina = 0; pagina < 10; pagina++) {
+    const q = new URLSearchParams({ limit: '200', departureStartDate: van, arrivalEndDate: tot, sortOrder: 'arrivalDate' })
+    if (afterId) q.set('afterId', String(afterId))
+    const deel = await api<HostawayReservatie[]>(`/reservations?${q}`, { cache: 'no-store' })
+    uit.push(...deel)
+    if (deel.length < 200) break
+    afterId = deel[deel.length - 1].id
+  }
+  return uit
+}

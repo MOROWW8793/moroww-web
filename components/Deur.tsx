@@ -37,7 +37,7 @@ export function Deur({ naam, tagline, href, beeld, beeldAlt }: Props) {
   return (
     <Link
       href={href}
-      className="group relative block w-full aspect-[4/5] lg:max-h-[62vh] overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-moroww-orange focus-visible:outline-offset-4"
+      className="group relative block w-full aspect-[4/3] lg:max-h-[52vh] overflow-hidden rounded-3xl outline-none focus-visible:outline-2 focus-visible:outline-moroww-orange focus-visible:outline-offset-4"
       style={{ backgroundColor: bgKleur }}
       aria-label={`${naam} — ${tagline}`}
     >

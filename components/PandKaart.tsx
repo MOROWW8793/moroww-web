@@ -47,27 +47,27 @@ export function PandKaart({ href, beeld, beeldAlt, titel, plaats, auditItems, pr
 
   const inhoud = (
     <>
-      <div className="relative aspect-[4/5] overflow-hidden">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
         <Image
           src={beeld}
           alt={beeldAlt}
           fill
           className="object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100 motion-reduce:transition-none"
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           priority={priority}
         />
         {label && (
-          <span className="absolute left-3 top-3 bg-white px-2 py-1 text-audit text-moroww-dark" style={{ borderRadius: 2 }}>
+          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-audit text-moroww-dark shadow-sm backdrop-blur">
             {label}
           </span>
         )}
       </div>
-      <div className="mt-mw-4">
-        <h3 className="text-h3 text-moroww-dark underline-offset-4 decoration-1 group-hover:underline">{titel}</h3>
-        <p className="mt-1 text-body text-moroww-ink-2">{plaats}</p>
+      <div className="mt-mw-3">
+        <h3 className="text-[1.125rem] font-semibold leading-snug text-moroww-dark underline-offset-4 decoration-1 group-hover:underline">{titel}</h3>
+        <p className="text-body text-moroww-ink-2">{plaats}</p>
       </div>
       {items.length > 0 && (
-        <div className="mt-mw-4">
+        <div className="mt-mw-2">
           <AuditLijn density="quiet" items={items} />
         </div>
       )}

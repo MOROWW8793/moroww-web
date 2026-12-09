@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function HubLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl-BE">
+    <html lang="nl-BE" data-thema="v1">
       <body>
         <OrganizationJsonLd />
         <ServiceJsonLd naam="moroww hub" beschrijving="Platform voor eigenaars, beheerders en hotels met het moroww-label: vraag wat je huis nodig heeft en moroww plant een partner in de buurt in, met opvolging en foto. Met merken, de academy en de ledenbrief." url="https://www.moroww.com/hub" soort="diensten voor vakantiewoningen" />

@@ -12,6 +12,18 @@
      Tailwind class 'text-moroww-text'. */
   --color-text: #1A1A1A;
 
+  /* Kanalen voor Tailwind (rgb + alpha). Thema's overschrijven enkel deze. */
+  --mw-dark:        26 26 26;     /* #1A1A1A */
+  --mw-blush:       250 228 214;  /* #FAE4D6 */
+  --mw-orange:      254 160 94;   /* #FEA05E */
+  --mw-label:       192 141 110;  /* #C08D6E */
+  --mw-label-tekst: 138 90 60;    /* #8A5A3C */
+  --mw-paper:       251 250 248;  /* #FBFAF8 */
+  --mw-ink-2:       107 104 99;   /* #6B6863 */
+  --mw-rule:        227 222 215;  /* #E3DED7 */
+  --mw-coast:       238 188 157;  /* #EEBC9D */
+  --mw-white:       255 255 255;
+
   /* ── Bouwspec sectie 2.1 — kleur ──────────────────────────────────────── */
   --moroww-dark:   #1A1A1A;
   --moroww-blush:  #FAE4D6;

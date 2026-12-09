@@ -205,6 +205,8 @@ export function isDarkHeroPath(pathname: string): boolean {
   // /collectie heeft net als de pandpagina's een slideshow onder de navbar.
   if (/\/(collectie|collection)\/?$/.test(pathname)) return true
   // Streekpagina's en de eigenaarspagina's openen met een foto over de volle breedte.
-  if (/^\/(the-shore|the-fields|voor-eigenaars|beheer)\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))) return true
-  return /\/(collectie|collection)\/[^/]+(\/(boeken|book|bevestigd|confirmed))?\/?$/.test(pathname)
+  if (/^\/(the-shore|the-fields)\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))) return true
+  // De pandpagina zelf opent sinds dec 2026 met een lichte kop en een fotomozaïek;
+  // de stappen erna (boeken, bevestigd) openen nog met een foto.
+  return /\/(collectie|collection)\/[^/]+\/(boeken|book|bevestigd|confirmed)\/?$/.test(pathname)
 }

@@ -29,6 +29,7 @@ export function labelAlsWoning(id: string, locale: string): Woning | null {
     badkamers: huis ? w.badkamers : undefined,
     maxGasten: huis ? w.maxGasten : undefined,
     oppervlakte: w.oppervlakte,
+    vergunningsnummer: w.registratienummer,
     prijs: w.prijs,
     tags: inhoud.tags,
     slogan: inhoud.slogan,

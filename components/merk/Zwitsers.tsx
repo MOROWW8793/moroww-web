@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { HeldDiashow, type HeldFoto } from './HeldDiashow';
+import Image from 'next/image';
+import type { HeldFoto } from './HeldDiashow';
 
 // Bouwstenen van het Zwitserse raster (zwitsers.css). Enkel opmaak en
 // structuur; de inhoud komt van de pagina's en lib/merk.
@@ -16,10 +17,20 @@ export function ZHeld({ nr: n, titel, lead, acties, object, fotos }: { nr: strin
       {acties && <div className="z-knoppen">{acties}</div>}
     </>
   );
+  // Met foto (dec 2026): dezelfde opbouw als voor-eigenaars en de pandpagina's.
+  // Tekst links op de achtergrond van de site, rechts één vaste foto in een
+  // afgeronde lijst, met het voorbeeldobject als glas onderaan. Geen diashow.
   if (fotos?.length) {
+    const f = fotos[0];
     return (
-      <section className="z-held z-held-foto" data-mw-reveal>
-        <HeldDiashow fotos={fotos} object={object}>{tekst}</HeldDiashow>
+      <section className="z-held z-held-vast" data-mw-reveal>
+        <div className="z-held-tekst">{tekst}</div>
+        <div className="z-held-figuur" data-object={object ? '' : undefined}>
+          <div className="z-held-figuur-beeld">
+            <Image src={f.src} alt={f.alt} fill priority sizes="(min-width: 1024px) 45vw, 100vw" style={{ objectFit: 'cover', objectPosition: f.positie ?? 'center' }} />
+          </div>
+          {object && <div className="z-held-figuur-object">{object}</div>}
+        </div>
       </section>
     );
   }

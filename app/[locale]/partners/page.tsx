@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import NextLink from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
@@ -386,12 +387,12 @@ export default async function PartnersPage({
             t('nuki_body_p2'),
             t.rich('nuki_body_p3', {
               link: (chunks) => (
-                <Link
-                  href="/moroww-os"
+                <NextLink
+                  href="/hub"
                   className="underline underline-offset-4 decoration-moroww-label hover:decoration-moroww-dark transition-colors"
                 >
                   {chunks}
-                </Link>
+                </NextLink>
               ),
             }),
           ]}

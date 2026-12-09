@@ -22,6 +22,7 @@ export function PlatNav({ naam, huis, rol, beheerder, open, telefoon }: { naam: 
   ];
   const regie: Item[] = [
     { href: '/hub/beheer/vragen', label: 'vragen opvolgen', teller: open },
+    { href: '/hub/beheer/reservaties', label: 'reservaties' },
     { href: '/hub/beheer', label: 'leden, partners, academy', exact: true },
   ];
   const lijst = (items: Item[]) => (

@@ -17,6 +17,7 @@ export default function HubSite({ children }: { children: React.ReactNode }) {
           { href: '/hub/inloggen', label: 'inloggen' },
         ]}
         cta={{ href: '/hub/aanmelden', label: 'meld je aan' }}
+        terug={{ href: '/voor-eigenaars', label: 'voor eigenaars' }}
       />
       <main>{children}</main>
       <NlFooter />

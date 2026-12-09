@@ -35,7 +35,6 @@ export async function WoningKaarten({
   const bedroomsLabel = t('bedrooms')
 
   const sorted = vasteVolgorde ? items : sortForCollectie(items)
-  const breed = (sorted.length + labelWoningen.length) % 2 === 0
 
   const kaarten = (
     <>
@@ -87,13 +86,12 @@ export async function WoningKaarten({
         />
       ))}
       {plekVoorEigenaar && (
-        // Staat de kaart alleen op haar rij (even aantal huizen), dan neemt ze
-        // op desktop de volle breedte in plaats van een lege helft te laten.
+        // Kaart voor eigenaars: zelfde maat als een huis, zodat het raster rustig blijft.
         <Link
           href="/voor-eigenaars"
-          className={`group block ${breed ? 'md:col-span-2' : ''}`}
+          className="group block"
         >
-          <div className={`relative ${breed ? 'aspect-[4/5] md:aspect-[21/9]' : 'aspect-[4/5]'} flex flex-col items-center justify-center gap-mw-4 border-2 border-dashed border-moroww-dark/25 group-hover:border-moroww-orange transition-colors duration-300 text-center px-mw-6`}>
+          <div className="relative aspect-[4/3] flex flex-col items-center justify-center gap-mw-3 rounded-3xl border-2 border-dashed border-moroww-dark/20 group-hover:border-moroww-orange transition-colors duration-300 text-center px-mw-6">
             <svg aria-hidden viewBox="0 0 64 40" className="w-16 h-auto text-moroww-orange opacity-80 group-hover:opacity-100 transition-opacity motion-reduce:transition-none">
               <g fill="currentColor">
                 <ellipse cx="32" cy="12" rx="5" ry="11" />
@@ -123,5 +121,5 @@ export async function WoningKaarten({
     </>
   )
 
-  return <div className="grid grid-cols-1 md:grid-cols-2 gap-8">{kaarten}</div>
+  return <div className="grid grid-cols-1 gap-x-6 gap-y-mw-6 md:grid-cols-2 lg:grid-cols-3">{kaarten}</div>
 }

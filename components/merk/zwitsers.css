@@ -375,3 +375,31 @@ html[data-held-onder] .merk .z .kop-nav .kop-menu-lijst a { color: var(--ink); }
   .merk .z .z-cijfers > div { flex-basis: 100%; margin-right: 0; padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .merk .z .z-cijfers > div:last-child { border-bottom: 0; }
 }
+
+/* held met één vaste foto (ZHeld met fotos): tekst links, rechts een grote
+   foto die de helft van de breedte krijgt. Het voorbeeldobject zweeft half
+   over de linkerrand van de foto, zodat het beeld vrij blijft. */
+.merk .z .z-held-vast { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+@media (min-width: 1024px) {
+  .merk .z .z-held-vast { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
+}
+.merk .z .z-held-vast .z-held-tekst { justify-content: center; }
+.z-held-figuur { position: relative; }
+.z-held-figuur-beeld {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 32px;
+  box-shadow: 0 40px 80px -50px rgba(26,26,26,.45);
+}
+@media (min-width: 1024px) { .z-held-figuur-beeld { aspect-ratio: 4 / 5; } }
+.z-held-figuur-object { position: relative; z-index: 1; margin: -72px 16px 0; }
+@media (min-width: 1024px) {
+  .z-held-figuur[data-object] { padding-bottom: 0; }
+  .z-held-figuur-object { position: absolute; left: -64px; bottom: 40px; width: min(380px, 78%); margin: 0; }
+}
+.merk .z .z-held-figuur .z-object {
+  margin: 0; color: var(--ink);
+  background: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.85); border-radius: 24px;
+  -webkit-backdrop-filter: saturate(150%) blur(20px); backdrop-filter: saturate(150%) blur(20px);
+  box-shadow: 0 30px 80px -30px rgba(26,26,26,.45);
+}
+.merk .z .z-held-figuur .z-object :is(.z-object-voet, .z-object-rij, .z-object-kop) { border-color: rgba(26,26,26,.08); }
+.merk .z .z-held-vast .z-h1 { font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: 1; overflow-wrap: break-word; hyphens: manual; }

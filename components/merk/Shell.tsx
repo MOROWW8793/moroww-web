@@ -5,11 +5,15 @@ import { Logo, MerkTeken } from './Logo';
 
 type NavItem = { href: string; label: string };
 
-export function Header({ home, merk, nav, cta, donker = false }: { home: string; merk: ReactNode; nav: NavItem[]; cta: NavItem; donker?: boolean }) {
+export function Header({ home, merk, nav, cta, donker = false, terug }: { home: string; merk: ReactNode; nav: NavItem[]; cta: NavItem; donker?: boolean; terug?: NavItem }) {
   return (
     <header className={`kop ${donker ? 'kop-donker' : ''}`}>
       <div className="wrap kop-binnen">
-        <Link href={home} className="kop-logo">{merk}</Link>
+        <div className="kop-links">
+          <Link href={home} className="kop-logo">{merk}</Link>
+          {/* Terug naar het overzicht van alle takken, zichtbaar naast het logo. */}
+          {terug && <Link href={terug.href} className="kop-terug">← {terug.label}</Link>}
+        </div>
         <nav aria-label="hoofdmenu" className="kop-nav">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="kop-link">{n.label}</Link>
@@ -25,6 +29,7 @@ export function Header({ home, merk, nav, cta, donker = false }: { home: string;
               {nav.map((n) => (
                 <Link key={n.href} href={n.href}>{n.label}</Link>
               ))}
+              {terug && <Link href={terug.href}>← {terug.label}</Link>}
             </div>
           </details>
         </nav>

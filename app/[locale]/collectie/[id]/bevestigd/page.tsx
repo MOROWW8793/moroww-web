@@ -4,17 +4,27 @@ import { getTranslations } from "next-intl/server";
 import { Register } from "@/components/Register";
 import { Link } from "@/i18n/navigation";
 import { boekbareWoning, isIsoDatum } from "@/lib/boeking";
+import { boekbaarLabelHuis } from "@/lib/labelBoeken";
+import { LabelBevestiging } from "./LabelBevestiging";
 
 interface Props {
   params: Promise<{ locale: string; id: string }>;
-  searchParams: Promise<{ code?: string; aankomst?: string }>;
+  searchParams: Promise<{ code?: string; aankomst?: string; sessie?: string; vertrek?: string; gasten?: string; voornaam?: string; bedrag?: string }>;
 }
 
 export const metadata = { robots: { index: false, follow: false } };
 
 export default async function BevestigdPage({ params, searchParams }: Props) {
   const { id, locale } = await params;
-  const { code, aankomst } = await searchParams;
+  const q = await searchParams;
+  const { code, aankomst, sessie } = q;
+
+  // Labelhuis betaald via moroww (Stripe Checkout): status uit label_boekingen.
+  const label = boekbaarLabelHuis(id);
+  if (label && sessie && /^cs_[A-Za-z0-9_]{10,200}$/.test(sessie)) {
+    return <LabelBevestiging woning={label} sessie={sessie} locale={locale} demo={q} />;
+  }
+
   const woning = boekbareWoning(id);
   if (!woning || !code) notFound();
 

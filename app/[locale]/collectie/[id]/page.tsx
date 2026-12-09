@@ -2,18 +2,27 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { BadgeCheck, Bath, BedDouble, CalendarCheck, Check, Handshake, Maximize2, Users } from "lucide-react";
+import { BadgeCheck, Bath, BedDouble, CalendarCheck, Check, Grid2x2, Handshake, Maximize2, Users } from "lucide-react";
 import { woningen, liveWoningen, lw, lwArr, type Locale } from "@/lib/woningen";
 import { boekbareWoning, boekPaginaUrl } from "@/lib/boeking";
 import { labelAlsWoning, labelPaginaIds } from "@/lib/labelPagina";
+import { boekbaarLabelHuis, labelAanvraagHuis, labelMaxGasten } from "@/lib/labelBoeken";
 import { alleWoningen } from "@/lib/collectie";
 import { BoekWidget } from "./BoekWidget";
 import { MobielBoekBalk, NaarBoekenKnop } from "./MobielBoekBalk";
-import { GalerijProvider, FotoKnop, HeroDiashow, FotoCarrousel } from "./WoningGalerij";
+import { BewaarKnop } from "./BewaarKnop";
+import { ideaalVoor, GEZELSCHAP_NAAM } from "@/lib/gezelschap";
+import { huisregelsKort } from "@/lib/huisregels";
+import { ANNULERING } from "@/lib/boekingsvoorwaarden";
+import { momentenVan } from "@/lib/momenten";
+import { ervaringVan, MOMENT_NAAM } from "@/lib/ervaring";
+import { ErvaringSlides } from "./ErvaringSlides";
+import { GalerijProvider, FotoKnop, AlleFotosKnop, FotoCarrousel } from "./WoningGalerij";
 import { PandKaart } from "@/components/PandKaart";
 import { VacationRentalJsonLd, BreadcrumbListJsonLd } from "@/components/JsonLd";
 import { Register } from "@/components/Register";
 import { PandDetails } from "@/components/pand/PandDetails";
+import { GoedOmTeWeten } from "@/components/pand/GoedOmTeWeten";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
 
 interface Props { params: Promise<{ locale: string; id: string }> }
@@ -171,6 +180,90 @@ async function BoekingsPaneel({
   const boekbaar = boekbareWoning(woning.id)
   const opAanvraag = !!woning.opAanvraag && !woning.comingSoon && !!woning.maxGasten
 
+  // Labelhuis dat de gast via moroww boekt en betaalt (Studio Rippple, dec 2026).
+  const viaMoroww = woning.externBoeken ? boekbaarLabelHuis(woning.id) : null
+  if (viaMoroww) {
+    const nl = locale === 'nl'
+    return (
+      <div className="bg-white border border-moroww-rule rounded-3xl p-mw-5 shadow-[0_30px_60px_-40px_rgba(26,26,26,0.45)]">
+        <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : 'moroww label'}</p>
+        {woning.prijs ? (
+          <p className="mt-mw-3 text-h3 text-moroww-dark">
+            <span className="text-body text-moroww-ink-2">{t('from_label')} </span>
+            <span className="font-semibold">€{woning.prijs}</span>
+            <span className="text-body text-moroww-ink-2"> {t('per_night')}</span>
+          </p>
+        ) : null}
+        <BoekWidget
+          woningId={viaMoroww.id}
+          maxGasten={viaMoroww.maxGasten}
+          uitwegUrl={woning.externBoeken}
+          viaMoroww
+        />
+        <ul className="mt-mw-4 space-y-mw-2 border-t border-moroww-rule pt-mw-4 text-sm text-moroww-ink-2">
+          <li className="flex gap-3">
+            <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+            {nl ? 'Rechtstreeks geboekt via moroww' : 'Booked directly through moroww'}
+          </li>
+          {ANNULERING.ingevuld && (
+            <li className="flex gap-3">
+              <CalendarCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+              {nl ? ANNULERING.kortNl : ANNULERING.kortEn}
+            </li>
+          )}
+          <li className="flex gap-3">
+            <Users className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+            {huisregelsKort(locale)}
+          </li>
+          <li className="flex gap-3">
+            <BadgeCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+            {nl ? 'Persoonlijk bezocht en gekeurd' : 'Personally visited and checked'}
+          </li>
+        </ul>
+      </div>
+    )
+  }
+
+  // Labelhuis van de beheerder (Studio Rippple) zolang het afrekenen via moroww
+  // niet aan staat: de gast kiest data en stuurt een boekingsaanvraag naar
+  // moroww. Geen link naar de site van de eigenaar.
+  if (woning.externBoeken && labelAanvraagHuis(woning.id)) {
+    const nl = locale === 'nl'
+    const maxGasten = woning.maxGasten ?? labelMaxGasten(woning.id)
+    return (
+      <div className="bg-white border border-moroww-rule rounded-3xl p-mw-5 shadow-[0_30px_60px_-40px_rgba(26,26,26,0.45)]">
+        <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : 'moroww label'}</p>
+        {woning.prijs ? (
+          <p className="mt-mw-3 text-h3 text-moroww-dark">
+            <span className="text-body text-moroww-ink-2">{t('from_label')} </span>
+            <span className="font-semibold">€{woning.prijs}</span>
+            <span className="text-body text-moroww-ink-2"> {t('per_night')}</span>
+          </p>
+        ) : null}
+        <p className="mt-mw-3 text-body text-moroww-dark">
+          {nl
+            ? 'Kies je data en stuur een boekingsaanvraag. moroww bevestigt de beschikbaarheid en de prijs per mail.'
+            : 'Choose your dates and send a booking request. moroww confirms availability and price by email.'}
+        </p>
+        <BoekWidget woningId={woning.id} maxGasten={maxGasten} aanvraag={{ naam: woning.naam, viaMoroww: true }} />
+        <ul className="mt-mw-4 space-y-mw-2 border-t border-moroww-rule pt-mw-4 text-sm text-moroww-ink-2">
+          <li className="flex gap-3">
+            <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+            {nl ? 'Aanvraag via moroww, nog niets betalen' : 'Request through moroww, nothing to pay yet'}
+          </li>
+          <li className="flex gap-3">
+            <Users className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+            {huisregelsKort(locale)}
+          </li>
+          <li className="flex gap-3">
+            <BadgeCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+            {nl ? 'Persoonlijk bezocht en gekeurd' : 'Personally visited and checked'}
+          </li>
+        </ul>
+      </div>
+    )
+  }
+
   // Labelhuis: de eigenaar verhuurt zelf, dus geen boekwidget maar een link.
   if (woning.externBoeken) {
     const nl = locale === 'nl'
@@ -303,7 +396,13 @@ export default async function WoningDetailPage({ params }: Props) {
 
   const boekbaar = boekbareWoning(woning.id)
   const opAanvraag = !!woning.opAanvraag && !woning.comingSoon && !!woning.maxGasten
-  const kiesData = !!boekbaar || opAanvraag
+  // Labelhuis via moroww: dezelfde weg als de eigen collectie (kalender, prijs, betalen).
+  const labelViaMoroww = woning.externBoeken ? !!boekbaarLabelHuis(woning.id) : false
+  // Zolang afrekenen via moroww uit staat: een boekingsaanvraag naar moroww.
+  const labelAanvraag = !labelViaMoroww && !!woning.externBoeken && labelAanvraagHuis(woning.id)
+  const kiesData = !!boekbaar || opAanvraag || labelViaMoroww || labelAanvraag
+  // Link naar de boekingssite van de beheerder, enkel als moroww zelf niet boekt.
+  const extern = labelViaMoroww || labelAanvraag ? undefined : woning.externBoeken
   const auditMaand = maandLang(woning.geauditeerdOp, locale)
   const prijsLabel = woning.prijs ? `${t('from_label')} €${woning.prijs} ${t('per_night')}` : null
 
@@ -341,6 +440,7 @@ export default async function WoningDetailPage({ params }: Props) {
     return einde === -1 ? { kop: a, rest: '' } : { kop: a.slice(0, einde + 1), rest: a.slice(einde + 2) }
   })
 
+  const ervaring = ervaringVan(woning.id, woning.fotos)
   const paneel = await BoekingsPaneel({ woning, locale })
 
   // Twee andere huizen uit dezelfde collectie; is die te klein, aangevuld
@@ -362,7 +462,6 @@ export default async function WoningDetailPage({ params }: Props) {
       </div>
     )
 
-  const GLAS = 'bg-white/[0.12] backdrop-blur-xl backdrop-saturate-150 border border-white/25'
   // Op een lichte pagina leest donker glas als een gat; buiten de hero is het glas licht.
   const GLAS_LICHT = 'bg-white/70 backdrop-blur-xl backdrop-saturate-150 border border-white/70 shadow-[0_30px_60px_-30px_rgba(26,26,26,0.45)]'
 
@@ -391,93 +490,110 @@ export default async function WoningDetailPage({ params }: Props) {
           foto: t('gallery_photo', { name: woning.naam, n: '{n}' }),
         }}
       >
-        {/* Hero — het huis eerst, als diavoorstelling tot onder de navbar. */}
-        <HeroDiashow
-          indices={diashow}
-          labels={{
-            pauzeer: t('slideshow_pause'),
-            speel: t('slideshow_play'),
-            dia: t('slide'),
-            alle: t('all_photos', { count: woning.fotos.length }),
-          }}
-        >
-          <p className="text-audit text-white/80">
-            {woning.buitenland
-              ? woning.locatie
-              : <>{woning.nieuw ? t('new_in', { collection: woning.collectie }) : woning.collectie} · {woning.locatie}</>}
-          </p>
-          <h1
-            className="mt-mw-2 font-semibold text-white leading-[0.98] tracking-[-0.03em] drop-shadow-md"
-            style={{ fontSize: 'clamp(3rem, 8vw, 7rem)' }}
-          >
-            {woning.naam}
-          </h1>
-          <p className="mt-mw-3 max-w-[46ch] text-body-lg text-white/90">{lw(woning.slogan, locale)}</p>
-
-          {(kerncijfers.length > 0 || kiesData || woning.externBoeken) && (
-            <div className={`${GLAS} pointer-events-auto mt-mw-5 inline-flex max-w-full flex-wrap items-center gap-x-mw-4 gap-y-2 rounded-[28px] md:rounded-full py-1.5 pl-mw-5 ${kiesData || woning.externBoeken ? 'pr-1.5' : 'pr-mw-5'} shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]`}>
-              {kerncijfers.map(({ Icoon, tekst }) => (
-                <span key={tekst} className="flex items-center gap-2 py-2 text-body text-white">
-                  <Icoon className="h-[18px] w-[18px] text-white/70" strokeWidth={1.5} aria-hidden />
-                  {tekst}
-                </span>
-              ))}
-              {kiesData && (
-                <span className="flex items-center gap-mw-3 md:ml-mw-2 md:pl-mw-4 md:border-l md:border-white/25">
-                  {woning.prijs ? (
-                    <span className="text-body text-white">
-                      <span className="text-white/70">{t('from_label')} </span>
-                      <span className="font-semibold">€{woning.prijs}</span>
-                      <span className="text-white/70"> {t('per_night')}</span>
-                    </span>
-                  ) : null}
-                  <NaarBoekenKnop
-                    doelIds={['boeken', 'boeken-mobiel']}
-                    label={t('mobile_cta')}
-                    className="rounded-full bg-moroww-orange px-mw-5 py-3 font-semibold text-moroww-dark hover:bg-white transition-colors"
-                  />
-                </span>
-              )}
-              {woning.externBoeken && woning.prijs ? (
-                <span className="text-body text-white md:ml-mw-2 md:pl-mw-4 md:border-l md:border-white/25">
-                  <span className="text-white/70">{t('from_label')} </span>
-                  <span className="font-semibold">€{woning.prijs}</span>
-                  <span className="text-white/70"> {t('per_night')}</span>
-                </span>
-              ) : null}
-              {woning.externBoeken && (
-                <a
-                  href={woning.externBoeken}
-                  target="_blank"
-                  rel="noopener"
-                  className="rounded-full bg-moroww-orange px-mw-5 py-3 font-semibold text-moroww-dark hover:bg-white transition-colors"
-                >
-                  {isNl ? 'boek bij de eigenaar ↗' : 'book with the owner ↗'}
-                </a>
-              )}
+        {/* Kop en fotomozaïek, zoals de grote boekingssites: naam, ligging,
+            bewaren, en vijf beelden waarvan het eerste groot. Elke foto opent
+            de galerij. Op mobiel één beeld met de knop naar alle foto's. */}
+        <section className="mx-auto max-w-7xl px-6 md:px-12 pt-28 md:pt-32">
+          <nav className="text-audit text-moroww-ink-2">
+            <Link href={isNl ? '/collectie' : '/en/collection'} className="hover:text-moroww-dark transition-colors">
+              {t('breadcrumb_collection')}
+            </Link>
+            <span className="mx-2">·</span>
+            <span>{woning.buitenland ? woning.locatie : `${woning.collectie} · ${woning.locatie}`}</span>
+          </nav>
+          <div className="mt-mw-3 flex flex-wrap items-end justify-between gap-mw-3">
+            <div className="min-w-0">
+              <h1 className="font-semibold text-moroww-dark leading-[1.02] tracking-[-0.03em]" style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)' }}>
+                {woning.naam}
+              </h1>
+              <p className="mt-mw-2 max-w-[60ch] text-body-lg text-moroww-ink-2">{lw(woning.slogan, locale)}</p>
             </div>
-          )}
-        </HeroDiashow>
+            <BewaarKnop
+              woningId={woning.id}
+              className="border border-moroww-rule bg-white text-moroww-dark hover:bg-moroww-blush"
+            />
+          </div>
+
+          <div className="relative mt-mw-5 grid h-[46vh] min-h-[300px] grid-cols-1 gap-2 overflow-hidden rounded-3xl md:h-[62vh] md:max-h-[600px] md:grid-cols-4 md:grid-rows-2">
+            <FotoKnop index={diashow[0]} priority sizes="(max-width: 768px) 100vw, 50vw" className="h-full w-full md:col-span-2 md:row-span-2" />
+            {diashow.slice(1, 5).map((i) => (
+              <FotoKnop key={i} index={i} sizes="25vw" className="hidden h-full w-full md:block" />
+            ))}
+            <AlleFotosKnop
+              label={t('all_photos', { count: woning.fotos.length })}
+              className="absolute bottom-mw-3 right-mw-3 inline-flex items-center gap-2 rounded-full border border-moroww-dark/15 bg-white px-4 py-2 text-sm font-semibold text-moroww-dark shadow-md hover:bg-moroww-blush transition-colors"
+            />
+          </div>
+        </section>
 
         <div className="mx-auto max-w-7xl px-6 md:px-12 pt-mw-6 lg:pt-mw-8">
-          <div className="lg:grid lg:grid-cols-12 lg:gap-x-mw-6">
+          <div className="lg:grid lg:grid-cols-12 lg:gap-x-mw-8">
 
             {/* LINKS · het verhaal — kolom 1 tot 7 */}
             <div className="lg:col-span-7">
-              <nav className="text-audit text-moroww-ink-2">
-                <Link
-                  href={isNl ? '/collectie' : '/en/collection'}
-                  className="hover:text-moroww-dark transition-colors"
-                >
-                  {t('breadcrumb_collection')}
-                </Link>
-                <span className="mx-2">·</span>
-                <span>{woning.naam}</span>
-              </nav>
+              {/* Samenvatting: wat voor huis, voor hoeveel mensen. */}
+              <div className="border-b border-moroww-rule pb-mw-5">
+                <h2 className="text-h3 text-moroww-dark">
+                  {isNl ? `Volledig huis in ${woning.locatie}` : `Entire home in ${woning.locatie}`}
+                </h2>
+                {kerncijfers.length > 0 && (
+                  <p className="mt-1 text-body text-moroww-ink-2">{kerncijfers.map((k) => k.tekst).join(' · ')}</p>
+                )}
+                {ideaalVoor(woning).length > 0 && (
+                  <p className="mt-mw-3 flex flex-wrap items-center gap-2 text-sm text-moroww-ink-2">
+                    <span>{isNl ? 'ideaal voor' : 'ideal for'}</span>
+                    {ideaalVoor(woning).map((g) => (
+                      <span key={g} className="rounded-full border border-moroww-rule bg-white px-3 py-1 text-moroww-dark">
+                        {GEZELSCHAP_NAAM[g][isNl ? 'nl' : 'en']}
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
 
-              <p className="mt-mw-5 max-w-[30ch] text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.22] tracking-[-0.015em] text-moroww-dark">
-                {lw(woning.introductie, locale)}
-              </p>
+              {/* In plaats van sterren: het label. Persoonlijk bezocht, met de maand. */}
+              <div className="mt-mw-5 flex items-center gap-mw-4 rounded-3xl border border-moroww-rule bg-white p-mw-4">
+                <Image src="/images/Moroww_Certified_01_RGB.png" alt="moroww certified" width={64} height={64} className="h-12 w-12 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-body font-semibold text-moroww-dark">{isNl ? 'moroww-label' : 'moroww label'}</p>
+                  <p className="text-sm text-moroww-ink-2">
+                    {isNl ? 'Persoonlijk bezocht en gekeurd' : 'Personally visited and checked'}
+                    {auditMaand ? ` · ${auditMaand}` : ''}
+                  </p>
+                </div>
+                {reviews.length > 0 && (
+                  <a href="#reviews" className="ml-auto shrink-0 border-l border-moroww-rule pl-mw-4 text-center hover:opacity-80">
+                    <span className="block text-h3 leading-none text-moroww-dark">{reviews.length}</span>
+                    <span className="mt-1 block text-xs text-moroww-ink-2">{isNl ? 'gastenreviews' : 'guest reviews'}</span>
+                  </a>
+                )}
+              </div>
+
+              {/* Drie momenten: een foto en één zin. Zonder ingevulde momenten
+                  (lib/momenten.ts) de drie eerste hoogtepunten als lijst. */}
+              {momentenVan(woning.id, woning.fotos).length > 0 ? (
+                <ul className="mt-mw-5 grid grid-cols-1 gap-mw-3 border-b border-moroww-rule pb-mw-5 sm:grid-cols-3">
+                  {momentenVan(woning.id, woning.fotos).map((m) => (
+                    <li key={m.foto}>
+                      <FotoKnop index={woning.fotos.indexOf(m.foto)} sizes="(max-width: 640px) 100vw, 20vw" className="aspect-[4/5] w-full rounded-2xl" />
+                      <p className="mt-mw-2 text-body text-moroww-dark">{lw(m.tekst, locale)}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : woning.hoogtepunten.length > 0 ? (
+                <ul className="mt-mw-5 space-y-mw-4 border-b border-moroww-rule pb-mw-5">
+                  {lwArr(woning.hoogtepunten, locale).slice(0, 3).map((h) => (
+                    <li key={h} className="flex items-start gap-mw-4 text-body-lg text-moroww-dark">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-moroww-rule bg-white">
+                        <Check className="h-5 w-5 text-moroww-label-tekst" strokeWidth={2} aria-hidden />
+                      </span>
+                      <span className="pt-1.5">{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              <p className="mt-mw-5 max-w-[58ch] text-body-lg text-moroww-dark">{lw(woning.introductie, locale)}</p>
 
               {/* Eén gastenstem bovenaan, waar de beslissing valt. */}
               {reviews[0] && (
@@ -502,24 +618,33 @@ export default async function WoningDetailPage({ params }: Props) {
               {/* Boekingspaneel op mobiel — inline, geen sticky */}
               <div id="boeken-mobiel" className="lg:hidden mt-mw-6 scroll-mt-24">{paneel}</div>
 
-              {/* Wat dit verblijf moroww waard maakt — de redenen uit de audit,
-                  genummerd zoals een rapport, de hoogtepunten als checklist. */}
-              {(standaardRedenen.length > 0 || woning.hoogtepunten.length > 0) && (
-                <section className="mt-mw-10">
-                  <div className="flex items-center gap-mw-3">
-                    <Image
-                      src="/images/Moroww_Certified_01_RGB.png"
-                      alt="moroww certified"
-                      width={64}
-                      height={64}
-                      className="w-12 h-12 shrink-0"
-                    />
-                    <p className="text-audit text-moroww-label-tekst">
-                      {t('waarom_label')}
-                      {auditMaand && <> · {t('audited_prefix')} {auditMaand}</>}
-                    </p>
-                  </div>
-                  <h2 className="mt-mw-4 text-h2 text-moroww-dark max-w-[20ch]">{t('worth_title')}</h2>
+              {/* Een verblijf in hoofdstukken: aankomen, overdag, 's avonds, slapen.
+                  Editoriaal, met een foto per moment. Zonder hoofdstukken
+                  (lib/ervaring.ts) de redenen uit de audit, zoals voorheen. */}
+              {ervaring.length > 0 ? (
+                <section className="mt-mw-8 border-t border-moroww-rule pt-mw-8">
+                  <h2 className="text-h3 text-moroww-dark">{isNl ? `een verblijf in ${woning.naam}` : `staying at ${woning.naam}`}</h2>
+                  <ErvaringSlides
+                    slides={ervaring.map((hs) => ({
+                      label: lw(MOMENT_NAAM[hs.moment], locale),
+                      kop: lw(hs.kop, locale),
+                      tekst: lw(hs.tekst, locale),
+                      index: woning.fotos.indexOf(hs.foto),
+                    }))}
+                    labels={{ vorige: isNl ? 'vorig moment' : 'previous moment', volgende: isNl ? 'volgend moment' : 'next moment' }}
+                  />
+                  <p className="mt-mw-6">
+                    <Link
+                      href={isNl ? '/de-standaard' : '/en/the-standard'}
+                      className="text-audit text-moroww-dark underline underline-offset-4 decoration-moroww-label hover:decoration-moroww-dark transition-colors"
+                    >
+                      {t('label_link_short')}
+                    </Link>
+                  </p>
+                </section>
+              ) : (standaardRedenen.length > 0 || woning.hoogtepunten.length > 0) && (
+                <section className="mt-mw-8 border-t border-moroww-rule pt-mw-8">
+                  <h2 className="text-h3 text-moroww-dark">{t('worth_title')}</h2>
 
                   {standaardRedenen.length > 0 && (
                     <ol className="mt-mw-6 border-t border-moroww-rule">
@@ -537,11 +662,11 @@ export default async function WoningDetailPage({ params }: Props) {
                     </ol>
                   )}
 
-                  {woning.hoogtepunten.length > 0 && (
+                  {woning.hoogtepunten.length > 3 && (
                     <>
                       <h3 className="mt-mw-6 text-audit text-moroww-ink-2">{t('in_short')}</h3>
                       <ul className="mt-mw-3 grid grid-cols-1 sm:grid-cols-2 gap-x-mw-5 gap-y-mw-3">
-                        {lwArr(woning.hoogtepunten, locale).map((h) => (
+                        {lwArr(woning.hoogtepunten, locale).slice(3).map((h) => (
                           <li key={h} className="flex gap-3 text-body text-moroww-dark">
                             <Check className="h-[18px] w-[18px] shrink-0 mt-[3px] text-moroww-label-tekst" strokeWidth={2} aria-hidden />
                             {h}
@@ -562,8 +687,8 @@ export default async function WoningDetailPage({ params }: Props) {
               )}
 
               {/* Over deze woning */}
-              <section className="mt-mw-10">
-                <h2 className="text-h2 text-moroww-dark">{t('about_title')}</h2>
+              <section className="mt-mw-8 border-t border-moroww-rule pt-mw-8">
+                <h2 className="text-h3 text-moroww-dark">{t('about_title')}</h2>
                 <div className="mt-mw-4 max-w-[58ch] space-y-mw-3">
                   {alineas(lw(woning.volledigeBeschrijving, locale)).map((a, n) => (
                     <p key={a} className={n === 0 ? 'text-body-lg text-moroww-dark' : 'text-body text-moroww-dark'}>{a}</p>
@@ -584,32 +709,27 @@ export default async function WoningDetailPage({ params }: Props) {
                 labels={{ kamers: t('rooms_title'), voorzieningen: t('amenities_title'), ligging: t('location_title'), parkeren: t('parking_label') }}
               />
 
-              {/* Praktisch */}
-              <section className="mt-mw-10">
-                <h2 className="text-h2 text-moroww-dark">{t('practical_title')}</h2>
-                <dl className="mt-mw-4 divide-y divide-moroww-rule border-t border-b border-moroww-rule max-w-[58ch]">
-                  {woning.inCheckin && <PraktischRij label={t('checkin_label')} value={`${t('from_label')} ${woning.inCheckin}`} />}
-                  {woning.uitCheckin && <PraktischRij label={t('checkout_label')} value={`${t('before_label')} ${woning.uitCheckin}`} />}
-                  {woning.vergunningsnummer && (
-                    <PraktischRij label={t('vergunning_label')} value={woning.vergunningsnummer} />
-                  )}
-                  {woning.geluidssensor && (
-                    <PraktischRij label={t('geluidssensor_label')} value={t('geluidssensor_body')} />
-                  )}
-                </dl>
-                {woning.tags.length > 0 && (
-                  <ul className="mt-mw-4 flex flex-wrap gap-2 max-w-[58ch]">
-                    {lwArr(woning.tags, locale).map((tag) => (
-                      <li key={tag} className="rounded-full border border-moroww-rule bg-white/60 px-3 py-1.5 text-audit text-moroww-ink-2">{tag}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
+              {/* Goed om te weten: aankomst, huisregels, annuleren, prijs,
+                  veiligheid en wie verhuurt — wat een boekingspagina moet vermelden. */}
+              <GoedOmTeWeten
+                woning={woning}
+                locale={locale}
+                wijze={boekbaar ? 'eigen' : labelViaMoroww ? 'label' : labelAanvraag ? 'labelAanvraag' : opAanvraag ? 'aanvraag' : woning.externBoeken ? 'extern' : 'geen'}
+              />
+              {woning.tags.length > 0 && (
+                <ul className="mt-mw-4 flex flex-wrap gap-2 max-w-[58ch]">
+                  {lwArr(woning.tags, locale).map((tag) => (
+                    <li key={tag} className="rounded-full border border-moroww-rule bg-white/60 px-3 py-1.5 text-audit text-moroww-ink-2">{tag}</li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             {/* RECHTS · boekingspaneel — kolom 9 tot 12, sticky vanaf lg */}
             <aside id="boeken" className="hidden lg:block lg:col-span-4 lg:col-start-9 scroll-mt-24">
-              <div className="sticky top-24">{paneel}</div>
+              {/* Het paneel wordt hoger zodra de gast data kiest; op een laptopscherm moet de
+                  knop bereikbaar blijven, dus het scrolt binnen de schermhoogte. */}
+              <div data-lenis-prevent className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain scrollbar-hide rounded-3xl pb-mw-4">{paneel}</div>
             </aside>
           </div>
         </div>
@@ -617,21 +737,21 @@ export default async function WoningDetailPage({ params }: Props) {
         {/* Rondleiding — doorlopende strook, de hele reeks in de galerij */}
         {strook.length > 0 && (
           <section className="mt-mw-10">
-            <h2 className="mx-auto max-w-7xl px-6 md:px-12 text-h2 text-moroww-dark">{t('tour_title', { name: woning.naam })}</h2>
+            <h2 className="mx-auto max-w-7xl px-6 md:px-12 text-h3 text-moroww-dark">{t('tour_title', { name: woning.naam })}</h2>
             <div className="mt-mw-5">
               <FotoCarrousel indices={strook} />
             </div>
           </section>
         )}
 
-        {/* De buurt — tekst als lichte glasplaat over het beeld */}
+        {/* De buurt — beeld en tekst naast elkaar, binnen de kolom */}
         {woning.buurt && (
-          <section className="relative mt-mw-10 h-[80vh] min-h-[560px] w-full overflow-hidden">
-            {fotoNaBuurt && beeld(fotoNaBuurt, '100vw', 'absolute inset-0 h-full w-full', t('surroundings_alt_suffix'))}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-full max-w-7xl px-6 md:px-12 pb-mw-6 md:pb-mw-8">
-              <div className={`${GLAS_LICHT} pointer-events-auto max-w-xl rounded-3xl p-mw-5 md:p-mw-6`}>
+          <section className="mx-auto mt-mw-10 max-w-7xl px-6 md:px-12">
+            <div className="grid overflow-hidden rounded-3xl border border-moroww-rule bg-white md:grid-cols-2">
+              {fotoNaBuurt && beeld(fotoNaBuurt, '(max-width: 768px) 100vw, 50vw', 'h-72 w-full md:h-full md:min-h-[420px]', t('surroundings_alt_suffix'))}
+              <div className="p-mw-5 md:p-mw-8">
                 <p className="text-audit text-moroww-label-tekst">{woning.locatie}</p>
-                <h2 className="mt-mw-2 text-h2 text-moroww-dark">{t('neighbourhood_title')}</h2>
+                <h2 className="mt-mw-2 text-h3 text-moroww-dark">{t('neighbourhood_title')}</h2>
                 <p className="mt-mw-4 text-body text-moroww-dark">{lw(woning.buurt, locale)}</p>
               </div>
             </div>
@@ -642,7 +762,7 @@ export default async function WoningDetailPage({ params }: Props) {
       {/* Wat gasten zeggen — groot, want dit is wat overtuigt */}
       {reviews.length > 0 && (
         <section className="mx-auto max-w-7xl px-6 md:px-12 mt-mw-10">
-          <h2 id="reviews" className="text-h2 text-moroww-dark scroll-mt-24">{t('reviews_label')}</h2>
+          <h2 id="reviews" className="text-h3 text-moroww-dark scroll-mt-24">{t('reviews_label')}</h2>
           <div className="mt-mw-5 grid grid-cols-1 md:grid-cols-2 gap-x-mw-6 gap-y-mw-6">
             {reviews.map(({ citaat, naam, datum }) => (
               <figure key={naam} className="border-t border-moroww-rule pt-mw-4">
@@ -668,7 +788,7 @@ export default async function WoningDetailPage({ params }: Props) {
               <div className={`${GLAS_LICHT} max-w-lg rounded-3xl p-mw-5 md:p-mw-6`}>
                 <h2 className="text-h2 text-moroww-dark">{t('closing_title', { name: woning.naam })}</h2>
                 <p className="mt-mw-3 text-body text-moroww-ink-2">
-                  {[prijsLabel, opAanvraag ? (isNl ? 'op aanvraag' : 'on request') : t('trust_cancel')].filter(Boolean).join(' · ')}
+                  {[prijsLabel, opAanvraag || labelAanvraag ? (isNl ? 'op aanvraag' : 'on request') : labelViaMoroww ? (isNl ? 'rechtstreeks via moroww' : 'directly through moroww') : t('trust_cancel')].filter(Boolean).join(' · ')}
                 </p>
                 <NaarBoekenKnop
                   doelIds={['boeken', 'boeken-mobiel']}
@@ -682,7 +802,7 @@ export default async function WoningDetailPage({ params }: Props) {
       )}
 
       {/* Labelhuis: zelfde afsluiter, met de link naar de eigenaar. */}
-      {woning.externBoeken && (
+      {extern && (
         <section className="mx-auto max-w-7xl px-6 md:px-12 mt-mw-10">
           <div className="relative overflow-hidden rounded-[32px]">
             <Image src={woning.heroFoto} alt="" fill sizes="(max-width: 1280px) 100vw, 80rem" className="object-cover" />
@@ -693,7 +813,7 @@ export default async function WoningDetailPage({ params }: Props) {
                   {isNl ? 'Je boekt rechtstreeks bij de eigenaar.' : 'You book directly with the owner.'}
                 </p>
                 <a
-                  href={woning.externBoeken}
+                  href={extern}
                   target="_blank"
                   rel="noopener"
                   className="mt-mw-5 inline-flex rounded-full px-mw-5 py-3 font-semibold bg-moroww-orange text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
@@ -739,13 +859,4 @@ export default async function WoningDetailPage({ params }: Props) {
       )}
     </Register>
   );
-}
-
-function PraktischRij({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="grid grid-cols-[minmax(0,10rem)_1fr] gap-mw-3 py-mw-3">
-      <dt className="text-audit text-moroww-ink-2">{label}</dt>
-      <dd className="text-body text-moroww-dark">{value}</dd>
-    </div>
-  )
 }

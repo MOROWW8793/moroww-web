@@ -107,6 +107,16 @@ export function Navbar() {
             {t('for_owners')}
           </Link>
 
+          <Link
+            href="/account"
+            aria-label={locale === 'nl' ? 'je account' : 'your account'}
+            className={`rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+              donker ? 'text-white/80 hover:bg-white/15 hover:text-white' : 'text-moroww-dark/70 hover:bg-moroww-dark/[0.06] hover:text-moroww-dark'
+            }`}
+          >
+            {locale === 'nl' ? 'account' : 'account'}
+          </Link>
+
           {!isNlOnly && (
             <button
               onClick={toggleLocale}
@@ -165,6 +175,13 @@ export function Navbar() {
               {t('for_owners')}
             </Link>
 
+            <Link
+              href="/account"
+              className="rounded-2xl px-4 py-3 text-lg font-medium text-moroww-dark min-h-[44px] flex items-center hover:bg-moroww-dark/[0.04]"
+              onClick={() => setOpen(false)}
+            >
+              {locale === 'nl' ? 'je account' : 'your account'}
+            </Link>
             {!isNlOnly && (
               <button
                 onClick={() => { toggleLocale(); setOpen(false) }}

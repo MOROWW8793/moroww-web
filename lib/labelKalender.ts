@@ -11,21 +11,21 @@ import type { KalenderDag } from '@/lib/boeking'
 // LABEL_ICAL_HOSTAWAY = https://ical.hostaway.com/ical/<sleutel>/listings
 // (in .env.local en bij de Environment Variables van het Vercel-project).
 
-const HOSTAWAY: Record<string, number> = {
-  'the-mill-for-two': 356304,
-  'the-half-circle': 356311,
-  'the-black-dune': 361593,
-  'the-five-hundred': 361594,
+export const HOSTAWAY_LISTINGS: Record<string, number> = {
+  'the-millhouse': 356304,
+  'colina-del-mar': 356311,
+  'the-lodge': 361593,
+  'le-beaulieu': 361594,
   // B&B's: de feed is die van één kamer, niet van het hele huis.
-  'the-four-doors': 382686,
-  'the-open-yard': 386614,
-  'the-new-chapter': 410333,
-  'the-tenth': 429120,
-  'the-full-house': 461088,
-  'the-seven-keys': 480437,
-  'the-long-terrace': 497970,
-  'the-quiet-street': 535724,
-  'the-aqueduct': 590036,
+  'au-porte-bonheur': 382686,
+  'ter-winterbeke': 386614,
+  'de-curiositeit': 410333,
+  'newstreet10': 429120,
+  'hulstehof': 461088,
+  'het-klaverhof': 480437,
+  'penthouse-mi-manera': 497970,
+  'bridgerton': 535724,
+  'bastide-garriga': 590036,
   // Nog niet in lib/labelWoningen.ts (geen boekingswebsite, geen beeld).
   'visserskapel': 634969,
 }
@@ -34,7 +34,7 @@ export class LabelKalenderFout extends Error {}
 
 function feedVoor(id: string): string | null {
   const basis = process.env.LABEL_ICAL_HOSTAWAY?.replace(/\/+$/, '')
-  const listing = HOSTAWAY[id]
+  const listing = HOSTAWAY_LISTINGS[id]
   return basis && listing ? `${basis}/${listing}.ics` : null
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./thema-v1.css";
 
 // Root-metadata: alleen platform-brede defaults. og/twitter/canonical/keywords
 // worden bewust NIET hier gezet — die zijn per-pagina uniek en Next.js vervangt

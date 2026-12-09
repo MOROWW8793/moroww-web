@@ -65,7 +65,7 @@ export function HomeVerhaal({ locale }: Props) {
           </div>
           <ol className="lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-mw-5">
             {beloftes.map(([titel, tekst], i) => (
-              <li key={titel} className="border-t-2 border-moroww-dark pt-mw-4">
+              <li key={titel} className="rounded-3xl border border-moroww-rule bg-white/70 p-mw-5">
                 <h3 className="text-h3 text-moroww-dark">{titel}</h3>
                 <p className="mt-mw-2 text-body text-moroww-ink-2">{tekst}</p>
               </li>
@@ -75,7 +75,7 @@ export function HomeVerhaal({ locale }: Props) {
       </section>
 
       {/* WAT GASTEN ZEGGEN */}
-      <section className="w-full px-6 md:px-12 py-mw-10 bg-moroww-paper">
+      <section className="w-full px-6 md:px-12 py-mw-10">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-mw-4">
             <div>
@@ -88,8 +88,7 @@ export function HomeVerhaal({ locale }: Props) {
             {reviews.map((r, i) => (
               <figure
                 key={r.naam}
-                className={`flex flex-col justify-between gap-mw-5 p-mw-6 ${i === 1 ? 'bg-moroww-dark text-white' : 'bg-white text-moroww-dark border border-moroww-rule'}`}
-                style={{ borderRadius: 2 }}
+                className={`flex flex-col justify-between gap-mw-5 rounded-3xl p-mw-6 ${i === 1 ? 'bg-moroww-dark text-white' : 'bg-white text-moroww-dark border border-moroww-rule'}`}
               >
                 <blockquote className="text-body-lg leading-relaxed">“{r.tekst}”</blockquote>
                 <figcaption className={`pt-mw-4 border-t ${i === 1 ? 'border-white/15' : 'border-moroww-rule'}`}>

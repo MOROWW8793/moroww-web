@@ -63,7 +63,7 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
         url="https://www.moroww.com/beheer"
         soort="beheer van vakantiewoningen"
       />
-      <div className="z">
+      <div className="z pt-16 md:pt-24">
         <div className="wrap">
           <ZHeld
             nr="volledig beheer"

@@ -1,0 +1,161 @@
+// ALLEEN SERVER: importeer dit bestand nooit in een client component.
+//
+// Labelhuizen die gasten rechtstreeks via moroww boeken en betalen
+// (akkoord Studio Rippple, dec 2026). Flow:
+//   1. kalender en prijs komen live uit Hostaway (lib/hostaway.ts)
+//   2. de gast betaalt bij moroww via Stripe Checkout (lib/stripe.ts)
+//   3. de Stripe-webhook zet de reservatie als betaalde directe boeking in
+//      Hostaway; lukt dat niet (data intussen weg), dan gaat het geld terug.
+//
+// Schakelaar: LABEL_CHECKOUT=aan in de omgevingsvariabelen, plus de sleutels
+// van Hostaway en Stripe. Ontbreekt er één, dan blijft de oude knop naar de
+// boekingssite van de beheerder staan. Zo breekt er niets zolang de sleutels
+// er niet zijn.
+
+import { createClient } from '@supabase/supabase-js'
+import { Resend } from 'resend'
+import { liveLabelWoningen, type LabelWoning } from '@/lib/labelWoningen'
+import { HOSTAWAY_LISTINGS } from '@/lib/labelKalender'
+import { hostawayIngesteld } from '@/lib/hostaway'
+import { stripeIngesteld } from '@/lib/stripe'
+import { demoAan } from '@/lib/demo'
+import { ANNULERING } from '@/lib/boekingsvoorwaarden'
+
+export function labelCheckoutAan(): boolean {
+  if (demoAan()) return true
+  // Zonder ingevulde annuleringsregels gaat boeken via moroww niet live.
+  return process.env.LABEL_CHECKOUT === 'aan' && ANNULERING.ingevuld && hostawayIngesteld() && stripeIngesteld()
+}
+
+export type LabelWoningBoekbaar = LabelWoning & { listingId: number; maxGasten: number }
+
+/** Labelhuis dat via moroww te boeken is, of null. B&B's niet: hun feed is die van één kamer. */
+export function boekbaarLabelHuis(id: unknown): LabelWoningBoekbaar | null {
+  if (!labelCheckoutAan() || typeof id !== 'string') return null
+  const w = liveLabelWoningen().find((x) => x.id === id)
+  const listingId = HOSTAWAY_LISTINGS[id]
+  if (!w || !listingId || !w.maxGasten || w.soort === 'b&b') return null
+  return { ...w, listingId, maxGasten: w.maxGasten }
+}
+
+/** Labelhuis van de beheerder (staat in Hostaway). Zolang afrekenen via moroww
+ *  uit staat, boekt de gast het met een boekingsaanvraag naar moroww (dec 2026).
+ *  Ook de b&b's: daar vraagt de gast een kamer aan. */
+export function labelAanvraagHuis(id: unknown): boolean {
+  return typeof id === 'string' && !!HOSTAWAY_LISTINGS[id] && liveLabelWoningen().some((x) => x.id === id)
+}
+
+/** Maximum gasten voor de aanvraag. Bij een b&b: per kamer; onbekend = 2. */
+export function labelMaxGasten(id: string): number {
+  return liveLabelWoningen().find((x) => x.id === id)?.maxGasten ?? 2
+}
+
+export type BoekingStatus = 'open' | 'betaald' | 'bevestigd' | 'geannuleerd' | 'terugbetaald' | 'fout'
+
+export interface LabelBoeking {
+  id: string
+  woning_id: string
+  listing_id: number
+  aankomst: string
+  vertrek: string
+  gasten: number
+  voornaam: string
+  achternaam: string
+  email: string
+  telefoon: string
+  bedrag: number
+  taal: 'nl' | 'en'
+  status: BoekingStatus
+  stripe_sessie: string | null
+  stripe_betaling: string | null
+  hostaway_id: number | null
+  fout: string | null
+  aangemaakt_op: string
+  geannuleerd_op: string | null
+  gast_id?: string | null
+  gezelschap?: string | null
+  reden?: string | null
+}
+
+export function db() {
+  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false },
+  })
+}
+
+const datumFmt = (d: string, taal: 'nl' | 'en') =>
+  new Intl.DateTimeFormat(taal === 'nl' ? 'nl-BE' : 'en-GB', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${d}T00:00:00Z`))
+
+export function nachtenTussen(van: string, tot: string) {
+  return Math.round((Date.parse(tot) - Date.parse(van)) / 86_400_000)
+}
+
+/** Mail naar de gast en naar moroww. Faalt stil: de boeking zelf staat al vast. */
+export async function mailBoeking(b: LabelBoeking, huisNaam: string, opties: { alleenIntern?: boolean } = {}) {
+  if (!process.env.RESEND_API_KEY) return
+  const resend = new Resend(process.env.RESEND_API_KEY)
+  const nl = b.taal === 'nl'
+  const periode = `${datumFmt(b.aankomst, b.taal)} – ${datumFmt(b.vertrek, b.taal)}`
+  const bedrag = new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR' }).format(b.bedrag)
+
+  const gast =
+    b.status === 'bevestigd'
+      ? {
+          onderwerp: nl ? `je verblijf in ${huisNaam} staat vast` : `your stay at ${huisNaam} is confirmed`,
+          tekst: nl
+            ? `Dag ${b.voornaam},\n\nJe verblijf in ${huisNaam} staat vast.\n\n${periode}\n${b.gasten} gasten\nbetaald: ${bedrag}\n\nEnkele dagen voor aankomst krijg je alles wat je nodig hebt om binnen te komen.\n\nWarme groet,\nmoroww`
+            : `Hi ${b.voornaam},\n\nYour stay at ${huisNaam} is confirmed.\n\n${periode}\n${b.gasten} guests\npaid: ${bedrag}\n\nA few days before arrival you receive everything you need to get in.\n\nWarm regards,\nmoroww`,
+        }
+      : b.status === 'geannuleerd'
+        ? {
+            onderwerp: nl ? `je verblijf in ${huisNaam} is geannuleerd` : `your stay at ${huisNaam} has been cancelled`,
+            tekst: nl
+              ? `Dag ${b.voornaam},\n\nJe verblijf in ${huisNaam} (${periode}) is geannuleerd. Je betaling van ${bedrag} is teruggestort en staat binnen enkele werkdagen op je rekening.\n\nVragen? Antwoord gewoon op deze mail.\n\nWarme groet,\nmoroww`
+              : `Hi ${b.voornaam},\n\nYour stay at ${huisNaam} (${periode}) has been cancelled. Your payment of ${bedrag} has been refunded and reaches your account within a few working days.\n\nQuestions? Just reply to this email.\n\nWarm regards,\nmoroww`,
+          }
+      : {
+          onderwerp: nl ? `je boeking van ${huisNaam} is niet gelukt` : `your booking of ${huisNaam} did not go through`,
+          tekst: nl
+            ? `Dag ${b.voornaam},\n\nJe data in ${huisNaam} werden net door iemand anders geboekt. Je betaling van ${bedrag} is teruggestort en staat binnen enkele werkdagen op je rekening.\n\nWe helpen je graag aan andere data of een ander huis: antwoord gewoon op deze mail.\n\nWarme groet,\nmoroww`
+            : `Hi ${b.voornaam},\n\nYour dates at ${huisNaam} were just booked by someone else. Your payment of ${bedrag} has been refunded and reaches your account within a few working days.\n\nWe are happy to help with other dates or another home: just reply to this email.\n\nWarm regards,\nmoroww`,
+        }
+
+  const intern = [
+    `huis: ${huisNaam} (${b.woning_id}, Hostaway ${b.listing_id})`,
+    `status: ${b.status}`,
+    `periode: ${b.aankomst} → ${b.vertrek} (${nachtenTussen(b.aankomst, b.vertrek)} nachten)`,
+    `gasten: ${b.gasten}${b.gezelschap ? ` (${b.gezelschap})` : ''}`,
+    b.reden ? `bericht van de gast: ${b.reden}` : '',
+    `gast: ${b.voornaam} ${b.achternaam} · ${b.email} · ${b.telefoon}`,
+    `bedrag: ${bedrag}`,
+    `stripe: ${b.stripe_betaling ?? b.stripe_sessie ?? '-'}`,
+    `hostaway-reservatie: ${b.hostaway_id ?? '-'}`,
+    b.fout ? `fout: ${b.fout}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  await Promise.allSettled([
+    opties.alleenIntern
+      ? Promise.resolve()
+      : resend.emails.send({
+          from: 'moroww <info@moroww.com>',
+          to: b.email,
+          replyTo: 'info@moroww.com',
+          subject: gast.onderwerp,
+          text: gast.tekst,
+        }),
+    resend.emails.send({
+      from: 'moroww <info@moroww.com>',
+      to: process.env.AANVRAAG_MAIL_NAAR || 'info@moroww.com',
+      subject: `boeking via moroww · ${b.status} · ${huisNaam} · ${b.voornaam} ${b.achternaam}`,
+      text: intern,
+    }),
+  ])
+}

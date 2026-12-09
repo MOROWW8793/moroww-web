@@ -9,6 +9,8 @@ import { siteMetadata } from "@/lib/seo/siteMetadata";
 import { sortForCollectie, type Locale } from "@/lib/woningen";
 import { countWord } from "@/lib/getallen";
 import { alleWoningen } from "@/lib/collectie";
+import { MetWieFilter } from "@/components/sections/MetWie";
+import { ideaalVoor, isGezelschap } from "@/lib/gezelschap";
 
 export async function generateMetadata({
   params,
@@ -30,10 +32,14 @@ export async function generateMetadata({
 
 export default async function CollectiePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>
+  searchParams: Promise<{ voor?: string }>
 }) {
   const { locale } = await params
+  const { voor } = await searchParams
+  const gezelschap = isGezelschap(voor) ? voor : null
   setRequestLocale(locale)
   const isNl = locale === 'nl'
   const loc: Locale = isNl ? 'nl' : 'en'
@@ -66,7 +72,10 @@ export default async function CollectiePage({
       {/* ── OVERZICHT ── */}
       <section className="w-full px-6 md:px-12 mt-mw-8 mb-mw-8 lg:mb-mw-10">
         <div className="mx-auto max-w-7xl">
-          <CollectieOverzicht woningen={woningen} locale={loc} />
+          <MetWieFilter actief={gezelschap} locale={locale} />
+          <div className="mt-mw-5">
+            <CollectieOverzicht woningen={gezelschap ? woningen.filter((w) => ideaalVoor(w).includes(gezelschap)) : woningen} locale={loc} />
+          </div>
         </div>
       </section>
 

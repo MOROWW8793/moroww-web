@@ -2,45 +2,54 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { setRequestLocale } from 'next-intl/server'
-import { liveWoningen, sortForCollectie } from '@/lib/woningen'
 import { Logo, MerkTeken, BLAADJES } from '@/components/merk/Logo'
 import { ZHeld, ZSectie, ZSectieTwee, ZRegister } from '@/components/merk/Zwitsers'
+import { ZSlides } from '@/components/merk/ZSlides'
 import '@/components/merk/merk.css'
 import '@/components/merk/zwitsers.css'
 
 export const metadata: Metadata = {
   title: 'Voor eigenaars · hub, advisory en beheer',
   description:
-    'Wat moroww voor eigenaars en beheerders doet: moroww hub regelt wat je huis nodig heeft, moroww advisory helpt bij de vraag waar je op vastloopt, en wie wil, geeft het beheer uit handen.',
+    'moroww brengt eigenaars en beheerders samen met de juiste mensen rond hun huis: partners in de buurt, iemand die de weg kent, en gasten die bij het huis passen.',
   alternates: { canonical: 'https://www.moroww.com/voor-eigenaars' },
 }
 
-type Tak = { merk: ReactNode; kleur: string; titel: string; tekst: string; punten: string[]; href: string; knop: string }
+type Tak = { tab: string; merk: ReactNode; kleur: string; titel: string; tekst: string; punten: string[]; href: string; knop: string; foto: string; alt: string }
 
 const takken: Tak[] = [
   {
+    tab: 'de juiste partner',
+    foto: '/images/standaard/V2-12.jpg',
+    alt: 'Foto van het afgewerkte werk, als bewijs',
     merk: <MerkTeken merk="hub" op="licht" size={26} />,
     kleur: BLAADJES.hub,
-    titel: 'jij vraagt, wij regelen.',
-    tekst: 'Een extra schoonmaak, de ramen, een herstelling: moroww zoekt een partner in de buurt en volgt op tot het klaar is. Met merken in je huis en de academy.',
-    punten: ['vraag het moroww, met een foto als bewijs', 'korting bij de merken in je huis', 'de academy en de ledenbrief'],
+    titel: 'de juiste vakman, op tijd.',
+    tekst: 'Een extra schoonmaak, de ramen, een herstelling: moroww zoekt een partner in de buurt en volgt op tot het klaar is. Met merken die bij je huis passen, en een academy waar eigenaars van elkaar leren.',
+    punten: ['een partner in de buurt, met een foto als bewijs', 'korting bij de merken in je huis', 'de academy en de ledenbrief'],
     href: '/hub',
     knop: 'naar moroww hub',
   },
   {
+    tab: 'de juiste raad',
+    foto: '/images/advisory-terras-zee.jpg',
+    alt: 'Dakterras met zicht op zee bij een moroww-huis',
     merk: <MerkTeken merk="advisory" op="licht" size={26} />,
     kleur: BLAADJES.advisory,
-    titel: 'loop je ergens op vast?',
-    tekst: 'Een vergunning, een opstart, een eigen boekingssite: elke vraag is anders. Je krijgt een plan op papier: wat, wie, wanneer en wat het kost.',
+    titel: 'iemand die de weg al kent.',
+    tekst: 'Een vergunning, een opstart, een eigen boekingssite: elke vraag is anders. Je zit samen met iemand die het al deed, en krijgt een plan op papier: wat, wie, wanneer en wat het kost.',
     punten: ['een gesprek binnen twee werkdagen', 'het plan vooraf, zwart op wit', 'jij of wij voert het uit'],
     href: '/advisory',
     knop: 'naar moroww advisory',
   },
   {
+    tab: 'de juiste gasten',
+    foto: '/images/standaard/V2-40.jpg',
+    alt: 'Een gast leest in bed in een moroww-huis',
     merk: <Logo height={22} />,
     kleur: BLAADJES.moroww,
-    titel: 'liever alles uit handen?',
-    tekst: 'Listings, prijzen, gasten, schoonmaak en onderhoud. moroww verhuurt je huis voor je.',
+    titel: 'gasten die bij je huis passen.',
+    tekst: 'Liever alles uit handen? moroww verhuurt je huis voor je: listings, prijzen, gasten, schoonmaak en onderhoud. Aan gasten die weten waarvoor ze betalen.',
     punten: ['listings en prijzen', 'gasten, schoonmaak en onderhoud', 'je cijfers in een eigen portaal'],
     href: '/beheer',
     knop: 'over volledig beheer',
@@ -62,42 +71,26 @@ export default async function VoorEigenaarsPage({ params }: { params: Promise<{ 
 
   return (
     <div className="merk merk-moroww">
-      <div className="z">
+      <div className="z pt-16 md:pt-24">
         <div className="wrap">
           <ZHeld
             nr="voor eigenaars en beheerders"
-            titel={<>drie manieren<br />waarop moroww je helpt.</>}
-            fotos={sortForCollectie(liveWoningen()).slice(0, 5).map((w) => ({ src: w.heroFoto, alt: `${w.naam}, ${w.locatie}` }))}
-            lead="moroww hub regelt wat je huis nodig heeft. moroww advisory helpt als je start of ergens op vastloopt. En wie het niet zelf wil doen, geeft het beheer uit handen. Kies wat past, of combineer."
+            titel={<>de juiste mensen<br />rond je huis.</>}
+            fotos={[{ src: '/images/over-hero.jpg', alt: 'Een gast komt binnen in de living van een moroww-huis' }]}
+            lead="moroww brengt je samen met de partners, de raad en de gasten die bij je huis passen."
             acties={
               <>
-                <a href="#takken" className="z-knop">bekijk de drie</a>
+                <a href="#takken" className="z-knop">wie we samenbrengen</a>
                 <a href="https://calendar.app.google/BH8wYeA9AGf6KrUz7" target="_blank" rel="noopener noreferrer" className="z-link">plan een gesprek</a>
               </>
             }
           />
 
-          <ZSectie id="takken" nr="één naam, drie takken" titel="hub, advisory, beheer.">
-            <div className="z-tegels">
-              {takken.map((t) => (
-                <Link key={t.href} href={t.href} style={{ borderTop: `4px solid ${t.kleur}`, gap: 16, minHeight: 420 }}>
-                  <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, minHeight: 40 }}>
-                    {t.merk}
-                  </span>
-                  <span className="z-h3" style={{ fontSize: 28, marginTop: 8 }}>{t.titel}</span>
-                  <span className="z-tekst">{t.tekst}</span>
-                  <span style={{ display: 'flex', flexDirection: 'column', borderTop: '1px solid var(--line)', marginTop: 'auto' }}>
-                    {t.punten.map((p) => (
-                      <span key={p} style={{ padding: '10px 0', borderBottom: '1px solid var(--line)', fontSize: 15 }}>{p}</span>
-                    ))}
-                  </span>
-                  <span className="z-link" style={{ fontSize: 16 }}>{t.knop} →</span>
-                </Link>
-              ))}
-            </div>
+          <ZSectie id="takken" nr="hub, advisory, beheer" titel="wie we samenbrengen.">
+            <ZSlides slides={takken} />
           </ZSectie>
 
-          <ZSectieTwee nr="waar sta je?" titel="welke past bij jou." tekst="Zes vragen waar eigenaars mee komen, en waar je antwoord ligt.">
+          <ZSectieTwee nr="waar sta je?" titel="welke past bij jou." tekst="Zes vragen waar eigenaars mee komen, en bij wie je terechtkomt.">
             <ZRegister items={situaties} />
           </ZSectieTwee>
 
@@ -110,10 +103,10 @@ export default async function VoorEigenaarsPage({ params }: { params: Promise<{ 
                 <a href="https://calendar.app.google/BH8wYeA9AGf6KrUz7" target="_blank" rel="noopener noreferrer" className="z-knop z-knop-donker" style={{ alignSelf: 'flex-start' }}>plan een gesprek</a>
               </div>
               <div>
-                <span className="z-nr">kennisbank</span>
-                <span className="z-h3">eerst zelf lezen?</span>
-                <span className="z-tekst">Regels en belasting, wat een nacht kost, verzekering, de manieren om te verhuren. Alles wat we weten, in gewone taal.</span>
-                <Link href="/kennis" className="z-link" style={{ fontSize: 16 }}>naar de kennisbank →</Link>
+                <span className="z-nr">dinsdag 15 december, 19.30 u.</span>
+                <span className="z-h3">samen met andere eigenaars?</span>
+                <span className="z-tekst">Een gratis webinar van 45 minuten: waar moroww naartoe gaat, en wat dat betekent voor wie verhuurt.</span>
+                <Link href="/webinar" className="z-link" style={{ fontSize: 16 }}>meld je aan →</Link>
               </div>
             </div>
           </section>

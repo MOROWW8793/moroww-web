@@ -1,5 +1,8 @@
 import type { Config } from "tailwindcss";
 
+// Kleuren lezen CSS-variabelen (app/globals.css), zodat een thema ze kan
+// overschrijven (app/thema-v1.css). Standaardwaarden = de huidige huisstijl.
+//
 // Design tokens — één bron van waarheid voor kleuren, typografie en ruimte.
 // Nieuwe waarden gaan hier binnen, niet als losse hex verspreid over de code.
 //
@@ -16,22 +19,22 @@ const config: Config = {
     extend: {
       colors: {
         // ── Spec-tokens (bouwspec sectie 2.1) ────────────────────────────────
-        "moroww-dark":      "#1A1A1A",   // tekst, gastenoverlay
-        "moroww-blush":     "#FAE4D6",   // gastenoppervlak
-        "moroww-orange":    "#FEA05E",   // actie, uitsluitend
-        "moroww-label":     "#C08D6E",   // auditlijn, keurmerk (lijnen en vlakken)
-        "moroww-label-tekst": "#8A5A3C",  // zelfde tint, donker genoeg voor kleine tekst
+        "moroww-dark":      "rgb(var(--mw-dark) / <alpha-value>)",   // tekst, gastenoverlay
+        "moroww-blush":     "rgb(var(--mw-blush) / <alpha-value>)",   // gastenoppervlak
+        "moroww-orange":    "rgb(var(--mw-orange) / <alpha-value>)",   // actie, uitsluitend
+        "moroww-label":     "rgb(var(--mw-label) / <alpha-value>)",   // auditlijn, keurmerk (lijnen en vlakken)
+        "moroww-label-tekst": "rgb(var(--mw-label-tekst) / <alpha-value>)",  // zelfde tint, donker genoeg voor kleine tekst
         "moroww-shore":     "#829B9B",   // uitsluitend the shore
         "moroww-fields":    "#CBD085",   // uitsluitend the fields
-        "moroww-paper":     "#FBFAF8",   // eigenaarsoppervlak, koeler dan blush
-        "moroww-ink-2":     "#6B6863",   // secundaire tekst, bijschriften
-        "moroww-rule":      "#E3DED7",   // neutrale scheidingslijn
-        "moroww-coast":     "#EEBC9D",   // illustratief accent — nooit tekst, nooit actie
+        "moroww-paper":     "rgb(var(--mw-paper) / <alpha-value>)",   // eigenaarsoppervlak, koeler dan blush
+        "moroww-ink-2":     "rgb(var(--mw-ink-2) / <alpha-value>)",   // secundaire tekst, bijschriften
+        "moroww-rule":      "rgb(var(--mw-rule) / <alpha-value>)",   // neutrale scheidingslijn
+        "moroww-coast":     "rgb(var(--mw-coast) / <alpha-value>)",   // illustratief accent — nooit tekst, nooit actie
 
         // ── Legacy — te migreren naar spec-tokens ───────────────────────────
-        "moroww-white":     "#FFFFFF",
-        "moroww-black":     "#1A1A1A",
-        "moroww-brown":     "#C08D6E",
+        "moroww-white":     "rgb(var(--mw-white) / <alpha-value>)",
+        "moroww-black":     "rgb(var(--mw-dark) / <alpha-value>)",
+        "moroww-brown":     "rgb(var(--mw-label) / <alpha-value>)",
         "moroww-ardennes":  "#CBD085",
         "moroww-blue-gray": "#829B9B",
         "moroww-text":      "var(--color-text)",

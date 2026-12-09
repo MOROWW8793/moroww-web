@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function AdvisoryLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl-BE">
+    <html lang="nl-BE" data-thema="v1">
       <body>
         <OrganizationJsonLd />
         <ServiceJsonLd naam="moroww advisory" beschrijving="Advies op maat voor eigenaars van een vakantiewoning in België: vergunning en regels, opstart, prijzen, foto's, teksten en een eigen boekingswebsite. Per vraag een plan op papier: wat, wie, wanneer en wat het kost." url="https://www.moroww.com/advisory" soort="advies voor vakantieverhuur" />
@@ -47,6 +47,7 @@ export default function AdvisoryLayout({ children }: { children: React.ReactNode
               { href: '/advisory/website', label: 'website' },
             ]}
             cta={{ href: '/advisory/contact', label: 'vertel je vraag' }}
+            terug={{ href: '/voor-eigenaars', label: 'voor eigenaars' }}
           />
           <main>{children}</main>
           </div>

@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import NextLink from 'next/link'
 import { Link } from '@/i18n/navigation'
 import { SystemenGrid } from './SystemenGrid'
 
@@ -39,12 +40,12 @@ export async function MorowwOsHome() {
         <SystemenGrid items={items} />
 
         <div className="mt-14">
-          <Link
-            href="/moroww-os"
+          <NextLink
+            href="/hub"
             className="inline-block text-moroww-orange hover:text-white transition-colors underline underline-offset-4 font-medium"
           >
             {t('home_link')} →
-          </Link>
+          </NextLink>
         </div>
       </div>
     </section>

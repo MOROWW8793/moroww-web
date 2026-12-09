@@ -2,21 +2,22 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 
-// Labelhuizen kregen in december 2026 een eigen moroww-naam; de oude adressen blijven werken.
+// Labelhuizen droegen van 6 tot 9 december 2026 een eigen moroww-naam. Sinds
+// 9 december weer hun echte naam; de moroww-adressen van die dagen verwijzen door.
 const HERNOEMDE_HUIZEN = {
-  'the-lodge': 'the-black-dune',
-  'le-beaulieu': 'the-five-hundred',
-  'newstreet10': 'the-tenth',
-  'the-millhouse': 'the-mill-for-two',
-  'ter-winterbeke': 'the-open-yard',
-  'het-klaverhof': 'the-seven-keys',
-  'hulstehof': 'the-full-house',
-  'de-curiositeit': 'the-new-chapter',
-  'au-porte-bonheur': 'the-four-doors',
-  'bridgerton': 'the-quiet-street',
-  'bastide-garriga': 'the-aqueduct',
-  'colina-del-mar': 'the-half-circle',
-  'penthouse-mi-manera': 'the-long-terrace',
+  'the-black-dune': 'the-lodge',
+  'the-five-hundred': 'le-beaulieu',
+  'the-tenth': 'newstreet10',
+  'the-mill-for-two': 'the-millhouse',
+  'the-open-yard': 'ter-winterbeke',
+  'the-seven-keys': 'het-klaverhof',
+  'the-full-house': 'hulstehof',
+  'the-new-chapter': 'de-curiositeit',
+  'the-four-doors': 'au-porte-bonheur',
+  'the-quiet-street': 'bridgerton',
+  'the-aqueduct': 'bastide-garriga',
+  'the-half-circle': 'colina-del-mar',
+  'the-long-terrace': 'penthouse-mi-manera',
 };
 
 /** @type {import('next').NextConfig} */
@@ -56,6 +57,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/about", destination: "/over-moroww", permanent: true },
+      // moroww os heet sinds nov 2026 moroww hub; de aparte app is weg (dec 2026).
+      { source: "/moroww-os", destination: "/hub", permanent: true },
+      { source: "/en/moroww-os", destination: "/hub", permanent: true },
       ...Object.entries(HERNOEMDE_HUIZEN).flatMap(([oud, nieuw]) => [
         { source: `/collectie/${oud}`, destination: `/collectie/${nieuw}`, permanent: true },
         { source: `/en/collection/${oud}`, destination: `/en/collection/${nieuw}`, permanent: true },
@@ -119,17 +123,8 @@ const nextConfig = {
       },
     ]
   },
-  // /welkom/<token> is een verblijfsgebonden gastpagina die op host.moroww.com
-  // (moroww-os) leeft. We proxyen zodat de gast moroww.com in de adresbalk ziet
-  // en de token binnen dit domein blijft — geen redirect.
-  async rewrites() {
-    return [
-      {
-        source: "/welkom/:token",
-        destination: "https://host.moroww.com/welkom/:token",
-      },
-    ]
-  },
+  // /welkom/<token> werd tot dec 2026 geproxyd naar host.moroww.com (moroww-os).
+  // moroww-os is verwijderd; app/welkom/[token] toont nu een korte uitleg.
 }
 
 export default withNextIntl(nextConfig)

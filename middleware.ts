@@ -80,7 +80,24 @@ export default async function middleware(request: NextRequest) {
 
   const response = intlMiddleware(request)
   partnerCookie(request, response)
+  // Gastenaccount: Supabase-sessie vernieuwen, zoals bij de hub.
+  if (/^\/(en\/)?account(\/|$)/.test(pathname)) await vernieuwSessie(request, response)
   return response
+}
+
+async function vernieuwSessie(request: NextRequest, response: NextResponse) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) return
+  const sb = createServerClient(url, key, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll: (lijst: { name: string; value: string; options: CookieOptions }[]) => {
+        lijst.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
+      },
+    },
+  })
+  await sb.auth.getUser()
 }
 
 export const config = {

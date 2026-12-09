@@ -35,7 +35,7 @@ export default async function WebinarPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="merk merk-moroww">
-      <div className="z">
+      <div className="z pt-16 md:pt-24">
         <div className="wrap">
           <ZHeld
             nr="gratis webinar"

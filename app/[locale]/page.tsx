@@ -9,6 +9,7 @@ import { SneakPeek } from "@/components/sections/SneakPeek";
 import { WoningKaarten } from "@/components/sections/WoningKaarten";
 import { HomeVerhaal } from "@/components/sections/HomeVerhaal";
 import { HomeHero, type HeroSlide } from "@/components/sections/HomeHero";
+import { MetWieIngangen, ZoBoekJe } from "@/components/sections/MetWie";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
 import { liveWoningen, type Locale } from "@/lib/woningen";
 import { liveLabelWoningen } from "@/lib/labelWoningen";
@@ -29,12 +30,12 @@ function beeldOfNull(publicPad: string): string | undefined {
 const UITGELICHT = [
   'zeedijk-nieuwpoort',
   'nosso-knokke',
-  'the-black-dune',
-  'the-five-hundred',
-  'the-aqueduct',
-  'the-full-house',
-  'the-mill-for-two',
-  'the-open-yard',
+  'the-lodge',
+  'le-beaulieu',
+  'bastide-garriga',
+  'hulstehof',
+  'the-millhouse',
+  'ter-winterbeke',
 ]
 
 const HERO_SLIDES: HeroSlide[] = [
@@ -96,6 +97,11 @@ export default async function HomePage({
         steden={Array.from(new Set([...liveWoningen(), ...liveLabelWoningen()].map((w) => w.stad))).sort()}
       />
 
+      {/* MET WIE GA JE — ingangen per gezelschap (dec 2026). */}
+      <div data-mw-reveal>
+        <MetWieIngangen woningen={collectie} locale={locale} />
+      </div>
+
       {/* DE COLLECTIE — raster van live panden direct onder de H1, zelfde
           PandKaart als op /collectie. Zo landt een bezoeker op de home
           meteen op woningen in plaats van op de twee collectie-tegels.
@@ -114,6 +120,11 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* ZO BOEK JE — drie stappen en de belofte over rust (dec 2026). */}
+      <div data-mw-reveal>
+        <ZoBoekJe locale={locale} />
+      </div>
+
       {/* SNEAK PEEK — twee panden die nog niet publiek boekbaar zijn,
           in beeld tussen het woningraster en de aankomstsequentie
           (WP O). Onder de vouw, lazy-loaded, niet klikbaar. */}
@@ -125,7 +136,7 @@ export default async function HomePage({
           twee ingangen naar de streek-collecties (bouwspec sectie 3),
           nu als vervolg op wie al gescrold heeft. */}
       <section className="w-full px-6 md:px-12 mt-mw-10" data-mw-reveal>
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-2">
+        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-mw-4">
           <Deur
             naam="the shore"
             tagline={isNl ? 'waar het licht verandert' : 'where the light shifts'}

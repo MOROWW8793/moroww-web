@@ -3,6 +3,8 @@ import { getCalendar, GuestyBookingError } from "@/lib/guesty-booking";
 import { boekbareWoning, type KalenderDag } from "@/lib/boeking";
 import { isLabelWoning, labelKalender, LabelKalenderFout } from "@/lib/labelKalender";
 import { aanvraagKalender, isAanvraagWoning } from "@/lib/aanvraagKalender";
+import { boekbaarLabelHuis } from "@/lib/labelBoeken";
+import { hostawayKalender, HostawayFout } from "@/lib/hostaway";
 
 const DAGEN_VOORUIT = 365;
 
@@ -13,6 +15,22 @@ function iso(d: Date) {
 export async function GET(req: NextRequest) {
   const id = req.nextUrl.searchParams.get("woning");
   const woning = boekbareWoning(id);
+
+  // Labelhuis dat via moroww te boeken is: kalender live uit Hostaway, met
+  // minimumduur en aankomstdagen. Antwoordt Hostaway niet, dan de iCal-feed.
+  const viaMoroww = boekbaarLabelHuis(id);
+  if (viaMoroww) {
+    const van = new Date();
+    const tot = new Date(van.getTime() + DAGEN_VOORUIT * 86_400_000);
+    try {
+      return NextResponse.json(await hostawayKalender(viaMoroww.listingId, iso(van), iso(tot)), {
+        headers: { "Cache-Control": "s-maxage=300, stale-while-revalidate=600" },
+      });
+    } catch (err) {
+      if (!(err instanceof HostawayFout)) throw err;
+      console.error("[boeking/kalender] hostaway", err.message);
+    }
+  }
 
   // Labelhuizen en huizen op aanvraag: geen Guesty, wel de iCal-feed van de eigenaar.
   const opAanvraag = isAanvraagWoning(id);
