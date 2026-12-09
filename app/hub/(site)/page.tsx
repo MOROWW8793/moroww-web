@@ -30,10 +30,21 @@ const prijs = {
 };
 
 const waarom: [string, string][] = [
-  ['één plek', 'Elke vraag, voor elk huis, volg je op dezelfde plek op. Geen vijf nummers meer in je telefoon.'],
+  ['het hele netwerk, op één plek', 'Vakmensen, experts, software en merken rond je huis. Je volgt alles op dezelfde plek op, zonder vijf nummers in je telefoon.'],
+  ['partners die je huis sterker maken', 'Gekozen door moroww, voor wat je huis versterkt en je opbrengst verhoogt.'],
   ['je eigen mensen eerst', 'Wie vandaag voor je werkt, blijft voor je werken. Het netwerk vangt op als iemand niet kan.'],
-  ['antwoord binnen 2 uur', 'Ook als we niemand vinden, hoor je dat op tijd om zelf nog te schakelen.'],
-  ['het label erbij', 'Voldoet je pand aan de moroww-standaard, dan krijgt het het label zonder meerkost.'],
+  ['antwoord binnen 2 uur', 'Moet er tussen twee gasten iets gebeuren, dan lossen wij het op. Vinden we niemand, dan hoor je dat op tijd om zelf nog te schakelen.'],
+  ['het label erbij', 'Voldoet je huis aan de moroww-standaard, dan krijgt het het label zonder meerkost.'],
+];
+
+// Wat in het lidmaatschap zit, naast de prijs.
+const inbegrepen = [
+  'vakmensen en experts in de buurt, met opvolging',
+  'softwarepartners voor je verhuur',
+  'merken in je huis, met korting',
+  'shoots en productbeleving van merken',
+  'de academy en de ledenbrief',
+  'het moroww-label, als je huis de standaard haalt',
 ];
 
 export default function Hub() {
@@ -166,28 +177,51 @@ export default function Hub() {
         </div>
       </section>
 
+      {/* Lid worden: links waarom, rechts de prijs met wat erin zit. */}
       <section id="lid" className="z-sectie" data-mw-reveal>
-        <div className="z-sectie-kop">
-          <h2 className="z-h2">vanaf {prijs.bedrag} per maand, per listing.</h2>
-          <span className="z-nr">lid worden</span>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <span className="z-nr">lid worden</span>
+            <h2 className="z-h2" style={{ marginTop: 16 }}>één lidmaatschap, het hele netwerk rond je huis.</h2>
+            <ol className="m-0 mt-10 list-none border-t border-[rgba(26,26,26,.12)] p-0">
+              {waarom.map(([titel, tekst], n) => (
+                <li key={titel} className="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-[rgba(26,26,26,.12)] py-6">
+                  <span className="text-[13px] tabular-nums text-[#5F5148]" style={{ paddingTop: 6 }}>{String(n + 1).padStart(2, '0')}</span>
+                  <div>
+                    <span className="block text-[clamp(1.3rem,2vw,1.6rem)] font-medium leading-tight tracking-[-0.015em]">{titel}</span>
+                    <span className="z-tekst mt-2 block" style={{ fontSize: 16 }}>{tekst}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="sticky top-28 rounded-[32px] border border-white/70 bg-white/75 p-8 shadow-[0_40px_80px_-50px_rgba(26,26,26,.45)] backdrop-blur-xl">
+              <span className="z-nr">moroww hub</span>
+              <p className="m-0 mt-4 flex items-baseline gap-2">
+                <span className="text-[clamp(3rem,6vw,4.5rem)] font-medium leading-none tracking-[-0.04em]">€ 29,99</span>
+              </p>
+              <p className="z-tekst mt-2" style={{ fontSize: 16 }}>per maand, per listing, excl. btw. Korting vanaf 5 listings.</p>
+              <ul className="m-0 mt-6 list-none border-t border-[rgba(26,26,26,.1)] p-0">
+                {inbegrepen.map((t) => (
+                  <li key={t} className="flex items-start gap-3 border-b border-[rgba(26,26,26,.1)] py-3 text-[15px]">
+                    <span aria-hidden="true" className="mt-[7px] h-2 w-2 shrink-0 rounded-full" style={{ background: 'var(--z-accent)' }} />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/hub/aanmelden" className="z-knop mt-7 w-full justify-center">word lid</Link>
+              <p className="z-klein mt-4 text-center">
+                al lid? <Link href="/hub/inloggen" className="underline underline-offset-4">log in</Link>
+              </p>
+            </div>
+          </div>
         </div>
-        <ZRaster items={waarom.map(([titel, tekst]) => ({ titel, tekst }))} />
-        <div className="z-tegels" style={{ marginTop: 16 }}>
-          <div className="z-tegel-accent">
-            <span className="z-h3">vanaf {prijs.bedrag} per maand, per listing</span>
-            <span className="z-tekst">{prijs.voet}</span>
-            <Link href="/hub/aanmelden" className="z-knop z-knop-donker" style={{ alignSelf: 'flex-start' }}>lid worden</Link>
-          </div>
-          <div>
-            <span className="z-h3">al lid?</span>
-            <span className="z-tekst">Log in met je e-mailadres en wachtwoord.</span>
-            <Link href="/hub/inloggen" className="z-link" style={{ fontSize: 16 }}>log in →</Link>
-          </div>
-          <div>
-            <span className="z-h3">een vakman of een merk?</span>
-            <span className="z-tekst">Vertel ons wat je doet en in welke regio.</span>
-            <Link href="/hub/partner-worden" className="z-link" style={{ fontSize: 16 }}>partner worden →</Link>
-          </div>
+
+        <div className="mt-14 flex flex-wrap items-baseline justify-between gap-4 border-t border-[rgba(26,26,26,.12)] pt-8">
+          <span className="text-[clamp(1.3rem,2vw,1.6rem)] font-medium tracking-[-0.015em]">een vakman, softwarepartner of merk?</span>
+          <Link href="/hub/partner-worden" className="z-link">word partner van de hub →</Link>
         </div>
       </section>
     </div>
