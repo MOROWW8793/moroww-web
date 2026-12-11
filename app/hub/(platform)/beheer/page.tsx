@@ -11,8 +11,8 @@ export const dynamic = 'force-dynamic';
 
 async function eisBeheer() {
   const { user, beheerder } = await hubSessie();
-  if (!user) redirect('/hub/inloggen?naar=/hub/beheer');
-  if (!beheerder) redirect('/hub/leden');
+  if (!user) redirect('/inloggen?naar=/beheer');
+  if (!beheerder) redirect('/leden');
   return hubBeheerClient();
 }
 
@@ -146,7 +146,7 @@ export default async function Beheer() {
 
       <Sectie>
         <p style={{ margin: '20px 0 32px' }}>
-          <Link href="/hub/beheer/vragen" className="btn btn-primair">{(openVragen ?? []).length} open {(openVragen ?? []).length === 1 ? 'vraag' : 'vragen'} opvolgen</Link>
+          <Link href="/beheer/vragen" className="btn btn-primair">{(openVragen ?? []).length} open {(openVragen ?? []).length === 1 ? 'vraag' : 'vragen'} opvolgen</Link>
         </p>
         <Kop boven="aanvragen" titel="wie wil erbij?" />
         {wachtend.length ? (
@@ -161,7 +161,7 @@ export default async function Beheer() {
                     <td>{[p.huis, p.bedrijf].filter(Boolean).join(' · ') || '—'}</td>
                     <td style={{ maxWidth: 320 }}>{p.bericht || '—'}</td>
                     <td><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                      <Link href={`/hub/beheer/leden/${p.id}`} className="hub-knopklein">bewerk</Link>
+                      <Link href={`/beheer/leden/${p.id}`} className="hub-knopklein">bewerk</Link>
                       <Knop actie={zetStatus} velden={{ id: p.id, status: 'actief' }} label="goedkeuren" primair />
                       <Knop actie={zetStatus} velden={{ id: p.id, status: 'geweigerd' }} label="weigeren" />
                     </div></td>
@@ -189,7 +189,7 @@ export default async function Beheer() {
                   <td>{p.code || '—'}</td>
                   <td><span className={`hub-label ${p.status === 'live' ? 'live' : ''}`}>{p.status}</span></td>
                   <td><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                    <Link href={`/hub/beheer/partners/${p.id}`} className="hub-knopklein">bewerk</Link>
+                    <Link href={`/beheer/partners/${p.id}`} className="hub-knopklein">bewerk</Link>
                     <Knop actie={zetPartner} velden={{ id: p.id, tabel: 'partners', status: p.status === 'live' ? 'concept' : 'live' }} label={p.status === 'live' ? 'offline' : 'zet live'} primair={p.status !== 'live'} />
                     <Knop actie={verwijder} velden={{ id: p.id, soort: 'partner' }} label="verwijder" />
                   </div></td>
@@ -343,8 +343,8 @@ export default async function Beheer() {
                   <td>{[p.huis, p.bedrijf].filter(Boolean).join(' · ') || '—'}</td>
                   <td>{datumNL(p.created_at)}</td>
                   <td><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                    <Link href={`/hub/beheer/leden/${p.id}`} className="hub-knopklein">bewerk</Link>
-                    <Link href={`/hub/beheer/leden/${p.id}/bekijk`} className="hub-knopklein">bekijk als</Link>
+                    <Link href={`/beheer/leden/${p.id}`} className="hub-knopklein">bewerk</Link>
+                    <Link href={`/beheer/leden/${p.id}/bekijk`} className="hub-knopklein">bekijk als</Link>
                     <Knop actie={zetStatus} velden={{ id: p.id, status: 'geweigerd' }} label="toegang intrekken" />
                   </div></td>
                 </tr>

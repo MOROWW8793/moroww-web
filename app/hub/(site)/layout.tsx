@@ -1,3 +1,4 @@
+import { hubLink } from '@/lib/hub/adres';
 import { Header } from '@/components/merk/Shell';
 import { NlFooter } from '@/components/layout/NlFooter';
 import { MerkTeken } from '@/components/merk/Logo';
@@ -14,9 +15,9 @@ export default function HubSite({ children }: { children: React.ReactNode }) {
           { href: '/hub/academy', label: 'academy' },
           { href: '/hub/market', label: 'market' },
           { href: '/hub/property-managers', label: 'voor beheerders' },
-          { href: '/hub/inloggen', label: 'inloggen' },
+          { href: hubLink('/inloggen'), label: 'inloggen' },
         ]}
-        cta={{ href: '/hub/aanmelden', label: 'meld je aan' }}
+        cta={{ href: hubLink('/aanmelden'), label: 'meld je aan' }}
         terug={{ href: '/voor-eigenaars', label: 'voor eigenaars' }}
       />
       <main>{children}</main>

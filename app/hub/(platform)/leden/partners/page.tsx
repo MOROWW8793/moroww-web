@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 interface Partner { id: string; naam: string; vak: string | null; regio: string | null; wat: string | null; voordeel: string | null; code: string | null; url: string | null; logo: string | null; foto: string | null }
 
 export default async function LedenPartners() {
-  const { sb } = await eisLid('/hub/leden/partners');
+  const { sb } = await eisLid('/leden/partners');
   const { data } = await sb.from('hub_partners').select('id,naam,vak,regio,wat,voordeel,code,url,logo,foto').eq('status', 'live').eq('soort', 'dienst').order('naam');
   const partners = (data ?? []) as Partner[];
   // Cijfers over alle huizen heen: opdrachten en gemiddelde score per partner.
@@ -51,7 +51,7 @@ export default async function LedenPartners() {
                   foto={p.foto ? beeld.get(p.foto) : null}
                   logo={p.logo ? beeld.get(p.logo) : null}
                   voet={<>
-                    <Link href="/hub/leden#vraag" className="hub-knopklein primair">vraag het via moroww</Link>
+                    <Link href="/leden#vraag" className="hub-knopklein primair">vraag het via moroww</Link>
                     {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">website</a> : null}
                   </>}
                 />

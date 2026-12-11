@@ -232,3 +232,36 @@ html.mw-js .merk .z.plat-app [data-mw-reveal] { opacity: 1 !important; transform
 .merk .z.plat-app .hub-form .beeld-vak input[type='file'] { border: 0; padding: 0; background: none; font-size: 13px; }
 /* Kaarten met beeld staan los op de grond, niet nog eens in een paneel. */
 .merk .z.plat-app .plat-main .sectie > .wrap:has(> .pk-raster) { background: none; border: 0; box-shadow: none; padding: 0; }
+
+/* ---------- ledenzone: overzicht als tabel (11 dec) ----------
+   Per huis, dan de vragen. Een klik op een rij opent het detail eronder. */
+.merk .z.plat-app .plat-blok { margin: 20px 32px 0; max-width: 1116px; display: flex; flex-direction: column; gap: 20px; }
+.merk .z.plat-app .plat-blok > .plat-paneel { position: static; }
+.merk .z.plat-app .plat-blok > .plat-vraag { max-width: 720px; }
+.merk .z.plat-app .plat-kop .hub-cijfers { align-items: center; }
+.merk .z.plat-app .plat-kop .hub-cijfers .plat-nieuw { min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; }
+.vo-kop { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 16px; }
+.vo-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.merk .z.plat-app .vo-tabs a { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 6px 12px; border: 1px solid var(--app-veld); border-radius: 999px; background: var(--wit); color: var(--muted); text-decoration: none; }
+.merk .z.plat-app .vo-tabs a:hover { border-color: #BFB1A3; color: var(--ink); }
+.merk .z.plat-app .vo-tabs a[aria-current='true'] { border-color: var(--ink); color: var(--ink); font-weight: 500; }
+.vo-tabs a span { font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }
+.merk .z.plat-app .vo-filter { margin: 0; font-size: 13px; color: var(--muted); }
+.merk .z.plat-app .hub-tabel tr.vo-rij { position: relative; cursor: pointer; }
+.merk .z.plat-app .hub-tabel .vo-open { color: var(--ink); text-decoration: none; font-weight: 500; }
+.merk .z.plat-app .hub-tabel .vo-open::after { content: ''; position: absolute; inset: 0; }
+.merk .z.plat-app .hub-tabel .vo-open:focus-visible { outline: 0; }
+.merk .z.plat-app .hub-tabel tr.vo-rij:has(.vo-open:focus-visible) td { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--z-accent) 60%, transparent); }
+.merk .z.plat-app .hub-tabel tr.vo-rij[aria-selected='true'] td { background: color-mix(in srgb, var(--z-accent) 12%, #fff); }
+.merk .z.plat-app .hub-tabel tr.vo-detail > td { background: var(--bg); padding: 16px; }
+.merk .z.plat-app .hub-tabel tr.vo-detail .vraag { background: var(--wit); box-shadow: none; margin-bottom: 12px; }
+.merk .z.plat-app .hub-tabel tbody tr.vo-detail:hover td { background: var(--bg); }
+.vo-wat { display: block; max-width: 420px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--muted); }
+.vo-getal { font-variant-numeric: tabular-nums; }
+.vo-nul { color: #C9BDB1; }
+.merk .z.plat-app .vo-laat { color: var(--fout); }
+.merk .z.plat-app .plat-blok :is(.hub-meta, .vo-filter, .plat-leeg) a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .merk .z.plat-app .plat-blok { margin: 14px 12px 0; }
+  .vo-wat { max-width: 200px; }
+}

@@ -27,9 +27,38 @@ function partnerCookie(request: NextRequest, response: NextResponse) {
   else if (waarde) response.cookies.delete(PARTNER_COOKIE)
 }
 
+// moroww hub: het platform draait op hub.moroww.com met korte paden (/leden,
+// /beheer). Intern staan die routes onder app/hub/(platform); hier zetten we
+// ze om. De publieke hubpagina's blijven op moroww.com/hub.
+const HUB_URL = (process.env.NEXT_PUBLIC_HUB_URL || 'https://hub.moroww.com').replace(/\/$/, '')
+const SITE_URL = 'https://www.moroww.com'
+const PLATFORM = /^\/(leden|partner|beheer|inloggen|aanmelden|opdracht|merk-aanmelden|uitloggen|auth)(\/|$)/
+const PLATFORM_OUD = /^\/hub(\/(leden|partner|beheer|inloggen|aanmelden|opdracht|merk-aanmelden|uitloggen|auth)(\/.*)?)$/
+const AFGESCHERMD = /^\/(leden|partner|beheer)(\/|$)/
+// hub.moroww.com, en lokaal hub.localhost:3000 om te testen.
+const isHubHost = (host: string) => host.startsWith('hub.')
+// Alleen op de echte site sturen we oude /hub/...-adressen door; op previews blijven ze werken.
+const isSiteHost = (host: string) => /(^|\.)moroww\.com$/.test(host.split(':')[0]) && !isHubHost(host)
+
+function hubPlatform(request: NextRequest) {
+  const { pathname, search } = request.nextUrl
+  // Een oud adres (hub.moroww.com/hub/leden): naar het korte pad.
+  const oud = pathname.match(PLATFORM_OUD)
+  if (oud) return NextResponse.redirect(new URL(`${oud[1]}${search}`, request.url), 308)
+  if (pathname === '/') return NextResponse.redirect(new URL('/leden', request.url), 307)
+  if (PLATFORM.test(pathname)) {
+    const doel = new URL(`/hub${pathname}${search}`, request.url)
+    return AFGESCHERMD.test(pathname) ? hubSessie(request, doel) : NextResponse.rewrite(doel)
+  }
+  // Alles wat niet bij het platform hoort, staat op moroww.com.
+  return NextResponse.redirect(new URL(`${pathname}${search}`, SITE_URL), 308)
+}
+
 // moroww hub: vernieuwt de Supabase-sessie in de cookies voor de afgeschermde delen.
-async function hubSessie(request: NextRequest) {
-  let response = NextResponse.next({ request })
+// Met een doel wordt de pagina intern omgezet (hub.moroww.com/leden -> /hub/leden).
+async function hubSessie(request: NextRequest, doel?: URL) {
+  const maak = () => (doel ? NextResponse.rewrite(doel, { request }) : NextResponse.next({ request }))
+  let response = maak()
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !key) return response
@@ -38,7 +67,7 @@ async function hubSessie(request: NextRequest) {
       getAll: () => request.cookies.getAll(),
       setAll: (lijst: { name: string; value: string; options: CookieOptions }[]) => {
         lijst.forEach(({ name, value }) => request.cookies.set(name, value))
-        response = NextResponse.next({ request })
+        response = maak()
         lijst.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
       },
     },
@@ -49,6 +78,15 @@ async function hubSessie(request: NextRequest) {
 
 export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || ''
+
+  if (isHubHost(host)) return hubPlatform(request)
+
+  // Oude adressen van het platform op moroww.com (mails, bladwijzers): naar hub.moroww.com.
+  const oud = pathname.match(PLATFORM_OUD)
+  if (oud && isSiteHost(host)) {
+    return NextResponse.redirect(`${HUB_URL}${oud[1]}${request.nextUrl.search}`, 308)
+  }
 
   // moroww advisory en moroww hub hebben hun eigen layout buiten [locale] (NL-only).
   // /how blijft hier staan zodat de doorverwijzing naar /advisory niet door next-intl gaat.

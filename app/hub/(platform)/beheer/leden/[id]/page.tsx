@@ -7,11 +7,13 @@ import { eisBeheer } from '@/lib/hub/beheer';
 import { tekst, soortNaam, datumNL, type Profiel } from '@/lib/hub/supabase';
 import { huisVelden, huisRegels, type Huis } from '@/lib/hub/huizen';
 import { HuisVelden } from '@/components/hub/HuisVelden';
+import { HuizenImport } from '@/components/hub/HuizenImport';
+import { leesHuizen, naamSleutel } from '@/lib/hub/huizen-import';
 
 export const metadata: Metadata = { title: 'beheer · lid', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-const pad = (id: string) => `/hub/beheer/leden/${id}`;
+const pad = (id: string) => `/beheer/leden/${id}`;
 
 // Het profiel van een lid of partner aanpassen. Het e-mailadres is de login en blijft staan.
 async function bewaar(formData: FormData) {
@@ -52,6 +54,33 @@ async function bewaarHuis(formData: FormData) {
   redirect(`${pad(lid)}?bewaard=1`);
 }
 
+// Huizen in bulk. Een huis met dezelfde naam wordt aangevuld: alleen ingevulde velden overschrijven.
+async function importeerHuizen(formData: FormData) {
+  'use server';
+  const lid = tekst(formData.get('lid'), 60);
+  const { db } = await eisBeheer(pad(lid));
+  const lijst = String(formData.get('lijst') ?? '').slice(0, 500_000);
+  const { rijen } = leesHuizen(lijst);
+  if (!rijen.length) redirect(`${pad(lid)}?fout=lijst`);
+  const { data: hzn } = await db.from('hub_huizen').select('id,naam').eq('profiel_id', lid);
+  const bestaand = new Map((hzn ?? []).map((h: { id: string; naam: string }) => [naamSleutel(h.naam), h.id]));
+  const nieuw = rijen.filter((r) => !bestaand.has(naamSleutel(r.naam))).map((r) => ({ ...r, profiel_id: lid }));
+  if (nieuw.length) {
+    const { error } = await db.from('hub_huizen').insert(nieuw);
+    if (error) redirect(`${pad(lid)}?fout=opslaan`);
+  }
+  let bij = 0;
+  for (const r of rijen) {
+    const id = bestaand.get(naamSleutel(r.naam));
+    if (!id) continue;
+    const velden = Object.fromEntries(Object.entries(r).filter(([k, v]) => k !== 'naam' && v != null && v !== ''));
+    const { error } = await db.from('hub_huizen').update({ ...velden, updated_at: new Date().toISOString() }).eq('id', id).eq('profiel_id', lid);
+    if (!error) bij++;
+  }
+  revalidatePath(`/hub${pad(lid)}`);
+  redirect(`${pad(lid)}?bewaard=1&nieuw=${nieuw.length}&bij=${bij}`);
+}
+
 async function verwijderHuis(formData: FormData) {
   'use server';
   const lid = tekst(formData.get('lid'), 60);
@@ -64,9 +93,10 @@ const fouten: Record<string, string> = {
   naam: 'Vul een naam in.',
   huis: 'Vul de naam, het adres, de postcode en de gemeente van het huis in.',
   opslaan: 'Opslaan lukte niet. Probeer het opnieuw.',
+  lijst: 'In de lijst stond geen huis met naam, adres, postcode en gemeente.',
 };
 
-export default async function LidBewerken({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ bewaard?: string; fout?: string }> }) {
+export default async function LidBewerken({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ bewaard?: string; fout?: string; nieuw?: string; bij?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
   const { db } = await eisBeheer(pad(id));
@@ -85,14 +115,14 @@ export default async function LidBewerken({ params, searchParams }: { params: Pr
     <>
       <section className="held">
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <Link href="/hub/beheer" className="hub-meta">terug naar leden, partners, academy</Link>
+          <Link href="/beheer" className="hub-meta">terug naar leden, partners, academy</Link>
           <h1 className="titel-1">{p.naam}</h1>
           <p className="inleiding">{partner ? 'partner' : soortNaam[p.soort] ?? p.soort} · {p.email} · sinds {datumNL(p.created_at)}{partner ? '' : ` · ${count ?? 0} ${count === 1 ? 'vraag' : 'vragen'}`}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
             <Link href={`${pad(id)}/bekijk`} className="hub-knopklein primair">bekijk de hub als {p.naam.split(' ')[0]}</Link>
-            {fiche ? <Link href={`/hub/beheer/partners/${fiche.id}`} className="hub-knopklein">bewerk de fiche van {fiche.naam}</Link> : null}
+            {fiche ? <Link href={`/beheer/partners/${fiche.id}`} className="hub-knopklein">bewerk de fiche van {fiche.naam}</Link> : null}
           </div>
-          {sp.bewaard ? <p className="plat-ok" style={{ alignSelf: 'flex-start' }}>Bewaard.</p> : null}
+          {sp.bewaard ? <p className="plat-ok" style={{ alignSelf: 'flex-start' }}>{sp.nieuw != null ? `Bewaard: ${sp.nieuw} nieuw, ${sp.bij ?? 0} aangevuld.` : 'Bewaard.'}</p> : null}
           {sp.fout ? <p className="hub-fout" style={{ alignSelf: 'flex-start' }}>{fouten[sp.fout] ?? 'Er ging iets mis.'}</p> : null}
         </div>
       </section>
@@ -159,6 +189,10 @@ export default async function LidBewerken({ params, searchParams }: { params: Pr
               ))}
             </div>
           ) : null}
+          <details open={!huizen.length && p.soort === 'property-manager'} style={{ marginBottom: 12 }}>
+            <summary style={{ cursor: 'pointer', fontSize: 15, minHeight: 40, display: 'flex', alignItems: 'center' }}>zet een lijst met huizen in één keer in de hub</summary>
+            <HuizenImport lid={p.id} bestaand={huizen.map((h) => h.naam)} actie={importeerHuizen} />
+          </details>
           <details>
             <summary style={{ cursor: 'pointer', fontSize: 15, minHeight: 40, display: 'flex', alignItems: 'center' }}>voeg een huis toe voor {p.naam.split(' ')[0]}</summary>
             <form action={bewaarHuis} className="hub-form" style={{ maxWidth: 760, marginTop: 12 }}>

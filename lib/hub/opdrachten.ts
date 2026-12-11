@@ -69,7 +69,7 @@ export async function stuurOpdracht(db: SupabaseClient, vraag: Vraag, partnerId:
     tegen: vraag.tegen ? wanneer(vraag.tegen) : null,
     vervalt: wanneer(vervalt),
     bericht,
-    link: `${basis}/hub/opdracht/${data.token}`,
+    link: `${basis}/opdracht/${data.token}`,
   });
   return 'ok';
 }

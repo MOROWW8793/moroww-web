@@ -16,7 +16,7 @@ const kort = (label: string) => label.replace(/^extra /, '');
 
 async function bewaar(formData: FormData) {
   'use server';
-  const { sb, user, profiel } = await eisLid('/hub/leden/mijn-partners');
+  const { sb, user, profiel } = await eisLid('/leden/mijn-partners');
   const nieuw: [string, string][] = [];
   for (const r of rijen) {
     const naam = tekst(formData.get(`naam-${r.sleutel}`), 120);
@@ -24,25 +24,25 @@ async function bewaar(formData: FormData) {
     const { error } = naam
       ? await sb.from('hub_eigen_partners').upsert({ profiel_id: user.id, soort: r.sleutel, naam, telefoon, updated_at: new Date().toISOString() }, { onConflict: 'profiel_id,soort' })
       : await sb.from('hub_eigen_partners').delete().eq('profiel_id', user.id).eq('soort', r.sleutel);
-    if (error) redirect('/hub/leden/mijn-partners?fout=opslaan');
+    if (error) redirect('/leden/mijn-partners?fout=opslaan');
     if (naam) nieuw.push([kort(r.label), [naam, telefoon].filter(Boolean).join(' · ')]);
   }
   if (nieuw.length) await meldBeheer(`vaste partners · ${profiel.naam}`, nieuw);
   revalidatePath('/hub/leden');
-  redirect('/hub/leden/mijn-partners?bewaard=1');
+  redirect('/leden/mijn-partners?bewaard=1');
 }
 
 // Wie geen vaste partners heeft, slaat de stap over: het netwerk zoekt.
 async function slaOver() {
   'use server';
-  await eisLid('/hub/leden/mijn-partners');
-  (await cookies()).set('hub_start_over', '1', { path: '/hub', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' });
-  redirect('/hub/leden');
+  await eisLid('/leden/mijn-partners');
+  (await cookies()).set('hub_start_over', '1', { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' });
+  redirect('/leden');
 }
 
 export default async function MijnPartners({ searchParams }: { searchParams: Promise<{ fout?: string; bewaard?: string }> }) {
   const sp = await searchParams;
-  const { sb, user } = await eisLid('/hub/leden/mijn-partners');
+  const { sb, user } = await eisLid('/leden/mijn-partners');
   const { data } = await sb.from('hub_eigen_partners').select('soort,naam,telefoon').eq('profiel_id', user.id);
   const per = new Map(((data ?? []) as { soort: string; naam: string; telefoon: string | null }[]).map((x) => [x.soort, x]));
 

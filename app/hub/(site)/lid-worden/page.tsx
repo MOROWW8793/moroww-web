@@ -1,3 +1,4 @@
+import { hubLink } from '@/lib/hub/adres';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ZHeld, ZSectie, ZRaster, ZTijdlijn } from '@/components/merk/Zwitsers';
@@ -26,8 +27,8 @@ export default function LidWorden() {
         lead="Voor eigenaars, beheerders, B&B's en hotels. Of je nu zelf verhuurt, een beheerder hebt, of moroww het voor je doet."
         acties={
           <>
-            <Link href="/hub/aanmelden" className="z-knop">meld je aan</Link>
-            <Link href="/hub/inloggen" className="z-link">al lid? log in</Link>
+            <Link href={hubLink('/aanmelden')} className="z-knop">meld je aan</Link>
+            <Link href={hubLink('/inloggen')} className="z-link">al lid? log in</Link>
           </>
         }
       />
@@ -48,14 +49,14 @@ export default function LidWorden() {
               Log in met je e-mailadres en je wachtwoord. Vragen? Mail ons op <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
             </span>
             <span className="z-knoppen">
-              <Link href="/hub/inloggen" className="z-knop z-knop-donker">inloggen</Link>
-              <Link href="/hub/aanmelden" className="z-link" style={{ fontSize: 16 }}>meld je aan</Link>
+              <Link href={hubLink('/inloggen')} className="z-knop z-knop-donker">inloggen</Link>
+              <Link href={hubLink('/aanmelden')} className="z-link" style={{ fontSize: 16 }}>meld je aan</Link>
             </span>
           </div>
           <div>
             <span className="z-h3">nog geen lid?</span>
             <span className="z-tekst">Meld je aan met je e-mailadres en een wachtwoord.</span>
-            <Link href="/hub/aanmelden" className="z-link" style={{ fontSize: 16 }}>meld je aan →</Link>
+            <Link href={hubLink('/aanmelden')} className="z-link" style={{ fontSize: 16 }}>meld je aan →</Link>
           </div>
         </div>
       </section>

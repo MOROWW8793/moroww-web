@@ -26,7 +26,7 @@ export function AanmeldStappen({ actie, fout, startOp, minWachtwoord }: { actie:
           <p className="klein">Minstens {minWachtwoord} tekens.</p>
           {fout && stap === 1 ? <p className="hub-fout">{fout}</p> : null}
           <button type="button" className="btn btn-primair" onClick={verder}>ga verder</button>
-          <p className="klein">Al lid? <Link href="/hub/inloggen">log in</Link></p>
+          <p className="klein">Al lid? <Link href="/inloggen">log in</Link></p>
         </div>
         <div hidden={stap !== 2} className="aanmeld-deel">
           <h1 className="aanmeld-titel">wie ben je?</h1>

@@ -105,3 +105,42 @@ Nog niet gebouwd:
 - Uploaden in het beheer, op de bewerkpagina van een partner. Bestanden in de privé-opslag `hub-fotos` onder `partners/<id>/`.
 - `components/hub/PartnerKaart.tsx`: de kaart voor "netwerk" en "merken" in de ledenzone.
 - Nog niet: een partner met login kan zijn eigen logo niet zelf opladen. De publieke pagina's tonen geen logo's.
+
+## Huizen in bulk (6 dec)
+
+Gebouwd, typecontrole groen, nog te testen op preview:
+
+- `lib/hub/huizen-import.ts`: leest een lijst die uit Google Sheets of Excel geplakt is, of een export uit Hostaway of Guesty. Tab, puntkomma of komma. Kolomnamen in het Nederlands of het Engels. Een volledig adres in één cel wordt opgesplitst in adres, postcode en gemeente.
+- `components/hub/HuizenImport.tsx`: plakken, voorvertoning met "nieuw" of "aanvullen" per huis, overgeslagen regels met de reden, en een knop om het sjabloon te downloaden.
+- `/hub/beheer/leden/[id]`: "zet een lijst met huizen in één keer in de hub". Een huis met dezelfde naam wordt aangevuld en niet dubbel gezet. Alleen ingevulde velden overschrijven.
+
+Geen nieuwe SQL nodig. Leden kunnen dit zelf nog niet: alleen de beheerder.
+
+## Ledenzone als tabel (11 dec, stap 6)
+
+Gebouwd, typecontrole groen, opmaak nagekeken in de browser met nepdata, nog te testen op preview:
+
+- `components/hub/VragenOverzicht.tsx`: het overzicht van de eigenaar in twee tabellen.
+  - **Per huis**: binnen, ingepland, geregeld en de eerstvolgende deadline, rood als die voorbij is. Huizen met een open vraag staan bovenaan. Vanaf 11 huizen zie je eerst alleen de huizen met een vraag, met een link om ze allemaal te tonen. Een klik op een huis filtert de vragen.
+  - **Vragen**: huis, soort en vraag, klaar tegen, wie, status. Filter op loopt nu, geregeld of alles. Een klik op een rij opent het detail eronder (tijdlijn, foto, score), met de bestaande `VraagKaart`.
+  - Alles loopt via de url (`?huis`, `?toon`, `?vraag`, `?huizen`), zonder JavaScript aan de kant van de browser.
+  - Een vraag zonder `huis_id` (oud, of genoteerd door moroww) wordt op naam aan een huis gekoppeld; lukt dat niet, dan krijgt ze een eigen rij.
+- `/hub/leden`: de kaarten "loopt nu" en "geregeld" zijn vervangen door dat overzicht. Het formulier "vraag het moroww" staat eronder, met een knop "nieuwe vraag" bovenaan bij de cijfers. Na het versturen land je bij de vragen, met de bevestiging bovenaan. De ledenzone leest nu tot 500 vragen in plaats van 60.
+- `components/hub/platform.css`: blok "ledenzone: overzicht als tabel".
+
+Geen nieuwe SQL nodig. "Bekijk als" in het beheer gebruikt deze pagina niet en blijft ongewijzigd.
+
+## Platform op hub.moroww.com (11 dec)
+
+Gebouwd, typecontrole groen, routering getest met nagebootste verzoeken. Werkt pas als het domein in Vercel en de DNS staat.
+
+- **Wat waar staat:** het platform (inloggen, aanmelden, ledenzone, partner, beheer, opdrachten) op `hub.moroww.com` met korte paden: `/leden`, `/beheer`, `/partner`, `/opdracht/<token>`. De publieke pagina's blijven op `moroww.com/hub` (hub, lid worden, partners, partner worden, academy, market, property managers).
+- **`middleware.ts`:** op een host die met `hub.` begint, wordt `/leden` intern `/hub/leden`. `/` gaat naar `/leden`. Alles wat niet bij het platform hoort, gaat naar www.moroww.com. Op moroww.com sturen oude adressen (`/hub/leden`, `/hub/opdracht/...`) met een 308 door naar hub.moroww.com, dus links in al verstuurde mails blijven werken.
+- **`lib/hub/adres.ts`:** `HUB_URL` (standaard https://hub.moroww.com, of `NEXT_PUBLIC_HUB_URL`), `SITE_URL` en `hubLink()`.
+- **Links in de code:** alle platformlinks zonder `/hub`. De knoppen "lid worden", "log in" en "meld je merk aan" op de publieke pagina's gaan naar hub.moroww.com. De mails linken naar hub.moroww.com. Uitloggen stuurt terug naar moroww.com/hub.
+- **Blijft `/hub/...`:** `revalidatePath()`, want dat is de route in de code, niet het adres in de browser.
+- **Cookie "opstarten overslaan":** pad `/` in plaats van `/hub`.
+- **Lokaal testen:** `http://hub.localhost:3000/leden`. Op een Vercel-preview werkt het platform nog op de oude `/hub/...`-paden, maar de interne links verwijzen naar de korte paden. Test daarom op hub.localhost of na de livegang.
+- **Sessies:** wie op www.moroww.com was ingelogd in de hub, logt één keer opnieuw in op hub.moroww.com.
+
+**Om het aan te zetten:** hub.moroww.com toevoegen aan het project in Vercel, de CNAME bij Combell, en in Supabase (Authentication, URL Configuration) `https://hub.moroww.com/**` toevoegen aan de Redirect URLs.

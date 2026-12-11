@@ -1,3 +1,4 @@
+import { hubLink } from '@/lib/hub/adres';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContactForm } from '@/components/merk/ContactForm';
@@ -42,7 +43,7 @@ export default function PartnerWorden() {
         lead="Een merk, een vakman of een tool die past bij wat gasten in een moroww-huis voelen? Vertel ons wat je doet, in welke regio, en welk voordeel je leden geeft."
         acties={
           <>
-            <Link href="/hub/merk-aanmelden" className="z-knop">meld je merk aan</Link>
+            <Link href={hubLink('/merk-aanmelden')} className="z-knop">meld je merk aan</Link>
             <a href="#aanmelden" className="z-link">vakman of tool? vertel ons wat je doet</a>
           </>
         }

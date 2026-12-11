@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { Sectie } from '@/components/merk/Shell';
 import { hubSessie, hubBeheerClient, tekst, brusselNaarISO } from '@/lib/hub/supabase';
 import { soorten, berichten, duur, fotoLinks, type Vraag, type VraagUpdate } from '@/lib/hub/vragen';
-import { VraagKaart } from '@/components/hub/VraagKaart';
+import { VragenOverzicht } from '@/components/hub/VragenOverzicht';
 import { meldBeheer } from '@/lib/hub/mail';
 import { site } from '@/lib/merk/site';
 import { huisLabel, type Huis } from '@/lib/hub/huizen';
@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic';
 async function vraagAan(formData: FormData) {
   'use server';
   const { sb, user, profiel } = await hubSessie();
-  if (!user || profiel) redirect('/hub/leden');
+  if (!user || profiel) redirect('/leden');
   const soort = tekst(formData.get('soort'), 30);
   const geldig = ['eigenaar', 'property-manager', 'partner'].includes(soort) ? soort : 'eigenaar';
   const rij = {
@@ -33,9 +33,9 @@ async function vraagAan(formData: FormData) {
     telefoon: tekst(formData.get('telefoon'), 40) || null,
     bericht: tekst(formData.get('bericht'), 2000) || null,
   };
-  if (!rij.naam) redirect('/hub/leden?fout=naam');
+  if (!rij.naam) redirect('/leden?fout=naam');
   const { error } = await sb.from('hub_profielen').insert(rij);
-  if (error) redirect('/hub/leden?fout=opslaan');
+  if (error) redirect('/leden?fout=opslaan');
   await meldBeheer(`nieuwe aanvraag · ${rij.naam}`, [
     ['soort', geldig],
     ['e-mail', rij.email],
@@ -44,48 +44,48 @@ async function vraagAan(formData: FormData) {
     ['telefoon', rij.telefoon ?? ''],
     ['bericht', rij.bericht ?? ''],
   ]);
-  redirect('/hub/leden');
+  redirect('/leden');
 }
 
 
 async function stelVraag(formData: FormData) {
   'use server';
   const { sb, user, profiel } = await hubSessie();
-  if (!user || profiel?.status !== 'actief') redirect('/hub/leden');
+  if (!user || profiel?.status !== 'actief') redirect('/leden');
   const soort = tekst(formData.get('soort'), 30);
   const wat = tekst(formData.get('wat'), 2000);
   // Met huizen in de hub kiest het lid er één; de naam gaat mee als tekst in de vraag.
   const huisId = tekst(formData.get('huis_id'), 60) || null;
   const { data: gekozen } = huisId ? await sb.from('hub_huizen').select('id,naam,gemeente').eq('id', huisId).eq('profiel_id', user.id).maybeSingle() : { data: null };
-  if (huisId && !gekozen) redirect('/hub/leden?fout=vraag#vraag');
+  if (huisId && !gekozen) redirect('/leden?fout=vraag#vraag');
   const huis = gekozen ? huisLabel(gekozen) : tekst(formData.get('huis'), 200) || profiel.huis || 'mijn huis';
   const tegen = brusselNaarISO(tekst(formData.get('tegen'), 20));
-  if (!wat) redirect('/hub/leden?fout=vraag#vraag');
+  if (!wat) redirect('/leden?fout=vraag#vraag');
   const { data, error } = await sb
     .from('hub_vragen')
     .insert({ eigenaar: user.id, eigenaar_naam: profiel.naam, huis, huis_id: gekozen?.id ?? null, soort: soorten.some((x) => x.sleutel === soort) ? soort : 'andere', wat, tegen, kanaal: 'hub', status: 'binnen' })
     .select('id')
     .single();
-  if (error || !data) redirect('/hub/leden?fout=vraag#vraag');
+  if (error || !data) redirect('/leden?fout=vraag#vraag');
   await hubBeheerClient().from('hub_vraag_updates').insert({ vraag_id: data.id, wie: 'moroww', tekst: berichten.binnen });
   await meldBeheer(`nieuwe vraag · ${huis}`, [['van', profiel.naam], ['wat', wat], ['klaar tegen', tegen ?? 'geen deadline']]);
   revalidatePath('/hub/leden');
-  redirect('/hub/leden?gesteld=1');
+  redirect('/leden?gesteld=1#vragen');
 }
 
 async function geefScore(formData: FormData) {
   'use server';
   const { sb, user } = await hubSessie();
-  if (!user) redirect('/hub/inloggen');
+  if (!user) redirect('/inloggen');
   const score = Number(tekst(formData.get('score'), 2));
   if (score >= 1 && score <= 5) await sb.from('hub_vragen').update({ score }).eq('id', tekst(formData.get('id'), 60)).eq('eigenaar', user.id);
   revalidatePath('/hub/leden');
 }
 
-export default async function Leden({ searchParams }: { searchParams: Promise<{ fout?: string; gesteld?: string }> }) {
+export default async function Leden({ searchParams }: { searchParams: Promise<{ fout?: string; gesteld?: string; huis?: string; toon?: string; vraag?: string; huizen?: string }> }) {
   const sp = await searchParams;
   const { sb, user, profiel } = await hubSessie();
-  if (!user) redirect('/hub/inloggen?naar=/hub/leden');
+  if (!user) redirect('/inloggen?naar=/leden');
 
   if (!profiel) {
     return (
@@ -127,9 +127,9 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
 
   if (profiel.status !== 'actief') {
     const geweigerd = profiel.status === 'geweigerd';
-    if (profiel.rol === 'partner' && !geweigerd) redirect('/hub/partner');
+    if (profiel.rol === 'partner' && !geweigerd) redirect('/partner');
     const voornaam = profiel.naam.split(' ')[0];
-    const uit = <form action="/hub/uitloggen" method="post"><button type="submit" className="btn btn-lijn">uitloggen</button></form>;
+    const uit = <form action="/uitloggen" method="post"><button type="submit" className="btn btn-lijn">uitloggen</button></form>;
     if (geweigerd) {
       return (
         <div className="aanmeld">
@@ -145,9 +145,9 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
   }
 
   // Een partner hoort in zijn portaal, niet in de ledenzone.
-  if (profiel.rol === 'partner') redirect('/hub/partner');
+  if (profiel.rol === 'partner') redirect('/partner');
 
-  const { data: rijen } = await sb.from('hub_vragen').select('*').eq('eigenaar', user.id).order('created_at', { ascending: false }).limit(60);
+  const { data: rijen } = await sb.from('hub_vragen').select('*').eq('eigenaar', user.id).order('created_at', { ascending: false }).limit(500);
   const vragen = (rijen ?? []) as Vraag[];
   const ids = vragen.map((v) => v.id);
   const db = hubBeheerClient();
@@ -162,18 +162,14 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
   const partnerNaam = new Map(((ptn ?? []) as { id: string; naam: string }[]).map((p) => [p.id, p.naam]));
   const fotos = await fotoLinks([...vragen.map((v) => v.foto), ...updates.map((u) => u.foto)]);
   const loopt = vragen.filter((v) => v.status === 'binnen' || v.status === 'ingepland');
-  const klaar = vragen.filter((v) => v.status === 'geregeld' || v.status === 'lukt-niet');
   const doorlooptijden = vragen.filter((v) => v.geregeld_om).map((v) => new Date(v.geregeld_om!).getTime() - new Date(v.created_at).getTime()).sort((a, b) => a - b);
   const mediaan = doorlooptijden.length ? doorlooptijden[Math.floor(doorlooptijden.length / 2)] : null;
-  const kaart = (v: Vraag) => (
-    <VraagKaart key={v.id} v={v} updates={updates.filter((u) => u.vraag_id === v.id)} partner={v.partner_id ? partnerNaam.get(v.partner_id) : null} fotos={fotos} scoreActie={geefScore} />
-  );
 
   // Opstarten: huizen en vaste partners. Zolang dat niet rond is, staat het bovenaan.
   const over = (await cookies()).get('hub_start_over')?.value === '1';
   const start: { titel: string; tekst: string; href: string; knop: string; klaar: boolean }[] = [
-    { titel: 'zet je huizen in de hub', tekst: 'Adres, toegang en bedden. Eén keer invullen.', href: '/hub/leden/huizen', knop: 'huis toevoegen', klaar: huizen.length > 0 },
-    { titel: 'geef je vaste partners door', tekst: 'Zij krijgen je vraag eerst. Heb je er geen, dan zoekt de hub.', href: '/hub/leden/mijn-partners', knop: 'partners kiezen', klaar: (eigen ?? 0) > 0 || over },
+    { titel: 'zet je huizen in de hub', tekst: 'Adres, toegang en bedden. Eén keer invullen.', href: '/leden/huizen', knop: 'huis toevoegen', klaar: huizen.length > 0 },
+    { titel: 'geef je vaste partners door', tekst: 'Zij krijgen je vraag eerst. Heb je er geen, dan zoekt de hub.', href: '/leden/mijn-partners', knop: 'partners kiezen', klaar: (eigen ?? 0) > 0 || over },
   ];
   const gedaan = start.filter((x) => x.klaar).length;
   const opstarten = gedaan < start.length;
@@ -193,6 +189,7 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
           <div><b>{loopt.length}</b><span>lopen nu</span></div>
           <div><b>{vragen.filter((v) => v.status === 'geregeld').length}</b><span>geregeld</span></div>
           {mediaan !== null ? <div><b>{duur(mediaan)}</b><span>van vraag tot geregeld</span></div> : null}
+          <a href="#vraag" className="hub-knopklein primair plat-nieuw">nieuwe vraag</a>
         </div>
       </header>
 
@@ -215,7 +212,17 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
         </section>
       ) : null}
 
-      <div className="plat-bureau">
+      <div className="plat-blok">
+        {sp.gesteld ? <p className="plat-ok" style={{ margin: 0 }}>Je vraag is binnen. Je ziet hieronder hoe het loopt.</p> : null}
+        <VragenOverzicht
+          vragen={vragen}
+          huizen={huizen}
+          updates={updates}
+          partnerNaam={partnerNaam}
+          fotos={fotos}
+          scoreActie={geefScore}
+          filter={{ huis: sp.huis, toon: sp.toon, vraag: sp.vraag, huizen: sp.huizen }}
+        />
         <section id="vraag" className="plat-paneel plat-vraag" aria-labelledby="vraag-titel">
           <h2 id="vraag-titel" className="plat-paneel-titel">vraag het <i>moroww.</i></h2>
           <p className="klein">Wij kiezen de partner die het snelst kan en volgen op tot het klaar is. Je ziet het met een foto.</p>
@@ -239,35 +246,16 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
             ) : (
               <>
                 <div className="veld"><label htmlFor="huis">voor welk huis</label><input id="huis" name="huis" defaultValue={profiel.huis ?? ''} required /></div>
-                <p className="klein" style={{ margin: 0 }}><Link href="/hub/leden/huizen">Zet je huizen in de hub</Link>, dan hoef je adres en toegang maar één keer te geven.</p>
+                <p className="klein" style={{ margin: 0 }}><Link href="/leden/huizen">Zet je huizen in de hub</Link>, dan hoef je adres en toegang maar één keer te geven.</p>
               </>
             )}
             <div className="veld"><label htmlFor="tegen">klaar tegen</label><input id="tegen" name="tegen" type="datetime-local" /></div>
             <div className="veld"><label htmlFor="wat">je vraag</label><textarea id="wat" name="wat" required placeholder="Kunnen de ramen gepoetst zijn tegen 19 uur? Er komen gasten." /></div>
             {sp.fout === 'vraag' ? <p className="hub-fout">Je vraag kon niet bewaard worden. Probeer het opnieuw, of bel ons.</p> : null}
-            {sp.gesteld ? <p className="plat-ok">Je vraag is binnen. Je ziet ernaast hoe het loopt.</p> : null}
             <button type="submit" className="btn btn-primair">vraag het moroww</button>
           </form>
           <p className="klein">Liever bellen of een bericht sturen? <a href={`tel:${site.contact.telefoon.replace(/\s/g, '')}`}>{site.contact.telefoon}</a></p>
         </section>
-
-        <div className="plat-stroom">
-          <section aria-labelledby="loopt-titel">
-            <h2 id="loopt-titel" className="plat-groep-titel">loopt nu <span>{loopt.length}</span></h2>
-            {loopt.length ? <div className="plat-kaarten">{loopt.map(kaart)}</div> : (
-              <div className="plat-leeg">
-                <strong>alles is geregeld.</strong>
-                <span>Heb je iets nodig voor je huis? Vraag het hiernaast, of bel ons.</span>
-              </div>
-            )}
-          </section>
-          {klaar.length ? (
-            <section aria-labelledby="klaar-titel">
-              <h2 id="klaar-titel" className="plat-groep-titel">geregeld <span>{klaar.length}</span></h2>
-              <div className="plat-kaarten">{klaar.map(kaart)}</div>
-            </section>
-          ) : null}
-        </div>
       </div>
     </>
   );

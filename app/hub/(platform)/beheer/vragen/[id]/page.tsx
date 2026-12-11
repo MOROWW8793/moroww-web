@@ -19,12 +19,12 @@ export const dynamic = 'force-dynamic';
 async function stap(formData: FormData) {
   'use server';
   const id = tekst(formData.get('id'), 60);
-  const { db } = await eisBeheer(`/hub/beheer/vragen/${id}`);
+  const { db } = await eisBeheer(`/beheer/vragen/${id}`);
   const actie = tekst(formData.get('actie'), 20);
   const bericht = tekst(formData.get('bericht'), 2000);
   const wie = formData.get('wie') === 'partner' ? 'partner' : 'moroww';
   const { data: v } = await db.from('hub_vragen').select('*').eq('id', id).single();
-  if (!v) redirect('/hub/beheer/vragen');
+  if (!v) redirect('/beheer/vragen');
   const vraag = v as Vraag;
   const foto = await bewaarFoto(id, formData.get('foto'));
   const wijzig: Partial<Vraag> = {};
@@ -58,13 +58,13 @@ async function stap(formData: FormData) {
   }
   revalidatePath(`/hub/beheer/vragen/${id}`);
   revalidatePath('/hub/beheer/vragen');
-  redirect(`/hub/beheer/vragen/${id}`);
+  redirect(`/beheer/vragen/${id}`);
 }
 
 async function notitie(formData: FormData) {
   'use server';
   const id = tekst(formData.get('id'), 60);
-  const { db } = await eisBeheer(`/hub/beheer/vragen/${id}`);
+  const { db } = await eisBeheer(`/beheer/vragen/${id}`);
   const t = tekst(formData.get('tekst'), 2000);
   if (t) await db.from('hub_vraag_notities').insert({ vraag_id: id, tekst: t });
   revalidatePath(`/hub/beheer/vragen/${id}`);
@@ -73,12 +73,12 @@ async function notitie(formData: FormData) {
 async function verwijder(formData: FormData) {
   'use server';
   const id = tekst(formData.get('id'), 60);
-  const { db } = await eisBeheer(`/hub/beheer/vragen/${id}`);
+  const { db } = await eisBeheer(`/beheer/vragen/${id}`);
   if (formData.get('zeker') === 'ja') {
     await db.from('hub_vragen').delete().eq('id', id);
-    redirect('/hub/beheer/vragen');
+    redirect('/beheer/vragen');
   }
-  redirect(`/hub/beheer/vragen/${id}?verwijder=1`);
+  redirect(`/beheer/vragen/${id}?verwijder=1`);
 }
 
 interface Partner { id: string; naam: string; vak: string | null; regio: string | null; telefoon: string | null; soort: string }
@@ -86,7 +86,7 @@ interface Partner { id: string; naam: string; vak: string | null; regio: string 
 export default async function Dossier({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ verwijder?: string; opdracht?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
-  const { db } = await eisBeheer(`/hub/beheer/vragen/${id}`);
+  const { db } = await eisBeheer(`/beheer/vragen/${id}`);
   const { data: v } = await db.from('hub_vragen').select('*').eq('id', id).maybeSingle();
   if (!v) notFound();
   const vraag = v as Vraag;
@@ -124,7 +124,7 @@ export default async function Dossier({ params, searchParams }: { params: Promis
     <>
       <Sectie>
         <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <Link href="/hub/beheer/vragen" className="hub-meta">terug naar alle vragen</Link>
+          <Link href="/beheer/vragen" className="hub-meta">terug naar alle vragen</Link>
           <span className="kaart-label">{soortLabel(vraag.soort)} · via {kanaalNaam[vraag.kanaal] ?? vraag.kanaal} · {kort(vraag.created_at)}</span>
           <h1 className="titel-2">{vraag.huis}</h1>
           <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, maxWidth: 720 }}>{vraag.wat}</p>
@@ -181,7 +181,7 @@ export default async function Dossier({ params, searchParams }: { params: Promis
                     <div className="veld"><label htmlFor="om">komt op</label><input id="om" name="om" type="datetime-local" /></div>
                   </div>
                   {partner?.telefoon ? <p className="klein" style={{ margin: 0 }}>bel {partner.naam}: {partner.telefoon}</p> : null}
-                  {!partners.length ? <p className="klein" style={{ margin: 0 }}>Nog geen partners voor diensten. Voeg ze toe onder <Link href="/hub/beheer">leden, partners, academy</Link>.</p> : null}
+                  {!partners.length ? <p className="klein" style={{ margin: 0 }}>Nog geen partners voor diensten. Voeg ze toe onder <Link href="/beheer">leden, partners, academy</Link>.</p> : null}
                   <Bericht standaard="" hint="Leeg laten: dan schrijven we 'Ingepland. [partner] komt [dag om uur]. We laten je weten wanneer het klaar is.'" />
                   <Mail />
                   <button type="submit" className="btn btn-primair">plan in</button>

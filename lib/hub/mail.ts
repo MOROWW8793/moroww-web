@@ -1,3 +1,4 @@
+import { HUB_URL, hubLink } from '@/lib/hub/adres';
 import { Resend } from 'resend';
 
 const ONTVANGER = process.env.AANVRAAG_MAIL_NAAR || 'info@moroww.com';
@@ -30,13 +31,13 @@ async function stuur(naar: string, onderwerp: string, html: string) {
   }
 }
 
-// Laat beheer weten dat er iets wacht in /hub/beheer.
+// Laat beheer weten dat er iets wacht in het beheer van de hub.
 export async function meldBeheer(onderwerp: string, regels: [string, string][]) {
   const tabel = `<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1A1A1A">${regels
     .filter(([, v]) => v)
     .map(([k, v]) => `<tr><td style="padding:5px 18px 5px 0;color:#6B6863;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:5px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
     .join('')}</table>`;
-  await stuur(ONTVANGER, `moroww hub · ${onderwerp}`, kader('moroww hub · beheer', p(`<strong>${esc(onderwerp)}</strong>`) + tabel, { href: 'https://www.moroww.com/hub/beheer', label: 'naar het beheer' }));
+  await stuur(ONTVANGER, `moroww hub · ${onderwerp}`, kader('moroww hub · beheer', p(`<strong>${esc(onderwerp)}</strong>`) + tabel, { href: hubLink('/beheer'), label: 'naar het beheer' }));
 }
 
 // Na de goedkeuring: toegang voor een lid, of voor een merk of vakman.
@@ -54,7 +55,7 @@ export async function mailLid(naar: string, naam: string, partner = false) {
   await stuur(
     naar,
     partner ? 'je merk is goedgekeurd · moroww hub' : 'je toegang tot de moroww hub staat klaar',
-    kader('moroww hub', inhoud, { href: `https://www.moroww.com/hub/inloggen?naar=${partner ? '/hub/partner' : '/hub/leden'}`, label: partner ? 'log in' : 'open de hub' }),
+    kader('moroww hub', inhoud, { href: `${HUB_URL}/inloggen?naar=${partner ? '/partner' : '/leden'}`, label: partner ? 'log in' : 'open de hub' }),
   );
 }
 
@@ -67,7 +68,7 @@ export async function mailVraag(naar: string, naam: string, huis: string, tekst:
     kader(
       `vraag het moroww · ${huis}`,
       p(`Dag ${voornaam},`) + p(esc(tekst)) + (metFoto ? p('De foto van het resultaat staat in de hub.') : ''),
-      { href: 'https://www.moroww.com/hub/leden', label: 'bekijk in de hub' },
+      { href: hubLink('/leden'), label: 'bekijk in de hub' },
     ),
   );
 }

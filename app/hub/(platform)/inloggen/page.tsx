@@ -13,14 +13,14 @@ async function logIn(formData: FormData) {
   const wachtwoord = String(formData.get('wachtwoord') ?? '');
   const naar = veiligNaar(tekst(formData.get('naar'), 100));
   const q = `naar=${encodeURIComponent(naar)}`;
-  if (!geldigEmail(email) || !wachtwoord) redirect(`/hub/inloggen?fout=gegevens&${q}`);
+  if (!geldigEmail(email) || !wachtwoord) redirect(`/inloggen?fout=gegevens&${q}`);
   const sb = await hubClient();
   const { error } = await sb.auth.signInWithPassword({ email, password: wachtwoord });
   if (error) {
     const code = (error as { code?: string }).code;
-    if (code === 'email_not_confirmed') redirect(`/hub/inloggen?fout=bevestig&${q}`);
-    if (error.status === 429) redirect(`/hub/inloggen?fout=teveel&${q}`);
-    redirect(`/hub/inloggen?fout=gegevens&${q}`);
+    if (code === 'email_not_confirmed') redirect(`/inloggen?fout=bevestig&${q}`);
+    if (error.status === 429) redirect(`/inloggen?fout=teveel&${q}`);
+    redirect(`/inloggen?fout=gegevens&${q}`);
   }
   redirect(naar);
 }
@@ -28,22 +28,22 @@ async function logIn(formData: FormData) {
 async function stuurLink(formData: FormData) {
   'use server';
   const email = tekst(formData.get('email'), 200).toLowerCase();
-  if (!geldigEmail(email)) redirect('/hub/inloggen?link=1&fout=email');
+  if (!geldigEmail(email)) redirect('/inloggen?link=1&fout=email');
   const sb = await hubClient();
   const { error } = await sb.auth.signInWithOtp({
     email,
-    options: { shouldCreateUser: false, emailRedirectTo: `${await basisUrl()}/hub/auth/callback?naar=${encodeURIComponent('/hub/leden/wachtwoord')}` },
+    options: { shouldCreateUser: false, emailRedirectTo: `${await basisUrl()}/auth/callback?naar=${encodeURIComponent('/leden/wachtwoord')}` },
   });
   // Ook als het adres onbekend is, zeggen we hetzelfde: zo verklappen we niet wie lid is.
-  if (error && error.status === 429) redirect('/hub/inloggen?link=1&fout=teveel');
-  redirect('/hub/inloggen?link=1&verstuurd=1');
+  if (error && error.status === 429) redirect('/inloggen?link=1&fout=teveel');
+  redirect('/inloggen?link=1&verstuurd=1');
 }
 
 export default async function Inloggen({ searchParams }: { searchParams: Promise<{ verstuurd?: string; fout?: string; naar?: string; link?: string }> }) {
   const sp = await searchParams;
   const { user } = await hubSessie();
-  if (user) redirect(veiligNaar(sp.naar || '/hub/leden'));
-  const naar = veiligNaar(sp.naar || '/hub/leden');
+  if (user) redirect(veiligNaar(sp.naar || '/leden'));
+  const naar = veiligNaar(sp.naar || '/leden');
 
   if (sp.link) {
     return (
@@ -65,7 +65,7 @@ export default async function Inloggen({ searchParams }: { searchParams: Promise
               </form>
             </>
           )}
-          <p className="klein"><Link href="/hub/inloggen" style={{ color: '#C9D8E8' }}>terug naar inloggen</Link></p>
+          <p className="klein"><Link href="/inloggen" style={{ color: '#C9D8E8' }}>terug naar inloggen</Link></p>
         </div>
       </section>
     );
@@ -89,13 +89,13 @@ export default async function Inloggen({ searchParams }: { searchParams: Promise
             {sp.fout === 'link' ? <p className="hub-fout">Die link werkte niet meer. Kwam hij uit je aanmeldmail, dan is je adres wellicht al bevestigd: log dan gewoon in. Anders vraag je een nieuwe link.</p> : null}
             <button type="submit" className="btn btn-primair">inloggen</button>
           </form>
-          <p className="klein"><Link href="/hub/inloggen?link=1" style={{ color: '#C9D8E8' }}>wachtwoord vergeten, of nog geen wachtwoord?</Link></p>
+          <p className="klein"><Link href="/inloggen?link=1" style={{ color: '#C9D8E8' }}>wachtwoord vergeten, of nog geen wachtwoord?</Link></p>
         </div>
         <div className="plat-toegang-blok plat-toegang-nieuw">
           <span className="boven">nieuw in de hub?</span>
           <h2 className="titel-2">meld je <i>aan.</i></h2>
           <p className="inleiding">Voor eigenaars en property managers. Je kiest een wachtwoord, wij kijken je aanvraag na en laten je per mail weten wanneer je toegang hebt.</p>
-          <Link href="/hub/aanmelden" className="btn btn-lijn" style={{ alignSelf: 'flex-start' }}>meld je aan</Link>
+          <Link href="/aanmelden" className="btn btn-lijn" style={{ alignSelf: 'flex-start' }}>meld je aan</Link>
         </div>
       </div>
     </section>

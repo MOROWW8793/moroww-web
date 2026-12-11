@@ -13,7 +13,7 @@ interface Merk { id: string; naam: string; wat: string | null; plek: string | nu
 
 async function vraagMerk(formData: FormData) {
   'use server';
-  const { sb, user, profiel } = await eisLid('/hub/leden/merken');
+  const { sb, user, profiel } = await eisLid('/leden/merken');
   const partner = tekst(formData.get('partner'), 60);
   const naam = tekst(formData.get('naam'), 120);
   const { error } = await sb.from('hub_merk_aanvragen').insert({ profiel_id: user.id, partner_id: partner, huis: profiel.huis, status: 'aangevraagd' });
@@ -22,7 +22,7 @@ async function vraagMerk(formData: FormData) {
 }
 
 export default async function LedenMerken() {
-  const { sb, user } = await eisLid('/hub/leden/merken');
+  const { sb, user } = await eisLid('/leden/merken');
   const [{ data }, { data: mijn }] = await Promise.all([
     sb.from('hub_partners').select('id,naam,wat,plek,voordeel,url,logo,foto').eq('status', 'live').eq('soort', 'merk').order('naam'),
     sb.from('hub_merk_aanvragen').select('partner_id,status').eq('profiel_id', user.id),

@@ -1,3 +1,4 @@
+import { hubLink } from '@/lib/hub/adres';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -61,9 +62,9 @@ export default function Hub() {
         lead="De hub brengt je samen met de professionals en de software die je huis versterken en je opbrengst verhogen, en met merken die een plek zoeken voor een shoot of om hun product te laten beleven. Moet er tussen twee gasten iets gebeuren? Wij lossen het op."
         acties={
           <>
-            <Link href="/hub/aanmelden" className="z-knop">lid worden</Link>
+            <Link href={hubLink('/aanmelden')} className="z-knop">lid worden</Link>
             <span className="z-klein" style={{ color: 'inherit' }}>{prijs.kort}</span>
-            <Link href="/hub/inloggen" className="z-link">al lid? log in</Link>
+            <Link href={hubLink('/inloggen')} className="z-link">al lid? log in</Link>
           </>
         }
         object={
@@ -211,9 +212,9 @@ export default function Hub() {
                   </li>
                 ))}
               </ul>
-              <Link href="/hub/aanmelden" className="z-knop mt-7 w-full justify-center">word lid</Link>
+              <Link href={hubLink('/aanmelden')} className="z-knop mt-7 w-full justify-center">word lid</Link>
               <p className="z-klein mt-4 text-center">
-                al lid? <Link href="/hub/inloggen" className="underline underline-offset-4">log in</Link>
+                al lid? <Link href={hubLink('/inloggen')} className="underline underline-offset-4">log in</Link>
               </p>
             </div>
           </div>

@@ -21,8 +21,8 @@ export const dynamic = 'force-dynamic'
 
 async function eisBeheer() {
   const { user, beheerder } = await hubSessie()
-  if (!user) redirect('/hub/inloggen?naar=/hub/beheer/reservaties')
-  if (!beheerder) redirect('/hub/leden')
+  if (!user) redirect('/inloggen?naar=/beheer/reservaties')
+  if (!beheerder) redirect('/leden')
   return hubBeheerClient()
 }
 
@@ -74,19 +74,19 @@ function plus(d: string, n: number) {
 async function annuleer(formData: FormData) {
   'use server'
   const db = await eisBeheer()
-  if (demoAan()) redirect('/hub/beheer/reservaties?melding=demomodus%3A+er+is+niets+geannuleerd+of+terugbetaald')
+  if (demoAan()) redirect('/beheer/reservaties?melding=demomodus%3A+er+is+niets+geannuleerd+of+terugbetaald')
   const id = tekst(formData.get('id'), 60)
-  if (formData.get('zeker') !== 'ja') redirect('/hub/beheer/reservaties?melding=vink+eerst+aan+dat+je+zeker+bent')
+  if (formData.get('zeker') !== 'ja') redirect('/beheer/reservaties?melding=vink+eerst+aan+dat+je+zeker+bent')
   const { data } = await db.from('label_boekingen').select('*').eq('id', id).maybeSingle()
   const b = data as LabelBoeking | null
-  if (!b || b.status !== 'bevestigd') redirect('/hub/beheer/reservaties?melding=deze+boeking+kan+niet+geannuleerd+worden')
+  if (!b || b.status !== 'bevestigd') redirect('/beheer/reservaties?melding=deze+boeking+kan+niet+geannuleerd+worden')
 
   // Eerst Hostaway: lukt dat niet, dan blijft alles zoals het was.
   try {
     if (b.hostaway_id) await hostawayAnnuleer(b.hostaway_id)
   } catch (err) {
     console.error('[reservaties/annuleer] hostaway', b.id, err)
-    redirect('/hub/beheer/reservaties?melding=Hostaway+weigerde+de+annulering.+Er+is+niets+veranderd.')
+    redirect('/beheer/reservaties?melding=Hostaway+weigerde+de+annulering.+Er+is+niets+veranderd.')
   }
   let fout: string | null = null
   try {
@@ -101,7 +101,7 @@ async function annuleer(formData: FormData) {
   await mailBoeking({ ...b, status, fout }, huis, { alleenIntern: !!fout })
   revalidatePath('/hub/beheer/reservaties')
   redirect(
-    `/hub/beheer/reservaties?melding=${encodeURIComponent(
+    `/beheer/reservaties?melding=${encodeURIComponent(
       fout ? 'Geannuleerd in Hostaway, maar de terugbetaling mislukte. Doe ze in Stripe.' : 'Geannuleerd en terugbetaald. De gast kreeg een mail.',
     )}`,
   )
@@ -172,7 +172,7 @@ export default async function Reservaties({
     if (huis) p.set('huis', huis)
     if (periode) p.set('periode', periode)
     const s = p.toString()
-    return `/hub/beheer/reservaties${s ? `?${s}` : ''}`
+    return `/beheer/reservaties${s ? `?${s}` : ''}`
   }
 
   return (

@@ -105,8 +105,8 @@ export function brusselNaarISO(v: string): string | null {
 export async function eisLid(naar: string) {
   const { redirect } = await import('next/navigation');
   const s = await hubSessie();
-  if (!s.user) redirect(`/hub/inloggen?naar=${naar}`);
-  if (s.profiel?.status !== 'actief') redirect('/hub/leden');
-  if (s.profiel?.rol === 'partner') redirect('/hub/partner');
+  if (!s.user) redirect(`/inloggen?naar=${naar}`);
+  if (s.profiel?.status !== 'actief') redirect('/leden');
+  if (s.profiel?.rol === 'partner') redirect('/partner');
   return s as typeof s & { user: NonNullable<typeof s.user>; profiel: Profiel };
 }

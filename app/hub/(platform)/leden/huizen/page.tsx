@@ -11,22 +11,22 @@ export const dynamic = 'force-dynamic';
 
 async function bewaarHuis(formData: FormData) {
   'use server';
-  const { sb, user } = await eisLid('/hub/leden/huizen');
+  const { sb, user } = await eisLid('/leden/huizen');
   const v = huisVelden(formData);
-  if (!v.naam || !v.adres || !v.postcode || !v.gemeente) redirect('/hub/leden/huizen?fout=leeg');
+  if (!v.naam || !v.adres || !v.postcode || !v.gemeente) redirect('/leden/huizen?fout=leeg');
   const id = tekst(formData.get('id'), 60);
   const { error } = id
     ? await sb.from('hub_huizen').update({ ...v, updated_at: new Date().toISOString() }).eq('id', id).eq('profiel_id', user.id)
     : await sb.from('hub_huizen').insert({ ...v, profiel_id: user.id });
-  if (error) redirect('/hub/leden/huizen?fout=opslaan');
+  if (error) redirect('/leden/huizen?fout=opslaan');
   revalidatePath('/hub/leden/huizen');
   revalidatePath('/hub/leden');
-  redirect('/hub/leden/huizen?bewaard=1');
+  redirect('/leden/huizen?bewaard=1');
 }
 
 async function verwijderHuis(formData: FormData) {
   'use server';
-  const { sb, user } = await eisLid('/hub/leden/huizen');
+  const { sb, user } = await eisLid('/leden/huizen');
   await sb.from('hub_huizen').delete().eq('id', tekst(formData.get('id'), 60)).eq('profiel_id', user.id);
   revalidatePath('/hub/leden/huizen');
   revalidatePath('/hub/leden');
@@ -34,7 +34,7 @@ async function verwijderHuis(formData: FormData) {
 
 export default async function LedenHuizen({ searchParams }: { searchParams: Promise<{ fout?: string; bewaard?: string }> }) {
   const sp = await searchParams;
-  const { sb, user } = await eisLid('/hub/leden/huizen');
+  const { sb, user } = await eisLid('/leden/huizen');
   const { data } = await sb.from('hub_huizen').select('*').eq('profiel_id', user.id).order('naam');
   const huizen = (data ?? []) as Huis[];
 

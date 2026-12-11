@@ -10,20 +10,20 @@ export function PlatNav({ naam, huis, rol, beheerder, open, telefoon }: { naam: 
   const pad = usePathname();
   const actief = (i: Item) => (i.exact ? pad === i.href : pad === i.href || pad.startsWith(i.href + '/'));
   // Een partner ziet alleen zijn portaal: opdrachten, fiche en producten.
-  const partner: Item[] = [{ href: '/hub/partner', label: 'opdrachten en fiche' }];
-  const start = rol === 'partner' ? '/hub/partner' : '/hub/leden';
+  const partner: Item[] = [{ href: '/partner', label: 'opdrachten en fiche' }];
+  const start = rol === 'partner' ? '/partner' : '/leden';
   const leden: Item[] = [
-    { href: '/hub/leden', label: 'vraag het moroww', exact: true },
-    { href: '/hub/leden/huizen', label: 'mijn huizen' },
-    { href: '/hub/leden/mijn-partners', label: 'mijn partners' },
-    { href: '/hub/leden/partners', label: 'netwerk' },
-    { href: '/hub/leden/merken', label: 'merken' },
-    { href: '/hub/leden/academy', label: 'academy en ledenbrief' },
+    { href: '/leden', label: 'vraag het moroww', exact: true },
+    { href: '/leden/huizen', label: 'mijn huizen' },
+    { href: '/leden/mijn-partners', label: 'mijn partners' },
+    { href: '/leden/partners', label: 'netwerk' },
+    { href: '/leden/merken', label: 'merken' },
+    { href: '/leden/academy', label: 'academy en ledenbrief' },
   ];
   const regie: Item[] = [
-    { href: '/hub/beheer/vragen', label: 'vragen opvolgen', teller: open },
-    { href: '/hub/beheer/reservaties', label: 'reservaties' },
-    { href: '/hub/beheer', label: 'leden, partners, academy', exact: true },
+    { href: '/beheer/vragen', label: 'vragen opvolgen', teller: open },
+    { href: '/beheer/reservaties', label: 'reservaties' },
+    { href: '/beheer', label: 'leden, partners, academy', exact: true },
   ];
   const lijst = (items: Item[]) => (
     <ul>
@@ -66,8 +66,8 @@ export function PlatNav({ naam, huis, rol, beheerder, open, telefoon }: { naam: 
           <strong>{telefoon}</strong>
         </a>
         <div className="plat-zij-links">
-          <Link href="/hub/leden/wachtwoord">wachtwoord</Link>
-          <form action="/hub/uitloggen" method="post"><button type="submit">uitloggen</button></form>
+          <Link href="/leden/wachtwoord">wachtwoord</Link>
+          <form action="/uitloggen" method="post"><button type="submit">uitloggen</button></form>
         </div>
       </div>
     </aside>

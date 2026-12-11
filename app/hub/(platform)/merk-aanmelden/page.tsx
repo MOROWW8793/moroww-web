@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/hub/adres';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -24,26 +25,26 @@ async function meldMerkAan(formData: FormData) {
   const telefoon = tekst(formData.get('telefoon'), 40) || null;
   const bericht = tekst(formData.get('bericht'), 2000) || null;
 
-  if (!naam || !merk || !wat) redirect('/hub/merk-aanmelden?fout=leeg');
-  if (!geldigEmail(email)) redirect('/hub/merk-aanmelden?fout=email');
-  if (wachtwoord.length < MIN_WACHTWOORD) redirect('/hub/merk-aanmelden?fout=kort');
-  if (wachtwoord !== String(formData.get('herhaal') ?? '')) redirect('/hub/merk-aanmelden?fout=anders');
+  if (!naam || !merk || !wat) redirect('/merk-aanmelden?fout=leeg');
+  if (!geldigEmail(email)) redirect('/merk-aanmelden?fout=email');
+  if (wachtwoord.length < MIN_WACHTWOORD) redirect('/merk-aanmelden?fout=kort');
+  if (wachtwoord !== String(formData.get('herhaal') ?? '')) redirect('/merk-aanmelden?fout=anders');
 
   const sb = await hubClient();
   const { data, error } = await sb.auth.signUp({
     email,
     password: wachtwoord,
-    options: { data: { naam }, emailRedirectTo: `${await basisUrl()}/hub/auth/callback?naar=${encodeURIComponent('/hub/partner')}` },
+    options: { data: { naam }, emailRedirectTo: `${await basisUrl()}/auth/callback?naar=${encodeURIComponent('/partner')}` },
   });
   if (error) {
     const code = (error as { code?: string }).code;
-    if (code === 'user_already_exists') redirect('/hub/merk-aanmelden?fout=bestaat');
-    if (code === 'weak_password') redirect('/hub/merk-aanmelden?fout=zwak');
-    if (error.status === 429) redirect('/hub/merk-aanmelden?fout=teveel');
-    redirect('/hub/merk-aanmelden?fout=opslaan');
+    if (code === 'user_already_exists') redirect('/merk-aanmelden?fout=bestaat');
+    if (code === 'weak_password') redirect('/merk-aanmelden?fout=zwak');
+    if (error.status === 429) redirect('/merk-aanmelden?fout=teveel');
+    redirect('/merk-aanmelden?fout=opslaan');
   }
   // Bestaat het adres al, dan geeft Supabase een gebruiker zonder identities terug.
-  if (!data.user || (data.user.identities && data.user.identities.length === 0)) redirect('/hub/merk-aanmelden?fout=bestaat');
+  if (!data.user || (data.user.identities && data.user.identities.length === 0)) redirect('/merk-aanmelden?fout=bestaat');
 
   // Vóór de bevestiging van het e-mailadres is er nog geen sessie: profiel en
   // fiche gaan daarom via de service role, altijd als aanvraag en als concept.
@@ -75,8 +76,8 @@ async function meldMerkAan(formData: FormData) {
     ['bericht', bericht ?? ''],
     ...(ficheFout ? ([['let op', `fiche niet bewaard: ${ficheFout.message}`]] as [string, string][]) : []),
   ]);
-  if (data.session) redirect('/hub/partner');
-  redirect('/hub/merk-aanmelden?verstuurd=1');
+  if (data.session) redirect('/partner');
+  redirect('/merk-aanmelden?verstuurd=1');
 }
 
 const fouten: Record<string, string> = {
@@ -93,7 +94,7 @@ const fouten: Record<string, string> = {
 export default async function MerkAanmelden({ searchParams }: { searchParams: Promise<{ fout?: string; verstuurd?: string }> }) {
   const sp = await searchParams;
   const { user } = await hubSessie();
-  if (user) redirect('/hub/leden');
+  if (user) redirect('/leden');
 
   if (sp.verstuurd) {
     return (
@@ -102,7 +103,7 @@ export default async function MerkAanmelden({ searchParams }: { searchParams: Pr
           <span className="boven">moroww hub · voor merken</span>
           <h1 className="titel-1">kijk in je <i>mailbox.</i></h1>
           <p className="inleiding">We stuurden je een link om je e-mailadres te bevestigen. Daarna kan je je fiche aanvullen en producten toevoegen. Wij kijken alles na en laten je weten wanneer je merk in de hub staat.</p>
-          <p className="klein"><Link href="/hub" style={{ color: '#C9D8E8' }}>naar moroww hub</Link></p>
+          <p className="klein"><Link href={`${SITE_URL}/hub`} style={{ color: '#C9D8E8' }}>naar moroww hub</Link></p>
         </div>
       </section>
     );
@@ -147,7 +148,7 @@ export default async function MerkAanmelden({ searchParams }: { searchParams: Pr
             <div className="veld"><label htmlFor="bericht">iets dat we moeten weten</label><textarea id="bericht" name="bericht" /></div>
             {sp.fout && fouten[sp.fout] ? <p className="hub-fout">{fouten[sp.fout]}</p> : null}
             <button type="submit" className="btn btn-primair">meld mijn merk aan</button>
-            <p className="klein">Al een account? <Link href="/hub/inloggen?naar=/hub/partner">log in</Link> · Vakman of tool? <Link href="/hub/partner-worden#aanmelden">vertel ons wat je doet</Link></p>
+            <p className="klein">Al een account? <Link href="/inloggen?naar=/partner">log in</Link> · Vakman of tool? <Link href={`${SITE_URL}/hub/partner-worden#aanmelden`}>vertel ons wat je doet</Link></p>
           </form>
         </div>
       </section>

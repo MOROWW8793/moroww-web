@@ -11,7 +11,7 @@ interface Brief { id: string; titel: string; tekst: string; datum: string }
 
 async function inschrijven(formData: FormData) {
   'use server';
-  const { sb, user } = await eisLid('/hub/leden/academy');
+  const { sb, user } = await eisLid('/leden/academy');
   const sessie = tekst(formData.get('sessie'), 60);
   if (formData.get('actie') === 'uit') await sb.from('hub_inschrijvingen').delete().eq('sessie_id', sessie).eq('profiel_id', user.id);
   else await sb.from('hub_inschrijvingen').insert({ sessie_id: sessie, profiel_id: user.id });
@@ -19,7 +19,7 @@ async function inschrijven(formData: FormData) {
 }
 
 export default async function LedenAcademy() {
-  const { sb, user } = await eisLid('/hub/leden/academy');
+  const { sb, user } = await eisLid('/leden/academy');
   const [{ data: sessies }, { data: mijn }, { data: brieven }] = await Promise.all([
     sb.from('hub_sessies').select('id,titel,tekst,datum,plaats').gte('datum', new Date().toISOString()).order('datum').limit(8),
     sb.from('hub_inschrijvingen').select('sessie_id').eq('profiel_id', user.id),

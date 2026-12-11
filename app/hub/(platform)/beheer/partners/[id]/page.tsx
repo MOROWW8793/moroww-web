@@ -23,11 +23,11 @@ interface PartnerRij {
 async function bewaar(formData: FormData) {
   'use server';
   const id = tekst(formData.get('id'), 60);
-  const { db } = await eisBeheer(`/hub/beheer/partners/${id}`);
+  const { db } = await eisBeheer(`/beheer/partners/${id}`);
   const naam = tekst(formData.get('naam'), 120);
   const email = tekst(formData.get('email'), 200).toLowerCase();
-  if (!naam) redirect(`/hub/beheer/partners/${id}?fout=naam`);
-  if (email && !geldigEmail(email)) redirect(`/hub/beheer/partners/${id}?fout=email`);
+  if (!naam) redirect(`/beheer/partners/${id}?fout=naam`);
+  if (email && !geldigEmail(email)) redirect(`/beheer/partners/${id}?fout=email`);
   const cat = tekst(formData.get('categorie'), 20);
   const { error } = await db
     .from('hub_partners')
@@ -61,18 +61,18 @@ async function bewaar(formData: FormData) {
     else beeldFout = true;
   }
   revalidatePath('/hub/beheer');
-  redirect(`/hub/beheer/partners/${id}?${error ? 'fout=opslaan' : beeldFout ? 'fout=beeld' : 'bewaard=1'}`);
+  redirect(`/beheer/partners/${id}?${error ? 'fout=opslaan' : beeldFout ? 'fout=beeld' : 'bewaard=1'}`);
 }
 
 // Maakt een login voor de partner, koppelt die aan zijn fiche en stuurt de uitnodiging.
 async function geefLogin(formData: FormData) {
   'use server';
   const id = tekst(formData.get('id'), 60);
-  const terug = `/hub/beheer/partners/${id}`;
+  const terug = `/beheer/partners/${id}`;
   const { db } = await eisBeheer(terug);
   const { data } = await db.from('hub_partners').select('id,naam,email,eigenaar').eq('id', id).maybeSingle();
   const p = data as { id: string; naam: string; email: string | null; eigenaar: string | null } | null;
-  if (!p) redirect('/hub/beheer');
+  if (!p) redirect('/beheer');
   if (p.eigenaar) redirect(`${terug}?login=bestaat`);
   if (!p.email || !geldigEmail(p.email)) redirect(`${terug}?fout=email`);
   const email = p.email.toLowerCase();
@@ -101,7 +101,7 @@ async function geefLogin(formData: FormData) {
   const { data: al } = await db.from('hub_partners').select('id').eq('eigenaar', userId).maybeSingle();
   if (al && al.id !== id) redirect(`${terug}?fout=fiche`);
   await db.from('hub_partners').update({ eigenaar: userId, kanaal: 'login' }).eq('id', id);
-  await mailUitnodiging(email, p.naam, `${await basisUrl()}/hub/inloggen?link=1&naar=/hub/partner`);
+  await mailUitnodiging(email, p.naam, `${await basisUrl()}/inloggen?link=1&naar=/partner`);
   revalidatePath('/hub/beheer');
   redirect(`${terug}?login=ok`);
 }
@@ -119,7 +119,7 @@ const fouten: Record<string, string> = {
 export default async function PartnerBewerken({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ bewaard?: string; fout?: string; login?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
-  const { db } = await eisBeheer(`/hub/beheer/partners/${id}`);
+  const { db } = await eisBeheer(`/beheer/partners/${id}`);
   const { data } = await db.from('hub_partners').select('*').eq('id', id).maybeSingle();
   if (!data) notFound();
   const p = data as PartnerRij;
@@ -129,7 +129,7 @@ export default async function PartnerBewerken({ params, searchParams }: { params
     <>
       <Sectie>
         <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <Link href="/hub/beheer" className="hub-meta">terug naar leden, partners, academy</Link>
+          <Link href="/beheer" className="hub-meta">terug naar leden, partners, academy</Link>
           <Kop boven="partner" titel={p.naam} />
         </div>
         <form action={bewaar} className="hub-form" style={{ maxWidth: 'none', marginTop: 24 }}>

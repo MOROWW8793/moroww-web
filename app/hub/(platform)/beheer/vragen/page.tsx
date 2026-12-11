@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 async function noteer(formData: FormData) {
   'use server';
-  const { db } = await eisBeheer('/hub/beheer/vragen');
+  const { db } = await eisBeheer('/beheer/vragen');
   const eigenaar = tekst(formData.get('eigenaar'), 60) || null;
   const kanaal = tekst(formData.get('kanaal'), 20);
   const soort = tekst(formData.get('soort'), 30);
@@ -25,7 +25,7 @@ async function noteer(formData: FormData) {
     kanaal: Object.keys(kanaalNaam).includes(kanaal) ? kanaal : 'telefoon',
     status: 'binnen',
   };
-  if (!rij.huis || !rij.wat) redirect('/hub/beheer/vragen?fout=leeg');
+  if (!rij.huis || !rij.wat) redirect('/beheer/vragen?fout=leeg');
   if (eigenaar && !rij.eigenaar_naam) {
     const { data } = await db.from('hub_profielen').select('naam').eq('id', eigenaar).single();
     rij.eigenaar_naam = data?.naam ?? null;
@@ -33,14 +33,14 @@ async function noteer(formData: FormData) {
   const { data } = await db.from('hub_vragen').insert(rij).select('id').single();
   if (data) {
     await db.from('hub_vraag_updates').insert({ vraag_id: data.id, wie: 'moroww', tekst: berichten.binnen });
-    redirect(`/hub/beheer/vragen/${data.id}`);
+    redirect(`/beheer/vragen/${data.id}`);
   }
-  redirect('/hub/beheer/vragen?fout=opslaan');
+  redirect('/beheer/vragen?fout=opslaan');
 }
 
 export default async function RegieVragen({ searchParams }: { searchParams: Promise<{ fout?: string; toon?: string }> }) {
   const sp = await searchParams;
-  const { db } = await eisBeheer('/hub/beheer/vragen');
+  const { db } = await eisBeheer('/beheer/vragen');
   const [{ data: rijen }, { data: ptn }, { data: leden }] = await Promise.all([
     db.from('hub_vragen').select('*').order('created_at', { ascending: false }).limit(300),
     db.from('hub_partners').select('id,naam'),
@@ -61,7 +61,7 @@ export default async function RegieVragen({ searchParams }: { searchParams: Prom
   const rij = (v: Vraag) => {
     const over = v.tegen ? new Date(v.tegen).getTime() - nu : null;
     return (
-      <Link key={v.id} href={`/hub/beheer/vragen/${v.id}`} className="regie-rij">
+      <Link key={v.id} href={`/beheer/vragen/${v.id}`} className="regie-rij">
         <span>
           <strong style={{ fontWeight: 500 }}>{v.huis}</strong> · {soortLabel(v.soort)}
           <br /><span className="hub-meta">{v.wat.length > 90 ? v.wat.slice(0, 90) + '…' : v.wat}</span>
@@ -139,7 +139,7 @@ export default async function RegieVragen({ searchParams }: { searchParams: Prom
       <Sectie>
         <Kop boven="afgerond" titel="geregeld en niet gelukt." />
         {toon.length ? <div style={{ borderTop: '1px solid var(--line)' }}>{toon.map(rij)}</div> : <p className="hub-leeg">Nog niets afgerond.</p>}
-        {afgerond.length > toon.length ? <p style={{ marginTop: 16 }}><Link href="/hub/beheer/vragen?toon=alles">toon alles ({afgerond.length})</Link></p> : null}
+        {afgerond.length > toon.length ? <p style={{ marginTop: 16 }}><Link href="/beheer/vragen?toon=alles">toon alles ({afgerond.length})</Link></p> : null}
       </Sectie>
     </>
   );

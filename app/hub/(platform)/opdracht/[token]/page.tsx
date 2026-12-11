@@ -17,7 +17,7 @@ async function antwoord(formData: FormData) {
   const token = tekst(formData.get('token'), 60);
   const ja = formData.get('keuze') === 'ja';
   await beantwoordOpdracht(token, ja, tekst(formData.get('antwoord'), 1000), ja ? brusselNaarISO(tekst(formData.get('om'), 20)) : null);
-  redirect(`/hub/opdracht/${token}`);
+  redirect(`/opdracht/${token}`);
 }
 
 export default async function OpdrachtPagina({ params }: { params: Promise<{ token: string }> }) {

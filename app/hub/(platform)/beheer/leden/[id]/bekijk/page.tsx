@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic';
 // Je blijft ingelogd als moroww; er wordt niets in naam van de ander gedaan.
 export default async function BekijkAls({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { db } = await eisBeheer(`/hub/beheer/leden/${id}/bekijk`);
+  const { db } = await eisBeheer(`/beheer/leden/${id}/bekijk`);
   const { data } = await db.from('hub_profielen').select('*').eq('id', id).maybeSingle();
   if (!data) notFound();
   const p = data as Profiel;
@@ -25,7 +25,7 @@ export default async function BekijkAls({ params }: { params: Promise<{ id: stri
   const band = (
     <div className="plat-band" role="status">
       <span>Je bekijkt de hub als <strong>{p.naam}</strong>. Alleen lezen: je kan hier niets aanpassen.</span>
-      <Link href={`/hub/beheer/leden/${id}`}>terug naar beheer</Link>
+      <Link href={`/beheer/leden/${id}`}>terug naar beheer</Link>
     </div>
   );
 

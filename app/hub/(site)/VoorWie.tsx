@@ -1,4 +1,5 @@
 'use client';
+import { hubLink } from '@/lib/hub/adres';
 
 import Link from 'next/link';
 import { useState } from 'react';
@@ -8,7 +9,7 @@ const ingangen = [
     naam: 'eigenaars',
     kop: 'jij vraagt, wij regelen.',
     tekst: 'Wat je huis tussen twee verblijven nodig heeft, vraag je in de hub, via WhatsApp of telefoon.',
-    href: '/hub/aanmelden',
+    href: hubLink('/aanmelden'),
     cta: 'meld je aan',
     punten: ['extra diensten op vraag, met een foto als bewijs', 'merken in je huis, door ons geplaatst', 'korting bij de merken die je in je huis zet'],
   },

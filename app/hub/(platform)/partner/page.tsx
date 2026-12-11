@@ -37,29 +37,29 @@ function velden(f: FormData) {
 async function bewaarFiche(formData: FormData) {
   'use server';
   const { sb, user, profiel } = await hubSessie();
-  if (!user || !magPortaal(profiel)) redirect('/hub/leden');
+  if (!user || !magPortaal(profiel)) redirect('/leden');
   const v = velden(formData);
-  if (!v.naam) redirect('/hub/partner?fout=naam');
+  if (!v.naam) redirect('/partner?fout=naam');
   const id = tekst(formData.get('id'), 60);
   if (id) {
     const { error } = await sb.from('hub_partners').update({ ...v, updated_at: new Date().toISOString() }).eq('id', id).eq('eigenaar', user.id);
-    if (error) redirect('/hub/partner?fout=opslaan');
+    if (error) redirect('/partner?fout=opslaan');
   } else {
     const { error } = await sb.from('hub_partners').insert({ ...v, eigenaar: user.id, status: 'concept' });
-    if (error) redirect('/hub/partner?fout=opslaan');
+    if (error) redirect('/partner?fout=opslaan');
     await meldBeheer(`nieuwe partnerfiche · ${v.naam}`, [['partner', profiel.naam], ['wat', v.wat ?? ''], ['voordeel', v.voordeel ?? '']]);
   }
   revalidatePath('/hub/partner');
-  redirect('/hub/partner?bewaard=1');
+  redirect('/partner?bewaard=1');
 }
 
 async function productToevoegen(formData: FormData) {
   'use server';
   const { sb, user, profiel } = await hubSessie();
-  if (!user || !magPortaal(profiel)) redirect('/hub/leden');
+  if (!user || !magPortaal(profiel)) redirect('/leden');
   const partner = tekst(formData.get('partner'), 60);
   const naam = tekst(formData.get('naam'), 120);
-  if (!naam) redirect('/hub/partner?fout=product');
+  if (!naam) redirect('/partner?fout=product');
   await sb.from('hub_producten').insert({
     partner_id: partner,
     naam,
@@ -75,7 +75,7 @@ async function productToevoegen(formData: FormData) {
 async function productWeg(formData: FormData) {
   'use server';
   const { sb, user } = await hubSessie();
-  if (!user) redirect('/hub/inloggen');
+  if (!user) redirect('/inloggen');
   await sb.from('hub_producten').delete().eq('id', tekst(formData.get('id'), 60));
   revalidatePath('/hub/partner');
 }
@@ -83,8 +83,8 @@ async function productWeg(formData: FormData) {
 export default async function PartnerPortaal({ searchParams }: { searchParams: Promise<{ bewaard?: string; fout?: string }> }) {
   const sp = await searchParams;
   const { sb, user, profiel } = await hubSessie();
-  if (!user) redirect('/hub/inloggen?naar=/hub/partner');
-  if (!magPortaal(profiel)) redirect('/hub/leden');
+  if (!user) redirect('/inloggen?naar=/partner');
+  if (!magPortaal(profiel)) redirect('/leden');
   const wacht = profiel.status !== 'actief';
 
   const { data: fiche } = await sb.from('hub_partners').select('id,naam,categorie,soort,plek,wat,voordeel,code,url,contact,status').eq('eigenaar', user.id).maybeSingle();
@@ -106,7 +106,7 @@ export default async function PartnerPortaal({ searchParams }: { searchParams: P
           {wacht ? (
             <>
               <p className="inleiding">We kijken je aanmelding na en laten je per mail weten wanneer je merk in de hub staat. Intussen kan je je fiche aanvullen en producten toevoegen.</p>
-              <form action="/hub/uitloggen" method="post"><button type="submit" className="btn btn-lijn">uitloggen</button></form>
+              <form action="/uitloggen" method="post"><button type="submit" className="btn btn-lijn">uitloggen</button></form>
             </>
           ) : null}
         </div>
@@ -123,7 +123,7 @@ export default async function PartnerPortaal({ searchParams }: { searchParams: P
                   <span className={`hub-label ${opdrachtKleur[o.status]}`}>{opdrachtStatusNaam[o.status]}</span>
                 </div>
                 {o.hub_vragen ? <p style={{ margin: 0 }}>{o.hub_vragen.wat}</p> : null}
-                <Link href={`/hub/opdracht/${o.token}`} className="hub-meta">{o.status === 'verstuurd' ? 'bekijk en antwoord' : 'bekijk de opdracht'}</Link>
+                <Link href={`/opdracht/${o.token}`} className="hub-meta">{o.status === 'verstuurd' ? 'bekijk en antwoord' : 'bekijk de opdracht'}</Link>
               </li>
             ))}
           </ul>

@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/hub/adres';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -23,25 +24,25 @@ async function meldAan(formData: FormData) {
   const huis = streek || null;
   const bericht = [huizen ? `aantal huizen: ${huizen}` : '', streek ? `streek: ${streek}` : ''].filter(Boolean).join('\n');
 
-  if (!naam) redirect('/hub/aanmelden?fout=naam');
-  if (!geldigEmail(email)) redirect('/hub/aanmelden?fout=email');
-  if (wachtwoord.length < MIN_WACHTWOORD) redirect('/hub/aanmelden?fout=kort');
+  if (!naam) redirect('/aanmelden?fout=naam');
+  if (!geldigEmail(email)) redirect('/aanmelden?fout=email');
+  if (wachtwoord.length < MIN_WACHTWOORD) redirect('/aanmelden?fout=kort');
 
   const sb = await hubClient();
   const { data, error } = await sb.auth.signUp({
     email,
     password: wachtwoord,
-    options: { data: { naam }, emailRedirectTo: `${await basisUrl()}/hub/auth/callback?naar=${encodeURIComponent('/hub/leden')}` },
+    options: { data: { naam }, emailRedirectTo: `${await basisUrl()}/auth/callback?naar=${encodeURIComponent('/leden')}` },
   });
   if (error) {
     const code = (error as { code?: string }).code;
-    if (code === 'user_already_exists') redirect('/hub/aanmelden?fout=bestaat');
-    if (code === 'weak_password') redirect('/hub/aanmelden?fout=zwak');
-    if (error.status === 429) redirect('/hub/aanmelden?fout=teveel');
-    redirect('/hub/aanmelden?fout=opslaan');
+    if (code === 'user_already_exists') redirect('/aanmelden?fout=bestaat');
+    if (code === 'weak_password') redirect('/aanmelden?fout=zwak');
+    if (error.status === 429) redirect('/aanmelden?fout=teveel');
+    redirect('/aanmelden?fout=opslaan');
   }
   // Bestaat het adres al, dan geeft Supabase een gebruiker zonder identities terug.
-  if (!data.user || (data.user.identities && data.user.identities.length === 0)) redirect('/hub/aanmelden?fout=bestaat');
+  if (!data.user || (data.user.identities && data.user.identities.length === 0)) redirect('/aanmelden?fout=bestaat');
 
   const db = hubBeheerClient();
   await db.from('hub_profielen').upsert(
@@ -65,8 +66,8 @@ async function meldAan(formData: FormData) {
     ['streek', streek],
     ['telefoon', telefoon ?? ''],
   ]);
-  if (data.session) redirect('/hub/leden');
-  redirect('/hub/aanmelden?verstuurd=1');
+  if (data.session) redirect('/leden');
+  redirect('/aanmelden?verstuurd=1');
 }
 
 const fouten: Record<string, string> = {
@@ -82,14 +83,14 @@ const fouten: Record<string, string> = {
 export default async function Aanmelden({ searchParams }: { searchParams: Promise<{ fout?: string; verstuurd?: string }> }) {
   const sp = await searchParams;
   const { user } = await hubSessie();
-  if (user) redirect('/hub/leden');
+  if (user) redirect('/leden');
 
   if (sp.verstuurd) {
     return (
       <AanvraagBinnen
         titel="bedankt. je aanvraag is binnen."
         inleiding="Bevestig eerst je e-mailadres met de link die we je net stuurden. Je hoort daarna van ons binnen enkele werkdagen."
-        voet={<Link href="/hub" className="btn btn-lijn">naar moroww hub</Link>}
+        voet={<Link href={`${SITE_URL}/hub`} className="btn btn-lijn">naar moroww hub</Link>}
       />
     );
   }

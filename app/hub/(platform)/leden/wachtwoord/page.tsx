@@ -10,16 +10,16 @@ export const dynamic = 'force-dynamic';
 async function zetWachtwoord(formData: FormData) {
   'use server';
   const { sb, user } = await hubSessie();
-  if (!user) redirect('/hub/inloggen?naar=/hub/leden/wachtwoord');
+  if (!user) redirect('/inloggen?naar=/leden/wachtwoord');
   const w = String(formData.get('wachtwoord') ?? '');
-  if (w.length < MIN_WACHTWOORD) redirect('/hub/leden/wachtwoord?fout=kort');
-  if (w !== String(formData.get('herhaal') ?? '')) redirect('/hub/leden/wachtwoord?fout=anders');
+  if (w.length < MIN_WACHTWOORD) redirect('/leden/wachtwoord?fout=kort');
+  if (w !== String(formData.get('herhaal') ?? '')) redirect('/leden/wachtwoord?fout=anders');
   const { error } = await sb.auth.updateUser({ password: w });
   if (error) {
     const code = (error as { code?: string }).code;
-    redirect(`/hub/leden/wachtwoord?fout=${code === 'same_password' ? 'zelfde' : code === 'weak_password' ? 'zwak' : 'opslaan'}`);
+    redirect(`/leden/wachtwoord?fout=${code === 'same_password' ? 'zelfde' : code === 'weak_password' ? 'zwak' : 'opslaan'}`);
   }
-  redirect('/hub/leden/wachtwoord?bewaard=1');
+  redirect('/leden/wachtwoord?bewaard=1');
 }
 
 const fouten: Record<string, string> = {
@@ -33,7 +33,7 @@ const fouten: Record<string, string> = {
 export default async function Wachtwoord({ searchParams }: { searchParams: Promise<{ fout?: string; bewaard?: string }> }) {
   const sp = await searchParams;
   const { user, profiel } = await hubSessie();
-  if (!user) redirect('/hub/inloggen?naar=/hub/leden/wachtwoord');
+  if (!user) redirect('/inloggen?naar=/leden/wachtwoord');
   const actief = profiel?.status === 'actief';
 
   return (
@@ -44,7 +44,7 @@ export default async function Wachtwoord({ searchParams }: { searchParams: Promi
         {sp.bewaard ? (
           <>
             <p className="inleiding">Bewaard. Voortaan log je in met je e-mailadres en dit wachtwoord.</p>
-            <Link href="/hub/leden" className="btn btn-primair" style={{ alignSelf: 'flex-start' }}>{actief ? 'naar je overzicht' : 'verder'}</Link>
+            <Link href="/leden" className="btn btn-primair" style={{ alignSelf: 'flex-start' }}>{actief ? 'naar je overzicht' : 'verder'}</Link>
           </>
         ) : (
           <>
