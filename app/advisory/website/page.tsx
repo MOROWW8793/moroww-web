@@ -83,7 +83,7 @@ export default function Website() {
             <span className="z-nr">de tools erachter</span>
             <span className="z-h3">kalender, prijzen, gastberichten</span>
             <p className="z-tekst">Via de tools van onze partners in moroww hub.</p>
-            <Link href="/hub/partners" className="z-link" style={{ fontSize: 16 }}>naar hub partners →</Link>
+            <Link href="https://hub.moroww.com" className="z-link" style={{ fontSize: 16 }}>naar moroww hub →</Link>
           </div>
         </div>
       </section>

@@ -6,45 +6,45 @@ import { ZHeld, ZSectie, ZSectieTwee, ZRaster, ZTijdlijn } from '@/components/me
 import { site } from '@/lib/merk/site';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/hub/property-managers' },
-  title: 'voor beheerders',
+  alternates: { canonical: 'https://hub.moroww.com/property-managers' },
+  title: 'Voor beheerders',
   description:
     'moroww hub voor beheerders van vakantiewoningen: de partners van moroww voor je hele portefeuille en de academy voor je team.',
 };
 
 const aanbod = [
   {
-    titel: 'vraag het moroww',
+    titel: 'Vraag het moroww',
     tekst: 'Een extra schoonmaak, de ramen of een herstelling in een van je huizen? Vraag het in de hub. moroww plant de partner in, volgt op en toont het resultaat met een foto.',
-    href: '/hub/partners',
-    voet: 'bekijk de partners',
+    href: '/#hoe',
+    voet: 'Zo werkt het',
   },
   {
-    titel: 'de academy',
+    titel: 'De academy',
     tekst: 'Kleine sessies in een moroww-huis, voor wie de wissels doet en wie de gasten ontvangt. Over de eerste tien seconden, cijfers en reviews.',
-    href: '/hub/academy',
-    voet: 'naar de academy',
+    href: '/#academy',
+    voet: 'Over de academy',
   },
   {
-    titel: 'moroww advisory',
+    titel: 'Moroww advisory',
     tekst: 'Een concrete vraag, zoals een vergunning voor een nieuw adres of een eigen boekingssite? Dan krijg je een plan: wat, wie, wanneer en wat het kost.',
-    href: '/advisory',
-    voet: 'naar advisory',
+    href: 'https://www.moroww.com/advisory',
+    voet: 'Naar advisory',
   },
 ];
 
 const afspraken = [
-  { titel: 'één aanspreekpunt', tekst: 'Een vaste lijn voor jouw kantoor, voor elk huis in je portefeuille.' },
-  { titel: 'jij blijft de beheerder', tekst: 'De boeking via de collectie komt bij jou. Je eigenaars blijven jouw eigenaars.' },
-  { titel: 'één lijn naar de partners', tekst: 'Je hoeft niet per huis opnieuw te zoeken wie wat doet.' },
+  { titel: 'Één aanspreekpunt', tekst: 'Een vaste lijn voor jouw kantoor, voor elk huis in je portefeuille.' },
+  { titel: 'Jij blijft de beheerder', tekst: 'De boeking via de collectie komt bij jou. Je eigenaars blijven jouw eigenaars.' },
+  { titel: 'Één lijn naar de partners', tekst: 'Je hoeft niet per huis opnieuw te zoeken wie wat doet.' },
 ];
 
 export default function PropertyManagers() {
   return (
     <div className="wrap">
       <ZHeld
-        nr="voor beheerders"
-        titel={<>jij beheert de huizen.<br />wij brengen de rest samen.</>}
+        nr="Voor beheerders"
+        titel={<>Jij beheert de huizen.<br />wij brengen de rest samen.</>}
         fotos={[
           { src: '/images/over-hero.jpg', alt: 'Een gast komt binnen in de living van een moroww-huis' },
           { src: '/images/collectie-4.jpg', alt: 'Interieur van een moroww-huis' },
@@ -53,13 +53,13 @@ export default function PropertyManagers() {
         lead="In de hub vraag je wat je huizen nodig hebben, en moroww regelt het met de partners die we zelf gebruiken. Plus de academy voor je team. Eén aanspreekpunt, voor je hele portefeuille."
         acties={
           <>
-            <a href="#kennismaking" className="z-knop">vraag een kennismaking</a>
-            <Link href="/hub/partners" className="z-link">bekijk de partners</Link>
+            <a href="#kennismaking" className="z-knop">Vraag een kennismaking</a>
+            <Link href="/" className="z-link">Zo werkt de hub</Link>
           </>
         }
       />
 
-      <ZSectie nr="wat je krijgt" titel="drie dingen, één aanspreekpunt.">
+      <ZSectie nr="Wat je krijgt" titel="Drie dingen, één aanspreekpunt.">
         <ZRaster items={aanbod} />
       </ZSectie>
 
@@ -69,28 +69,28 @@ export default function PropertyManagers() {
         </div>
       </section>
 
-      <ZSectie nr="de afspraken" titel="helder, per huis.">
+      <ZSectie nr="De afspraken" titel="Helder, per huis.">
         <ZTijdlijn items={afspraken} />
       </ZSectie>
 
       <ZSectieTwee
         id="kennismaking"
-        nr="kennismaking"
-        titel="een gesprek van een half uur."
+        nr="Kennismaking"
+        titel="Een gesprek van een half uur."
         tekst={`We bekijken je portefeuille en wat de hub voor jou en je team kan doen. ${site.contact.naam} · ${site.contact.telefoon}`}
       >
         <ContactForm
           merk="hub"
           soort="property-manager"
-          knop="vraag een kennismaking"
+          knop="Vraag een kennismaking"
           velden={[
-            { naam: 'naam', label: 'naam', verplicht: true },
-            { naam: 'bedrijf', label: 'bedrijf', verplicht: true },
-            { naam: 'email', label: 'e-mail', type: 'email', verplicht: true },
-            { naam: 'telefoon', label: 'telefoon', type: 'tel' },
-            { naam: 'regio', label: 'regio', verplicht: true },
-            { naam: 'aantal_huizen', label: 'aantal huizen in beheer', type: 'select', opties: ['1 tot 5', '6 tot 15', '16 tot 40', 'meer dan 40'] },
-            { naam: 'bericht', label: 'waar wil je mee starten?', type: 'textarea' },
+            { naam: 'naam', label: 'Naam', verplicht: true },
+            { naam: 'bedrijf', label: 'Bedrijf', verplicht: true },
+            { naam: 'email', label: 'E-mail', type: 'email', verplicht: true },
+            { naam: 'telefoon', label: 'Telefoon', type: 'tel' },
+            { naam: 'regio', label: 'Regio', verplicht: true },
+            { naam: 'aantal_huizen', label: 'Aantal huizen in beheer', type: 'select', opties: ['1 tot 5', '6 tot 15', '16 tot 40', 'meer dan 40'] },
+            { naam: 'bericht', label: 'Waar wil je mee starten?', type: 'textarea' },
           ]}
         />
       </ZSectieTwee>

@@ -10,7 +10,7 @@ import { HuisVelden } from '@/components/hub/HuisVelden';
 import { HuizenImport } from '@/components/hub/HuizenImport';
 import { leesHuizen, naamSleutel } from '@/lib/hub/huizen-import';
 
-export const metadata: Metadata = { title: 'beheer · lid', robots: { index: false } };
+export const metadata: Metadata = { title: 'Beheer · lid', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 const pad = (id: string) => `/beheer/leden/${id}`;
@@ -115,7 +115,7 @@ export default async function LidBewerken({ params, searchParams }: { params: Pr
     <>
       <section className="held">
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <Link href="/beheer" className="hub-meta">terug naar leden, partners, academy</Link>
+          <Link href="/beheer" className="hub-meta">Terug naar leden, partners, academy</Link>
           <h1 className="titel-1">{p.naam}</h1>
           <p className="inleiding">{partner ? 'partner' : soortNaam[p.soort] ?? p.soort} · {p.email} · sinds {datumNL(p.created_at)}{partner ? '' : ` · ${count ?? 0} ${count === 1 ? 'vraag' : 'vragen'}`}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
@@ -128,38 +128,38 @@ export default async function LidBewerken({ params, searchParams }: { params: Pr
       </section>
 
       <Sectie>
-        <Kop boven="profiel" titel="gegevens." tekst="Het e-mailadres is de login en pas je hier niet aan." />
+        <Kop boven="Profiel" titel="Gegevens." tekst="Het e-mailadres is de login en pas je hier niet aan." />
         <form action={bewaar} className="hub-form" style={{ maxWidth: 'none' }}>
           <input type="hidden" name="id" value={p.id} />
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="naam">naam</label><input id="naam" name="naam" required defaultValue={p.naam} /></div>
-            <div className="veld"><label htmlFor="soort">soort</label>
+            <div className="veld"><label htmlFor="naam">Naam</label><input id="naam" name="naam" required defaultValue={p.naam} /></div>
+            <div className="veld"><label htmlFor="soort">Soort</label>
               <select id="soort" name="soort" defaultValue={p.soort} disabled={partner}>
                 {Object.entries(soortNaam).filter(([k]) => partner || k !== 'partner').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
               {partner ? <input type="hidden" name="soort" value="partner" /> : null}
             </div>
-            <div className="veld"><label htmlFor="status">toegang</label>
+            <div className="veld"><label htmlFor="status">Toegang</label>
               <select id="status" name="status" defaultValue={p.status}>
-                <option value="aangevraagd">aangevraagd</option>
-                <option value="actief">actief</option>
-                <option value="geweigerd">geen toegang</option>
+                <option value="aangevraagd">Aangevraagd</option>
+                <option value="actief">Actief</option>
+                <option value="geweigerd">Geen toegang</option>
               </select>
             </div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="huis">huis</label><input id="huis" name="huis" defaultValue={p.huis ?? ''} /></div>
-            <div className="veld"><label htmlFor="bedrijf">bedrijf</label><input id="bedrijf" name="bedrijf" defaultValue={p.bedrijf ?? ''} /></div>
-            <div className="veld"><label htmlFor="telefoon">telefoon</label><input id="telefoon" name="telefoon" type="tel" defaultValue={p.telefoon ?? ''} /></div>
+            <div className="veld"><label htmlFor="huis">Huis</label><input id="huis" name="huis" defaultValue={p.huis ?? ''} /></div>
+            <div className="veld"><label htmlFor="bedrijf">Bedrijf</label><input id="bedrijf" name="bedrijf" defaultValue={p.bedrijf ?? ''} /></div>
+            <div className="veld"><label htmlFor="telefoon">Telefoon</label><input id="telefoon" name="telefoon" type="tel" defaultValue={p.telefoon ?? ''} /></div>
           </div>
           {p.bericht ? <p className="klein" style={{ margin: 0 }}>Bij de aanvraag: {p.bericht}</p> : null}
-          <button type="submit" className="btn btn-primair">bewaar</button>
+          <button type="submit" className="btn btn-primair">Bewaar</button>
         </form>
       </Sectie>
 
       {partner ? null : (
         <Sectie>
-          <Kop boven="huizen" titel={huizen.length === 1 ? 'één huis.' : `${huizen.length} huizen.`} tekst="Wat hier staat krijgt de partner bij een opdracht: adres, toegang en contact ter plaatse." />
+          <Kop boven="Huizen" titel={huizen.length === 1 ? 'één huis.' : `${huizen.length} huizen.`} tekst="Wat hier staat krijgt de partner bij een opdracht: adres, toegang en contact ter plaatse." />
           {huizen.length ? (
             <div className="raster" style={{ marginBottom: 24 }}>
               {huizen.map((h) => (
@@ -172,17 +172,17 @@ export default async function LidBewerken({ params, searchParams }: { params: Pr
                     ))}
                   </dl>
                   <details style={{ marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--line)' }}>
-                    <summary style={{ cursor: 'pointer', fontSize: 14, minHeight: 40, display: 'flex', alignItems: 'center' }}>pas aan</summary>
+                    <summary style={{ cursor: 'pointer', fontSize: 14, minHeight: 40, display: 'flex', alignItems: 'center' }}>Pas aan</summary>
                     <form action={bewaarHuis} className="hub-form" style={{ marginTop: 12 }}>
                       <input type="hidden" name="lid" value={p.id} />
                       <input type="hidden" name="id" value={h.id} />
                       <HuisVelden h={h} />
-                      <button type="submit" className="btn btn-primair">bewaar</button>
+                      <button type="submit" className="btn btn-primair">Bewaar</button>
                     </form>
                     <form action={verwijderHuis} style={{ marginTop: 12 }}>
                       <input type="hidden" name="lid" value={p.id} />
                       <input type="hidden" name="id" value={h.id} />
-                      <button type="submit" className="hub-knopklein">verwijder dit huis</button>
+                      <button type="submit" className="hub-knopklein">Verwijder dit huis</button>
                     </form>
                   </details>
                 </div>
@@ -190,15 +190,15 @@ export default async function LidBewerken({ params, searchParams }: { params: Pr
             </div>
           ) : null}
           <details open={!huizen.length && p.soort === 'property-manager'} style={{ marginBottom: 12 }}>
-            <summary style={{ cursor: 'pointer', fontSize: 15, minHeight: 40, display: 'flex', alignItems: 'center' }}>zet een lijst met huizen in één keer in de hub</summary>
+            <summary style={{ cursor: 'pointer', fontSize: 15, minHeight: 40, display: 'flex', alignItems: 'center' }}>Zet een lijst met huizen in één keer in de hub</summary>
             <HuizenImport lid={p.id} bestaand={huizen.map((h) => h.naam)} actie={importeerHuizen} />
           </details>
           <details>
-            <summary style={{ cursor: 'pointer', fontSize: 15, minHeight: 40, display: 'flex', alignItems: 'center' }}>voeg een huis toe voor {p.naam.split(' ')[0]}</summary>
+            <summary style={{ cursor: 'pointer', fontSize: 15, minHeight: 40, display: 'flex', alignItems: 'center' }}>Voeg een huis toe voor {p.naam.split(' ')[0]}</summary>
             <form action={bewaarHuis} className="hub-form" style={{ maxWidth: 760, marginTop: 12 }}>
               <input type="hidden" name="lid" value={p.id} />
               <HuisVelden />
-              <button type="submit" className="btn btn-primair">voeg het huis toe</button>
+              <button type="submit" className="btn btn-primair">Voeg het huis toe</button>
             </form>
           </details>
         </Sectie>

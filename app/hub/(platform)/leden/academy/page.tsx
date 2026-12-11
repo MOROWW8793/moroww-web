@@ -3,7 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { Sectie, Kop } from '@/components/merk/Shell';
 import { eisLid, tekst, datumNL } from '@/lib/hub/supabase';
 
-export const metadata: Metadata = { title: 'academy en ledenbrief', robots: { index: false } };
+export const metadata: Metadata = { title: 'Academy en ledenbrief', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 interface Sessie { id: string; titel: string; tekst: string | null; datum: string; plaats: string | null }
@@ -30,7 +30,7 @@ export default async function LedenAcademy() {
   return (
     <>
       <Sectie>
-        <Kop boven="academy" titel={<>de volgende <i>sessies.</i></>} tekst="Kleine sessies in een moroww-huis, voor eigenaars, hosts en de teams van property managers." />
+        <Kop boven="Academy" titel={<>De volgende <i>sessies.</i></>} tekst="Kleine sessies in een moroww-huis, voor eigenaars, hosts en de teams van property managers." />
         {(sessies as Sessie[] | null)?.length ? (
           <div className="raster-2">
             {(sessies as Sessie[]).map((s) => {
@@ -54,7 +54,7 @@ export default async function LedenAcademy() {
         )}
       </Sectie>
       <Sectie toon="zacht">
-        <Kop boven="ledenbrief" titel={<>wat er <i>verandert.</i></>} />
+        <Kop boven="Ledenbrief" titel={<>Wat er <i>verandert.</i></>} />
         {(brieven as Brief[] | null)?.length ? (
           <div className="hub-draad" style={{ maxWidth: 760 }}>
             {(brieven as Brief[]).map((b, i) => (

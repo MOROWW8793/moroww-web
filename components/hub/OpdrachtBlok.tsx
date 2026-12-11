@@ -23,7 +23,7 @@ export async function OpdrachtBlok({ vraag, uitkomst }: { vraag: Vraag; uitkomst
 
   return (
     <div className="kaart" style={{ gap: 14 }}>
-      <span className="kaart-label">opdracht naar een partner</span>
+      <span className="kaart-label">Opdracht naar een partner</span>
       {open ? (
         <p className="klein" style={{ margin: 0 }}>
           {rest > 0 ? `Nog ${duur(rest)} tot de eigenaar een antwoord moet hebben (2 uur na zijn vraag).` : 'De 2 uur zijn voorbij. Laat de eigenaar nu weten waar hij staat.'}
@@ -44,7 +44,7 @@ export async function OpdrachtBlok({ vraag, uitkomst }: { vraag: Vraag; uitkomst
               <li key={o.id} style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', alignItems: 'baseline' }}>
                 <strong style={{ fontWeight: 500 }}>{naam.get(o.partner_id) ?? 'partner'}</strong>
                 <span className={`hub-label ${verlopen ? opdrachtKleur.verlopen : opdrachtKleur[o.status]}`}>{verlopen ? opdrachtStatusNaam.verlopen : opdrachtStatusNaam[o.status]}</span>
-                <span className="hub-meta">verstuurd {kort(o.verstuurd_om)}{o.status === 'verstuurd' && o.vervalt_om && !verlopen ? ` · antwoord ten laatste ${wanneer(o.vervalt_om)}` : ''}</span>
+                <span className="hub-meta">Verstuurd {kort(o.verstuurd_om)}{o.status === 'verstuurd' && o.vervalt_om && !verlopen ? ` · antwoord ten laatste ${wanneer(o.vervalt_om)}` : ''}</span>
                 {o.antwoord ? <span className="klein" style={{ flexBasis: '100%' }}>{o.antwoord}</span> : null}
               </li>
             );
@@ -57,9 +57,9 @@ export async function OpdrachtBlok({ vraag, uitkomst }: { vraag: Vraag; uitkomst
           <input type="hidden" name="id" value={vraag.id} />
           <div className="rij-velden">
             <div className="veld">
-              <label htmlFor="op-partner">partner</label>
+              <label htmlFor="op-partner">Partner</label>
               <select id="op-partner" name="partner" required defaultValue="">
-                <option value="" disabled>kies een partner</option>
+                <option value="" disabled>Kies een partner</option>
                 {partners.map((p) => (
                   <option key={p.id} value={p.id} disabled={!p.email}>
                     {p.preferred ? 'preferred · ' : ''}{p.naam}{p.vak ? ` · ${p.vak}` : ''}{p.regio ? ` · ${p.regio}` : ''}{!p.email ? ' · geen e-mailadres' : ''}{gevraagd.has(p.id) ? ' · al gevraagd' : ''}
@@ -68,7 +68,7 @@ export async function OpdrachtBlok({ vraag, uitkomst }: { vraag: Vraag; uitkomst
               </select>
             </div>
             <div className="veld">
-              <label htmlFor="op-minuten">antwoord binnen</label>
+              <label htmlFor="op-minuten">Antwoord binnen</label>
               <select id="op-minuten" name="minuten" defaultValue="30">
                 <option value="15">15 minuten</option>
                 <option value="30">30 minuten</option>
@@ -77,12 +77,12 @@ export async function OpdrachtBlok({ vraag, uitkomst }: { vraag: Vraag; uitkomst
               </select>
             </div>
           </div>
-          <div className="veld"><label htmlFor="op-bericht">extra bericht voor de partner</label><textarea id="op-bericht" name="bericht" /></div>
+          <div className="veld"><label htmlFor="op-bericht">Extra bericht voor de partner</label><textarea id="op-bericht" name="bericht" /></div>
           {uitkomst === 'ok' ? <p className="plat-ok">De opdracht is verstuurd.</p> : null}
           {uitkomst === 'geen-mail' ? <p className="hub-fout">Deze partner heeft geen e-mailadres. Vul het aan onder leden, partners, academy.</p> : null}
           {uitkomst === 'fout' ? <p className="hub-fout">Versturen lukte niet. Probeer het opnieuw.</p> : null}
           <p className="klein" style={{ margin: 0 }}>De partner krijgt een mail met een link om te aanvaarden of te weigeren. Het adres en de toegang ziet hij pas na het aanvaarden.</p>
-          <button type="submit" className="btn btn-primair">stuur de opdracht</button>
+          <button type="submit" className="btn btn-primair">Stuur de opdracht</button>
         </form>
       ) : null}
     </div>

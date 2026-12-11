@@ -6,7 +6,7 @@ import { eisLid, tekst } from '@/lib/hub/supabase';
 import { huisVelden, huisRegels, type Huis } from '@/lib/hub/huizen';
 import { HuisVelden as Velden } from '@/components/hub/HuisVelden';
 
-export const metadata: Metadata = { title: 'mijn huizen', robots: { index: false } };
+export const metadata: Metadata = { title: 'Mijn huizen', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 async function bewaarHuis(formData: FormData) {
@@ -64,15 +64,15 @@ export default async function LedenHuizen({ searchParams }: { searchParams: Prom
                   ))}
                 </dl>
                 <details style={{ marginTop: 'auto', paddingTop: 12, borderTop: '1px solid var(--line)' }}>
-                  <summary style={{ cursor: 'pointer', fontSize: 15, minHeight: 44, display: 'flex', alignItems: 'center' }}>pas aan</summary>
+                  <summary style={{ cursor: 'pointer', fontSize: 15, minHeight: 44, display: 'flex', alignItems: 'center' }}>Pas aan</summary>
                   <form action={bewaarHuis} className="hub-form" style={{ marginTop: 12 }}>
                     <input type="hidden" name="id" value={h.id} />
                     <Velden h={h} />
-                    <button type="submit" className="btn btn-primair">bewaar</button>
+                    <button type="submit" className="btn btn-primair">Bewaar</button>
                   </form>
                   <form action={verwijderHuis} style={{ marginTop: 12 }}>
                     <input type="hidden" name="id" value={h.id} />
-                    <button type="submit" className="hub-knopklein">verwijder dit huis</button>
+                    <button type="submit" className="hub-knopklein">Verwijder dit huis</button>
                   </form>
                 </details>
               </div>
@@ -82,10 +82,10 @@ export default async function LedenHuizen({ searchParams }: { searchParams: Prom
       ) : null}
 
       <Sectie toon="zacht">
-        <Kop boven="huis toevoegen" titel={huizen.length ? 'nog een huis.' : 'je eerste huis.'} tekst="Alleen jij en moroww zien deze gegevens. Een partner krijgt ze per opdracht." />
+        <Kop boven="Huis toevoegen" titel={huizen.length ? 'Nog een huis.' : 'Je eerste huis.'} tekst="Alleen jij en moroww zien deze gegevens. Een partner krijgt ze per opdracht." />
         <form action={bewaarHuis} className="hub-form" style={{ maxWidth: 760 }}>
           <Velden />
-          <button type="submit" className="btn btn-primair">voeg het huis toe</button>
+          <button type="submit" className="btn btn-primair">Voeg het huis toe</button>
         </form>
       </Sectie>
     </>

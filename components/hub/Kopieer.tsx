@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 
-export function Kopieer({ tekst, label = 'kopieer bericht' }: { tekst: string; label?: string }) {
+export function Kopieer({ tekst, label = 'Kopieer bericht' }: { tekst: string; label?: string }) {
   const [ok, setOk] = useState(false);
   return (
     <button

@@ -16,7 +16,7 @@ import { demoAan, demoBoekingen } from '@/lib/demo'
 //   - Hostaway: alle reservaties van die huizen, over alle kanalen heen
 // Enkel voor beheerders (HUB_BEHEERDERS).
 
-export const metadata: Metadata = { title: 'reservaties', robots: { index: false } }
+export const metadata: Metadata = { title: 'Reservaties', robots: { index: false } }
 export const dynamic = 'force-dynamic'
 
 async function eisBeheer() {
@@ -202,7 +202,7 @@ export default async function Reservaties({
           )}
           {demo && (
             <p className="hub-label s-let" style={{ fontSize: 14 }}>
-              demomodus: verzonnen testdata, niets is echt
+              Demomodus: verzonnen testdata, niets is echt
             </p>
           )}
           {q.melding && (
@@ -215,10 +215,10 @@ export default async function Reservaties({
 
       <Sectie>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '8px 0 24px' }}>
-          <Link href={filterLink({ periode: undefined })} className={`hub-knopklein${!voorbij ? ' primair' : ''}`}>komende 90 dagen</Link>
-          <Link href={filterLink({ periode: 'voorbij' })} className={`hub-knopklein${voorbij ? ' primair' : ''}`}>voorbije 90 dagen</Link>
+          <Link href={filterLink({ periode: undefined })} className={`hub-knopklein${!voorbij ? ' primair' : ''}`}>Komende 90 dagen</Link>
+          <Link href={filterLink({ periode: 'voorbij' })} className={`hub-knopklein${voorbij ? ' primair' : ''}`}>Voorbije 90 dagen</Link>
           <span style={{ width: 16 }} />
-          <Link href={filterLink({ huis: undefined })} className={`hub-knopklein${!huisFilter ? ' primair' : ''}`}>alle huizen</Link>
+          <Link href={filterLink({ huis: undefined })} className={`hub-knopklein${!huisFilter ? ' primair' : ''}`}>Alle huizen</Link>
           {huizen.map((w) => (
             <Link key={w.id} href={filterLink({ huis: w.id })} className={`hub-knopklein${huisFilter?.id === w.id ? ' primair' : ''}`}>
               {w.naam}
@@ -226,19 +226,19 @@ export default async function Reservaties({
           ))}
         </div>
 
-        <Kop boven="via moroww" titel="geboekt en betaald op moroww.com." tekst="Geld komt binnen op de Stripe van moroww. De reservatie staat als directe boeking in Hostaway." />
+        <Kop boven="Via moroww" titel="Geboekt en betaald op moroww.com." tekst="Geld komt binnen op de Stripe van moroww. De reservatie staat als directe boeking in Hostaway." />
         {dbFout ? (
           <p className="hub-leeg">De tabel label_boekingen bestaat nog niet. Voer migratie 012 uit in Supabase.</p>
         ) : viaMoroww.length ? (
           <div className="hub-tabel-wrap">
             <table className="hub-tabel">
               <thead>
-                <tr><th>huis</th><th>gast</th><th>verblijf</th><th>bedrag</th><th>status</th><th></th></tr>
+                <tr><th>Huis</th><th>Gast</th><th>Verblijf</th><th>Bedrag</th><th>Status</th><th></th></tr>
               </thead>
               <tbody>
                 {viaMoroww.map((b) => (
                   <tr key={b.id}>
-                    <td>{liveLabelWoningen().find((w) => w.id === b.woning_id)?.naam ?? b.woning_id}<br /><span className="hub-meta">geboekt {new Date(b.aangemaakt_op).toLocaleDateString('nl-BE')}</span></td>
+                    <td>{liveLabelWoningen().find((w) => w.id === b.woning_id)?.naam ?? b.woning_id}<br /><span className="hub-meta">Geboekt {new Date(b.aangemaakt_op).toLocaleDateString('nl-BE')}</span></td>
                     <td>{b.voornaam} {b.achternaam}<br /><span className="hub-meta">{b.email} · {b.telefoon}</span></td>
                     <td>{dag(b.aankomst)} – {dag(b.vertrek)}<br /><span className="hub-meta">{nachtenTussen(b.aankomst, b.vertrek)} nachten · {b.gasten} gasten{b.gezelschap ? ` · ${b.gezelschap}` : ''}</span>{b.reden ? <><br /><span className="hub-meta">“{b.reden}”</span></> : null}</td>
                     <td>{euro(Number(b.bedrag))}</td>
@@ -254,14 +254,14 @@ export default async function Reservaties({
                         {b.hostaway_id && <span className="hub-meta">Hostaway #{b.hostaway_id}</span>}
                         {b.status === 'bevestigd' && b.aankomst >= vandaag && (
                           <details>
-                            <summary className="hub-knopklein">annuleren</summary>
+                            <summary className="hub-knopklein">Annuleren</summary>
                             <form action={annuleer} style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 240 }}>
                               <input type="hidden" name="id" value={b.id} />
                               <label className="hub-meta" style={{ display: 'flex', gap: 6 }}>
                                 <input type="checkbox" name="zeker" value="ja" required />
                                 Annuleer in Hostaway en betaal {euro(Number(b.bedrag))} volledig terug. Kan niet ongedaan.
                               </label>
-                              <button type="submit" className="hub-knopklein primair">annuleer en betaal terug</button>
+                              <button type="submit" className="hub-knopklein primair">Annuleer en betaal terug</button>
                             </form>
                           </details>
                         )}
@@ -278,11 +278,11 @@ export default async function Reservaties({
       </Sectie>
 
       <Sectie toon="zacht">
-        <Kop boven="bezetting" titel="de komende 30 nachten." />
+        <Kop boven="Bezetting" titel="De komende 30 nachten." />
         {hostawayIngesteld() && !hostawayFout ? (
           <div className="hub-tabel-wrap">
             <table className="hub-tabel">
-              <thead><tr><th>huis</th><th>geboekte nachten</th><th>bezetting</th></tr></thead>
+              <thead><tr><th>Huis</th><th>Geboekte nachten</th><th>Bezetting</th></tr></thead>
               <tbody>
                 {bezetting.map(({ w, nachten }) => (
                   <tr key={w.id}>
@@ -304,7 +304,7 @@ export default async function Reservaties({
         ) : null}
 
         <div style={{ height: 40 }} />
-        <Kop boven="alle kanalen" titel={voorbij ? 'de voorbije 90 dagen.' : 'de komende 90 dagen.'} tekst="Airbnb, Booking.com, direct en moroww, rechtstreeks uit Hostaway." />
+        <Kop boven="Alle kanalen" titel={voorbij ? 'De voorbije 90 dagen.' : 'De komende 90 dagen.'} tekst="Airbnb, Booking.com, direct en moroww, rechtstreeks uit Hostaway." />
         {!hostawayIngesteld() ? (
           <p className="hub-leeg">Hostaway is nog niet gekoppeld. Zet HOSTAWAY_ACCOUNT_ID en HOSTAWAY_API_KEY in Vercel.</p>
         ) : hostawayFout ? (
@@ -313,7 +313,7 @@ export default async function Reservaties({
           <div className="hub-tabel-wrap">
             <table className="hub-tabel">
               <thead>
-                <tr><th>huis</th><th>kanaal</th><th>gast</th><th>verblijf</th><th>bedrag</th><th>status</th></tr>
+                <tr><th>Huis</th><th>Kanaal</th><th>Gast</th><th>Verblijf</th><th>Bedrag</th><th>Status</th></tr>
               </thead>
               <tbody>
                 {alle.map((r) => (

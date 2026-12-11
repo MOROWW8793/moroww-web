@@ -1,4 +1,3 @@
-import { SITE_URL } from '@/lib/hub/adres';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { MerkTeken } from '@/components/merk/Logo';
@@ -18,8 +17,8 @@ export default async function HubPlatform({ children }: { children: React.ReactN
     return (
       <div className="plat plat-los z z-hub">
         <header className="plat-los-kop">
-          <Link href={`${SITE_URL}/hub`} className="plat-logo" aria-label="moroww hub"><MerkTeken merk="hub" op="licht" size={26} /></Link>
-          <Link href={`${SITE_URL}/hub`} className="plat-terug">naar moroww hub</Link>
+          <Link href="/" className="plat-logo" aria-label="Moroww hub"><MerkTeken merk="hub" op="licht" size={26} /></Link>
+          <Link href="/" className="plat-terug">Naar moroww hub</Link>
         </header>
         <main>{children}</main>
       </div>

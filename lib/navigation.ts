@@ -71,9 +71,9 @@ export interface EigenaarDropdownItem {
 export const eigenaarDropdown: EigenaarDropdownItem[] = [
   {
     titel: 'moroww hub',
-    toelichting: 'partners, academy en market',
-    toelichtingEn: 'partners, academy and market',
-    href: '/hub',
+    toelichting: 'vakmensen, software en merken rond je huis',
+    toelichtingEn: 'trades, software and brands around your home',
+    href: 'https://hub.moroww.com',
     kleur: '#7fa0c9',
   },
   {
@@ -175,7 +175,7 @@ export const footerKolommen: FooterKolom[] = [
     links: [
       { labelKey: 'about',   href: '/over-moroww' },
       { labelKey: 'how',     href: '/advisory' },
-      { labelKey: 'hub',     href: '/hub' },
+      { labelKey: 'hub',     href: 'https://hub.moroww.com' },
       { labelKey: 'contact', href: '/contact' },
     ],
   },

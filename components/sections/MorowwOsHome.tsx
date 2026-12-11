@@ -41,7 +41,7 @@ export async function MorowwOsHome() {
 
         <div className="mt-14">
           <NextLink
-            href="/hub"
+            href="https://hub.moroww.com"
             className="inline-block text-moroww-orange hover:text-white transition-colors underline underline-offset-4 font-medium"
           >
             {t('home_link')} →

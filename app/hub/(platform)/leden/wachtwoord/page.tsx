@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { hubSessie } from '@/lib/hub/supabase';
 import { MIN_WACHTWOORD } from '@/lib/hub/toegang';
 
-export const metadata: Metadata = { title: 'wachtwoord', robots: { index: false } };
+export const metadata: Metadata = { title: 'Wachtwoord', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 async function zetWachtwoord(formData: FormData) {
@@ -40,7 +40,7 @@ export default async function Wachtwoord({ searchParams }: { searchParams: Promi
     <section className="held">
       <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 22, maxWidth: 640 }}>
         <span className="boven">{user.email}</span>
-        <h1 className="titel-1">je <i>wachtwoord.</i></h1>
+        <h1 className="titel-1">Je <i>wachtwoord.</i></h1>
         {sp.bewaard ? (
           <>
             <p className="inleiding">Bewaard. Voortaan log je in met je e-mailadres en dit wachtwoord.</p>
@@ -50,13 +50,13 @@ export default async function Wachtwoord({ searchParams }: { searchParams: Promi
           <>
             <p className="inleiding">Kies een wachtwoord. Daarmee log je voortaan in, zonder link per mail.</p>
             <form action={zetWachtwoord} className="hub-form">
-              <label htmlFor="wachtwoord">nieuw wachtwoord</label>
+              <label htmlFor="wachtwoord">Nieuw wachtwoord</label>
               <input id="wachtwoord" name="wachtwoord" type="password" required minLength={MIN_WACHTWOORD} autoComplete="new-password" />
-              <label htmlFor="herhaal">nog eens</label>
+              <label htmlFor="herhaal">Nog eens</label>
               <input id="herhaal" name="herhaal" type="password" required minLength={MIN_WACHTWOORD} autoComplete="new-password" />
               <p className="klein" style={{ margin: 0 }}>Minstens {MIN_WACHTWOORD} tekens.</p>
               {sp.fout && fouten[sp.fout] ? <p className="hub-fout">{fouten[sp.fout]}</p> : null}
-              <button type="submit" className="btn btn-primair">bewaar mijn wachtwoord</button>
+              <button type="submit" className="btn btn-primair">Bewaar mijn wachtwoord</button>
             </form>
           </>
         )}

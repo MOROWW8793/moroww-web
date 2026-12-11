@@ -7,7 +7,7 @@ import { leesOpdracht, beantwoordOpdracht } from '@/lib/hub/opdrachten';
 import { huisRegels } from '@/lib/hub/huizen';
 import { site } from '@/lib/merk/site';
 
-export const metadata: Metadata = { title: 'opdracht', robots: { index: false } };
+export const metadata: Metadata = { title: 'Opdracht', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 // De partner opent deze pagina via de link in zijn mail, zonder login.
@@ -45,19 +45,19 @@ export default async function OpdrachtPagina({ params }: { params: Promise<{ tok
             <form action={antwoord} className="hub-form kaart" style={{ maxWidth: 'none' }}>
               <input type="hidden" name="token" value={opdracht.token} />
               <input type="hidden" name="keuze" value="ja" />
-              <span className="kaart-label">ik kan dit doen</span>
-              <div className="veld"><label htmlFor="om">ik kom op</label><input id="om" name="om" type="datetime-local" /></div>
-              <div className="veld"><label htmlFor="ja-antwoord">opmerking voor moroww</label><textarea id="ja-antwoord" name="antwoord" /></div>
+              <span className="kaart-label">Ik kan dit doen</span>
+              <div className="veld"><label htmlFor="om">Ik kom op</label><input id="om" name="om" type="datetime-local" /></div>
+              <div className="veld"><label htmlFor="ja-antwoord">Opmerking voor moroww</label><textarea id="ja-antwoord" name="antwoord" /></div>
               <p className="klein" style={{ margin: 0 }}>Na het aanvaarden zie je het adres en de toegang.{opdracht.vervalt_om ? ` Antwoord ten laatste ${wanneer(opdracht.vervalt_om)}.` : ''}</p>
-              <button type="submit" className="btn btn-primair">ik aanvaard de opdracht</button>
+              <button type="submit" className="btn btn-primair">Ik aanvaard de opdracht</button>
             </form>
             <form action={antwoord} className="hub-form kaart" style={{ maxWidth: 'none' }}>
               <input type="hidden" name="token" value={opdracht.token} />
               <input type="hidden" name="keuze" value="nee" />
-              <span className="kaart-label">ik kan niet</span>
-              <div className="veld"><label htmlFor="nee-antwoord">reden, als je die wil geven</label><textarea id="nee-antwoord" name="antwoord" /></div>
+              <span className="kaart-label">Ik kan niet</span>
+              <div className="veld"><label htmlFor="nee-antwoord">Reden, als je die wil geven</label><textarea id="nee-antwoord" name="antwoord" /></div>
               <p className="klein" style={{ margin: 0 }}>Zeg het ons meteen, dan zoeken wij verder.</p>
-              <button type="submit" className="btn btn-lijn">ik kan niet</button>
+              <button type="submit" className="btn btn-lijn">Ik kan niet</button>
             </form>
           </div>
         ) : null}
@@ -67,7 +67,7 @@ export default async function OpdrachtPagina({ params }: { params: Promise<{ tok
             <p className="plat-ok">Bedankt. Je hebt deze opdracht aanvaard{vraag.ingepland_om ? ` en komt ${wanneer(vraag.ingepland_om)}` : ''}.</p>
             {huis ? (
               <div className="kaart" style={{ gap: 10 }}>
-                <span className="kaart-label">het huis</span>
+                <span className="kaart-label">Het huis</span>
                 <dl style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {huisRegels(huis).map(([k, w]) => (
                     <div key={k} style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 16px' }}><dt className="hub-meta" style={{ flex: '0 0 150px' }}>{k}</dt><dd style={{ margin: 0, flex: '1 1 260px', whiteSpace: 'pre-wrap' }}>{w}</dd></div>

@@ -6,7 +6,7 @@ import { eisBeheer } from '@/lib/hub/beheer';
 import { tekst, brusselNaarISO, type Profiel } from '@/lib/hub/supabase';
 import { soorten, soortLabel, statusNaam, statusKleur, kanaalNaam, wanneer, duur, berichten, type Vraag } from '@/lib/hub/vragen';
 
-export const metadata: Metadata = { title: 'regie · vragen', robots: { index: false } };
+export const metadata: Metadata = { title: 'Regie · vragen', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 async function noteer(formData: FormData) {
@@ -69,7 +69,7 @@ export default async function RegieVragen({ searchParams }: { searchParams: Prom
         <span className="hub-meta">{v.eigenaar_naam || 'eigenaar onbekend'}<br />via {kanaalNaam[v.kanaal] ?? v.kanaal}</span>
         <span className="hub-meta">{v.partner_id ? partnerNaam.get(v.partner_id) : 'nog geen partner'}<br />
           {v.status === 'binnen' || v.status === 'ingepland'
-            ? over === null ? 'geen deadline' : over < 0 ? <span className="regie-laat">te laat</span> : `nog ${duur(over)}`
+            ? over === null ? 'Geen deadline' : over < 0 ? <span className="regie-laat">Te laat</span> : `Nog ${duur(over)}`
             : v.geregeld_om ? wanneer(v.geregeld_om) : ''}
         </span>
         <span className={`hub-label ${statusKleur[v.status]}`}>{statusNaam[v.status]}</span>
@@ -82,42 +82,42 @@ export default async function RegieVragen({ searchParams }: { searchParams: Prom
       <section className="held">
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <span className="boven">moroww hub · regie</span>
-          <h1 className="titel-1">{open.length ? <>{open.length} {open.length === 1 ? 'vraag' : 'vragen'} <i>open.</i></> : <>alles <i>geregeld.</i></>}</h1>
+          <h1 className="titel-1">{open.length ? <>{open.length} {open.length === 1 ? 'vraag' : 'vragen'} <i>open.</i></> : <>Alles <i>geregeld.</i></>}</h1>
           <div className="hub-cijfers">
-            <div><b>{alle.filter((v) => v.status === 'geregeld').length}</b><span>geregeld</span></div>
-            {mediaan !== null ? <div><b>{duur(mediaan)}</b><span>van vraag tot geregeld, mediaan</span></div> : null}
-            {scores.length ? <div><b>{(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1).replace('.', ',')}</b><span>gemiddelde score</span></div> : null}
-            <div><b>{open.filter((v) => v.tegen && new Date(v.tegen).getTime() < nu).length}</b><span>te laat</span></div>
+            <div><b>{alle.filter((v) => v.status === 'geregeld').length}</b><span>Geregeld</span></div>
+            {mediaan !== null ? <div><b>{duur(mediaan)}</b><span>Van vraag tot geregeld, mediaan</span></div> : null}
+            {scores.length ? <div><b>{(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1).replace('.', ',')}</b><span>Gemiddelde score</span></div> : null}
+            <div><b>{open.filter((v) => v.tegen && new Date(v.tegen).getTime() < nu).length}</b><span>Te laat</span></div>
           </div>
         </div>
       </section>
       <Sectie>
         <div style={{ marginTop: 28 }}>
-          <Kop boven="open" titel="eerst wat het dringendst is." />
+          <Kop boven="Open" titel="Eerst wat het dringendst is." />
           {open.length ? <div style={{ borderTop: '1px solid var(--line)' }}>{open.map(rij)}</div> : <p className="hub-leeg">Geen open vragen.</p>}
         </div>
       </Sectie>
       <Sectie toon="zacht">
         <div className="rij">
           <div className="smal">
-            <Kop boven="vraag noteren" titel="kwam het binnen via WhatsApp, telefoon of mail?" tekst="Zet de vraag hier, dan loopt ze mee in de regie en ziet de eigenaar ze in de hub." />
+            <Kop boven="Vraag noteren" titel="Kwam het binnen via WhatsApp, telefoon of mail?" tekst="Zet de vraag hier, dan loopt ze mee in de regie en ziet de eigenaar ze in de hub." />
           </div>
           <form action={noteer} className="hub-form breed" style={{ maxWidth: 720 }}>
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="n-huis">huis</label><input id="n-huis" name="huis" required list="huizen" /></div>
+              <div className="veld"><label htmlFor="n-huis">Huis</label><input id="n-huis" name="huis" required list="huizen" /></div>
               <div className="veld">
-                <label htmlFor="n-eig">lid van de hub</label>
+                <label htmlFor="n-eig">Lid van de hub</label>
                 <select id="n-eig" name="eigenaar" defaultValue="">
-                  <option value="">geen lid, of onbekend</option>
+                  <option value="">Geen lid, of onbekend</option>
                   {((leden ?? []) as Pick<Profiel, 'id' | 'naam' | 'huis'>[]).map((l) => <option key={l.id} value={l.id}>{l.naam}{l.huis ? ` · ${l.huis}` : ''}</option>)}
                 </select>
               </div>
             </div>
             <datalist id="huizen">{[...new Set(alle.map((v) => v.huis))].map((h) => <option key={h} value={h} />)}</datalist>
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="n-naam">eigenaar, voornaam</label><input id="n-naam" name="eigenaar_naam" /></div>
+              <div className="veld"><label htmlFor="n-naam">Eigenaar, voornaam</label><input id="n-naam" name="eigenaar_naam" /></div>
               <div className="veld">
-                <label htmlFor="n-kanaal">kwam binnen via</label>
+                <label htmlFor="n-kanaal">Kwam binnen via</label>
                 <select id="n-kanaal" name="kanaal" defaultValue="whatsapp">
                   {Object.entries(kanaalNaam).filter(([k]) => k !== 'hub').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                 </select>
@@ -125,21 +125,21 @@ export default async function RegieVragen({ searchParams }: { searchParams: Prom
             </div>
             <div className="rij-velden">
               <div className="veld">
-                <label htmlFor="n-soort">soort</label>
+                <label htmlFor="n-soort">Soort</label>
                 <select id="n-soort" name="soort">{soorten.map((s) => <option key={s.sleutel} value={s.sleutel}>{s.label}</option>)}</select>
               </div>
-              <div className="veld"><label htmlFor="n-tegen">klaar tegen</label><input id="n-tegen" name="tegen" type="datetime-local" /></div>
+              <div className="veld"><label htmlFor="n-tegen">Klaar tegen</label><input id="n-tegen" name="tegen" type="datetime-local" /></div>
             </div>
-            <div className="veld"><label htmlFor="n-wat">wat moet er gebeuren</label><textarea id="n-wat" name="wat" required /></div>
+            <div className="veld"><label htmlFor="n-wat">Wat moet er gebeuren</label><textarea id="n-wat" name="wat" required /></div>
             {sp.fout ? <p className="hub-fout">Vul minstens het huis en de vraag in.</p> : null}
-            <button type="submit" className="btn btn-primair">noteer de vraag</button>
+            <button type="submit" className="btn btn-primair">Noteer de vraag</button>
           </form>
         </div>
       </Sectie>
       <Sectie>
-        <Kop boven="afgerond" titel="geregeld en niet gelukt." />
+        <Kop boven="Afgerond" titel="Geregeld en niet gelukt." />
         {toon.length ? <div style={{ borderTop: '1px solid var(--line)' }}>{toon.map(rij)}</div> : <p className="hub-leeg">Nog niets afgerond.</p>}
-        {afgerond.length > toon.length ? <p style={{ marginTop: 16 }}><Link href="/beheer/vragen?toon=alles">toon alles ({afgerond.length})</Link></p> : null}
+        {afgerond.length > toon.length ? <p style={{ marginTop: 16 }}><Link href="/beheer/vragen?toon=alles">Toon alles ({afgerond.length})</Link></p> : null}
       </Sectie>
     </>
   );

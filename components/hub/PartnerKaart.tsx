@@ -23,7 +23,7 @@ export function PartnerKaart({
         <h2 className="pk-naam">{naam}</h2>
         {wat ? <p>{wat}</p> : null}
         {meta ? <p className="hub-meta">{meta}</p> : null}
-        {voordeel ? <p className="pk-voordeel"><span>voor leden</span>{voordeel}</p> : null}
+        {voordeel ? <p className="pk-voordeel"><span>Voor leden</span>{voordeel}</p> : null}
         {code ? <span className="hub-code">{code}</span> : null}
       </div>
       {voet ? <div className="pk-voet">{voet}</div> : null}

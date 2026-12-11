@@ -37,7 +37,7 @@ export async function meldBeheer(onderwerp: string, regels: [string, string][]) 
     .filter(([, v]) => v)
     .map(([k, v]) => `<tr><td style="padding:5px 18px 5px 0;color:#6B6863;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:5px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
     .join('')}</table>`;
-  await stuur(ONTVANGER, `moroww hub · ${onderwerp}`, kader('moroww hub · beheer', p(`<strong>${esc(onderwerp)}</strong>`) + tabel, { href: hubLink('/beheer'), label: 'naar het beheer' }));
+  await stuur(ONTVANGER, `moroww hub · ${onderwerp}`, kader('moroww hub · beheer', p(`<strong>${esc(onderwerp)}</strong>`) + tabel, { href: hubLink('/beheer'), label: 'Naar het beheer' }));
 }
 
 // Na de goedkeuring: toegang voor een lid, of voor een merk of vakman.
@@ -55,7 +55,7 @@ export async function mailLid(naar: string, naam: string, partner = false) {
   await stuur(
     naar,
     partner ? 'je merk is goedgekeurd · moroww hub' : 'je toegang tot de moroww hub staat klaar',
-    kader('moroww hub', inhoud, { href: `${HUB_URL}/inloggen?naar=${partner ? '/partner' : '/leden'}`, label: partner ? 'log in' : 'open de hub' }),
+    kader('moroww hub', inhoud, { href: `${HUB_URL}/inloggen?naar=${partner ? '/partner' : '/leden'}`, label: partner ? 'Log in' : 'Open de hub' }),
   );
 }
 
@@ -68,7 +68,7 @@ export async function mailVraag(naar: string, naam: string, huis: string, tekst:
     kader(
       `vraag het moroww · ${huis}`,
       p(`Dag ${voornaam},`) + p(esc(tekst)) + (metFoto ? p('De foto van het resultaat staat in de hub.') : ''),
-      { href: hubLink('/leden'), label: 'bekijk in de hub' },
+      { href: hubLink('/leden'), label: 'Bekijk in de hub' },
     ),
   );
 }
@@ -90,7 +90,7 @@ export async function mailOpdracht(
         (o.tegen ? p(`Klaar tegen ${esc(o.tegen)}.`) : '') +
         (o.bericht ? p(esc(o.bericht)) : '') +
         p(`Laat ons weten of je kan, ten laatste ${esc(o.vervalt)}. Het adres en de toegang zie je zodra je aanvaardt.`),
-      { href: o.link, label: 'bekijk de opdracht' },
+      { href: o.link, label: 'Bekijk de opdracht' },
     ),
   );
 }
@@ -105,7 +105,7 @@ export async function mailUitnodiging(naar: string, naam: string, link: string) 
       p('Dag,') +
         p(`moroww heeft een login gemaakt voor ${esc(naam)}. In het portaal zie je de opdrachten die we je sturen en vul je je fiche aan.`) +
         p('Inloggen doe je met dit e-mailadres. De eerste keer vraag je een link om in te loggen; daarna kan je een wachtwoord kiezen.'),
-      { href: link, label: 'log in' },
+      { href: link, label: 'Log in' },
     ),
   );
 }

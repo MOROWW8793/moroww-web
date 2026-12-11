@@ -13,7 +13,7 @@ const vragen = [
   { titel: 'ik wil rechtstreeks boekingen.', tekst: 'Een eigen boekingswebsite voor je huis, in jouw naam, zonder platformcommissie.', href: '/advisory/website' },
   { titel: 'de cijfers kloppen niet.', tekst: 'Wat een nacht je echt kost, hoe je prijzen zet en wat je huis kan opbrengen. We kijken je prijzen na en zeggen wat beter kan.' },
   { titel: 'mijn listing valt niet op.', tekst: 'Foto\'s die tonen hoe het huis echt voelt, en teksten die gasten in een paar zinnen vertellen waarom ze hier willen zijn.' },
-  { titel: 'ik beheer huizen voor anderen.', tekst: 'Voor beheerders is er moroww hub: vakmensen en de academy voor al je huizen. Met een concrete vraag kun je ook hier terecht.', href: '/hub/property-managers' },
+  { titel: 'ik beheer huizen voor anderen.', tekst: 'Voor beheerders is er moroww hub: vakmensen en de academy voor al je huizen. Met een concrete vraag kun je ook hier terecht.', href: 'https://hub.moroww.com/property-managers' },
   { titel: 'iets anders.', tekst: 'Staat je vraag er niet bij? Vertel ze ons. Kunnen we niet helpen, dan zeggen we dat meteen, en wie wel kan.', href: '/advisory/contact' },
 ];
 
@@ -128,7 +128,7 @@ export default function Advisory() {
           <h2 className="z-h2" style={{ flex: '999 1 480px' }}>loop je ergens op vast? vertel het ons.</h2>
           <div className="z-knoppen">
             <Link href="/advisory/contact" className="z-knop">vertel ons je vraag</Link>
-            <Link href="/hub" className="z-link">naar moroww hub</Link>
+            <Link href="https://hub.moroww.com" className="z-link">naar moroww hub</Link>
           </div>
         </div>
       </section>

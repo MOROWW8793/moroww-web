@@ -7,7 +7,7 @@ import { eisLid, tekst } from '@/lib/hub/supabase';
 import { soorten } from '@/lib/hub/vragen';
 import { meldBeheer } from '@/lib/hub/mail';
 
-export const metadata: Metadata = { title: 'mijn partners', robots: { index: false } };
+export const metadata: Metadata = { title: 'Mijn partners', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 // Per soort werk één vaste partner. "Iets anders" heeft er geen.
@@ -51,7 +51,7 @@ export default async function MijnPartners({ searchParams }: { searchParams: Pro
       <section className="held">
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <span className="boven">moroww hub · mijn partners</span>
-          <h1 className="titel-1">je vaste partners.</h1>
+          <h1 className="titel-1">Je vaste partners.</h1>
           <p className="inleiding">Wie vandaag voor je werkt, krijgt je vraag eerst. Kan die niet, dan zoekt de hub verder in het netwerk.</p>
         </div>
       </section>
@@ -63,8 +63,8 @@ export default async function MijnPartners({ searchParams }: { searchParams: Pro
               return (
                 <div key={r.sleutel} className="eigen-partner">
                   <strong>{kort(r.label)}</strong>
-                  <div className="veld"><label htmlFor={`naam-${r.sleutel}`}>naam</label><input id={`naam-${r.sleutel}`} name={`naam-${r.sleutel}`} maxLength={120} defaultValue={p?.naam ?? ''} placeholder="geen: het netwerk zoekt" /></div>
-                  <div className="veld"><label htmlFor={`telefoon-${r.sleutel}`}>telefoon</label><input id={`telefoon-${r.sleutel}`} name={`telefoon-${r.sleutel}`} type="tel" defaultValue={p?.telefoon ?? ''} /></div>
+                  <div className="veld"><label htmlFor={`naam-${r.sleutel}`}>Naam</label><input id={`naam-${r.sleutel}`} name={`naam-${r.sleutel}`} maxLength={120} defaultValue={p?.naam ?? ''} placeholder="geen: het netwerk zoekt" /></div>
+                  <div className="veld"><label htmlFor={`telefoon-${r.sleutel}`}>Telefoon</label><input id={`telefoon-${r.sleutel}`} name={`telefoon-${r.sleutel}`} type="tel" defaultValue={p?.telefoon ?? ''} /></div>
                 </div>
               );
             })}
@@ -73,7 +73,7 @@ export default async function MijnPartners({ searchParams }: { searchParams: Pro
           {sp.bewaard ? <p className="plat-ok">Bewaard.</p> : null}
           {sp.fout ? <p className="hub-fout">Bewaren lukte niet. Probeer het opnieuw, of bel ons.</p> : null}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button type="submit" className="btn btn-primair">bewaar</button>
+            <button type="submit" className="btn btn-primair">Bewaar</button>
             {per.size ? null : <button type="submit" formAction={slaOver} className="btn btn-lijn">sla over, gebruik het netwerk</button>}
           </div>
         </form>

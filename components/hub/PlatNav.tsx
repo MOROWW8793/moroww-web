@@ -10,20 +10,20 @@ export function PlatNav({ naam, huis, rol, beheerder, open, telefoon }: { naam: 
   const pad = usePathname();
   const actief = (i: Item) => (i.exact ? pad === i.href : pad === i.href || pad.startsWith(i.href + '/'));
   // Een partner ziet alleen zijn portaal: opdrachten, fiche en producten.
-  const partner: Item[] = [{ href: '/partner', label: 'opdrachten en fiche' }];
+  const partner: Item[] = [{ href: '/partner', label: 'Opdrachten en fiche' }];
   const start = rol === 'partner' ? '/partner' : '/leden';
   const leden: Item[] = [
-    { href: '/leden', label: 'vraag het moroww', exact: true },
-    { href: '/leden/huizen', label: 'mijn huizen' },
-    { href: '/leden/mijn-partners', label: 'mijn partners' },
-    { href: '/leden/partners', label: 'netwerk' },
-    { href: '/leden/merken', label: 'merken' },
-    { href: '/leden/academy', label: 'academy en ledenbrief' },
+    { href: '/leden', label: 'Vraag het moroww', exact: true },
+    { href: '/leden/huizen', label: 'Mijn huizen' },
+    { href: '/leden/mijn-partners', label: 'Mijn partners' },
+    { href: '/leden/partners', label: 'Netwerk' },
+    { href: '/leden/merken', label: 'Merken' },
+    { href: '/leden/academy', label: 'Academy en ledenbrief' },
   ];
   const regie: Item[] = [
-    { href: '/beheer/vragen', label: 'vragen opvolgen', teller: open },
-    { href: '/beheer/reservaties', label: 'reservaties' },
-    { href: '/beheer', label: 'leden, partners, academy', exact: true },
+    { href: '/beheer/vragen', label: 'Vragen opvolgen', teller: open },
+    { href: '/beheer/reservaties', label: 'Reservaties' },
+    { href: '/beheer', label: 'Leden, partners, academy', exact: true },
   ];
   const lijst = (items: Item[]) => (
     <ul>
@@ -42,7 +42,7 @@ export function PlatNav({ naam, huis, rol, beheerder, open, telefoon }: { naam: 
   return (
     <aside className="plat-zij">
       <div className="plat-zij-top">
-        <Link href={start} className="plat-logo" aria-label="moroww hub, naar je overzicht"><MerkTeken merk="hub" op="licht" size={24} /></Link>
+        <Link href={start} className="plat-logo" aria-label="Moroww hub, naar je overzicht"><MerkTeken merk="hub" op="licht" size={24} /></Link>
         <div className="plat-wie">
           <span className="plat-avatar" aria-hidden>{voornaam.slice(0, 1).toUpperCase()}</span>
           <div>
@@ -51,23 +51,23 @@ export function PlatNav({ naam, huis, rol, beheerder, open, telefoon }: { naam: 
           </div>
         </div>
       </div>
-      <nav aria-label="platform" className="plat-nav">
+      <nav aria-label="Platform" className="plat-nav">
         {lijst(rol === 'partner' ? partner : leden)}
         {beheerder ? (
           <>
-            <p className="plat-groep">regie</p>
+            <p className="plat-groep">Regie</p>
             {lijst(regie)}
           </>
         ) : null}
       </nav>
       <div className="plat-zij-voet">
         <a href={`tel:${telefoon.replace(/\s/g, '')}`} className="plat-bel">
-          <span>liever bellen?</span>
+          <span>Liever bellen?</span>
           <strong>{telefoon}</strong>
         </a>
         <div className="plat-zij-links">
-          <Link href="/leden/wachtwoord">wachtwoord</Link>
-          <form action="/uitloggen" method="post"><button type="submit">uitloggen</button></form>
+          <Link href="/leden/wachtwoord">Wachtwoord</Link>
+          <form action="/uitloggen" method="post"><button type="submit">Uitloggen</button></form>
         </div>
       </div>
     </aside>

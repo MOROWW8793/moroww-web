@@ -6,7 +6,7 @@ import { meldBeheer } from '@/lib/hub/mail';
 import { fotoLinks } from '@/lib/hub/vragen';
 import { PartnerKaart } from '@/components/hub/PartnerKaart';
 
-export const metadata: Metadata = { title: 'merken', robots: { index: false } };
+export const metadata: Metadata = { title: 'Merken', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 interface Merk { id: string; naam: string; wat: string | null; plek: string | null; voordeel: string | null; url: string | null; logo: string | null; foto: string | null }
@@ -36,7 +36,7 @@ export default async function LedenMerken() {
       <section className="held">
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <span className="boven">moroww hub · merken</span>
-          <h1 className="titel-1">wat de gast <i>gebruikt.</i></h1>
+          <h1 className="titel-1">Wat de gast <i>gebruikt.</i></h1>
           <p className="inleiding">Kleine merken die in moroww-huizen staan: in de badkamer, de keuken, de living. Vraag een merk aan voor je huis, dan plaatst moroww het.</p>
         </div>
       </section>
@@ -61,10 +61,10 @@ export default async function LedenMerken() {
                       <form action={vraagMerk}>
                         <input type="hidden" name="partner" value={m.id} />
                         <input type="hidden" name="naam" value={m.naam} />
-                        <button type="submit" className="hub-knopklein primair">vraag aan voor mijn huis</button>
+                        <button type="submit" className="hub-knopklein primair">Vraag aan voor mijn huis</button>
                       </form>
                     )}
-                    {m.url ? <a href={m.url} target="_blank" rel="noopener noreferrer">website</a> : null}
+                    {m.url ? <a href={m.url} target="_blank" rel="noopener noreferrer">Website</a> : null}
                   </>}
                 />
               );
@@ -75,7 +75,7 @@ export default async function LedenMerken() {
         )}
       </Sectie>
       <Sectie toon="zacht">
-        <Kop boven="binnenkort" titel={<>de gast neemt het <i>mee naar huis.</i></>} tekst="Een kaartje in het huis, de gast scant het en krijgt het thuis geleverd. Voor elk stuk dat je gasten kopen, verdien je mee. Dat werken we uit met de eerste merken." />
+        <Kop boven="Binnenkort" titel={<>De gast neemt het <i>mee naar huis.</i></>} tekst="Een kaartje in het huis, de gast scant het en krijgt het thuis geleverd. Voor elk stuk dat je gasten kopen, verdien je mee. Dat werken we uit met de eerste merken." />
       </Sectie>
     </>
   );

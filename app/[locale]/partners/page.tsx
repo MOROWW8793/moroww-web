@@ -388,7 +388,7 @@ export default async function PartnersPage({
             t.rich('nuki_body_p3', {
               link: (chunks) => (
                 <NextLink
-                  href="/hub"
+                  href="https://hub.moroww.com"
                   className="underline underline-offset-4 decoration-moroww-label hover:decoration-moroww-dark transition-colors"
                 >
                   {chunks}

@@ -31,8 +31,8 @@ export const partnerCategorieen: PartnerCategorie[] = [
   {
     sleutel: 'tools',
     foto: '/images/hub/tools-laptop.jpg',
-    label: 'tools en software',
-    titel: 'kalender, prijzen, gastberichten.',
+    label: 'Tools en software',
+    titel: 'Kalender, prijzen, gastberichten.',
     tekst: 'Voor wie zelf verhuurt: één kalender over alle platformen, prijzen die meebewegen, berichten die op tijd vertrekken.',
     partners: [
       { wat: 'beheersoftware voor wie zelf verhuurt', status: 'binnenkort', naamPubliek: true },
@@ -41,8 +41,8 @@ export const partnerCategorieen: PartnerCategorie[] = [
   {
     sleutel: 'huis',
     foto: '/images/hub/huis-moro-badkamer.jpg',
-    label: 'in het huis',
-    titel: 'wat de gast ruikt en voelt.',
+    label: 'In het huis',
+    titel: 'Wat de gast ruikt en voelt.',
     tekst: 'Geur, linnen en de essentials in de badkamer. Dezelfde die we in de huizen van de collectie gebruiken.',
     partners: [
       { wat: 'geur', status: 'binnenkort', naamPubliek: true },
@@ -53,8 +53,8 @@ export const partnerCategorieen: PartnerCategorie[] = [
   {
     sleutel: 'stil',
     foto: '/images/standaard/V2-63.jpg',
-    label: 'slimme toestellen',
-    titel: 'slot, licht, warmte, sensoren.',
+    label: 'Slimme toestellen',
+    titel: 'Slot, licht, warmte, sensoren.',
     tekst: 'Techniek die werkt zonder dat de gast ze ziet. Met advies over wat past bij je huis.',
     partners: [
       { naam: 'Nuki', wat: 'slimme sloten · moroww is gecertificeerd Nuki Pro Partner en installeert zelf', url: 'https://nuki.io/nl-nl/', status: 'live', naamPubliek: true },
@@ -63,8 +63,8 @@ export const partnerCategorieen: PartnerCategorie[] = [
   {
     sleutel: 'vakmensen',
     foto: '/images/standaard/V2-19.jpg',
-    label: 'vakmensen',
-    titel: 'schoonmaak, onderhoud, foto.',
+    label: 'Vakmensen',
+    titel: 'Schoonmaak, onderhoud, foto.',
     tekst: 'Mensen die weten wat een wissel is. Per regio, en alleen wie we zelf aan het werk zagen. Je vraagt het via moroww; wij plannen in en volgen op.',
     partners: [
       { naam: 'Opruimingen CB', wat: 'schoonmaak, dieptereiniging en ontruiming · West- en Oost-Vlaanderen', url: 'https://www.opruimingencb.be/', status: 'live', naamPubliek: false },
@@ -85,31 +85,9 @@ export const hoeWeKiezen: [string, string][] = [
   ['één aanspreekpunt', 'Leden weten wie ze moeten bellen, en krijgen snel antwoord.'],
 ];
 
-export const ledenKrijgen: [string, string][] = [
-  ['vraag het moroww', 'Een extra schoonmaak, de ramen, een herstelling: jij vraagt, wij zoeken een partner in de buurt en volgen op tot het klaar is. Je ziet het met een foto.'],
-  ['merken in je huis', 'Kleine merken die je gasten gebruiken, in de badkamer, de keuken of de living. moroww plaatst ze.'],
-  ['korting bij die merken', 'Zet je hun producten in je huis, dan krijg je als eigenaar korting bij de merken waarmee we samenwerken.'],
-  ['de academy en de ledenbrief', 'Kleine sessies in een moroww-huis, en één keer per maand wat er verandert.'],
-];
-
 export const academyThemas: [string, string][] = [
   ['de eerste tien seconden', 'Geur, licht en warmte bij aankomst, en wat dat doet met je reviews.'],
   ['je cijfers', 'Wat een nacht je echt kost, en hoe je prijzen zet die kloppen.'],
   ['reviews', 'Waarom gasten vijf sterren geven, en waarom niet.'],
   ['de regels', 'Wat verandert er, en wat betekent het voor jouw huis. Met moroww advisory.'],
-];
-
-export interface AcademySessie {
-  /** Leeg tot de datum vastligt; de pagina toont dan 'datum volgt'. */
-  datum?: string;
-  plaats?: string;
-  titel: string;
-  tekst: string;
-}
-
-export const academySessies: AcademySessie[] = [
-  {
-    titel: 'wat een gast ruikt voor hij binnenkomt.',
-    tekst: 'Over geur, licht en de eerste tien seconden. En wat dat doet met je reviews.',
-  },
 ];

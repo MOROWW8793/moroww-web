@@ -9,7 +9,7 @@ import { geldigEmail, basisUrl } from '@/lib/hub/toegang';
 import { mailUitnodiging } from '@/lib/hub/mail';
 import { bewaarFoto, fotoLinks } from '@/lib/hub/vragen';
 
-export const metadata: Metadata = { title: 'beheer · partner', robots: { index: false } };
+export const metadata: Metadata = { title: 'Beheer · partner', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 interface PartnerRij {
@@ -129,35 +129,35 @@ export default async function PartnerBewerken({ params, searchParams }: { params
     <>
       <Sectie>
         <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <Link href="/beheer" className="hub-meta">terug naar leden, partners, academy</Link>
-          <Kop boven="partner" titel={p.naam} />
+          <Link href="/beheer" className="hub-meta">Terug naar leden, partners, academy</Link>
+          <Kop boven="Partner" titel={p.naam} />
         </div>
         <form action={bewaar} className="hub-form" style={{ maxWidth: 'none', marginTop: 24 }}>
           <input type="hidden" name="id" value={p.id} />
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="naam">naam</label><input id="naam" name="naam" required defaultValue={p.naam} /></div>
-            <div className="veld"><label htmlFor="soort">soort</label><select id="soort" name="soort" defaultValue={p.soort}><option value="dienst">dienst (vakman)</option><option value="merk">merk (product in het huis)</option></select></div>
-            <div className="veld"><label htmlFor="status">status</label><select id="status" name="status" defaultValue={p.status}><option value="concept">concept</option><option value="live">live</option></select></div>
+            <div className="veld"><label htmlFor="naam">Naam</label><input id="naam" name="naam" required defaultValue={p.naam} /></div>
+            <div className="veld"><label htmlFor="soort">Soort</label><select id="soort" name="soort" defaultValue={p.soort}><option value="dienst">Dienst (vakman)</option><option value="merk">Merk (product in het huis)</option></select></div>
+            <div className="veld"><label htmlFor="status">Status</label><select id="status" name="status" defaultValue={p.status}><option value="concept">Concept</option><option value="live">Live</option></select></div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="vak">vak</label><input id="vak" name="vak" defaultValue={p.vak ?? ''} placeholder="ramen, loodgieter, schoonmaak" /></div>
-            <div className="veld"><label htmlFor="regio">regio</label><input id="regio" name="regio" defaultValue={p.regio ?? ''} /></div>
-            <div className="veld"><label htmlFor="postcode">postcode</label><input id="postcode" name="postcode" defaultValue={p.postcode ?? ''} inputMode="numeric" /></div>
+            <div className="veld"><label htmlFor="vak">Vak</label><input id="vak" name="vak" defaultValue={p.vak ?? ''} placeholder="ramen, loodgieter, schoonmaak" /></div>
+            <div className="veld"><label htmlFor="regio">Regio</label><input id="regio" name="regio" defaultValue={p.regio ?? ''} /></div>
+            <div className="veld"><label htmlFor="postcode">Postcode</label><input id="postcode" name="postcode" defaultValue={p.postcode ?? ''} inputMode="numeric" /></div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="email">e-mail voor opdrachten</label><input id="email" name="email" type="email" defaultValue={p.email ?? ''} /></div>
-            <div className="veld"><label htmlFor="telefoon">telefoon (alleen voor moroww)</label><input id="telefoon" name="telefoon" type="tel" defaultValue={p.telefoon ?? ''} /></div>
-            <div className="veld"><label htmlFor="preferred">voorrang</label><select id="preferred" name="preferred" defaultValue={p.preferred ? 'ja' : 'nee'}><option value="nee">gewone partner</option><option value="ja">preferred partner</option></select></div>
+            <div className="veld"><label htmlFor="email">E-mail voor opdrachten</label><input id="email" name="email" type="email" defaultValue={p.email ?? ''} /></div>
+            <div className="veld"><label htmlFor="telefoon">Telefoon (alleen voor moroww)</label><input id="telefoon" name="telefoon" type="tel" defaultValue={p.telefoon ?? ''} /></div>
+            <div className="veld"><label htmlFor="preferred">Voorrang</label><select id="preferred" name="preferred" defaultValue={p.preferred ? 'ja' : 'nee'}><option value="nee">Gewone partner</option><option value="ja">Preferred partner</option></select></div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="categorie">categorie</label><select id="categorie" name="categorie" defaultValue={p.categorie}>{Object.entries(categorieNaam).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-            <div className="veld"><label htmlFor="wat">wat</label><input id="wat" name="wat" defaultValue={p.wat ?? ''} /></div>
-            <div className="veld"><label htmlFor="plek">merk: waar in het huis</label><input id="plek" name="plek" defaultValue={p.plek ?? ''} /></div>
+            <div className="veld"><label htmlFor="categorie">Categorie</label><select id="categorie" name="categorie" defaultValue={p.categorie}>{Object.entries(categorieNaam).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+            <div className="veld"><label htmlFor="wat">Wat</label><input id="wat" name="wat" defaultValue={p.wat ?? ''} /></div>
+            <div className="veld"><label htmlFor="plek">Merk: waar in het huis</label><input id="plek" name="plek" defaultValue={p.plek ?? ''} /></div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="voordeel">voordeel</label><input id="voordeel" name="voordeel" defaultValue={p.voordeel ?? ''} /></div>
-            <div className="veld"><label htmlFor="code">code</label><input id="code" name="code" defaultValue={p.code ?? ''} /></div>
-            <div className="veld"><label htmlFor="url">website</label><input id="url" name="url" type="url" defaultValue={p.url ?? ''} /></div>
+            <div className="veld"><label htmlFor="voordeel">Voordeel</label><input id="voordeel" name="voordeel" defaultValue={p.voordeel ?? ''} /></div>
+            <div className="veld"><label htmlFor="code">Code</label><input id="code" name="code" defaultValue={p.code ?? ''} /></div>
+            <div className="veld"><label htmlFor="url">Website</label><input id="url" name="url" type="url" defaultValue={p.url ?? ''} /></div>
           </div>
           <div className="beeld-kies">
             {(['logo', 'foto'] as const).map((veld) => {
@@ -179,12 +179,12 @@ export default async function PartnerBewerken({ params, searchParams }: { params
           </div>
           {sp.bewaard ? <p className="plat-ok">Bewaard.</p> : null}
           {sp.fout ? <p className="hub-fout">{fouten[sp.fout] ?? 'Er ging iets mis.'}</p> : null}
-          <button type="submit" className="btn btn-primair">bewaar</button>
+          <button type="submit" className="btn btn-primair">Bewaar</button>
         </form>
       </Sectie>
 
       <Sectie toon="zacht">
-        <Kop boven="login" titel={p.eigenaar ? 'deze partner heeft een login.' : 'opdrachten komen binnen via mail.'} />
+        <Kop boven="Login" titel={p.eigenaar ? 'Deze partner heeft een login.' : 'Opdrachten komen binnen via mail.'} />
         {p.eigenaar ? (
           <p style={{ maxWidth: 720 }}>De partner logt in met {p.email ?? 'zijn e-mailadres'}, ziet zijn opdrachten in het portaal en past zijn fiche zelf aan. Opdrachten komen ook nog per mail.</p>
         ) : (
@@ -192,7 +192,7 @@ export default async function PartnerBewerken({ params, searchParams }: { params
             <input type="hidden" name="id" value={p.id} />
             <p style={{ margin: 0 }}>Zonder login krijgt de partner elke opdracht per mail en antwoordt hij via de link. Met een login ziet hij daarnaast al zijn opdrachten in het portaal.</p>
             <p className="klein" style={{ margin: 0 }}>{p.email ? `De uitnodiging gaat naar ${p.email}.` : 'Vul hierboven eerst een e-mailadres in en bewaar.'}</p>
-            <button type="submit" className="btn btn-primair" disabled={!p.email}>geef een login en stuur de uitnodiging</button>
+            <button type="submit" className="btn btn-primair" disabled={!p.email}>Geef een login en stuur de uitnodiging</button>
           </form>
         )}
         {sp.login === 'ok' ? <p className="plat-ok" style={{ maxWidth: 720 }}>De login is gemaakt en de uitnodiging is verstuurd.</p> : null}

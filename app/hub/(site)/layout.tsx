@@ -1,27 +1,26 @@
-import { hubLink } from '@/lib/hub/adres';
-import { Header } from '@/components/merk/Shell';
-import { NlFooter } from '@/components/layout/NlFooter';
+import { Header, Footer } from '@/components/merk/Shell';
 import { MerkTeken } from '@/components/merk/Logo';
 import '@/components/merk/zwitsers.css';
 
+// Kop en voet voor de publieke subpagina's van hub.moroww.com (voor beheerders,
+// partner worden). De productpagina zelf staat in app/hub/(product) en heeft
+// een eigen, donkere kop en voet.
 export default function HubSite({ children }: { children: React.ReactNode }) {
   return (
     <div className="z z-hub">
       <Header
-        home="/hub"
+        home="/"
         merk={<MerkTeken merk="hub" op="licht" size={24} />}
         nav={[
-          { href: '/hub/partners', label: 'partners' },
-          { href: '/hub/academy', label: 'academy' },
-          { href: '/hub/market', label: 'market' },
-          { href: '/hub/property-managers', label: 'voor beheerders' },
-          { href: hubLink('/inloggen'), label: 'inloggen' },
+          { href: '/#hoe', label: 'Zo werkt het' },
+          { href: '/property-managers', label: 'Voor beheerders' },
+          { href: '/partner-worden', label: 'Partner worden' },
+          { href: '/inloggen', label: 'Inloggen' },
         ]}
-        cta={{ href: hubLink('/aanmelden'), label: 'meld je aan' }}
-        terug={{ href: '/voor-eigenaars', label: 'voor eigenaars' }}
+        cta={{ href: '/aanmelden', label: 'Word lid' }}
       />
       <main>{children}</main>
-      <NlFooter />
+      <Footer merk={<MerkTeken merk="hub" op="licht" size={22} />} />
     </div>
   );
 }

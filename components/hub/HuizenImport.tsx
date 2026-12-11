@@ -36,8 +36,8 @@ export function HuizenImport({
         Herkende kolommen: {sjabloonKop.join(', ')}. Engelse namen uit Hostaway of Guesty werken ook.
         Staat een huis met dezelfde naam er al, dan vullen we het aan in plaats van het dubbel te zetten.
       </p>
-      <div><button type="button" className="hub-knopklein" onClick={sjabloon}>download het sjabloon</button></div>
-      <label htmlFor="lijst">lijst</label>
+      <div><button type="button" className="hub-knopklein" onClick={sjabloon}>Download het sjabloon</button></div>
+      <label htmlFor="lijst">Lijst</label>
       <textarea id="lijst" name="lijst" rows={8} value={tekst} onChange={(e) => setTekst(e.target.value)}
         placeholder={'naam\tadres\tpostcode\tgemeente\tslaapkamers\nThe Millhouse\tMolenstraat 1\t8790\tWaregem\t4'}
         style={{ fontFamily: 'ui-monospace, monospace', fontSize: 13 }} />
@@ -52,7 +52,7 @@ export function HuizenImport({
           {res.rijen.length ? (
             <div className="hub-tabel-wrap">
               <table className="hub-tabel">
-                <thead><tr><th>naam</th><th>adres</th><th>kamers</th><th>toegang</th><th>contact</th><th></th></tr></thead>
+                <thead><tr><th>Naam</th><th>Adres</th><th>Kamers</th><th>Toegang</th><th>Contact</th><th></th></tr></thead>
                 <tbody>
                   {res.rijen.map((r) => (
                     <tr key={r.naam}>
@@ -70,7 +70,7 @@ export function HuizenImport({
           ) : null}
           {res.fouten.length ? (
             <ul className="klein" style={{ margin: 0, paddingLeft: 18 }}>
-              {res.fouten.map((f) => <li key={f.regel}>regel {f.regel}{f.naam ? ` (${f.naam})` : ''}: {f.reden}</li>)}
+              {res.fouten.map((f) => <li key={f.regel}>Regel {f.regel}{f.naam ? ` (${f.naam})` : ''}: {f.reden}</li>)}
             </ul>
           ) : null}
         </>

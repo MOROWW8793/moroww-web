@@ -44,12 +44,12 @@ export function Footer({ donker = false, merk }: { donker?: boolean; merk: React
       <div className="wrap voet-binnen">
         <div className="voet-merk">{merk}</div>
         <nav aria-label="merkfamilie" className="voet-familie">
-          <Link href="/"><Logo height={14} ink={donker ? '#ffffff' : '#0b0700'} /></Link>
-          <Link href="/advisory"><MerkTeken merk="advisory" op={donker ? 'donker' : 'licht'} size={16} /></Link>
-          <Link href="/hub"><MerkTeken merk="hub" op={donker ? 'donker' : 'licht'} size={16} /></Link>
+          <Link href="https://www.moroww.com/"><Logo height={14} ink={donker ? '#ffffff' : '#0b0700'} /></Link>
+          <Link href="https://www.moroww.com/advisory"><MerkTeken merk="advisory" op={donker ? 'donker' : 'licht'} size={16} /></Link>
+          <Link href="https://hub.moroww.com"><MerkTeken merk="hub" op={donker ? 'donker' : 'licht'} size={16} /></Link>
         </nav>
         <p className="voet-gegevens">
-          {site.bedrijf} · {site.ondernemingsnummer} · {site.plaats} · <a href={`tel:${site.contact.telefoon.replace(/\s/g, '')}`}>{site.contact.telefoon}</a> · <Link href="/privacy">privacy</Link>
+          {site.bedrijf} · {site.ondernemingsnummer} · {site.plaats} · <a href={`tel:${site.contact.telefoon.replace(/\s/g, '')}`}>{site.contact.telefoon}</a> · <Link href="https://www.moroww.com/privacy">privacy</Link>
         </p>
       </div>
     </footer>

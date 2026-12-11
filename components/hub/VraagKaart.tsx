@@ -15,9 +15,9 @@ export function VraagKaart({
   scoreActie?: (f: FormData) => Promise<void>;
 }) {
   const stappen: [string, boolean][] = [
-    ['binnen', true],
-    ['ingepland', v.status !== 'binnen'],
-    [v.status === 'lukt-niet' ? 'lukt niet' : 'geregeld', v.status === 'geregeld' || v.status === 'lukt-niet'],
+    ['Binnen', true],
+    ['Ingepland', v.status !== 'binnen'],
+    [v.status === 'lukt-niet' ? 'Lukt niet' : 'Geregeld', v.status === 'geregeld' || v.status === 'lukt-niet'],
   ];
   const foto = v.foto ? fotos.get(v.foto) : null;
   return (
@@ -27,11 +27,11 @@ export function VraagKaart({
         <span className={`hub-label ${statusKleur[v.status]}`}>{statusNaam[v.status]}</span>
       </div>
       <h3 className="kaart-titel" style={{ fontSize: 22 }}>{v.wat}</h3>
-      <div className="vraag-stappen" aria-label="voortgang">
+      <div className="vraag-stappen" aria-label="Voortgang">
         {stappen.map(([naam, aan]) => <span key={naam} className={aan ? 'aan' : ''}>{naam}</span>)}
       </div>
       <p className="hub-meta" style={{ margin: 0 }}>
-        {v.tegen ? <>klaar tegen {wanneer(v.tegen)} · </> : null}
+        {v.tegen ? <>Klaar tegen {wanneer(v.tegen)} · </> : null}
         {partner ? <>via moroww · {partner}</> : <>moroww zoekt een partner</>}
       </p>
       {foto ? (
@@ -58,7 +58,7 @@ export function VraagKaart({
         ) : (
           <form action={scoreActie} className="vraag-score">
             <input type="hidden" name="id" value={v.id} />
-            <span className="hub-meta">hoe ging het{partner ? ` met ${partner}` : ''}?</span>
+            <span className="hub-meta">Hoe ging het{partner ? ` met ${partner}` : ''}?</span>
             {[1, 2, 3, 4, 5].map((n) => (
               <button key={n} type="submit" name="score" value={n} className="hub-knopklein" aria-label={`${n} op 5`}>{n}</button>
             ))}

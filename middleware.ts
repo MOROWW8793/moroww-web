@@ -35,6 +35,17 @@ const SITE_URL = 'https://www.moroww.com'
 const PLATFORM = /^\/(leden|partner|beheer|inloggen|aanmelden|opdracht|merk-aanmelden|uitloggen|auth)(\/|$)/
 const PLATFORM_OUD = /^\/hub(\/(leden|partner|beheer|inloggen|aanmelden|opdracht|merk-aanmelden|uitloggen|auth)(\/.*)?)$/
 const AFGESCHERMD = /^\/(leden|partner|beheer)(\/|$)/
+// Publieke hubpagina's: op hub.moroww.com zonder /hub ervoor.
+const PUBLIEK = /^\/(partner-worden|property-managers)\/?$/
+// Geschrapt op 11 dec 2026: sturen door naar de productpagina.
+const GESCHRAPT = /^\/(lid-worden|partners|academy|market)\/?$/
+const PUBLIEK_OUD = /^\/hub(\/(partner-worden|property-managers|lid-worden|partners|academy|market))?\/?$/
+// /hub/partners -> /, /hub/partner-worden -> /partner-worden, /hub -> /
+const kortPubliek = (pad: string) => {
+  const rest = pad.replace(/^\/hub/, '').replace(/\/$/, '')
+  if (!rest) return '/'
+  return GESCHRAPT.test(rest) ? (rest === '/lid-worden' ? '/#lid-worden' : '/') : rest
+}
 // hub.moroww.com, en lokaal hub.localhost:3000 om te testen.
 const isHubHost = (host: string) => host.startsWith('hub.')
 // Alleen op de echte site sturen we oude /hub/...-adressen door; op previews blijven ze werken.
@@ -45,7 +56,11 @@ function hubPlatform(request: NextRequest) {
   // Een oud adres (hub.moroww.com/hub/leden): naar het korte pad.
   const oud = pathname.match(PLATFORM_OUD)
   if (oud) return NextResponse.redirect(new URL(`${oud[1]}${search}`, request.url), 308)
-  if (pathname === '/') return NextResponse.redirect(new URL('/leden', request.url), 307)
+  if (PUBLIEK_OUD.test(pathname)) return NextResponse.redirect(new URL(`${kortPubliek(pathname)}`, request.url), 308)
+  // De productpagina en de publieke pagina's.
+  if (pathname === '/') return NextResponse.rewrite(new URL(`/hub${search}`, request.url))
+  if (PUBLIEK.test(pathname)) return NextResponse.rewrite(new URL(`/hub${pathname.replace(/\/$/, '')}${search}`, request.url))
+  if (GESCHRAPT.test(pathname)) return NextResponse.redirect(new URL(kortPubliek(pathname), request.url), 308)
   if (PLATFORM.test(pathname)) {
     const doel = new URL(`/hub${pathname}${search}`, request.url)
     return AFGESCHERMD.test(pathname) ? hubSessie(request, doel) : NextResponse.rewrite(doel)
@@ -86,6 +101,10 @@ export default async function middleware(request: NextRequest) {
   const oud = pathname.match(PLATFORM_OUD)
   if (oud && isSiteHost(host)) {
     return NextResponse.redirect(`${HUB_URL}${oud[1]}${request.nextUrl.search}`, 308)
+  }
+  // De publieke hubpagina's staan sinds 11 dec 2026 op hub.moroww.com.
+  if (PUBLIEK_OUD.test(pathname) && isSiteHost(host)) {
+    return NextResponse.redirect(`${HUB_URL}${kortPubliek(pathname)}`, 308)
   }
 
   // moroww advisory en moroww hub hebben hun eigen layout buiten [locale] (NL-only).

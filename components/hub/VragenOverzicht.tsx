@@ -107,13 +107,13 @@ export function VragenOverzicht({
       {perHuis.length > 1 ? (
         <section className="plat-paneel" aria-labelledby="huizen-titel">
           <div className="vo-kop">
-            <h2 id="huizen-titel" className="plat-paneel-titel">per <i>huis.</i></h2>
+            <h2 id="huizen-titel" className="plat-paneel-titel">Per <i>huis.</i></h2>
             <span className="hub-meta">{perHuis.length} huizen in de hub</span>
           </div>
           <div className="hub-tabel-wrap">
             <table className="hub-tabel">
               <thead>
-                <tr><th>huis</th><th>binnen</th><th>ingepland</th><th>geregeld</th><th>eerstvolgende</th></tr>
+                <tr><th>Huis</th><th>Binnen</th><th>Ingepland</th><th>Geregeld</th><th>Eerstvolgende</th></tr>
               </thead>
               <tbody>
                 {toonHuizen.map((r) => {
@@ -127,7 +127,7 @@ export function VragenOverzicht({
                       <td>{getal(r.binnen)}</td>
                       <td>{getal(r.ingepland)}</td>
                       <td>{getal(r.geregeld)}</td>
-                      <td className="hub-meta">{r.volgende ? <span className={laat ? 'vo-laat' : ''}>{laat ? 'te laat · ' : ''}{wanneer(r.volgende)}</span> : open ? 'geen deadline' : '—'}</td>
+                      <td className="hub-meta">{r.volgende ? <span className={laat ? 'vo-laat' : ''}>{laat ? 'Te laat · ' : ''}{wanneer(r.volgende)}</span> : open ? 'Geen deadline' : '—'}</td>
                     </tr>
                   );
                 })}
@@ -136,7 +136,7 @@ export function VragenOverzicht({
           </div>
           {!alleHuizen ? (
             <p className="hub-meta" style={{ margin: 0 }}>
-              {toonHuizen.length} van {perHuis.length} huizen, die met een vraag. <Link href={href({ huizen: 'alle' }, 'huizen-titel')}>toon alle huizen</Link>
+              {toonHuizen.length} van {perHuis.length} huizen, die met een vraag. <Link href={href({ huizen: 'alle' }, 'huizen-titel')}>Toon alle huizen</Link>
             </p>
           ) : null}
         </section>
@@ -145,25 +145,25 @@ export function VragenOverzicht({
       <section className="plat-paneel" aria-labelledby="vragen-titel" id="vragen">
         <div className="vo-kop">
           <h2 id="vragen-titel" className="plat-paneel-titel">
-            {gekozenHuis ? <>vragen voor <i>{gekozenHuis.naam}.</i></> : <>je <i>vragen.</i></>}
+            {gekozenHuis ? <>Vragen voor <i>{gekozenHuis.naam}.</i></> : <>Je <i>vragen.</i></>}
           </h2>
-          <nav className="vo-tabs" aria-label="welke vragen">
+          <nav className="vo-tabs" aria-label="Welke vragen">
             {(['loopt', 'geregeld', 'alles'] as Toon[]).map((t) => (
               <Link key={t} href={href({ toon: t, vraag: undefined })} aria-current={toon === t}>
-                {t === 'loopt' ? 'loopt nu' : t}<span>{aantal[t]}</span>
+                {t === 'loopt' ? 'Loopt nu' : t === 'geregeld' ? 'Geregeld' : 'Alles'}<span>{aantal[t]}</span>
               </Link>
             ))}
           </nav>
         </div>
         {gekozenHuis ? (
-          <p className="vo-filter">alleen dit huis · <Link href={href({ huis: undefined, vraag: undefined })}>alle huizen</Link></p>
+          <p className="vo-filter">Alleen dit huis · <Link href={href({ huis: undefined, vraag: undefined })}>alle huizen</Link></p>
         ) : null}
 
         {lijst.length ? (
           <div className="hub-tabel-wrap">
             <table className="hub-tabel">
               <thead>
-                <tr><th>huis</th><th>vraag</th><th>klaar tegen</th><th>wie</th><th>status</th></tr>
+                <tr><th>Huis</th><th>Vraag</th><th>Klaar tegen</th><th>Wie</th><th>Status</th></tr>
               </thead>
               <tbody>
                 {lijst.map((v) => {
@@ -181,7 +181,7 @@ export function VragenOverzicht({
                       </td>
                       <td className="hub-meta">
                         {loopt(v)
-                          ? v.tegen ? <span className={laat ? 'vo-laat' : ''}>{laat ? 'te laat · ' : ''}{wanneer(v.tegen)}</span> : 'geen deadline'
+                          ? v.tegen ? <span className={laat ? 'vo-laat' : ''}>{laat ? 'Te laat · ' : ''}{wanneer(v.tegen)}</span> : 'Geen deadline'
                           : v.geregeld_om ? kort(v.geregeld_om) : '—'}
                       </td>
                       <td className="hub-meta">{partner ?? (loopt(v) ? 'moroww zoekt' : '—')}</td>
@@ -191,7 +191,7 @@ export function VragenOverzicht({
                       <tr key={`${v.id}-d`} className="vo-detail" id={`v-${v.id}`}>
                         <td colSpan={5}>
                           <VraagKaart v={v} updates={updates.filter((u) => u.vraag_id === v.id)} partner={partner} fotos={fotos} scoreActie={scoreActie} />
-                          <Link className="hub-knopklein" href={href({ vraag: undefined })}>sluit</Link>
+                          <Link className="hub-knopklein" href={href({ vraag: undefined })}>Sluit</Link>
                         </td>
                       </tr>
                     ) : null,
@@ -203,9 +203,9 @@ export function VragenOverzicht({
         ) : (
           <div className="plat-leeg">
             {toon === 'loopt' ? (
-              <><strong>alles is geregeld.</strong><span>Heb je iets nodig voor {gekozenHuis ? 'dit huis' : 'je huis'}? <a href="#vraag">Vraag het moroww</a>, of bel ons.</span></>
+              <><strong>Alles is geregeld.</strong><span>Heb je iets nodig voor {gekozenHuis ? 'dit huis' : 'je huis'}? <a href="#vraag">Vraag het moroww</a>, of bel ons.</span></>
             ) : (
-              <><strong>nog geen vragen.</strong><span>Wat je hier vraagt, volg je in deze tabel op. <a href="#vraag">Stel je eerste vraag.</a></span></>
+              <><strong>Nog geen vragen.</strong><span>Wat je hier vraagt, volg je in deze tabel op. <a href="#vraag">Stel je eerste vraag.</a></span></>
             )}
           </div>
         )}

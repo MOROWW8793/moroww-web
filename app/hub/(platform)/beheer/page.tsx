@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { hubSessie, hubBeheerClient, tekst, categorieNaam, soortNaam, datumNL, brusselNaarISO, type Profiel } from '@/lib/hub/supabase';
 import { mailLid } from '@/lib/hub/mail';
 
-export const metadata: Metadata = { title: 'beheer', robots: { index: false } };
+export const metadata: Metadata = { title: 'Beheer', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 async function eisBeheer() {
@@ -139,7 +139,7 @@ export default async function Beheer() {
       <section className="held">
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <span className="boven">moroww hub · beheer</span>
-          <h1 className="titel-1">{wachtend.length ? <>{wachtend.length} {wachtend.length === 1 ? 'aanvraag' : 'aanvragen'} <i>wacht.</i></> : <>alles <i>bijgewerkt.</i></>}</h1>
+          <h1 className="titel-1">{wachtend.length ? <>{wachtend.length} {wachtend.length === 1 ? 'aanvraag' : 'aanvragen'} <i>wacht.</i></> : <>Alles <i>bijgewerkt.</i></>}</h1>
           <p className="inleiding">{actief.length} {actief.length === 1 ? 'actief lid' : 'actieve leden'} · {(partners ?? []).filter((p: { status: string }) => p.status === 'live').length} partners live</p>
         </div>
       </section>
@@ -148,11 +148,11 @@ export default async function Beheer() {
         <p style={{ margin: '20px 0 32px' }}>
           <Link href="/beheer/vragen" className="btn btn-primair">{(openVragen ?? []).length} open {(openVragen ?? []).length === 1 ? 'vraag' : 'vragen'} opvolgen</Link>
         </p>
-        <Kop boven="aanvragen" titel="wie wil erbij?" />
+        <Kop boven="Aanvragen" titel="Wie wil erbij?" />
         {wachtend.length ? (
           <div className="hub-tabel-wrap">
             <table className="hub-tabel">
-              <thead><tr><th>naam</th><th>soort</th><th>huis of bedrijf</th><th>bericht</th><th></th></tr></thead>
+              <thead><tr><th>Naam</th><th>Soort</th><th>Huis of bedrijf</th><th>Bericht</th><th></th></tr></thead>
               <tbody>
                 {wachtend.map((p) => (
                   <tr key={p.id}>
@@ -162,8 +162,8 @@ export default async function Beheer() {
                     <td style={{ maxWidth: 320 }}>{p.bericht || '—'}</td>
                     <td><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                       <Link href={`/beheer/leden/${p.id}`} className="hub-knopklein">bewerk</Link>
-                      <Knop actie={zetStatus} velden={{ id: p.id, status: 'actief' }} label="goedkeuren" primair />
-                      <Knop actie={zetStatus} velden={{ id: p.id, status: 'geweigerd' }} label="weigeren" />
+                      <Knop actie={zetStatus} velden={{ id: p.id, status: 'actief' }} label="Goedkeuren" primair />
+                      <Knop actie={zetStatus} velden={{ id: p.id, status: 'geweigerd' }} label="Weigeren" />
                     </div></td>
                   </tr>
                 ))}
@@ -176,14 +176,14 @@ export default async function Beheer() {
       </Sectie>
 
       <Sectie toon="zacht">
-        <Kop boven="partners" titel="fiches en voordelen." tekst="Een fiche op live zetten maakt ze zichtbaar in de ledenzone, met voordeel en code." />
+        <Kop boven="Partners" titel="Fiches en voordelen." tekst="Een fiche op live zetten maakt ze zichtbaar in de ledenzone, met voordeel en code." />
         <div className="hub-tabel-wrap">
           <table className="hub-tabel">
-            <thead><tr><th>partner</th><th>soort</th><th>voordeel</th><th>code</th><th>status</th><th></th></tr></thead>
+            <thead><tr><th>Partner</th><th>Soort</th><th>Voordeel</th><th>Code</th><th>Status</th><th></th></tr></thead>
             <tbody>
               {(partners ?? []).map((p: { id: string; naam: string; categorie: string; soort: string; vak: string | null; regio: string | null; plek: string | null; voordeel: string | null; code: string | null; status: string; eigenaar: string | null }) => (
                 <tr key={p.id}>
-                  <td>{p.naam}{p.eigenaar ? <><br /><span className="hub-meta">beheerd door de partner</span></> : null}</td>
+                  <td>{p.naam}{p.eigenaar ? <><br /><span className="hub-meta">Beheerd door de partner</span></> : null}</td>
                   <td>{p.soort === 'merk' ? `merk · ${p.plek ?? 'in het huis'}` : [p.vak, p.regio].filter(Boolean).join(' · ') || 'dienst'}</td>
                   <td>{p.voordeel || '—'}</td>
                   <td>{p.code || '—'}</td>
@@ -191,7 +191,7 @@ export default async function Beheer() {
                   <td><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                     <Link href={`/beheer/partners/${p.id}`} className="hub-knopklein">bewerk</Link>
                     <Knop actie={zetPartner} velden={{ id: p.id, tabel: 'partners', status: p.status === 'live' ? 'concept' : 'live' }} label={p.status === 'live' ? 'offline' : 'zet live'} primair={p.status !== 'live'} />
-                    <Knop actie={verwijder} velden={{ id: p.id, soort: 'partner' }} label="verwijder" />
+                    <Knop actie={verwijder} velden={{ id: p.id, soort: 'partner' }} label="Verwijder" />
                   </div></td>
                 </tr>
               ))}
@@ -199,41 +199,41 @@ export default async function Beheer() {
           </table>
         </div>
         <form action={partnerToevoegen} className="hub-form" style={{ maxWidth: 'none', marginTop: 32 }}>
-          <span className="kaart-label">partner toevoegen zonder login</span>
+          <span className="kaart-label">Partner toevoegen zonder login</span>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="pn">naam</label><input id="pn" name="naam" required /></div>
-            <div className="veld"><label htmlFor="pc">categorie</label><select id="pc" name="categorie">{Object.entries(categorieNaam).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-            <div className="veld"><label htmlFor="pw">wat</label><input id="pw" name="wat" /></div>
+            <div className="veld"><label htmlFor="pn">Naam</label><input id="pn" name="naam" required /></div>
+            <div className="veld"><label htmlFor="pc">Categorie</label><select id="pc" name="categorie">{Object.entries(categorieNaam).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+            <div className="veld"><label htmlFor="pw">Wat</label><input id="pw" name="wat" /></div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="pv">voordeel</label><input id="pv" name="voordeel" /></div>
-            <div className="veld"><label htmlFor="pk">code</label><input id="pk" name="code" /></div>
-            <div className="veld"><label htmlFor="pu">website</label><input id="pu" name="url" type="url" /></div>
+            <div className="veld"><label htmlFor="pv">Voordeel</label><input id="pv" name="voordeel" /></div>
+            <div className="veld"><label htmlFor="pk">Code</label><input id="pk" name="code" /></div>
+            <div className="veld"><label htmlFor="pu">Website</label><input id="pu" name="url" type="url" /></div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="ps">soort</label><select id="ps" name="soort"><option value="dienst">dienst (vakman)</option><option value="merk">merk (product in het huis)</option></select></div>
-            <div className="veld"><label htmlFor="pva">vak</label><input id="pva" name="vak" placeholder="ramen, loodgieter, schoonmaak" /></div>
-            <div className="veld"><label htmlFor="pr">regio</label><input id="pr" name="regio" /></div>
+            <div className="veld"><label htmlFor="ps">Soort</label><select id="ps" name="soort"><option value="dienst">Dienst (vakman)</option><option value="merk">Merk (product in het huis)</option></select></div>
+            <div className="veld"><label htmlFor="pva">Vak</label><input id="pva" name="vak" placeholder="ramen, loodgieter, schoonmaak" /></div>
+            <div className="veld"><label htmlFor="pr">Regio</label><input id="pr" name="regio" /></div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="pt">telefoon (alleen voor moroww)</label><input id="pt" name="telefoon" type="tel" /></div>
-            <div className="veld"><label htmlFor="pl">merk: waar in het huis</label><input id="pl" name="plek" placeholder="in de badkamer" /></div>
+            <div className="veld"><label htmlFor="pt">Telefoon (alleen voor moroww)</label><input id="pt" name="telefoon" type="tel" /></div>
+            <div className="veld"><label htmlFor="pl">Merk: waar in het huis</label><input id="pl" name="plek" placeholder="in de badkamer" /></div>
           </div>
           <div className="rij-velden">
-            <div className="veld"><label htmlFor="pe">e-mail voor opdrachten</label><input id="pe" name="email" type="email" /></div>
-            <div className="veld"><label htmlFor="pka">opdrachten komen binnen</label><select id="pka" name="kanaal"><option value="mail">via mail, zonder login</option><option value="login">via mail en in het portaal, met login</option></select></div>
-            <div className="veld"><label htmlFor="ppr">voorrang</label><select id="ppr" name="preferred"><option value="nee">gewone partner</option><option value="ja">preferred partner</option></select></div>
+            <div className="veld"><label htmlFor="pe">E-mail voor opdrachten</label><input id="pe" name="email" type="email" /></div>
+            <div className="veld"><label htmlFor="pka">Opdrachten komen binnen</label><select id="pka" name="kanaal"><option value="mail">Via mail, zonder login</option><option value="login">Via mail en in het portaal, met login</option></select></div>
+            <div className="veld"><label htmlFor="ppr">Voorrang</label><select id="ppr" name="preferred"><option value="nee">Gewone partner</option><option value="ja">Preferred partner</option></select></div>
           </div>
-          <button type="submit" className="btn btn-primair">voeg partner toe</button>
+          <button type="submit" className="btn btn-primair">Voeg partner toe</button>
         </form>
       </Sectie>
 
       <Sectie>
-        <Kop boven="merken" titel="aangevraagd door eigenaars." />
+        <Kop boven="Merken" titel="Aangevraagd door eigenaars." />
         {(merkAanvragen ?? []).length ? (
           <div className="hub-tabel-wrap">
             <table className="hub-tabel">
-              <thead><tr><th>merk</th><th>eigenaar</th><th>huis</th><th>status</th><th></th></tr></thead>
+              <thead><tr><th>Merk</th><th>Eigenaar</th><th>Huis</th><th>Status</th><th></th></tr></thead>
               <tbody>
                 {((merkAanvragen ?? []) as unknown as { id: string; huis: string | null; status: string; hub_profielen: { naam: string } | null; hub_partners: { naam: string } | null }[]).map((m) => (
                   <tr key={m.id}>
@@ -242,8 +242,8 @@ export default async function Beheer() {
                     <td>{m.huis || '—'}</td>
                     <td><span className={`hub-label ${m.status === 'geplaatst' ? 'live' : ''}`}>{m.status}</span></td>
                     <td><div style={{ display: 'flex', gap: 8 }}>
-                      {m.status !== 'geplaatst' ? <Knop actie={zetMerk} velden={{ id: m.id, status: 'geplaatst' }} label="geplaatst" primair /> : null}
-                      {m.status !== 'gestopt' ? <Knop actie={zetMerk} velden={{ id: m.id, status: 'gestopt' }} label="gestopt" /> : null}
+                      {m.status !== 'geplaatst' ? <Knop actie={zetMerk} velden={{ id: m.id, status: 'geplaatst' }} label="Geplaatst" primair /> : null}
+                      {m.status !== 'gestopt' ? <Knop actie={zetMerk} velden={{ id: m.id, status: 'gestopt' }} label="Gestopt" /> : null}
                     </div></td>
                   </tr>
                 ))}
@@ -256,21 +256,21 @@ export default async function Beheer() {
       </Sectie>
 
       <Sectie toon="zacht">
-        <Kop boven="market" titel="producten van partners." />
+        <Kop boven="Market" titel="Producten van partners." />
         {(producten ?? []).length ? (
           <div className="hub-tabel-wrap">
             <table className="hub-tabel">
-              <thead><tr><th>product</th><th>partner</th><th>link</th><th>status</th><th></th></tr></thead>
+              <thead><tr><th>Product</th><th>Partner</th><th>Link</th><th>Status</th><th></th></tr></thead>
               <tbody>
                 {(producten ?? []).map((p: { id: string; naam: string; url: string | null; status: string; hub_partners: { naam: string } | null }) => (
                   <tr key={p.id}>
                     <td>{p.naam}</td>
                     <td>{p.hub_partners?.naam ?? '—'}</td>
-                    <td>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">webshop</a> : '—'}</td>
+                    <td>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">Webshop</a> : '—'}</td>
                     <td><span className={`hub-label ${p.status === 'live' ? 'live' : ''}`}>{p.status}</span></td>
                     <td><div style={{ display: 'flex', gap: 8 }}>
                       <Knop actie={zetPartner} velden={{ id: p.id, tabel: 'producten', status: p.status === 'live' ? 'concept' : 'live' }} label={p.status === 'live' ? 'offline' : 'zet live'} primair={p.status !== 'live'} />
-                      <Knop actie={verwijder} velden={{ id: p.id, soort: 'product' }} label="verwijder" />
+                      <Knop actie={verwijder} velden={{ id: p.id, soort: 'product' }} label="Verwijder" />
                     </div></td>
                   </tr>
                 ))}
@@ -285,16 +285,16 @@ export default async function Beheer() {
       <Sectie toon="zacht">
         <div className="raster-2" style={{ alignItems: 'start' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <Kop boven="academy" titel="sessies." />
+            <Kop boven="Academy" titel="Sessies." />
             <form action={sessieToevoegen} className="hub-form">
-              <label htmlFor="st">titel</label><input id="st" name="titel" required />
+              <label htmlFor="st">Titel</label><input id="st" name="titel" required />
               <div className="rij-velden">
-                <div className="veld"><label htmlFor="sd">datum en uur</label><input id="sd" name="datum" type="datetime-local" required /></div>
-                <div className="veld"><label htmlFor="sp">plaatsen</label><input id="sp" name="plaatsen" type="number" min="1" /></div>
+                <div className="veld"><label htmlFor="sd">Datum en uur</label><input id="sd" name="datum" type="datetime-local" required /></div>
+                <div className="veld"><label htmlFor="sp">Plaatsen</label><input id="sp" name="plaatsen" type="number" min="1" /></div>
               </div>
-              <label htmlFor="sl">plaats</label><input id="sl" name="plaats" />
-              <label htmlFor="sx">korte uitleg</label><textarea id="sx" name="tekst" />
-              <button type="submit" className="btn btn-primair">plan de sessie</button>
+              <label htmlFor="sl">Plaats</label><input id="sl" name="plaats" />
+              <label htmlFor="sx">Korte uitleg</label><textarea id="sx" name="tekst" />
+              <button type="submit" className="btn btn-primair">Plan de sessie</button>
             </form>
             <div className="hub-draad">
               {(sessies ?? []).map((s: { id: string; titel: string; datum: string; plaats: string | null; plaatsen: number | null }) => {
@@ -304,25 +304,25 @@ export default async function Beheer() {
                     <span className="hub-meta">{datumNL(s.datum, true)}{s.plaats ? ` · ${s.plaats}` : ''}</span>
                     <h3 className="kaart-titel" style={{ fontSize: 20 }}>{s.titel}</h3>
                     <span className="hub-meta">{wie.length}{s.plaatsen ? ` van ${s.plaatsen}` : ''} ingeschreven{wie.length ? `: ${wie.join(', ')}` : ''}</span>
-                    <Knop actie={verwijder} velden={{ id: s.id, soort: 'sessie' }} label="verwijder" />
+                    <Knop actie={verwijder} velden={{ id: s.id, soort: 'sessie' }} label="Verwijder" />
                   </div>
                 );
               })}
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <Kop boven="ledenbrief" titel="schrijven." />
+            <Kop boven="Ledenbrief" titel="Schrijven." />
             <form action={briefToevoegen} className="hub-form">
-              <label htmlFor="bt">titel</label><input id="bt" name="titel" required />
-              <label htmlFor="bx">tekst</label><textarea id="bx" name="tekst" required style={{ minHeight: 200 }} />
-              <button type="submit" className="btn btn-primair">publiceer voor leden</button>
+              <label htmlFor="bt">Titel</label><input id="bt" name="titel" required />
+              <label htmlFor="bx">Tekst</label><textarea id="bx" name="tekst" required style={{ minHeight: 200 }} />
+              <button type="submit" className="btn btn-primair">Publiceer voor leden</button>
             </form>
             <div className="hub-draad">
               {(brieven ?? []).map((b: { id: string; titel: string; datum: string }) => (
                 <div key={b.id} className="hub-bericht">
                   <span className="hub-meta">{datumNL(b.datum)}</span>
                   <h3 className="kaart-titel" style={{ fontSize: 20 }}>{b.titel}</h3>
-                  <Knop actie={verwijder} velden={{ id: b.id, soort: 'brief' }} label="verwijder" />
+                  <Knop actie={verwijder} velden={{ id: b.id, soort: 'brief' }} label="Verwijder" />
                 </div>
               ))}
             </div>
@@ -331,10 +331,10 @@ export default async function Beheer() {
       </Sectie>
 
       <Sectie>
-        <Kop boven="leden" titel={`${actief.length} actief.`} />
+        <Kop boven="Leden" titel={`${actief.length} actief.`} />
         <div className="hub-tabel-wrap">
           <table className="hub-tabel">
-            <thead><tr><th>naam</th><th>soort</th><th>huis of bedrijf</th><th>sinds</th><th></th></tr></thead>
+            <thead><tr><th>Naam</th><th>Soort</th><th>Huis of bedrijf</th><th>Sinds</th><th></th></tr></thead>
             <tbody>
               {actief.map((p) => (
                 <tr key={p.id}>
@@ -345,7 +345,7 @@ export default async function Beheer() {
                   <td><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                     <Link href={`/beheer/leden/${p.id}`} className="hub-knopklein">bewerk</Link>
                     <Link href={`/beheer/leden/${p.id}/bekijk`} className="hub-knopklein">bekijk als</Link>
-                    <Knop actie={zetStatus} velden={{ id: p.id, status: 'geweigerd' }} label="toegang intrekken" />
+                    <Knop actie={zetStatus} velden={{ id: p.id, status: 'geweigerd' }} label="Toegang intrekken" />
                   </div></td>
                 </tr>
               ))}

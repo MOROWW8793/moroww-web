@@ -144,3 +144,15 @@ Gebouwd, typecontrole groen, routering getest met nagebootste verzoeken. Werkt p
 - **Sessies:** wie op www.moroww.com was ingelogd in de hub, logt één keer opnieuw in op hub.moroww.com.
 
 **Om het aan te zetten:** hub.moroww.com toevoegen aan het project in Vercel, de CNAME bij Combell, en in Supabase (Authentication, URL Configuration) `https://hub.moroww.com/**` toevoegen aan de Redirect URLs.
+
+## Publieke hub op hub.moroww.com, en de productpagina in techlook (11 dec)
+
+- **Productpagina:** `app/hub/(product)/page.tsx` met `components/hub/product.css`. Eigen donkere kop en voet, geen layout uit `(site)`. Secties: bovenaan met het productvenster (voorbeeld), `#hoe`, wat je kan vragen, waarom, merken en software, `#academy`, `#lid-worden` met de prijs, doorverwijzingen. De prijs staat één keer bovenaan in het bestand.
+- **Blijven:** `/partner-worden` en `/property-managers`, nog in de lichte stijl, met het nieuwe menu (`app/hub/(site)/layout.tsx`).
+- **Geschrapt:** lid worden, partners, academy en market. De pagina's zijn weg en sturen door naar `/` (lid worden naar `/#lid-worden`). Ook `VoorWie.tsx` en de ongebruikte gegevens in `lib/merk/hub.ts` zijn weg.
+- **Adressen:** `hub.moroww.com/` toont de productpagina en `/inloggen` het inloggen. moroww.com/hub en alle oude subpagina's sturen met een 308 door naar hub.moroww.com. Links vanaf moroww.com, de gedeelde voettekst, next.config en de sitemap zijn aangepast.
+- **Nog te doen:** `/partner-worden` en `/property-managers` in de donkere stijl. Een sitemap en robots voor hub.moroww.com.
+
+## Hoofdletters (11 dec)
+
+In de hub begint elke titel, knop, menu-item, label, tabelkop, status en begroeting met een hoofdletter, zoals in een gewone zin. Midden in een zin niet, na een vraagteken wel ("Al lid? Log in"). moroww en moroww hub blijven altijd klein. Ook de statussen in `lib/hub/vragen.ts` en `lib/hub/opdrachten.ts`, de soorten werk en de knoppen in de mails volgen dit.

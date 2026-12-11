@@ -5,7 +5,7 @@ import { eisLid, hubBeheerClient } from '@/lib/hub/supabase';
 import { fotoLinks } from '@/lib/hub/vragen';
 import { PartnerKaart } from '@/components/hub/PartnerKaart';
 
-export const metadata: Metadata = { title: 'partners', robots: { index: false } };
+export const metadata: Metadata = { title: 'Partners', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 interface Partner { id: string; naam: string; vak: string | null; regio: string | null; wat: string | null; voordeel: string | null; code: string | null; url: string | null; logo: string | null; foto: string | null }
@@ -30,7 +30,7 @@ export default async function LedenPartners() {
       <section className="held">
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <span className="boven">moroww hub · netwerk</span>
-          <h1 className="titel-1">de mensen <i>achter de huizen.</i></h1>
+          <h1 className="titel-1">De mensen <i>achter de huizen.</i></h1>
           <p className="inleiding">Vakmensen die in moroww-huizen werken. Vraag het via moroww, dan kiezen wij wie het snelst kan en volgen we op.</p>
         </div>
       </section>
@@ -51,8 +51,8 @@ export default async function LedenPartners() {
                   foto={p.foto ? beeld.get(p.foto) : null}
                   logo={p.logo ? beeld.get(p.logo) : null}
                   voet={<>
-                    <Link href="/leden#vraag" className="hub-knopklein primair">vraag het via moroww</Link>
-                    {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">website</a> : null}
+                    <Link href="/leden#vraag" className="hub-knopklein primair">Vraag het via moroww</Link>
+                    {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">Website</a> : null}
                   </>}
                 />
               );

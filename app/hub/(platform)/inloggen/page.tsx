@@ -3,8 +3,21 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { hubClient, hubSessie, tekst } from '@/lib/hub/supabase';
 import { basisUrl, geldigEmail, veiligNaar } from '@/lib/hub/toegang';
+import { MerkTeken } from '@/components/merk/Logo';
+import { ToegangBeeld } from '@/components/hub/ToegangBeeld';
+import { SITE_URL } from '@/lib/hub/adres';
+import { site } from '@/lib/merk/site';
 
-export const metadata: Metadata = { title: 'inloggen', robots: { index: false } };
+// De begroeting volgt het uur in Brussel.
+function groet() {
+  const uur = Number(new Intl.DateTimeFormat('nl-BE', { hour: 'numeric', hour12: false, timeZone: 'Europe/Brussels' }).format(new Date()));
+  if (uur < 6) return 'Goeienacht';
+  if (uur < 12) return 'Goeiemorgen';
+  if (uur < 18) return 'Goeiemiddag';
+  return 'Goeienavond';
+}
+
+export const metadata: Metadata = { title: 'Inloggen', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 async function logIn(formData: FormData) {
@@ -50,54 +63,71 @@ export default async function Inloggen({ searchParams }: { searchParams: Promise
       <section className="held" style={{ minHeight: '70vh' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 26, maxWidth: 640 }}>
           <span className="boven">moroww hub · wachtwoord</span>
-          <h1 className="titel-1">een link <i>per mail.</i></h1>
+          <h1 className="titel-1">Een link <i>per mail.</i></h1>
           {sp.verstuurd ? (
             <p className="inleiding">Is dat adres bij ons gekend, dan staat er nu een link in je mailbox. Hij werkt één keer en een uur lang. Daarna kies je een nieuw wachtwoord.</p>
           ) : (
             <>
               <p className="inleiding">Wachtwoord vergeten, of nog nooit een gekozen? Vul je e-mailadres in. Je krijgt een link, en daarna kies je een wachtwoord.</p>
               <form action={stuurLink} className="hub-form">
-                <label htmlFor="email">e-mail</label>
+                <label htmlFor="email">E-mail</label>
                 <input id="email" name="email" type="email" required autoComplete="email" />
                 {sp.fout === 'email' ? <p className="hub-fout">Dat e-mailadres klopt niet.</p> : null}
                 {sp.fout === 'teveel' ? <p className="hub-fout">Er zijn op korte tijd te veel links aangevraagd. Probeer het binnen een uur opnieuw.</p> : null}
-                <button type="submit" className="btn btn-primair">stuur me een link</button>
+                <button type="submit" className="btn btn-primair">Stuur me een link</button>
               </form>
             </>
           )}
-          <p className="klein"><Link href="/inloggen" style={{ color: '#C9D8E8' }}>terug naar inloggen</Link></p>
+          <p className="klein"><Link href="/inloggen">Terug naar inloggen</Link></p>
         </div>
       </section>
     );
   }
 
+  const fout =
+    sp.fout === 'gegevens' ? 'Dat e-mailadres en wachtwoord passen niet bij elkaar.'
+    : sp.fout === 'bevestig' ? 'Bevestig eerst je e-mailadres, met de link die we je stuurden.'
+    : sp.fout === 'teveel' ? 'Te veel pogingen op korte tijd. Wacht even en probeer het opnieuw.'
+    : sp.fout === 'link' ? 'Die link werkt niet meer. Was je adres al bevestigd, log dan gewoon in. Anders vraag je hieronder een nieuwe link.'
+    : null;
+  const tel = site.contact.telefoon;
+
   return (
-    <section className="held" style={{ minHeight: '70vh' }}>
-      <div className="wrap plat-toegang">
-        <div className="plat-toegang-blok">
-          <span className="boven">moroww hub · inloggen</span>
-          <h1 className="titel-1">welkom <i>terug.</i></h1>
-          <form action={logIn} className="hub-form">
+    <div className="tg">
+      <section className="tg-paneel" aria-labelledby="tg-titel">
+        <a href="/" className="tg-logo" aria-label="Moroww hub, naar de website"><MerkTeken merk="hub" op="donker" size={26} /></a>
+
+        <div className="tg-midden">
+          <h1 id="tg-titel" className="tg-groet">{groet()}.</h1>
+          <p className="tg-uitleg">Log in om je huizen, je vragen en je partners op te volgen.</p>
+
+          <form action={logIn} className="tg-form">
             <input type="hidden" name="naar" value={naar} />
-            <label htmlFor="email">e-mail</label>
-            <input id="email" name="email" type="email" required autoComplete="email" />
-            <label htmlFor="wachtwoord">wachtwoord</label>
-            <input id="wachtwoord" name="wachtwoord" type="password" required autoComplete="current-password" />
-            {sp.fout === 'gegevens' ? <p className="hub-fout">Dat e-mailadres en wachtwoord passen niet bij elkaar.</p> : null}
-            {sp.fout === 'bevestig' ? <p className="hub-fout">Bevestig eerst je e-mailadres, met de link die we je stuurden.</p> : null}
-            {sp.fout === 'teveel' ? <p className="hub-fout">Te veel pogingen op korte tijd. Wacht even, en probeer het opnieuw.</p> : null}
-            {sp.fout === 'link' ? <p className="hub-fout">Die link werkte niet meer. Kwam hij uit je aanmeldmail, dan is je adres wellicht al bevestigd: log dan gewoon in. Anders vraag je een nieuwe link.</p> : null}
-            <button type="submit" className="btn btn-primair">inloggen</button>
+            <div className="tg-veld">
+              <label htmlFor="email">E-mailadres</label>
+              <input id="email" name="email" type="email" required autoComplete="email" autoFocus aria-invalid={sp.fout === 'gegevens' || undefined} />
+            </div>
+            <div className="tg-veld">
+              <div className="tg-veld-kop">
+                <label htmlFor="wachtwoord">Wachtwoord</label>
+                <Link href="/inloggen?link=1">Vergeten?</Link>
+              </div>
+              <input id="wachtwoord" name="wachtwoord" type="password" required autoComplete="current-password" aria-invalid={sp.fout === 'gegevens' || undefined} />
+            </div>
+            {fout ? <p className="tg-fout" role="alert">{fout}</p> : null}
+            <button type="submit" className="tg-knop">Inloggen</button>
           </form>
-          <p className="klein"><Link href="/inloggen?link=1" style={{ color: '#C9D8E8' }}>wachtwoord vergeten, of nog geen wachtwoord?</Link></p>
+
+          <p className="tg-nieuw">Nog geen lid? <Link href="/aanmelden">Meld je aan</Link>. We bekijken je aanvraag en mailen je zodra je erin kan.</p>
         </div>
-        <div className="plat-toegang-blok plat-toegang-nieuw">
-          <span className="boven">nieuw in de hub?</span>
-          <h2 className="titel-2">meld je <i>aan.</i></h2>
-          <p className="inleiding">Voor eigenaars en property managers. Je kiest een wachtwoord, wij kijken je aanvraag na en laten je per mail weten wanneer je toegang hebt.</p>
-          <Link href="/aanmelden" className="btn btn-lijn" style={{ alignSelf: 'flex-start' }}>meld je aan</Link>
-        </div>
-      </div>
-    </section>
+
+        <footer className="tg-voet">
+          <p>Liever even bellen? Noam neemt op: <a href={`tel:${tel.replace(/\s/g, '')}`}>{tel}</a></p>
+          <p><a href="/">Wat is moroww hub</a><a href={`${SITE_URL}/privacy`}>Privacy</a></p>
+        </footer>
+      </section>
+
+      <ToegangBeeld />
+    </div>
   );
 }

@@ -33,11 +33,11 @@ export interface DienstPartner {
 }
 
 export const opdrachtStatusNaam: Record<OpdrachtStatus, string> = {
-  verstuurd: 'wacht op antwoord',
-  aanvaard: 'aanvaard',
-  geweigerd: 'kan niet',
-  verlopen: 'geen antwoord',
-  ingetrokken: 'ingetrokken',
+  verstuurd: 'Wacht op antwoord',
+  aanvaard: 'Aanvaard',
+  geweigerd: 'Kan niet',
+  verlopen: 'Geen antwoord',
+  ingetrokken: 'Ingetrokken',
 };
 
 // De eigenaar heeft binnen de 2 uur een antwoord, ook als we niemand vinden.

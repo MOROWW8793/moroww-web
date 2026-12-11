@@ -12,7 +12,7 @@ import { soortLabel, statusNaam, kanaalNaam, wanneer, kort, berichten, fotoLinks
 import { mailVraag } from '@/lib/hub/mail';
 import { huisRegels, type Huis } from '@/lib/hub/huizen';
 
-export const metadata: Metadata = { title: 'regie · dossier', robots: { index: false } };
+export const metadata: Metadata = { title: 'Regie · dossier', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 // Eén plek voor elke stap: toewijzen, update, geregeld, lukt niet. Stuurt de eigenaar een mail als hij lid is.
@@ -109,7 +109,7 @@ export default async function Dossier({ params, searchParams }: { params: Promis
   const kanMailen = !!eigenaar?.email;
 
   const Bericht = ({ standaard, hint }: { standaard: string; hint?: string }) => (
-    <div className="veld"><label>bericht voor {voornaam || 'de eigenaar'}</label><textarea name="bericht" defaultValue={standaard} placeholder={hint} /></div>
+    <div className="veld"><label>Bericht voor {voornaam || 'de eigenaar'}</label><textarea name="bericht" defaultValue={standaard} placeholder={hint} /></div>
   );
   const Mail = () =>
     kanMailen ? (
@@ -124,7 +124,7 @@ export default async function Dossier({ params, searchParams }: { params: Promis
     <>
       <Sectie>
         <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <Link href="/beheer/vragen" className="hub-meta">terug naar alle vragen</Link>
+          <Link href="/beheer/vragen" className="hub-meta">Terug naar alle vragen</Link>
           <span className="kaart-label">{soortLabel(vraag.soort)} · via {kanaalNaam[vraag.kanaal] ?? vraag.kanaal} · {kort(vraag.created_at)}</span>
           <h1 className="titel-2">{vraag.huis}</h1>
           <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, maxWidth: 720 }}>{vraag.wat}</p>
@@ -135,7 +135,7 @@ export default async function Dossier({ params, searchParams }: { params: Promis
           </p>
           {huis ? (
             <div className="kaart" style={{ margin: '12px 0 0', maxWidth: 720, gap: 10 }}>
-              <span className="kaart-label">het huis · voor de partner</span>
+              <span className="kaart-label">Het huis · voor de partner</span>
               <dl style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {huisRegels(huis).map(([k, w]) => (
                 <div key={k} style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 16px' }}><dt className="hub-meta" style={{ flex: '0 0 150px' }}>{k}</dt><dd style={{ margin: 0, flex: '1 1 260px', whiteSpace: 'pre-wrap' }}>{w}</dd></div>
@@ -151,11 +151,11 @@ export default async function Dossier({ params, searchParams }: { params: Promis
       <Sectie toon="zacht">
         <div className="raster-2" style={{ alignItems: 'start' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <Kop boven="zo ziet de eigenaar het" titel={statusNaam[vraag.status] + '.'} />
+            <Kop boven="Zo ziet de eigenaar het" titel={statusNaam[vraag.status] + '.'} />
             <VraagKaart v={vraag} updates={updates} partner={partner?.naam} fotos={fotos} />
             {vraag.kanaal !== 'hub' || !kanMailen ? (
               <div className="kaart" style={{ gap: 10 }}>
-                <span className="kaart-label">bericht om zelf te versturen</span>
+                <span className="kaart-label">Bericht om zelf te versturen</span>
                 <p style={{ whiteSpace: 'pre-wrap' }}>{kopieerTekst}</p>
                 <Kopieer tekst={kopieerTekst} />
               </div>
@@ -172,19 +172,19 @@ export default async function Dossier({ params, searchParams }: { params: Promis
                   <span className="kaart-label">1 · partner en moment</span>
                   <div className="rij-velden">
                     <div className="veld">
-                      <label htmlFor="partner">partner</label>
+                      <label htmlFor="partner">Partner</label>
                       <select id="partner" name="partner" defaultValue={vraag.partner_id ?? ''}>
-                        <option value="">nog geen partner</option>
+                        <option value="">Nog geen partner</option>
                         {partners.map((p) => <option key={p.id} value={p.id}>{p.naam}{p.vak ? ` · ${p.vak}` : ''}{p.regio ? ` · ${p.regio}` : ''}</option>)}
                       </select>
                     </div>
-                    <div className="veld"><label htmlFor="om">komt op</label><input id="om" name="om" type="datetime-local" /></div>
+                    <div className="veld"><label htmlFor="om">Komt op</label><input id="om" name="om" type="datetime-local" /></div>
                   </div>
-                  {partner?.telefoon ? <p className="klein" style={{ margin: 0 }}>bel {partner.naam}: {partner.telefoon}</p> : null}
+                  {partner?.telefoon ? <p className="klein" style={{ margin: 0 }}>Bel {partner.naam}: {partner.telefoon}</p> : null}
                   {!partners.length ? <p className="klein" style={{ margin: 0 }}>Nog geen partners voor diensten. Voeg ze toe onder <Link href="/beheer">leden, partners, academy</Link>.</p> : null}
                   <Bericht standaard="" hint="Leeg laten: dan schrijven we 'Ingepland. [partner] komt [dag om uur]. We laten je weten wanneer het klaar is.'" />
                   <Mail />
-                  <button type="submit" className="btn btn-primair">plan in</button>
+                  <button type="submit" className="btn btn-primair">Plan in</button>
                 </form>
 
                 <form action={stap} className="hub-form kaart" style={{ maxWidth: 'none' }} encType="multipart/form-data">
@@ -192,54 +192,54 @@ export default async function Dossier({ params, searchParams }: { params: Promis
                   <input type="hidden" name="actie" value="geregeld" />
                   <span className="kaart-label">2 · geregeld</span>
                   <Bericht standaard={berichten.geregeld} />
-                  <div className="veld"><label htmlFor="foto">foto van het resultaat</label><input id="foto" name="foto" type="file" accept="image/*" /></div>
+                  <div className="veld"><label htmlFor="foto">Foto van het resultaat</label><input id="foto" name="foto" type="file" accept="image/*" /></div>
                   <Mail />
-                  <button type="submit" className="btn btn-primair">zet op geregeld</button>
+                  <button type="submit" className="btn btn-primair">Zet op geregeld</button>
                 </form>
 
                 <form action={stap} className="hub-form kaart" style={{ maxWidth: 'none' }}>
                   <input type="hidden" name="id" value={vraag.id} />
                   <input type="hidden" name="actie" value="lukt-niet" />
-                  <span className="kaart-label">of · lukt niet</span>
+                  <span className="kaart-label">Of · lukt niet</span>
                   <Bericht standaard={berichten.luktNiet(vraag.tegen)} />
                   <Mail />
-                  <button type="submit" className="hub-knopklein">dit lukt niet</button>
+                  <button type="submit" className="hub-knopklein">Dit lukt niet</button>
                 </form>
               </>
             ) : (
               <form action={stap} className="hub-form kaart" style={{ maxWidth: 'none' }}>
                 <input type="hidden" name="id" value={vraag.id} />
                 <input type="hidden" name="actie" value="heropen" />
-                <span className="kaart-label">afgerond{vraag.geregeld_om ? ` · ${wanneer(vraag.geregeld_om)}` : ''}{vraag.score ? ` · score ${vraag.score} op 5` : ''}</span>
-                <button type="submit" className="hub-knopklein">heropen de vraag</button>
+                <span className="kaart-label">Afgerond{vraag.geregeld_om ? ` · ${wanneer(vraag.geregeld_om)}` : ''}{vraag.score ? ` · score ${vraag.score} op 5` : ''}</span>
+                <button type="submit" className="hub-knopklein">Heropen de vraag</button>
               </form>
             )}
 
             <form action={stap} className="hub-form kaart" style={{ maxWidth: 'none' }} encType="multipart/form-data">
               <input type="hidden" name="id" value={vraag.id} />
               <input type="hidden" name="actie" value="update" />
-              <span className="kaart-label">tussentijdse update</span>
+              <span className="kaart-label">Tussentijdse update</span>
               <div className="rij-velden">
                 <div className="veld">
-                  <label htmlFor="wie">van</label>
+                  <label htmlFor="wie">Van</label>
                   <select id="wie" name="wie" defaultValue="moroww"><option value="moroww">moroww</option><option value="partner">{partner?.naam ?? 'de partner'}</option></select>
                 </div>
-                <div className="veld"><label htmlFor="u-foto">foto</label><input id="u-foto" name="foto" type="file" accept="image/*" /></div>
+                <div className="veld"><label htmlFor="u-foto">Foto</label><input id="u-foto" name="foto" type="file" accept="image/*" /></div>
               </div>
               <Bericht standaard="" />
               <Mail />
-              <button type="submit" className="hub-knopklein primair">voeg toe aan de tijdlijn</button>
+              <button type="submit" className="hub-knopklein primair">Voeg toe aan de tijdlijn</button>
             </form>
 
             <div className="kaart" style={{ gap: 12 }}>
-              <span className="kaart-label">notities, alleen intern</span>
+              <span className="kaart-label">Notities, alleen intern</span>
               {((nts ?? []) as { id: string; tekst: string; created_at: string }[]).map((n) => (
                 <p key={n.id} style={{ margin: 0 }}><span className="hub-meta">{kort(n.created_at)}</span><br />{n.tekst}</p>
               ))}
               <form action={notitie} className="hub-form" style={{ maxWidth: 'none' }}>
                 <input type="hidden" name="id" value={vraag.id} />
-                <textarea name="tekst" aria-label="nieuwe notitie" style={{ minHeight: 80 }} />
-                <button type="submit" className="hub-knopklein">bewaar notitie</button>
+                <textarea name="tekst" aria-label="Nieuwe notitie" style={{ minHeight: 80 }} />
+                <button type="submit" className="hub-knopklein">Bewaar notitie</button>
               </form>
             </div>
 

@@ -9,7 +9,7 @@ import { soortLabel, kort, duur, fotoLinks, type Vraag, type VraagUpdate } from 
 import { opdrachtStatusNaam, opdrachtKleur, type OpdrachtStatus } from '@/lib/hub/opdrachten';
 import { VraagKaart } from '@/components/hub/VraagKaart';
 
-export const metadata: Metadata = { title: 'beheer · bekijk als', robots: { index: false } };
+export const metadata: Metadata = { title: 'Beheer · bekijk als', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 // "Bekijk als": wat dit lid of deze partner in de hub ziet, alleen om te lezen.
@@ -25,7 +25,7 @@ export default async function BekijkAls({ params }: { params: Promise<{ id: stri
   const band = (
     <div className="plat-band" role="status">
       <span>Je bekijkt de hub als <strong>{p.naam}</strong>. Alleen lezen: je kan hier niets aanpassen.</span>
-      <Link href={`/beheer/leden/${id}`}>terug naar beheer</Link>
+      <Link href={`/beheer/leden/${id}`}>Terug naar beheer</Link>
     </div>
   );
 
@@ -43,11 +43,11 @@ export default async function BekijkAls({ params }: { params: Promise<{ id: stri
         <section className="held">
           <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <span className="boven">moroww hub · partnerportaal</span>
-            <h1 className="titel-1">opdrachten en fiche.</h1>
+            <h1 className="titel-1">Opdrachten en fiche.</h1>
           </div>
         </section>
         <Sectie>
-          <Kop boven="opdrachten" titel="wat moroww stuurde." />
+          <Kop boven="Opdrachten" titel="Wat moroww stuurde." />
           {opdrachten.length ? (
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 820 }}>
               {opdrachten.map((o) => (
@@ -63,7 +63,7 @@ export default async function BekijkAls({ params }: { params: Promise<{ id: stri
           ) : <p className="hub-leeg">Nog geen opdrachten.</p>}
         </Sectie>
         <Sectie>
-          <Kop boven="fiche" titel={f ? f.naam : 'nog geen fiche.'} />
+          <Kop boven="Fiche" titel={f ? f.naam : 'Nog geen fiche.'} />
           {f ? (
             <>
               <span className={`hub-label ${f.status === 'live' ? 'live' : ''}`}>{f.status === 'live' ? 'live bij de leden' : 'wacht op controle'}</span>
@@ -103,30 +103,30 @@ export default async function BekijkAls({ params }: { params: Promise<{ id: stri
       <header className="plat-kop">
         <div>
           <span className="boven">{p.huis || 'overzicht'}</span>
-          <h1 className="titel-1 plat-titel">het overzicht van {voornaam}.</h1>
+          <h1 className="titel-1 plat-titel">Het overzicht van {voornaam}.</h1>
         </div>
         <div className="hub-cijfers">
-          <div><b>{loopt.length}</b><span>lopen nu</span></div>
-          <div><b>{vragen.filter((v) => v.status === 'geregeld').length}</b><span>geregeld</span></div>
-          {mediaan !== null ? <div><b>{duur(mediaan)}</b><span>van vraag tot geregeld</span></div> : null}
+          <div><b>{loopt.length}</b><span>Lopen nu</span></div>
+          <div><b>{vragen.filter((v) => v.status === 'geregeld').length}</b><span>Geregeld</span></div>
+          {mediaan !== null ? <div><b>{duur(mediaan)}</b><span>Van vraag tot geregeld</span></div> : null}
         </div>
       </header>
       <div className="plat-bureau" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
         <div className="plat-stroom">
           <section>
-            <h2 className="plat-groep-titel">loopt nu <span>{loopt.length}</span></h2>
-            {loopt.length ? <div className="plat-kaarten">{loopt.map(kaart)}</div> : <div className="plat-leeg"><strong>alles is geregeld.</strong><span>Er loopt geen vraag.</span></div>}
+            <h2 className="plat-groep-titel">Loopt nu <span>{loopt.length}</span></h2>
+            {loopt.length ? <div className="plat-kaarten">{loopt.map(kaart)}</div> : <div className="plat-leeg"><strong>Alles is geregeld.</strong><span>Er loopt geen vraag.</span></div>}
           </section>
           {klaar.length ? (
             <section>
-              <h2 className="plat-groep-titel">geregeld <span>{klaar.length}</span></h2>
+              <h2 className="plat-groep-titel">Geregeld <span>{klaar.length}</span></h2>
               <div className="plat-kaarten">{klaar.map(kaart)}</div>
             </section>
           ) : null}
         </div>
       </div>
       <Sectie>
-        <Kop boven="mijn huizen" titel={huizen.length === 1 ? 'één huis.' : `${huizen.length} huizen.`} />
+        <Kop boven="Mijn huizen" titel={huizen.length === 1 ? 'één huis.' : `${huizen.length} huizen.`} />
         {huizen.length ? (
           <div className="raster">
             {huizen.map((h) => (

@@ -25,22 +25,22 @@ export interface Vraag {
 export interface VraagUpdate { id: string; vraag_id: string; wie: 'jij' | 'moroww' | 'partner'; tekst: string; foto: string | null; created_at: string }
 
 export const soorten: { sleutel: string; label: string; voorbeeld: string }[] = [
-  { sleutel: 'schoonmaak', label: 'extra schoonmaak', voorbeeld: 'Een extra schoonmaak tussen twee verblijven.' },
-  { sleutel: 'ramen', label: 'ramen', voorbeeld: 'Kunnen de ramen gepoetst zijn? Er komen gasten.' },
-  { sleutel: 'herstelling', label: 'herstelling', voorbeeld: 'Er moet iets hersteld worden: ' },
-  { sleutel: 'linnen', label: 'extra linnen', voorbeeld: 'Extra linnen voor een grotere groep.' },
-  { sleutel: 'koelkast', label: 'koelkast vullen', voorbeeld: 'De koelkast vullen voor de aankomst van de gasten.' },
-  { sleutel: 'tuin', label: 'tuin en terras', voorbeeld: 'De tuin en het terras netjes maken voor het weekend.' },
-  { sleutel: 'andere', label: 'iets anders', voorbeeld: '' },
+  { sleutel: 'schoonmaak', label: 'Extra schoonmaak', voorbeeld: 'Een extra schoonmaak tussen twee verblijven.' },
+  { sleutel: 'ramen', label: 'Ramen', voorbeeld: 'Kunnen de ramen gepoetst zijn? Er komen gasten.' },
+  { sleutel: 'herstelling', label: 'Herstelling', voorbeeld: 'Er moet iets hersteld worden: ' },
+  { sleutel: 'linnen', label: 'Extra linnen', voorbeeld: 'Extra linnen voor een grotere groep.' },
+  { sleutel: 'koelkast', label: 'Koelkast vullen', voorbeeld: 'De koelkast vullen voor de aankomst van de gasten.' },
+  { sleutel: 'tuin', label: 'Tuin en terras', voorbeeld: 'De tuin en het terras netjes maken voor het weekend.' },
+  { sleutel: 'andere', label: 'Iets anders', voorbeeld: '' },
 ];
 
 export const soortLabel = (s: string) => soorten.find((x) => x.sleutel === s)?.label ?? s;
 
 export const statusNaam: Record<VraagStatus, string> = {
-  binnen: 'binnen',
-  ingepland: 'ingepland',
-  geregeld: 'geregeld',
-  'lukt-niet': 'lukt niet',
+  binnen: 'Binnen',
+  ingepland: 'Ingepland',
+  geregeld: 'Geregeld',
+  'lukt-niet': 'Lukt niet',
 };
 
 // De kleur van een statuslabel in het platform.

@@ -8,7 +8,7 @@ import { soortLabel, kort } from '@/lib/hub/vragen';
 import { opdrachtStatusNaam, opdrachtKleur, type OpdrachtStatus } from '@/lib/hub/opdrachten';
 import { meldBeheer } from '@/lib/hub/mail';
 
-export const metadata: Metadata = { title: 'partnerportaal', robots: { index: false } };
+export const metadata: Metadata = { title: 'Partnerportaal', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 interface Fiche { id: string; naam: string; categorie: string; soort: string; plek: string | null; wat: string | null; voordeel: string | null; code: string | null; url: string | null; contact: string | null; status: string }
@@ -101,12 +101,12 @@ export default async function PartnerPortaal({ searchParams }: { searchParams: P
       <section className="held">
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <span className="boven">moroww hub · partnerportaal</span>
-          <h1 className="titel-1">{f?.soort === 'dienst' ? <>opdrachten en <i>fiche.</i></> : <>jouw fiche <i>in de hub.</i></>}</h1>
+          <h1 className="titel-1">{f?.soort === 'dienst' ? <>Opdrachten en <i>fiche.</i></> : <>Jouw fiche <i>in de hub.</i></>}</h1>
           <p className="inleiding">{f?.soort === 'dienst' ? 'De opdrachten die moroww je stuurt, en je fiche: wat je doet en in welke regio. Andere partners zien je fiche niet.' : 'Wat leden over je zien: wat je doet, je voordeel en je code. Wijzigingen staan meteen online; een nieuwe fiche of een nieuw product zetten wij live na een korte controle.'}</p>
           {wacht ? (
             <>
               <p className="inleiding">We kijken je aanmelding na en laten je per mail weten wanneer je merk in de hub staat. Intussen kan je je fiche aanvullen en producten toevoegen.</p>
-              <form action="/uitloggen" method="post"><button type="submit" className="btn btn-lijn">uitloggen</button></form>
+              <form action="/uitloggen" method="post"><button type="submit" className="btn btn-lijn">Uitloggen</button></form>
             </>
           ) : null}
         </div>
@@ -114,7 +114,7 @@ export default async function PartnerPortaal({ searchParams }: { searchParams: P
 
       {opdrachten.length ? (
         <Sectie>
-          <Kop boven="opdrachten" titel="wat moroww je stuurde." />
+          <Kop boven="Opdrachten" titel="Wat moroww je stuurde." />
           <ul style={{ margin: '24px 0 0', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 820 }}>
             {opdrachten.map((o) => (
               <li key={o.id} className="kaart" style={{ gap: 8 }}>
@@ -133,30 +133,30 @@ export default async function PartnerPortaal({ searchParams }: { searchParams: P
       <Sectie>
         <div className="rij">
           <div className="smal" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <Kop boven="je fiche" titel={f ? <>{f.naam}</> : <>nieuwe <i>fiche.</i></>} />
+            <Kop boven="Je fiche" titel={f ? <>{f.naam}</> : <>Nieuwe <i>fiche.</i></>} />
             {f ? <span className={`hub-label ${f.status === 'live' ? 'live' : ''}`}>{f.status === 'live' ? 'live bij de leden' : 'wacht op controle'}</span> : null}
             {sp.bewaard ? <p className="klein" style={{ margin: 0 }}>Bewaard.</p> : null}
           </div>
           <form action={bewaarFiche} className="hub-form breed" style={{ maxWidth: 720 }}>
             <input type="hidden" name="id" value={f?.id ?? ''} />
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="naam">naam</label><input id="naam" name="naam" required defaultValue={f?.naam ?? profiel.bedrijf ?? ''} /></div>
+              <div className="veld"><label htmlFor="naam">Naam</label><input id="naam" name="naam" required defaultValue={f?.naam ?? profiel.bedrijf ?? ''} /></div>
               <div className="veld">
-                <label htmlFor="categorie">categorie</label>
+                <label htmlFor="categorie">Categorie</label>
                 <select id="categorie" name="categorie" defaultValue={f?.categorie ?? 'huis'}>
                   {Object.entries(categorieNaam).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </div>
             </div>
-            <div className="veld"><label htmlFor="wat">wat je doet, in één zin</label><input id="wat" name="wat" defaultValue={f?.wat ?? ''} /></div>
-            {f?.soort === 'merk' ? <div className="veld"><label htmlFor="plek">waar in het huis staat je product</label><input id="plek" name="plek" defaultValue={f.plek ?? ''} placeholder="in de badkamer" /></div> : null}
+            <div className="veld"><label htmlFor="wat">Wat je doet, in één zin</label><input id="wat" name="wat" defaultValue={f?.wat ?? ''} /></div>
+            {f?.soort === 'merk' ? <div className="veld"><label htmlFor="plek">Waar in het huis staat je product</label><input id="plek" name="plek" defaultValue={f.plek ?? ''} placeholder="in de badkamer" /></div> : null}
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="voordeel">voordeel voor leden</label><input id="voordeel" name="voordeel" defaultValue={f?.voordeel ?? ''} placeholder="bv. 10% op je eerste bestelling" /></div>
-              <div className="veld"><label htmlFor="code">kortingscode</label><input id="code" name="code" defaultValue={f?.code ?? ''} /></div>
+              <div className="veld"><label htmlFor="voordeel">Voordeel voor leden</label><input id="voordeel" name="voordeel" defaultValue={f?.voordeel ?? ''} placeholder="bv. 10% op je eerste bestelling" /></div>
+              <div className="veld"><label htmlFor="code">Kortingscode</label><input id="code" name="code" defaultValue={f?.code ?? ''} /></div>
             </div>
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="url">website</label><input id="url" name="url" type="url" defaultValue={f?.url ?? ''} /></div>
-              <div className="veld"><label htmlFor="contact">contact voor leden</label><input id="contact" name="contact" defaultValue={f?.contact ?? profiel.email} /></div>
+              <div className="veld"><label htmlFor="url">Website</label><input id="url" name="url" type="url" defaultValue={f?.url ?? ''} /></div>
+              <div className="veld"><label htmlFor="contact">Contact voor leden</label><input id="contact" name="contact" defaultValue={f?.contact ?? profiel.email} /></div>
             </div>
             {sp.fout === 'naam' ? <p className="hub-fout">Vul een naam in.</p> : null}
             {sp.fout === 'opslaan' ? <p className="hub-fout">Bewaren lukte niet. Probeer het opnieuw, of mail ons op info@moroww.com.</p> : null}
@@ -167,19 +167,19 @@ export default async function PartnerPortaal({ searchParams }: { searchParams: P
 
       {f?.soort === 'merk' ? (
         <Sectie toon="zacht">
-          <Kop boven="market" titel={<>je producten <i>voor gasten.</i></>} tekst="Producten die gasten in een moroww-huis tegenkomen en thuis willen. De knop op de market leidt naar jouw webshop." />
+          <Kop boven="Market" titel={<>Je producten <i>voor gasten.</i></>} tekst="Producten die gasten in een moroww-huis tegenkomen en thuis willen. De knop op de market leidt naar jouw webshop." />
           <div className="rij">
             <div className="breed hub-tabel-wrap">
               {(producten as Product[] | null)?.length ? (
                 <table className="hub-tabel">
-                  <thead><tr><th>product</th><th>link</th><th>status</th><th></th></tr></thead>
+                  <thead><tr><th>Product</th><th>Link</th><th>Status</th><th></th></tr></thead>
                   <tbody>
                     {(producten as Product[]).map((p) => (
                       <tr key={p.id}>
                         <td>{p.naam}{p.tekst ? <><br /><span className="hub-meta">{p.tekst}</span></> : null}</td>
-                        <td>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">webshop</a> : '—'}</td>
+                        <td>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">Webshop</a> : '—'}</td>
                         <td><span className={`hub-label ${p.status === 'live' ? 'live' : ''}`}>{p.status === 'live' ? 'live' : 'wacht op controle'}</span></td>
-                        <td><form action={productWeg}><input type="hidden" name="id" value={p.id} /><button className="hub-knopklein" type="submit">verwijder</button></form></td>
+                        <td><form action={productWeg}><input type="hidden" name="id" value={p.id} /><button className="hub-knopklein" type="submit">Verwijder</button></form></td>
                       </tr>
                     ))}
                   </tbody>
@@ -190,12 +190,12 @@ export default async function PartnerPortaal({ searchParams }: { searchParams: P
             </div>
             <form action={productToevoegen} className="hub-form smal">
               <input type="hidden" name="partner" value={f.id} />
-              <label htmlFor="p-naam">product</label><input id="p-naam" name="naam" required />
-              <label htmlFor="p-tekst">korte uitleg</label><input id="p-tekst" name="tekst" />
-              <label htmlFor="p-foto">link naar een foto</label><input id="p-foto" name="foto" type="url" />
-              <label htmlFor="p-url">link naar je webshop</label><input id="p-url" name="url" type="url" />
+              <label htmlFor="p-naam">Product</label><input id="p-naam" name="naam" required />
+              <label htmlFor="p-tekst">Korte uitleg</label><input id="p-tekst" name="tekst" />
+              <label htmlFor="p-foto">Link naar een foto</label><input id="p-foto" name="foto" type="url" />
+              <label htmlFor="p-url">Link naar je webshop</label><input id="p-url" name="url" type="url" />
               {sp.fout === 'product' ? <p className="hub-fout">Vul een productnaam in.</p> : null}
-              <button type="submit" className="btn btn-primair">voeg toe</button>
+              <button type="submit" className="btn btn-primair">Voeg toe</button>
             </form>
           </div>
         </Sectie>

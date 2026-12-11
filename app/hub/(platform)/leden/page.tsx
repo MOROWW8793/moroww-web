@@ -12,7 +12,7 @@ import { huisLabel, type Huis } from '@/lib/hub/huizen';
 import Link from 'next/link';
 import { AanvraagBinnen } from '@/components/hub/AanvraagBinnen';
 
-export const metadata: Metadata = { title: 'ledenzone', robots: { index: false } };
+export const metadata: Metadata = { title: 'Ledenzone', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 async function vraagAan(formData: FormData) {
@@ -93,32 +93,32 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
         <section className="held">
           <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 22, maxWidth: 760 }}>
             <span className="boven">moroww hub · aanvraag</span>
-            <h1 className="titel-1">nog even <i>voorstellen.</i></h1>
+            <h1 className="titel-1">Nog even <i>voorstellen.</i></h1>
             <p className="inleiding">Je bent ingelogd als {user.email}. Vertel ons wie je bent; we kijken je aanvraag na en laten je weten wanneer je toegang hebt.</p>
           </div>
         </section>
         <Sectie>
           <form action={vraagAan} className="hub-form" style={{ maxWidth: 720 }}>
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="naam">naam</label><input id="naam" name="naam" required autoComplete="name" /></div>
+              <div className="veld"><label htmlFor="naam">Naam</label><input id="naam" name="naam" required autoComplete="name" /></div>
               <div className="veld">
-                <label htmlFor="soort">ik ben</label>
+                <label htmlFor="soort">Ik ben</label>
                 <select id="soort" name="soort" defaultValue="eigenaar">
-                  <option value="eigenaar">eigenaar of host</option>
-                  <option value="property-manager">property manager</option>
-                  <option value="partner">een merk of vakman</option>
+                  <option value="eigenaar">Eigenaar of host</option>
+                  <option value="property-manager">Property manager</option>
+                  <option value="partner">Een merk of vakman</option>
                 </select>
               </div>
             </div>
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="huis">je huis of je portefeuille</label><input id="huis" name="huis" placeholder="naam en gemeente" /></div>
-              <div className="veld"><label htmlFor="bedrijf">bedrijf</label><input id="bedrijf" name="bedrijf" /></div>
+              <div className="veld"><label htmlFor="huis">Je huis of je portefeuille</label><input id="huis" name="huis" placeholder="naam en gemeente" /></div>
+              <div className="veld"><label htmlFor="bedrijf">Bedrijf</label><input id="bedrijf" name="bedrijf" /></div>
             </div>
-            <div className="veld"><label htmlFor="telefoon">telefoon</label><input id="telefoon" name="telefoon" type="tel" autoComplete="tel" /></div>
-            <div className="veld"><label htmlFor="bericht">waarom de hub?</label><textarea id="bericht" name="bericht" /></div>
+            <div className="veld"><label htmlFor="telefoon">Telefoon</label><input id="telefoon" name="telefoon" type="tel" autoComplete="tel" /></div>
+            <div className="veld"><label htmlFor="bericht">Waarom de hub?</label><textarea id="bericht" name="bericht" /></div>
             {sp.fout === 'naam' ? <p className="hub-fout">Vul je naam in.</p> : null}
             {sp.fout === 'opslaan' ? <p className="hub-fout">Opslaan lukte niet. Probeer het opnieuw, of mail ons.</p> : null}
-            <button type="submit" className="btn btn-primair">verstuur mijn aanvraag</button>
+            <button type="submit" className="btn btn-primair">Verstuur mijn aanvraag</button>
           </form>
         </Sectie>
       </>
@@ -129,19 +129,19 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
     const geweigerd = profiel.status === 'geweigerd';
     if (profiel.rol === 'partner' && !geweigerd) redirect('/partner');
     const voornaam = profiel.naam.split(' ')[0];
-    const uit = <form action="/uitloggen" method="post"><button type="submit" className="btn btn-lijn">uitloggen</button></form>;
+    const uit = <form action="/uitloggen" method="post"><button type="submit" className="btn btn-lijn">Uitloggen</button></form>;
     if (geweigerd) {
       return (
         <div className="aanmeld">
           <div className="aanmeld-kaart">
-            <h1 className="aanmeld-titel">nog niet.</h1>
+            <h1 className="aanmeld-titel">Nog niet.</h1>
             <p className="klein">We kunnen je aanvraag nu niet goedkeuren. Wil je weten waarom, of is er iets veranderd? Mail ons op info@moroww.com.</p>
             {uit}
           </div>
         </div>
       );
     }
-    return <AanvraagBinnen titel={<>bedankt, {voornaam}. je aanvraag is binnen.</>} inleiding="Je hoort van ons binnen enkele werkdagen. Je hoeft nu niets te doen." voet={uit} />;
+    return <AanvraagBinnen titel={<>Bedankt, {voornaam}. je aanvraag is binnen.</>} inleiding="Je hoort van ons binnen enkele werkdagen. Je hoeft nu niets te doen." voet={uit} />;
   }
 
   // Een partner hoort in zijn portaal, niet in de ledenzone.
@@ -168,35 +168,35 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
   // Opstarten: huizen en vaste partners. Zolang dat niet rond is, staat het bovenaan.
   const over = (await cookies()).get('hub_start_over')?.value === '1';
   const start: { titel: string; tekst: string; href: string; knop: string; klaar: boolean }[] = [
-    { titel: 'zet je huizen in de hub', tekst: 'Adres, toegang en bedden. Eén keer invullen.', href: '/leden/huizen', knop: 'huis toevoegen', klaar: huizen.length > 0 },
-    { titel: 'geef je vaste partners door', tekst: 'Zij krijgen je vraag eerst. Heb je er geen, dan zoekt de hub.', href: '/leden/mijn-partners', knop: 'partners kiezen', klaar: (eigen ?? 0) > 0 || over },
+    { titel: 'Zet je huizen in de hub', tekst: 'Adres, toegang en bedden. Eén keer invullen.', href: '/leden/huizen', knop: 'Huis toevoegen', klaar: huizen.length > 0 },
+    { titel: 'Geef je vaste partners door', tekst: 'Zij krijgen je vraag eerst. Heb je er geen, dan zoekt de hub.', href: '/leden/mijn-partners', knop: 'Partners kiezen', klaar: (eigen ?? 0) > 0 || over },
   ];
   const gedaan = start.filter((x) => x.klaar).length;
   const opstarten = gedaan < start.length;
 
   const voornaam = profiel.naam.split(' ')[0];
   const uur = Number(new Intl.DateTimeFormat('nl-BE', { hour: 'numeric', hour12: false, timeZone: 'Europe/Brussels' }).format(new Date()));
-  const groet = uur < 12 ? 'goeiemorgen' : uur < 18 ? 'goeiemiddag' : 'goeienavond';
+  const groet = uur < 12 ? 'Goeiemorgen' : uur < 18 ? 'Goeiemiddag' : 'Goeienavond';
 
   return (
     <>
       <header className="plat-kop">
         <div>
           <span className="boven">{profiel.huis || 'je overzicht'}</span>
-          <h1 className="titel-1 plat-titel">{opstarten ? 'welkom' : groet}, <i>{voornaam}.</i></h1>
+          <h1 className="titel-1 plat-titel">{opstarten ? 'Welkom' : groet}, <i>{voornaam}.</i></h1>
         </div>
         <div className="hub-cijfers">
-          <div><b>{loopt.length}</b><span>lopen nu</span></div>
-          <div><b>{vragen.filter((v) => v.status === 'geregeld').length}</b><span>geregeld</span></div>
-          {mediaan !== null ? <div><b>{duur(mediaan)}</b><span>van vraag tot geregeld</span></div> : null}
-          <a href="#vraag" className="hub-knopklein primair plat-nieuw">nieuwe vraag</a>
+          <div><b>{loopt.length}</b><span>Lopen nu</span></div>
+          <div><b>{vragen.filter((v) => v.status === 'geregeld').length}</b><span>Geregeld</span></div>
+          {mediaan !== null ? <div><b>{duur(mediaan)}</b><span>Van vraag tot geregeld</span></div> : null}
+          <a href="#vraag" className="hub-knopklein primair plat-nieuw">Nieuwe vraag</a>
         </div>
       </header>
 
       {opstarten ? (
         <section className="opstart" aria-labelledby="opstart-titel">
           <div className="opstart-kop">
-            <h2 id="opstart-titel">opstarten</h2>
+            <h2 id="opstart-titel">Opstarten</h2>
             <span>{gedaan} van {start.length} klaar</span>
           </div>
           <div className="opstart-balk"><span style={{ width: `${(gedaan / start.length) * 100}%` }} /></div>
@@ -205,7 +205,7 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
               <li key={x.href} className={x.klaar ? 'klaar' : ''}>
                 <span className="opstart-nr" aria-hidden>{x.klaar ? '✓' : i + 1}</span>
                 <div><strong>{x.titel}</strong><p>{x.tekst}</p></div>
-                {x.klaar ? <span className="hub-label s-ok">klaar</span> : <Link href={x.href} className="hub-knopklein">{x.knop}</Link>}
+                {x.klaar ? <span className="hub-label s-ok">Klaar</span> : <Link href={x.href} className="hub-knopklein">{x.knop}</Link>}
               </li>
             ))}
           </ol>
@@ -224,11 +224,11 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
           filter={{ huis: sp.huis, toon: sp.toon, vraag: sp.vraag, huizen: sp.huizen }}
         />
         <section id="vraag" className="plat-paneel plat-vraag" aria-labelledby="vraag-titel">
-          <h2 id="vraag-titel" className="plat-paneel-titel">vraag het <i>moroww.</i></h2>
+          <h2 id="vraag-titel" className="plat-paneel-titel">Vraag het <i>moroww.</i></h2>
           <p className="klein">Wij kiezen de partner die het snelst kan en volgen op tot het klaar is. Je ziet het met een foto.</p>
           <form action={stelVraag} className="hub-form">
             <fieldset className="hub-chips">
-              <legend className="klein" style={{ marginBottom: 10 }}>wat moet er gebeuren</legend>
+              <legend className="klein" style={{ marginBottom: 10 }}>Wat moet er gebeuren</legend>
               {soorten.map((s, i) => (
                 <label key={s.sleutel}>
                   <input type="radio" name="soort" value={s.sleutel} defaultChecked={i === 0} />
@@ -238,21 +238,21 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
             </fieldset>
             {huizen.length ? (
               <div className="veld">
-                <label htmlFor="huis_id">voor welk huis</label>
+                <label htmlFor="huis_id">Voor welk huis</label>
                 <select id="huis_id" name="huis_id" required defaultValue={huizen[0].id}>
                   {huizen.map((h) => <option key={h.id} value={h.id}>{huisLabel(h)}</option>)}
                 </select>
               </div>
             ) : (
               <>
-                <div className="veld"><label htmlFor="huis">voor welk huis</label><input id="huis" name="huis" defaultValue={profiel.huis ?? ''} required /></div>
+                <div className="veld"><label htmlFor="huis">Voor welk huis</label><input id="huis" name="huis" defaultValue={profiel.huis ?? ''} required /></div>
                 <p className="klein" style={{ margin: 0 }}><Link href="/leden/huizen">Zet je huizen in de hub</Link>, dan hoef je adres en toegang maar één keer te geven.</p>
               </>
             )}
-            <div className="veld"><label htmlFor="tegen">klaar tegen</label><input id="tegen" name="tegen" type="datetime-local" /></div>
-            <div className="veld"><label htmlFor="wat">je vraag</label><textarea id="wat" name="wat" required placeholder="Kunnen de ramen gepoetst zijn tegen 19 uur? Er komen gasten." /></div>
+            <div className="veld"><label htmlFor="tegen">Klaar tegen</label><input id="tegen" name="tegen" type="datetime-local" /></div>
+            <div className="veld"><label htmlFor="wat">Je vraag</label><textarea id="wat" name="wat" required placeholder="Kunnen de ramen gepoetst zijn tegen 19 uur? Er komen gasten." /></div>
             {sp.fout === 'vraag' ? <p className="hub-fout">Je vraag kon niet bewaard worden. Probeer het opnieuw, of bel ons.</p> : null}
-            <button type="submit" className="btn btn-primair">vraag het moroww</button>
+            <button type="submit" className="btn btn-primair">Vraag het moroww</button>
           </form>
           <p className="klein">Liever bellen of een bericht sturen? <a href={`tel:${site.contact.telefoon.replace(/\s/g, '')}`}>{site.contact.telefoon}</a></p>
         </section>

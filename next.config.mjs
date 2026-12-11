@@ -63,8 +63,8 @@ const nextConfig = {
     return [
       { source: "/about", destination: "/over-moroww", permanent: true },
       // moroww os heet sinds nov 2026 moroww hub; de aparte app is weg (dec 2026).
-      { source: "/moroww-os", destination: "/hub", permanent: true },
-      { source: "/en/moroww-os", destination: "/hub", permanent: true },
+      { source: "/moroww-os", destination: "https://hub.moroww.com", permanent: true },
+      { source: "/en/moroww-os", destination: "https://hub.moroww.com", permanent: true },
       ...Object.entries(HERNOEMDE_HUIZEN).flatMap(([oud, nieuw]) => [
         { source: `/collectie/${oud}`, destination: `/collectie/${nieuw}`, permanent: true },
         { source: `/en/collection/${oud}`, destination: `/en/collection/${nieuw}`, permanent: true },
@@ -80,24 +80,24 @@ const nextConfig = {
       { source: "/en/privacy", destination: "/privacy", permanent: true },
       // Merkfamilie (nov 2026): het label, how en hub zijn NL-only.
       // Het label wordt niet meer aan eigenaars aangeboden (dec 2026): de pagina verwijst naar de hub.
-      { source: "/het-label", destination: "/hub", permanent: false },
-      { source: "/en/het-label", destination: "/hub", permanent: false },
+      { source: "/het-label", destination: "https://hub.moroww.com", permanent: false },
+      { source: "/en/het-label", destination: "https://hub.moroww.com", permanent: false },
       { source: "/en/voor-eigenaars", destination: "/voor-eigenaars", permanent: false },
       { source: "/en/beheer", destination: "/beheer", permanent: false },
       { source: "/en/webinar", destination: "/webinar", permanent: false },
       // moroww how heet sinds nov 2026 moroww advisory. Oude adressen verwijzen door.
       { source: "/how/scan", destination: "/advisory", permanent: true },
       { source: "/how/traject", destination: "/advisory", permanent: true },
-      { source: "/how/makelaars", destination: "/hub/property-managers", permanent: true },
-      { source: "/how/property-managers", destination: "/hub/property-managers", permanent: true },
-      { source: "/advisory/property-managers", destination: "/hub/property-managers", permanent: true },
+      { source: "/how/makelaars", destination: "https://hub.moroww.com/property-managers", permanent: true },
+      { source: "/how/property-managers", destination: "https://hub.moroww.com/property-managers", permanent: true },
+      { source: "/advisory/property-managers", destination: "https://hub.moroww.com/property-managers", permanent: true },
       { source: "/how", destination: "/advisory", permanent: true },
       { source: "/how/:path*", destination: "/advisory/:path*", permanent: true },
       { source: "/en/how", destination: "/advisory", permanent: true },
       { source: "/en/how/:path*", destination: "/advisory/:path*", permanent: true },
       { source: "/en/advisory", destination: "/advisory", permanent: false },
       { source: "/en/advisory/:path*", destination: "/advisory/:path*", permanent: false },
-      { source: "/en/hub", destination: "/hub", permanent: false },
+      { source: "/en/hub", destination: "https://hub.moroww.com", permanent: false },
       { source: "/en/hub/:path*", destination: "/hub/:path*", permanent: false },
       // Slug-fix Anna-Helena: oude URL bewaart permanent 301 → nieuwe URL.
       { source: "/collectie/ann-helena-ursel", destination: "/collectie/anna-helena-ursel", permanent: true },

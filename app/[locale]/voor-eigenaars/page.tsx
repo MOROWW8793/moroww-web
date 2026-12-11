@@ -27,7 +27,7 @@ const takken: Tak[] = [
     titel: 'de juiste partners rond je huis.',
     tekst: 'De hub brengt je samen met de professionals en de software die je huis versterken en je opbrengst verhogen, en met merken die een plek zoeken voor een shoot of om hun product te laten beleven. Moet er tussen twee gasten iets gebeuren? Wij lossen het op.',
     punten: ['vakmensen en experts in de buurt', 'softwarepartners voor je verhuur', 'merken: shoots en productbeleving in je huis'],
-    href: '/hub',
+    href: 'https://hub.moroww.com',
     knop: 'naar moroww hub',
   },
   {
@@ -57,11 +57,11 @@ const takken: Tak[] = [
 ]
 
 const situaties = [
-  { titel: 'tussen twee gasten moet er iets gebeuren.', tekst: 'In moroww hub vraag je het; wij plannen een partner in en volgen op.', href: '/hub' },
+  { titel: 'tussen twee gasten moet er iets gebeuren.', tekst: 'In moroww hub vraag je het; wij plannen een partner in en volgen op.', href: 'https://hub.moroww.com' },
   { titel: 'mag ik hier wel verhuren?', tekst: 'moroww advisory zoekt uit wat geldt voor jouw adres en wat eerst moet.', href: '/advisory' },
   { titel: 'ik wil rechtstreeks boekingen.', tekst: 'Een eigen boekingswebsite voor je huis, in jouw naam, zonder platformcommissie.', href: '/advisory/website' },
   { titel: 'ik wil het niet zelf doen.', tekst: 'Gasten, prijzen, schoonmaak en onderhoud: moroww kan het volledige beheer van je huis overnemen. Wat dat inhoudt en kost, bespreken we in een eerste gesprek.', href: '/beheer' },
-  { titel: 'ik beheer huizen voor anderen.', tekst: 'De hub voor beheerders: één aanspreekpunt voor al je huizen, en de academy voor je team.', href: '/hub/property-managers' },
+  { titel: 'ik beheer huizen voor anderen.', tekst: 'De hub voor beheerders: één aanspreekpunt voor al je huizen, en de academy voor je team.', href: 'https://hub.moroww.com/property-managers' },
   { titel: 'ik wil eerst zelf lezen.', tekst: 'Regels en belasting, wat een nacht kost, verzekering, de manieren om te verhuren. In gewone taal.', href: '/kennis' },
 ]
 

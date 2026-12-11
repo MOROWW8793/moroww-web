@@ -1,4 +1,3 @@
-import { SITE_URL } from '@/lib/hub/adres';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -8,7 +7,7 @@ import { meldBeheer } from '@/lib/hub/mail';
 import { AanmeldStappen } from '@/components/hub/AanmeldStappen';
 import { AanvraagBinnen } from '@/components/hub/AanvraagBinnen';
 
-export const metadata: Metadata = { title: 'meld je aan', robots: { index: false } };
+export const metadata: Metadata = { title: 'Meld je aan', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 async function meldAan(formData: FormData) {
@@ -88,9 +87,9 @@ export default async function Aanmelden({ searchParams }: { searchParams: Promis
   if (sp.verstuurd) {
     return (
       <AanvraagBinnen
-        titel="bedankt. je aanvraag is binnen."
+        titel="Bedankt. je aanvraag is binnen."
         inleiding="Bevestig eerst je e-mailadres met de link die we je net stuurden. Je hoort daarna van ons binnen enkele werkdagen."
-        voet={<Link href={`${SITE_URL}/hub`} className="btn btn-lijn">naar moroww hub</Link>}
+        voet={<Link href="/" className="btn btn-lijn">Naar moroww hub</Link>}
       />
     );
   }
