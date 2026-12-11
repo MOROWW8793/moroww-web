@@ -4,7 +4,7 @@ import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { Sectie } from '@/components/merk/Shell';
 import { eisLid } from '@/lib/hub/supabase';
-import { partnerRijen as rijen, partnerKort as kort, bewaarEigenPartners } from '@/lib/hub/eigen-partners';
+import { partnerRijen as rijen, partnerKort as kort, bewaarEigenPartners, haalEigenPartners } from '@/lib/hub/eigen-partners';
 
 export const metadata: Metadata = { title: 'Mijn partners', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -28,8 +28,7 @@ async function slaOver() {
 export default async function MijnPartners({ searchParams }: { searchParams: Promise<{ fout?: string; bewaard?: string }> }) {
   const sp = await searchParams;
   const { sb, user } = await eisLid('/leden/mijn-partners');
-  const { data } = await sb.from('hub_eigen_partners').select('soort,naam,telefoon').eq('profiel_id', user.id);
-  const per = new Map(((data ?? []) as { soort: string; naam: string; telefoon: string | null }[]).map((x) => [x.soort, x]));
+  const per = await haalEigenPartners(sb, user.id);
 
   return (
     <>
@@ -50,11 +49,17 @@ export default async function MijnPartners({ searchParams }: { searchParams: Pro
                   <strong>{kort(r.label)}</strong>
                   <div className="veld"><label htmlFor={`naam-${r.sleutel}`}>Naam</label><input id={`naam-${r.sleutel}`} name={`naam-${r.sleutel}`} maxLength={120} defaultValue={p?.naam ?? ''} placeholder="geen: het netwerk zoekt" /></div>
                   <div className="veld"><label htmlFor={`telefoon-${r.sleutel}`}>Telefoon</label><input id={`telefoon-${r.sleutel}`} name={`telefoon-${r.sleutel}`} type="tel" defaultValue={p?.telefoon ?? ''} /></div>
+                  <div className="veld"><label htmlFor={`email-${r.sleutel}`}>E-mailadres</label><input id={`email-${r.sleutel}`} name={`email-${r.sleutel}`} type="email" defaultValue={p?.email ?? ''} /></div>
+                  {p?.uitgenodigd_op ? (
+                    <span className="eigen-partner-uit">Uitgenodigd in de hub</span>
+                  ) : (
+                    <label className="eigen-partner-uit"><input type="checkbox" name={`uitnodigen-${r.sleutel}`} value="1" defaultChecked /> Nodig uit in de hub</label>
+                  )}
                 </div>
               );
             })}
           </div>
-          <p className="klein" style={{ margin: 0 }}>Op opdrachten voor je eigen partners rekenen we geen marge. Alleen jij en moroww zien deze gegevens.</p>
+          <p className="klein" style={{ margin: 0 }}>Met een e-mailadres nodigen we je partner uit in de hub, met jouw naam erin. Op opdrachten voor je eigen partners rekenen we geen marge. Alleen jij en moroww zien deze gegevens.</p>
           {sp.bewaard ? <p className="plat-ok">Bewaard.</p> : null}
           {sp.fout ? <p className="hub-fout">Bewaren lukte niet. Probeer het opnieuw, of bel ons.</p> : null}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>

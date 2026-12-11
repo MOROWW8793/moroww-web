@@ -29,7 +29,7 @@ export const soorten: { sleutel: string; label: string; voorbeeld: string }[] = 
   { sleutel: 'ramen', label: 'Ramen', voorbeeld: 'Kunnen de ramen gepoetst zijn? Er komen gasten.' },
   { sleutel: 'herstelling', label: 'Herstelling', voorbeeld: 'Er moet iets hersteld worden: ' },
   { sleutel: 'linnen', label: 'Extra linnen', voorbeeld: 'Extra linnen voor een grotere groep.' },
-  { sleutel: 'koelkast', label: 'Koelkast vullen', voorbeeld: 'De koelkast vullen voor de aankomst van de gasten.' },
+  { sleutel: 'koelkast', label: 'Boodschappen en welkomstpakket', voorbeeld: 'Boodschappen en een welkomstpakket klaarzetten voor de aankomst van de gasten.' },
   { sleutel: 'tuin', label: 'Tuin en terras', voorbeeld: 'De tuin en het terras netjes maken voor het weekend.' },
   { sleutel: 'verkoop', label: 'Verkoop van je woning', voorbeeld: 'Ik denk erover mijn woning te verkopen. Wie kan me daarbij helpen?' },
   { sleutel: 'btw', label: 'Vragen over btw', voorbeeld: 'Ik heb een vraag over btw op mijn verhuur: ' },

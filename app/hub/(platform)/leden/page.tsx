@@ -4,9 +4,10 @@ import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { Sectie } from '@/components/merk/Shell';
 import { hubSessie, hubBeheerClient, tekst, brusselNaarISO, inOpstart } from '@/lib/hub/supabase';
-import { soorten, berichten, duur, fotoLinks, type Vraag, type VraagUpdate } from '@/lib/hub/vragen';
+import { soorten, duur, fotoLinks, type Vraag, type VraagUpdate } from '@/lib/hub/vragen';
 import { VragenOverzicht } from '@/components/hub/VragenOverzicht';
 import { meldBeheer } from '@/lib/hub/mail';
+import { stelVraagIn } from '@/lib/hub/vraag-stellen';
 import { site } from '@/lib/merk/site';
 import { huisLabel, type Huis } from '@/lib/hub/huizen';
 import Link from 'next/link';
@@ -54,23 +55,15 @@ async function stelVraag(formData: FormData) {
   'use server';
   const { sb, user, profiel } = await hubSessie();
   if (!user || profiel?.status !== 'actief') redirect('/leden');
-  const soort = tekst(formData.get('soort'), 30);
-  const wat = tekst(formData.get('wat'), 2000);
   // Met huizen in de hub kiest het lid er één; de naam gaat mee als tekst in de vraag.
-  const huisId = tekst(formData.get('huis_id'), 60) || null;
-  const { data: gekozen } = huisId ? await sb.from('hub_huizen').select('id,naam,gemeente').eq('id', huisId).eq('profiel_id', user.id).maybeSingle() : { data: null };
-  if (huisId && !gekozen) redirect('/leden?fout=vraag#vraag');
-  const huis = gekozen ? huisLabel(gekozen) : tekst(formData.get('huis'), 200) || profiel.huis || 'mijn huis';
-  const tegen = brusselNaarISO(tekst(formData.get('tegen'), 20));
-  if (!wat) redirect('/leden?fout=vraag#vraag');
-  const { data, error } = await sb
-    .from('hub_vragen')
-    .insert({ eigenaar: user.id, eigenaar_naam: profiel.naam, huis, huis_id: gekozen?.id ?? null, soort: soorten.some((x) => x.sleutel === soort) ? soort : 'andere', wat, tegen, kanaal: 'hub', status: 'binnen' })
-    .select('id')
-    .single();
-  if (error || !data) redirect('/leden?fout=vraag#vraag');
-  await hubBeheerClient().from('hub_vraag_updates').insert({ vraag_id: data.id, wie: 'moroww', tekst: berichten.binnen });
-  await meldBeheer(`nieuwe vraag · ${huis}`, [['van', profiel.naam], ['wat', wat], ['klaar tegen', tegen ?? 'geen deadline']]);
+  const id = await stelVraagIn(sb, user.id, profiel, {
+    soort: tekst(formData.get('soort'), 30),
+    wat: tekst(formData.get('wat'), 2000),
+    huisId: tekst(formData.get('huis_id'), 60) || null,
+    huisTekst: tekst(formData.get('huis'), 200),
+    tegen: brusselNaarISO(tekst(formData.get('tegen'), 20)),
+  });
+  if (!id) redirect('/leden?fout=vraag#vraag');
   revalidatePath('/hub/leden');
   redirect('/leden?gesteld=1#vragen');
 }

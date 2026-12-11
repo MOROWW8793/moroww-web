@@ -1,6 +1,9 @@
 // moroww hub · huizen per lid: wat moroww en de partner nodig hebben voor een opdracht.
 import { tekst } from '@/lib/hub/supabase';
 
+export { toegangSoorten, toegangLabel, type ToegangSoort } from '@/lib/hub/toegang-soorten';
+import { toegangSoorten, toegangLabel, type ToegangSoort } from '@/lib/hub/toegang-soorten';
+
 export interface Huis {
   id: string;
   profiel_id: string;
@@ -11,6 +14,7 @@ export interface Huis {
   slaapkamers: number | null;
   badkamers: number | null;
   bedden: string | null;
+  toegang_soort: ToegangSoort | null;
   toegang: string | null;
   parkeren: string | null;
   contact_naam: string | null;
@@ -32,6 +36,7 @@ export function huisVelden(f: FormData) {
     slaapkamers: getal(f.get('slaapkamers')),
     badkamers: getal(f.get('badkamers')),
     bedden: tekst(f.get('bedden'), 300) || null,
+    toegang_soort: (toegangSoorten.some((t) => t.sleutel === tekst(f.get('toegang_soort'), 20)) ? tekst(f.get('toegang_soort'), 20) : null) as ToegangSoort | null,
     toegang: tekst(f.get('toegang'), 1000) || null,
     parkeren: tekst(f.get('parkeren'), 300) || null,
     contact_naam: tekst(f.get('contact_naam'), 120) || null,
@@ -51,7 +56,7 @@ export function huisRegels(h: Huis): [string, string][] {
     ['adres', `${h.adres}, ${h.postcode} ${h.gemeente}`],
     ['kamers', kamers],
     ['bedden', h.bedden ?? ''],
-    ['toegang', h.toegang ?? ''],
+    ['toegang', [toegangLabel(h.toegang_soort), h.toegang].filter(Boolean).join(': ')],
     ['parkeren', h.parkeren ?? ''],
     ['contact ter plaatse', contact],
     ['nog te weten', h.opmerkingen ?? ''],

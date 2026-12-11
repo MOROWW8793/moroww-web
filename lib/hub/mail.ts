@@ -95,6 +95,23 @@ export async function mailOpdracht(
   );
 }
 
+// Een vaste partner die een eigenaar in de hub uitnodigt.
+export async function mailPartnerUitnodiging(naar: string, partner: string, eigenaar: string, werk: string) {
+  const naamEigenaar = esc(eigenaar.split(' ')[0] || eigenaar);
+  await stuur(
+    naar,
+    `${eigenaar.split(' ')[0] || eigenaar} nodigt je uit in moroww hub`,
+    kader(
+      'moroww hub · uitnodiging',
+      p(`Dag ${esc(partner)},`) +
+        p(`${naamEigenaar} werkt met moroww hub en heeft je opgegeven als vaste partner voor ${esc(werk.toLowerCase())}. Is er iets nodig in een huis van ${naamEigenaar}, dan krijg jij de vraag eerst.`) +
+        p('Meld je aan als partner. Dan krijg je die opdrachten rechtstreeks via de hub, met alles wat je moet weten over het huis: adres, hoe je binnenkomt en wat er staat.') +
+        p('Warme groet,<br>Noam'),
+      { href: `${HUB_URL}/partner-worden`, label: 'Meld je aan als partner' },
+    ),
+  );
+}
+
 // Een partner die van moroww een login krijgt.
 export async function mailUitnodiging(naar: string, naam: string, link: string) {
   await stuur(

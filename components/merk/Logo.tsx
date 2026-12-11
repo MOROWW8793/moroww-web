@@ -64,3 +64,18 @@ export function MerkTeken({ merk, op = 'licht', size = 22 }: { merk: 'how' | 'hu
     </span>
   );
 }
+
+// Alleen de vijf blaadjes, zonder woordmerk. Bijvoorbeeld als teken van een submerk in een tekstblok.
+export function Blaadjes({ kleur = BLAADJES.moroww, size = 32 }: { kleur?: string; size?: number }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 241 153" width={size} height={(size * 153) / 241} aria-hidden="true" style={{ flex: 'none' }}>
+      <g fill={kleur}>
+        <ellipse cx="44.076" cy="128.483" rx="22.275" ry="44.887" transform="translate(-90.931 143.433) rotate(-77.384)" />
+        <path d="M83.973,58.421c13.713,21.956,17.027,45.293,7.403,52.124-9.624,6.831-28.542-5.43-42.255-27.386-13.713-21.956-17.027-45.293-7.403-52.124,9.624-6.831,28.542,5.43,42.255,27.386Z" />
+        <ellipse cx="120.703" cy="47.007" rx="47.615" ry="20.999" transform="translate(52.972 157.422) rotate(-79.753)" />
+        <path d="M186.441,89.675c-20.561,14.595-42.432,18.095-48.85,7.818-6.418-10.277,5.046-30.439,25.607-45.034,20.561-14.595,42.432-18.095,48.85-7.818,6.418,10.277-5.046,30.439-25.607,45.034Z" />
+        <ellipse cx="197.196" cy="128.875" rx="22.275" ry="44.887" transform="translate(28.363 293.163) rotate(-77.384)" />
+      </g>
+    </svg>
+  );
+}

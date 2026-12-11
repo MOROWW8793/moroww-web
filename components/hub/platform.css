@@ -573,13 +573,125 @@ html.mw-js .merk .z.plat-app [data-mw-reveal] { opacity: 1 !important; transform
 }
 
 /* ---------- opstart na het betalen (11 dec) ----------
-   Twee stappen, zonder menu: je huizen, dan je vaste partners. */
-.aanmeld.aanmeld-breed { max-width: 760px; }
-.opstart-mini { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; font-size: 14px; color: #8C8178; }
-.opstart-mini li.nu { color: #1A1A1A; font-weight: 500; }
-.opstart-mini li.klaar::before { content: '✓ '; color: #7FA0C9; }
-.merk .z.plat-donker .opstart-mini { color: var(--pd-grijs); }
-.merk .z.plat-donker .opstart-mini li.nu { color: var(--pd-licht); }
-.merk .z.plat-donker .eigen-partner { border-bottom-color: rgba(255,255,255,.1); }
-.opstart-knoppen { display: flex; flex-wrap: wrap; gap: 10px; }
-.opstart-uit { align-self: center; }
+   Ontwerp: canvas "moroww hub · opstart na betaling". Welkom, je huizen,
+   je vaste partners, je eerste vraag. Zonder menu; links de voortgang. */
+.plat-terug-knop { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; min-height: 44px; }
+.os { max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 56px 48px 96px; display: flex; flex-wrap: wrap; gap: 56px; color: var(--pd-licht, #EEF1F6); }
+.os-los { max-width: 600px; margin: 0 auto; padding: clamp(48px, 9vw, 112px) 24px 96px; display: flex; flex-direction: column; gap: 36px; color: var(--pd-licht, #EEF1F6); }
+.os-los-breed { max-width: 640px; }
+.os-rail { flex: 0 0 200px; }
+.os-rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.os-rail li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: #9AA4B5; }
+.os-rail li.nu { background: rgba(127,160,201,.14); color: #FFFFFF; font-weight: 500; }
+.os-rail-nr { width: 14px; text-align: center; }
+.os-midden { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.merk .z .os-midden.hub-form { max-width: none; gap: 32px; }
+.os-smal { max-width: 680px; }
+.os-kop { display: flex; flex-direction: column; gap: 8px; }
+.merk .z .os-kop h1 { margin: 0; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 500; color: #FFFFFF; }
+.merk .z .os-kop h1.os-groot { font-size: clamp(40px, 5vw, 56px); letter-spacing: -0.03em; }
+.merk .z .os-kop h2 { margin: 0; font-size: 22px; font-weight: 500; color: #FFFFFF; }
+.merk .z .os-kop p { margin: 0; font-size: 16px; line-height: 1.55; color: #AEB7C6; }
+.merk .z .os-los .os-kop p { font-size: 18px; }
+.os-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(127,160,201,.14); border: 1px solid rgba(127,160,201,.35); font-size: 13px; color: #C9D6E8; }
+.os-lijst, .os-huizen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.os-lijst li, .os-huizen li { display: flex; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); }
+.os-lijst li { align-items: flex-start; }
+.os-lijst li div, .os-huizen li div { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.os-lijst strong, .os-huizen strong { font-size: 17px; font-weight: 500; }
+.os-lijst li span:not(.os-nr), .os-huizen li div span { font-size: 15px; color: #9AA4B5; }
+.os-nr { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-size: 14px; color: #C9D6E8; }
+.os-nr.aan { background: #EEF1F6; border-color: #EEF1F6; color: #0D1320; font-weight: 600; }
+.merk .z .os-start { align-self: flex-start; padding: 0 26px; }
+.os-rond { flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(127,160,201,.18); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.merk .z .os-huizen li > a { font-size: 14px; color: #C9D6E8; }
+.os-huizen li.os-nieuw { padding: 0; background: none; border: 1px dashed rgba(255,255,255,.22); }
+.merk .z .os-huizen li.os-nieuw a { flex: 1; display: flex; align-items: center; gap: 16px; padding: 22px 24px; font-size: 17px; color: #C9D6E8; text-decoration: none; }
+.os-nieuw .os-rond { background: none; border: 1px solid rgba(255,255,255,.22); }
+.os-voortgang { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #AEB7C6; }
+.os-balk { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.os-balk span { display: block; height: 100%; border-radius: 999px; background: #7FA0C9; }
+.os-knoppen { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 8px; }
+.merk .z .os-knoppen .btn-primair { padding: 0 26px; }
+.merk .z .os-zacht { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-size: 15px; color: #9AA4B5; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.merk .z .os-zacht:hover { color: #FFFFFF; }
+.os-hint { font-size: 13px; line-height: 1.5; color: #8D97A8; }
+
+/* stap 1: het huis, met het voorbeeld voor de partner */
+.os-huis { flex: 1 1 760px; min-width: 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+.merk .z .os-formulier.hub-form { flex: 1 1 460px; min-width: 0; max-width: none; gap: 22px; }
+.os-kaart { padding: 28px; border-radius: 18px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); display: flex; flex-direction: column; gap: 18px; }
+.merk .z .os-kaart h2 { margin: 0; font-size: 17px; font-weight: 500; color: #FFFFFF; }
+.os-kaart .veld { display: flex; flex-direction: column; gap: 6px; }
+.os-rij { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; }
+.os-rij-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.os-keuzes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+.merk .z .os-keuzes button, .os-keuzes-radio label span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: #C9D6E8; font: inherit; font-size: 14px; cursor: pointer; }
+.merk .z .os-keuzes button[aria-pressed='true'], .os-keuzes-radio input:checked + span { border-color: #7FA0C9; background: rgba(127,160,201,.18); color: #FFFFFF; }
+.os-keuzes-radio label { position: relative; }
+.os-keuzes-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.os-keuzes-radio input:focus-visible + span { outline: 3px solid #7FA0C9; outline-offset: 2px; }
+.os-verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.os-teller { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 11px; border: 1px solid rgba(255,255,255,.14); font-size: 15px; }
+.os-teller-knoppen { display: flex; align-items: center; gap: 4px; }
+.os-teller-knoppen button { width: 44px; height: 40px; border-radius: 8px; border: 0; background: rgba(255,255,255,.07); color: #EEF1F6; font: inherit; font-size: 18px; cursor: pointer; }
+.os-teller-knoppen output { width: 28px; text-align: center; font-weight: 500; }
+.os-meer summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 15px; color: #C9D6E8; text-decoration: underline; text-underline-offset: 3px; }
+.os-meer[open] { display: flex; flex-direction: column; gap: 14px; }
+.os-voorbeeld { flex: 0 1 320px; min-width: 260px; position: sticky; top: 96px; display: flex; flex-direction: column; gap: 12px; }
+.os-fiche { padding: 22px; border-radius: 18px; background: rgba(13,19,32,.7); border: 1px solid rgba(127,160,201,.35); box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); display: flex; flex-direction: column; gap: 16px; }
+.os-fiche > div { display: flex; flex-direction: column; gap: 4px; }
+.os-fiche-boven { font-size: 12px; color: #9AA4B5; }
+.os-fiche strong { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+.os-fiche dl { margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.os-fiche dt { font-size: 12px; color: #8D97A8; }
+.os-fiche dd { margin: 2px 0 0; }
+
+/* stap 2: vaste partners als tegels */
+.os-tegels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.os-tegel { min-height: 140px; box-sizing: border-box; padding: 22px; border-radius: 18px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); display: flex; flex-direction: column; gap: 10px; }
+.os-tegel strong { font-size: 16px; font-weight: 500; }
+.os-tegel.gevuld { background: rgba(127,160,201,.10); border-color: rgba(127,160,201,.40); }
+.os-tegel.open { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.22); }
+.merk .z .os-tegel-knop { margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: #C9D6E8; font: inherit; font-size: 14px; cursor: pointer; }
+.merk .z .os-tegel-pas { align-self: flex-start; font-size: 14px; }
+.os-tegel-velden { display: flex; flex-direction: column; gap: 10px; }
+.os-tegel-velden[hidden] { display: none; }
+.os-tegel-velden .veld { display: flex; flex-direction: column; gap: 5px; }
+.merk .z.plat-donker .os-tegel-velden .veld input { min-height: 42px; font-size: 14px; }
+.merk .z .os-tegel-velden label { font-size: 12px; }
+.merk .z .os-vink { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; font-size: 13px; font-weight: 400; line-height: 1.4; color: #C9D6E8; cursor: pointer; }
+.os-vink input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: #7FA0C9; }
+.merk .z .os-tegel-klaar { min-height: 44px; border-radius: 10px; border: 0; background: #EEF1F6; color: #0D1320; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.os-labels { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.os-label { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: rgba(127,160,201,.16); font-size: 12px; color: #C9D6E8; }
+.os-label-perzik { background: rgba(254,160,94,.14); color: #F7BE97; }
+.os-advisory { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; padding: 24px 28px; border-radius: 18px; background: rgba(242,201,76,.07); border: 1px solid rgba(242,201,76,.28); }
+.os-advisory > div { flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px; }
+.merk .z .os-advisory h2 { margin: 0; font-size: 17px; font-weight: 500; color: #FFFFFF; }
+.merk .z .os-advisory p { margin: 0; font-size: 15px; line-height: 1.5; color: #AEB7C6; }
+
+/* stap 3: klaar, en meteen de eerste vraag */
+.os-chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.os-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+.os-chips li.os-chip-zacht { color: #AEB7C6; }
+.merk .z .os-vraag.hub-form { max-width: none; padding: 32px; border-radius: 22px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.11); box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); gap: 20px; }
+.os-vraag .veld { display: flex; flex-direction: column; gap: 6px; }
+
+/* mijn partners: e-mail en uitnodigen */
+@media (min-width: 761px) { .eigen-partner { grid-template-columns: minmax(110px, .8fr) repeat(3, minmax(0, 1.2fr)); } }
+.merk .z .eigen-partner-uit { grid-column: 2 / -1; display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 13px; font-weight: 400; color: var(--muted, #8C8178); }
+
+@media (max-width: 960px) {
+  .os { padding: 32px 20px 72px; gap: 28px; }
+  .os-rail { flex: 1 1 100%; }
+  .os-rail ol { flex-direction: row; flex-wrap: wrap; font-size: 13px; }
+  .os-rail li { padding: 6px 10px; }
+  .os-voorbeeld { position: static; flex: 1 1 100%; }
+  .os-tegels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .os-tegels, .os-rij, .os-rij-2 { grid-template-columns: minmax(0, 1fr); }
+  .eigen-partner-uit { grid-column: auto; }
+  .os-kaart, .merk .z .os-vraag.hub-form { padding: 20px; }
+}
