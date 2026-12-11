@@ -13,7 +13,9 @@ export function PlatNav({ naam, huis, rol, beheerder, open, telefoon }: { naam: 
   const partner: Item[] = [{ href: '/partner', label: 'Opdrachten en fiche' }];
   const start = rol === 'partner' ? '/partner' : '/leden';
   const leden: Item[] = [
-    { href: '/leden', label: 'Vraag het moroww', exact: true },
+    { href: '/leden', label: 'Overzicht', exact: true },
+    { href: '/leden/vraag', label: 'Vraag het moroww' },
+    { href: '/leden/vragen', label: 'Je vragen' },
     { href: '/leden/huizen', label: 'Mijn huizen' },
     { href: '/leden/mijn-partners', label: 'Mijn partners' },
     { href: '/leden/partners', label: 'Netwerk' },

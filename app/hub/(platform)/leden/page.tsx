@@ -1,15 +1,12 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { Sectie } from '@/components/merk/Shell';
-import { hubSessie, hubBeheerClient, tekst, brusselNaarISO, inOpstart } from '@/lib/hub/supabase';
-import { soorten, duur, fotoLinks, type Vraag, type VraagUpdate } from '@/lib/hub/vragen';
-import { VragenOverzicht } from '@/components/hub/VragenOverzicht';
+import { hubSessie, hubBeheerClient, tekst, inOpstart } from '@/lib/hub/supabase';
+import { duur, fotoLinks, soortLabel, statusNaam, wanneer, type Vraag } from '@/lib/hub/vragen';
 import { meldBeheer } from '@/lib/hub/mail';
-import { stelVraagIn } from '@/lib/hub/vraag-stellen';
-import { site } from '@/lib/merk/site';
-import { huisLabel, type Huis } from '@/lib/hub/huizen';
+import type { Huis } from '@/lib/hub/huizen';
+import { haalEigenPartners, partnerRijen, partnerKort } from '@/lib/hub/eigen-partners';
 import Link from 'next/link';
 import { AanvraagBinnen } from '@/components/hub/AanvraagBinnen';
 import { Stappenbalk } from '@/components/hub/Stappenbalk';
@@ -51,23 +48,6 @@ async function vraagAan(formData: FormData) {
 }
 
 
-async function stelVraag(formData: FormData) {
-  'use server';
-  const { sb, user, profiel } = await hubSessie();
-  if (!user || profiel?.status !== 'actief') redirect('/leden');
-  // Met huizen in de hub kiest het lid er één; de naam gaat mee als tekst in de vraag.
-  const id = await stelVraagIn(sb, user.id, profiel, {
-    soort: tekst(formData.get('soort'), 30),
-    wat: tekst(formData.get('wat'), 2000),
-    huisId: tekst(formData.get('huis_id'), 60) || null,
-    huisTekst: tekst(formData.get('huis'), 200),
-    tegen: brusselNaarISO(tekst(formData.get('tegen'), 20)),
-  });
-  if (!id) redirect('/leden?fout=vraag#vraag');
-  revalidatePath('/hub/leden');
-  redirect('/leden?gesteld=1#vragen');
-}
-
 async function geefScore(formData: FormData) {
   'use server';
   const { sb, user } = await hubSessie();
@@ -75,6 +55,7 @@ async function geefScore(formData: FormData) {
   const score = Number(tekst(formData.get('score'), 2));
   if (score >= 1 && score <= 5) await sb.from('hub_vragen').update({ score }).eq('id', tekst(formData.get('id'), 60)).eq('eigenaar', user.id);
   revalidatePath('/hub/leden');
+  revalidatePath('/hub/leden/vragen');
 }
 
 // Een lid zonder actief lidmaatschap koppelt hier zijn kaart in Stripe.
@@ -175,116 +156,161 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
 
   const { data: rijen } = await sb.from('hub_vragen').select('*').eq('eigenaar', user.id).order('created_at', { ascending: false }).limit(500);
   const vragen = (rijen ?? []) as Vraag[];
-  const ids = vragen.map((v) => v.id);
-  const db = hubBeheerClient();
-  const [{ data: ups }, { data: ptn }, { data: hzn }, { count: eigen }] = await Promise.all([
-    ids.length ? sb.from('hub_vraag_updates').select('*').in('vraag_id', ids).order('created_at') : Promise.resolve({ data: [] }),
-    db.from('hub_partners').select('id,naam').in('id', [...new Set(vragen.map((v) => v.partner_id).filter(Boolean))] as string[]),
-    sb.from('hub_huizen').select('id,naam,gemeente').eq('profiel_id', user.id).order('naam'),
-    sb.from('hub_eigen_partners').select('id', { count: 'exact', head: true }).eq('profiel_id', user.id),
-  ]);
-  const huizen = (hzn ?? []) as Pick<Huis, 'id' | 'naam' | 'gemeente'>[];
-  const updates = (ups ?? []) as VraagUpdate[];
-  const partnerNaam = new Map(((ptn ?? []) as { id: string; naam: string }[]).map((p) => [p.id, p.naam]));
-  const fotos = await fotoLinks([...vragen.map((v) => v.foto), ...updates.map((u) => u.foto)]);
   const loopt = vragen.filter((v) => v.status === 'binnen' || v.status === 'ingepland');
+  const wacht = vragen.filter((v) => v.status === 'geregeld' && !v.score).slice(0, 3);
+  const eerder = vragen.filter((v) => v.status === 'geregeld' && v.score).slice(0, 4);
+  const [{ data: ptn }, { data: hzn }, eigen, { data: ups }] = await Promise.all([
+    hubBeheerClient().from('hub_partners').select('id,naam').in('id', [...new Set(vragen.map((v) => v.partner_id).filter(Boolean))] as string[]),
+    sb.from('hub_huizen').select('id,naam,gemeente').eq('profiel_id', user.id).order('naam'),
+    haalEigenPartners(sb, user.id),
+    wacht.length ? sb.from('hub_vraag_updates').select('vraag_id,foto').in('vraag_id', wacht.map((v) => v.id)).not('foto', 'is', null) : Promise.resolve({ data: [] }),
+  ]);
+  const partnerNaam = new Map(((ptn ?? []) as { id: string; naam: string }[]).map((p) => [p.id, p.naam]));
+  const huizen = (hzn ?? []) as Pick<Huis, 'id' | 'naam' | 'gemeente'>[];
+  const fotoPer = new Map(((ups ?? []) as { vraag_id: string; foto: string }[]).map((u) => [u.vraag_id, u.foto]));
+  const fotos = await fotoLinks([...fotoPer.values()]);
+
+  const maand = new Date().toISOString().slice(0, 7);
+  const dezeMaand = vragen.filter((v) => v.geregeld_om?.slice(0, 7) === maand).length;
   const doorlooptijden = vragen.filter((v) => v.geregeld_om).map((v) => new Date(v.geregeld_om!).getTime() - new Date(v.created_at).getTime()).sort((a, b) => a - b);
   const mediaan = doorlooptijden.length ? doorlooptijden[Math.floor(doorlooptijden.length / 2)] : null;
-
-  // Opstarten: huizen en vaste partners. Zolang dat niet rond is, staat het bovenaan.
-  const over = (await cookies()).get('hub_start_over')?.value === '1';
-  const start: { titel: string; tekst: string; href: string; knop: string; klaar: boolean }[] = [
-    { titel: 'Zet je huizen in de hub', tekst: 'Adres, toegang en bedden. Eén keer invullen.', href: '/leden/huizen', knop: 'Huis toevoegen', klaar: huizen.length > 0 },
-    { titel: 'Geef je vaste partners door', tekst: 'Zij krijgen je vraag eerst. Heb je er geen, dan zoekt de hub.', href: '/leden/mijn-partners', knop: 'Partners kiezen', klaar: (eigen ?? 0) > 0 || over },
-  ];
-  const gedaan = start.filter((x) => x.klaar).length;
-  const opstarten = gedaan < start.length;
+  const zonderPartner = partnerRijen.filter((r) => !eigen.has(r.sleutel)).map((r) => partnerKort(r.label).toLowerCase());
 
   const voornaam = profiel.naam.split(' ')[0];
   const uur = Number(new Intl.DateTimeFormat('nl-BE', { hour: 'numeric', hour12: false, timeZone: 'Europe/Brussels' }).format(new Date()));
   const groet = uur < 12 ? 'Goeiemorgen' : uur < 18 ? 'Goeiemiddag' : 'Goeienavond';
+  const stand = [
+    loopt.length === 0 ? 'Er loopt niets.' : loopt.length === 1 ? 'Eén vraag loopt.' : `${loopt.length} vragen lopen.`,
+    wacht.length === 1 ? 'Eén wacht op jou.' : wacht.length > 1 ? `${wacht.length} wachten op jou.` : '',
+  ].filter(Boolean).join(' ');
+  const vink = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7FA0C9" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 
   return (
-    <>
-      <header className="plat-kop">
-        <div>
-          <span className="boven">{profiel.huis || 'je overzicht'}</span>
-          <h1 className="titel-1 plat-titel">{opstarten ? 'Welkom' : groet}, <i>{voornaam}.</i></h1>
+    <div className="hb">
+      <header className="hb-kopregel">
+        <div className="hb-kop">
+          <h1 className="hb-titel">{groet}, {voornaam}.</h1>
+          <p>{stand}</p>
         </div>
-        <div className="hub-cijfers">
-          <div><b>{loopt.length}</b><span>Lopen nu</span></div>
-          <div><b>{vragen.filter((v) => v.status === 'geregeld').length}</b><span>Geregeld</span></div>
-          {mediaan !== null ? <div><b>{duur(mediaan)}</b><span>Van vraag tot geregeld</span></div> : null}
-          <a href="#vraag" className="hub-knopklein primair plat-nieuw">Nieuwe vraag</a>
-        </div>
+        <Link href="/leden/vraag" className="btn btn-primair hb-nieuw">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          Nieuwe vraag
+        </Link>
       </header>
 
-      {sp.welkom ? <p className="plat-ok">Je hub staat klaar. Stel hieronder je eerste vraag.</p> : null}
+      {sp.welkom ? <p className="plat-ok">Je hub staat klaar. Stel je eerste vraag wanneer je iets nodig hebt.</p> : null}
+      {sp.gesteld ? <p className="plat-ok">Je vraag is binnen. Je ziet hieronder hoe het loopt.</p> : null}
 
-      {opstarten ? (
-        <section className="opstart" aria-labelledby="opstart-titel">
-          <div className="opstart-kop">
-            <h2 id="opstart-titel">Opstarten</h2>
-            <span>{gedaan} van {start.length} klaar</span>
-          </div>
-          <div className="opstart-balk"><span style={{ width: `${(gedaan / start.length) * 100}%` }} /></div>
-          <ol>
-            {start.map((x, i) => (
-              <li key={x.href} className={x.klaar ? 'klaar' : ''}>
-                <span className="opstart-nr" aria-hidden>{x.klaar ? '✓' : i + 1}</span>
-                <div><strong>{x.titel}</strong><p>{x.tekst}</p></div>
-                {x.klaar ? <span className="hub-label s-ok">Klaar</span> : <Link href={x.href} className="hub-knopklein">{x.knop}</Link>}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
-
-      <div className="plat-blok">
-        {sp.gesteld ? <p className="plat-ok" style={{ margin: 0 }}>Je vraag is binnen. Je ziet hieronder hoe het loopt.</p> : null}
-        <VragenOverzicht
-          vragen={vragen}
-          huizen={huizen}
-          updates={updates}
-          partnerNaam={partnerNaam}
-          fotos={fotos}
-          scoreActie={geefScore}
-          filter={{ huis: sp.huis, toon: sp.toon, vraag: sp.vraag, huizen: sp.huizen }}
-        />
-        <section id="vraag" className="plat-paneel plat-vraag" aria-labelledby="vraag-titel">
-          <h2 id="vraag-titel" className="plat-paneel-titel">Vraag het <i>moroww.</i></h2>
-          <p className="klein">Wij kiezen de partner die het snelst kan en volgen op tot het klaar is. Je ziet het met een foto.</p>
-          <form action={stelVraag} className="hub-form">
-            <fieldset className="hub-chips">
-              <legend className="klein" style={{ marginBottom: 10 }}>Wat moet er gebeuren</legend>
-              {soorten.map((s, i) => (
-                <label key={s.sleutel}>
-                  <input type="radio" name="soort" value={s.sleutel} defaultChecked={i === 0} />
-                  <span>{s.label}</span>
-                </label>
-              ))}
-            </fieldset>
-            {huizen.length ? (
-              <div className="veld">
-                <label htmlFor="huis_id">Voor welk huis</label>
-                <select id="huis_id" name="huis_id" required defaultValue={huizen[0].id}>
-                  {huizen.map((h) => <option key={h.id} value={h.id}>{huisLabel(h)}</option>)}
-                </select>
-              </div>
-            ) : (
-              <>
-                <div className="veld"><label htmlFor="huis">Voor welk huis</label><input id="huis" name="huis" defaultValue={profiel.huis ?? ''} required /></div>
-                <p className="klein" style={{ margin: 0 }}><Link href="/leden/huizen">Zet je huizen in de hub</Link>, dan hoef je adres en toegang maar één keer te geven.</p>
-              </>
-            )}
-            <div className="veld"><label htmlFor="tegen">Klaar tegen</label><input id="tegen" name="tegen" type="datetime-local" /></div>
-            <div className="veld"><label htmlFor="wat">Je vraag</label><textarea id="wat" name="wat" required placeholder="Kunnen de ramen gepoetst zijn tegen 19 uur? Er komen gasten." /></div>
-            {sp.fout === 'vraag' ? <p className="hub-fout">Je vraag kon niet bewaard worden. Probeer het opnieuw, of bel ons.</p> : null}
-            <button type="submit" className="btn btn-primair">Vraag het moroww</button>
-          </form>
-          <p className="klein">Liever bellen of een bericht sturen? <a href={`tel:${site.contact.telefoon.replace(/\s/g, '')}`}>{site.contact.telefoon}</a></p>
-        </section>
+      <div className="hb-cijfers">
+        <div><b>{loopt.length}</b><span>Lopen nu</span></div>
+        <div><b>{dezeMaand}</b><span>Geregeld deze maand</span></div>
+        <div><b>{mediaan !== null ? duur(mediaan) : '–'}</b><span>Van vraag tot geregeld</span></div>
       </div>
-    </>
+
+      <div className="hb-kolommen">
+        <div className="hb-hoofd">
+          {wacht.length ? (
+            <section aria-labelledby="hb-wacht" className="hb-sectie">
+              <h2 id="hb-wacht">Wacht op jou</h2>
+              {wacht.map((v) => {
+                const foto = fotoPer.get(v.id);
+                const url = foto ? fotos.get(foto) : undefined;
+                const door = v.partner_id ? partnerNaam.get(v.partner_id) : undefined;
+                return (
+                  <div key={v.id} className="hb-wacht">
+                    <Link href={`/leden/vragen?vraag=${v.id}#vragen`} className="hb-foto" aria-label="Bekijk de vraag en de foto">
+                      {url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={url} alt="" />
+                      ) : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>}
+                    </Link>
+                    <div className="hb-wacht-tekst">
+                      <strong>{soortLabel(v.soort)} · {v.huis}</strong>
+                      <span>Geregeld {v.geregeld_om ? wanneer(v.geregeld_om) : ''}{door ? ` door ${door}` : ''}. Hoe ging het?</span>
+                    </div>
+                    <form action={geefScore} className="hb-sterren" aria-label="Geef een score">
+                      <input type="hidden" name="id" value={v.id} />
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <button key={n} type="submit" name="score" value={n} aria-label={`${n} op 5`}>
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7BE97" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" /></svg>
+                        </button>
+                      ))}
+                    </form>
+                  </div>
+                );
+              })}
+            </section>
+          ) : null}
+
+          <section aria-labelledby="hb-loopt" className="hb-sectie">
+            <h2 id="hb-loopt">Loopt nu</h2>
+            {loopt.length ? loopt.map((v) => {
+              const door = v.partner_id ? partnerNaam.get(v.partner_id) : undefined;
+              const stap = v.status === 'ingepland' ? 2 : 1;
+              return (
+                <Link key={v.id} href={`/leden/vragen?vraag=${v.id}#vragen`} className="hb-loopt">
+                  <div className="hb-loopt-kop">
+                    <div>
+                      <strong>{soortLabel(v.soort)} · {v.huis}</strong>
+                      <span>{v.status === 'ingepland' ? `${door ?? 'Een partner'} komt ${v.ingepland_om ? wanneer(v.ingepland_om) : 'zo snel mogelijk'}.` : `We zoeken een partner in de buurt. Gevraagd ${wanneer(v.created_at)}.`}</span>
+                    </div>
+                    <span className={`hb-status${v.status === 'ingepland' ? ' blauw' : ''}`}>{statusNaam[v.status]}</span>
+                  </div>
+                  <div className="hb-stappen" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={i < stap ? 'aan' : ''} />)}</div>
+                </Link>
+              );
+            }) : (
+              <div className="hb-leeg">
+                <strong>{vragen.length ? 'Alles is geregeld.' : 'Nog geen vragen.'}</strong>
+                <span>Heb je iets nodig in een van je huizen? <Link href="/leden/vraag">Vraag het moroww.</Link></span>
+              </div>
+            )}
+          </section>
+
+          {eerder.length ? (
+            <section aria-labelledby="hb-eerder" className="hb-sectie">
+              <div className="hb-sectie-kop"><h2 id="hb-eerder">Eerder geregeld</h2><Link href="/leden/vragen">Alle vragen</Link></div>
+              <div className="hb-lijst">
+                {eerder.map((v) => (
+                  <Link key={v.id} href={`/leden/vragen?vraag=${v.id}#vragen`}>
+                    <span className="hb-zacht">{new Intl.DateTimeFormat('nl-BE', { day: 'numeric', month: 'short', timeZone: 'Europe/Brussels' }).format(new Date(v.geregeld_om ?? v.created_at))}</span>
+                    <span>{soortLabel(v.soort)}</span>
+                    <span className="hb-zacht">{v.huis}</span>
+                    <span className="hb-score">{v.score}/5</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </div>
+
+        <aside className="hb-zij">
+          <section aria-labelledby="hb-huizen" className="hb-blok">
+            <div className="hb-sectie-kop"><h2 id="hb-huizen">Je huizen</h2><Link href="/leden/huizen">Beheer</Link></div>
+            {huizen.map((h) => {
+              const n = loopt.filter((v) => v.huis_id === h.id).length;
+              return (
+                <div key={h.id} className="hb-huis">
+                  <div><span>{h.naam}</span><span className="hb-zacht">{h.gemeente}{n ? ` · ${n} loopt` : ''}</span></div>
+                  <Link href={`/leden/vraag?huis=${h.id}`} className="hb-pil">Vraag</Link>
+                </div>
+              );
+            })}
+            {!huizen.length ? <Link href="/leden/huizen?nieuw=1">Zet je eerste huis in de hub</Link> : null}
+          </section>
+          <section aria-labelledby="hb-partners" className="hb-blok">
+            <h2 id="hb-partners">Je vaste partners</h2>
+            <div className="hb-balk"><div><span style={{ width: `${(eigen.size / partnerRijen.length) * 100}%` }} /></div><span>{eigen.size} van {partnerRijen.length}</span></div>
+            {zonderPartner.length ? <p className="hb-zacht">Voor {zonderPartner.length > 1 ? `${zonderPartner.slice(0, -1).join(', ')} en ${zonderPartner[zonderPartner.length - 1]}` : zonderPartner[0]} zoekt het netwerk.</p> : <p className="hb-zacht">{vink} Voor elk soort werk heb je een vaste partner.</p>}
+            <Link href="/leden/mijn-partners">{zonderPartner.length ? 'Vul aan' : 'Bekijk'}</Link>
+          </section>
+          <section aria-labelledby="hb-advisory" className="hb-blok hb-advisory">
+            <h2 id="hb-advisory">Verkoop, btw of je verhuur organiseren?</h2>
+            <p className="hb-zacht">moroww advisory neemt die vragen op.</p>
+            <Link href="/leden/vraag?soort=operationeel">Stel je vraag</Link>
+          </section>
+        </aside>
+      </div>
+    </div>
   );
 }

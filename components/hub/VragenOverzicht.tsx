@@ -97,7 +97,7 @@ export function VragenOverzicht({
       if (w) p.set(k, w);
     });
     const q = p.toString();
-    return `/leden${q ? `?${q}` : ''}#${anker}`;
+    return `/leden/vragen${q ? `?${q}` : ''}#${anker}`;
   };
 
   const getal = (n: number) => <span className={n ? 'vo-getal' : 'vo-getal vo-nul'}>{n}</span>;
@@ -203,9 +203,9 @@ export function VragenOverzicht({
         ) : (
           <div className="plat-leeg">
             {toon === 'loopt' ? (
-              <><strong>Alles is geregeld.</strong><span>Heb je iets nodig voor {gekozenHuis ? 'dit huis' : 'je huis'}? <a href="#vraag">Vraag het moroww</a>, of bel ons.</span></>
+              <><strong>Alles is geregeld.</strong><span>Heb je iets nodig voor {gekozenHuis ? 'dit huis' : 'je huis'}? <Link href="/leden/vraag">Vraag het moroww</Link>, of bel ons.</span></>
             ) : (
-              <><strong>Nog geen vragen.</strong><span>Wat je hier vraagt, volg je in deze tabel op. <a href="#vraag">Stel je eerste vraag.</a></span></>
+              <><strong>Nog geen vragen.</strong><span>Wat je hier vraagt, volg je in deze tabel op. <Link href="/leden/vraag">Stel je eerste vraag.</Link></span></>
             )}
           </div>
         )}

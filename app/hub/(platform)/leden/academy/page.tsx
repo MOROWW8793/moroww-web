@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { revalidatePath } from 'next/cache';
-import { Sectie, Kop } from '@/components/merk/Shell';
 import { eisLid, tekst, datumNL } from '@/lib/hub/supabase';
 
 export const metadata: Metadata = { title: 'Academy en ledenbrief', robots: { index: false } };
@@ -18,59 +17,64 @@ async function inschrijven(formData: FormData) {
   revalidatePath('/hub/leden/academy');
 }
 
+const deel = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('nl-BE', { timeZone: 'Europe/Brussels', ...o }).format(new Date(iso));
+const vink = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7FA0C9" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
+
 export default async function LedenAcademy() {
   const { sb, user } = await eisLid('/leden/academy');
-  const [{ data: sessies }, { data: mijn }, { data: brieven }] = await Promise.all([
+  const [{ data: s }, { data: mijn }, { data: b }] = await Promise.all([
     sb.from('hub_sessies').select('id,titel,tekst,datum,plaats').gte('datum', new Date().toISOString()).order('datum').limit(8),
     sb.from('hub_inschrijvingen').select('sessie_id').eq('profiel_id', user.id),
     sb.from('hub_ledenbrieven').select('id,titel,tekst,datum').order('datum', { ascending: false }).limit(12),
   ]);
+  const sessies = (s ?? []) as Sessie[];
+  const brieven = (b ?? []) as Brief[];
   const ingeschreven = new Set(((mijn ?? []) as { sessie_id: string }[]).map((m) => m.sessie_id));
 
   return (
-    <>
-      <Sectie>
-        <Kop boven="Academy" titel={<>De volgende <i>sessies.</i></>} tekst="Kleine sessies in een moroww-huis, voor eigenaars, hosts en de teams van property managers." />
-        {(sessies as Sessie[] | null)?.length ? (
-          <div className="raster-2">
-            {(sessies as Sessie[]).map((s) => {
-              const ja = ingeschreven.has(s.id);
-              return (
-                <div key={s.id} className="kaart">
-                  <span className="kaart-label">{datumNL(s.datum, true)}{s.plaats ? ` · ${s.plaats}` : ''}</span>
-                  <h2 className="kaart-titel" style={{ fontSize: 24 }}>{s.titel}</h2>
-                  {s.tekst ? <p>{s.tekst}</p> : null}
-                  <form action={inschrijven} style={{ marginTop: 'auto' }}>
-                    <input type="hidden" name="sessie" value={s.id} />
+    <div className="hb">
+      <header className="hb-kopregel">
+        <div className="hb-kop">
+          <h1 className="hb-titel">Academy en ledenbrief.</h1>
+          <p>Kleine sessies in een moroww-huis, voor eigenaars, hosts en de teams van property managers. En een brief met wat er in de hub verandert.</p>
+        </div>
+      </header>
+      <div className="hb-kolommen">
+        <section aria-labelledby="hb-sessies" className="hb-hoofd hb-sectie">
+          <h2 id="hb-sessies">Volgende sessies</h2>
+          {sessies.length ? sessies.map((x) => {
+            const ja = ingeschreven.has(x.id);
+            return (
+              <article key={x.id} className="hb-blok hb-sessie">
+                <div className="hb-datum" aria-hidden><b>{deel(x.datum, { day: 'numeric' })}</b><span>{deel(x.datum, { month: 'short' })}</span></div>
+                <div className="hb-sessie-tekst">
+                  <strong>{x.titel}</strong>
+                  {x.tekst ? <p className="hb-zacht">{x.tekst}</p> : null}
+                  <span className="hb-zacht">{datumNL(x.datum, true)}{x.plaats ? ` · ${x.plaats}` : ''}</span>
+                  <form action={inschrijven}>
+                    <input type="hidden" name="sessie" value={x.id} />
                     <input type="hidden" name="actie" value={ja ? 'uit' : 'in'} />
-                    <button type="submit" className={ja ? 'btn btn-lijn' : 'btn btn-primair'}>{ja ? 'je bent ingeschreven · uitschrijven' : 'schrijf me in'}</button>
+                    {ja ? (
+                      <span className="hb-staat">{vink}Je bent ingeschreven · <button type="submit" className="os-zacht">schrijf je uit</button></span>
+                    ) : (
+                      <button type="submit" className="hb-pil aan">Schrijf me in</button>
+                    )}
                   </form>
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="hub-leeg">Er staat nog geen sessie gepland. We laten het weten via de ledenbrief.</p>
-        )}
-      </Sectie>
-      <Sectie toon="zacht">
-        <Kop boven="Ledenbrief" titel={<>Wat er <i>verandert.</i></>} />
-        {(brieven as Brief[] | null)?.length ? (
-          <div className="hub-draad" style={{ maxWidth: 760 }}>
-            {(brieven as Brief[]).map((b, i) => (
-              <details key={b.id} className="hub-bericht" open={i === 0}>
-                <summary style={{ cursor: 'pointer' }}>
-                  <span className="hub-meta">{datumNL(b.datum)}</span>
-                  <h3 className="kaart-titel" style={{ fontSize: 22 }}>{b.titel}</h3>
-                </summary>
-                <p>{b.tekst}</p>
-              </details>
-            ))}
-          </div>
-        ) : (
-          <p className="hub-leeg">De eerste ledenbrief komt eraan.</p>
-        )}
-      </Sectie>
-    </>
+              </article>
+            );
+          }) : <div className="hb-leeg"><strong>Er staat nog geen sessie gepland.</strong><span>We laten het weten via de ledenbrief.</span></div>}
+        </section>
+        <section aria-labelledby="hb-brief" className="hb-zij hb-blok hb-brieven">
+          <h2 id="hb-brief">Ledenbrief</h2>
+          {brieven.length ? brieven.map((x, i) => (
+            <details key={x.id} open={i === 0}>
+              <summary><span className="hb-zacht">{datumNL(x.datum)}</span><strong>{x.titel}</strong></summary>
+              <p className="hb-zacht">{x.tekst}</p>
+            </details>
+          )) : <p className="hb-zacht">De eerste ledenbrief komt eraan.</p>}
+        </section>
+      </div>
+    </div>
   );
 }

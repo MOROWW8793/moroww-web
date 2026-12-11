@@ -63,7 +63,7 @@ async function eersteVraag(formData: FormData) {
   });
   if (!id) redirect(`${STAP}klaar&fout=vraag`);
   await rondAf(user.id, profiel.naam, true);
-  redirect('/leden?gesteld=1#vragen');
+  redirect(`/leden/vraag/verstuurd?v=${id}`);
 }
 
 async function later() {
