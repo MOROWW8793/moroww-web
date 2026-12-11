@@ -31,6 +31,9 @@ export const soorten: { sleutel: string; label: string; voorbeeld: string }[] = 
   { sleutel: 'linnen', label: 'Extra linnen', voorbeeld: 'Extra linnen voor een grotere groep.' },
   { sleutel: 'koelkast', label: 'Koelkast vullen', voorbeeld: 'De koelkast vullen voor de aankomst van de gasten.' },
   { sleutel: 'tuin', label: 'Tuin en terras', voorbeeld: 'De tuin en het terras netjes maken voor het weekend.' },
+  { sleutel: 'verkoop', label: 'Verkoop van je woning', voorbeeld: 'Ik denk erover mijn woning te verkopen. Wie kan me daarbij helpen?' },
+  { sleutel: 'btw', label: 'Vragen over btw', voorbeeld: 'Ik heb een vraag over btw op mijn verhuur: ' },
+  { sleutel: 'operationeel', label: 'Operationele zaken', voorbeeld: 'Ik zoek hulp bij de dagelijkse werking van mijn woning: ' },
   { sleutel: 'andere', label: 'Iets anders', voorbeeld: '' },
 ];
 

@@ -41,6 +41,10 @@ export interface Profiel {
   bedrijf: string | null;
   telefoon: string | null;
   bericht: string | null;
+  huizen?: number | null;
+  stripe_klant?: string | null;
+  stripe_abonnement?: string | null;
+  abonnement_status?: string | null;
   created_at: string;
 }
 

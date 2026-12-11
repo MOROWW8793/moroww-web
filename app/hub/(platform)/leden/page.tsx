@@ -11,6 +11,8 @@ import { site } from '@/lib/merk/site';
 import { huisLabel, type Huis } from '@/lib/hub/huizen';
 import Link from 'next/link';
 import { AanvraagBinnen } from '@/components/hub/AanvraagBinnen';
+import { Stappenbalk } from '@/components/hub/Stappenbalk';
+import { betaalLink, hubBetalenAan } from '@/lib/hub/lidmaatschap';
 
 export const metadata: Metadata = { title: 'Ledenzone', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -82,7 +84,21 @@ async function geefScore(formData: FormData) {
   revalidatePath('/hub/leden');
 }
 
-export default async function Leden({ searchParams }: { searchParams: Promise<{ fout?: string; gesteld?: string; huis?: string; toon?: string; vraag?: string; huizen?: string }> }) {
+// Een lid zonder actief lidmaatschap koppelt hier zijn kaart in Stripe.
+async function betaal() {
+  'use server';
+  const { user, profiel } = await hubSessie();
+  if (!user || !profiel || profiel.rol !== 'lid' || profiel.status !== 'aangevraagd') redirect('/leden');
+  let link: string | null = null;
+  try {
+    link = await betaalLink(profiel);
+  } catch (e) {
+    console.error('[hub/leden] stripe', e);
+  }
+  redirect(link ?? '/leden?betalen=fout');
+}
+
+export default async function Leden({ searchParams }: { searchParams: Promise<{ fout?: string; gesteld?: string; huis?: string; toon?: string; vraag?: string; huizen?: string; betalen?: string }> }) {
   const sp = await searchParams;
   const { sb, user, profiel } = await hubSessie();
   if (!user) redirect('/inloggen?naar=/leden');
@@ -141,7 +157,22 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
         </div>
       );
     }
-    return <AanvraagBinnen titel={<>Bedankt, {voornaam}. je aanvraag is binnen.</>} inleiding="Je hoort van ons binnen enkele werkdagen. Je hoeft nu niets te doen." voet={uit} />;
+    if (hubBetalenAan()) {
+      return (
+        <div className="aanmeld">
+          <Stappenbalk nu={3} />
+          <div className="aanmeld-kaart">
+            <h1 className="aanmeld-titel">Nog één stap, {voornaam}.</h1>
+            <p className="klein">Koppel je kaart en je zit er meteen in. Je betaalt per huis, per maand. Stripe schrijft het elke maand van je kaart af.</p>
+            {sp.betalen === 'gestopt' ? <p className="hub-fout">Je hebt het betalen niet afgerond. Je account staat klaar, je kan zo verder.</p> : null}
+            {sp.betalen === 'fout' ? <p className="hub-fout">Betalen openen lukte niet. Probeer het opnieuw, of mail ons op info@moroww.com.</p> : null}
+            <form action={betaal}><button type="submit" className="btn btn-primair">Koppel je kaart</button></form>
+            {uit}
+          </div>
+        </div>
+      );
+    }
+    return <AanvraagBinnen titel={<>Bedankt, {voornaam}. Je aanvraag is binnen.</>} inleiding="Je hoort van ons binnen enkele werkdagen. Je hoeft nu niets te doen." voet={uit} />;
   }
 
   // Een partner hoort in zijn portaal, niet in de ledenzone.

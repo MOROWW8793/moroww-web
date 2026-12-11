@@ -105,6 +105,58 @@ export function maakCheckoutSessie(p: {
   )
 }
 
+// ---------- moroww hub: lidmaatschap per maand op de kaart ----------
+//
+// De prijs (€ 29,99 per huis per maand, exclusief btw) en het btw-tarief (21 %,
+// België, exclusief) staan in Stripe. Hun ID's zijn geen geheim; een andere
+// waarde in Vercel gaat voor. Het geheim van de webhook staat alleen in Vercel:
+//   STRIPE_HUB_WEBHOOK_SECRET   whsec_… van https://www.moroww.com/api/hub/stripe
+// Zolang dat geheim ontbreekt, blijft aanmelden met goedkeuring werken zoals voorheen.
+const HUB_PRIJS = process.env.STRIPE_HUB_PRIJS || 'price_1UlYr7C1n1rIZ3yW2up76DF2'
+const HUB_BTW = process.env.STRIPE_HUB_BTW || 'txr_1UlYwrC1n1rIZ3yWjr9rUVxB'
+
+export interface HubSessie {
+  id: string
+  url: string
+  status: 'open' | 'complete' | 'expired'
+  client_reference_id: string | null
+  customer: string | null
+  subscription: string | null
+  metadata: Record<string, string>
+}
+
+export interface HubAbonnement {
+  id: string
+  customer: string
+  status: 'active' | 'trialing' | 'past_due' | 'unpaid' | 'canceled' | 'incomplete' | 'incomplete_expired' | 'paused'
+  metadata: Record<string, string>
+}
+
+export const hubBetalenAan = () => !!process.env.STRIPE_SECRET_KEY && !!process.env.STRIPE_HUB_WEBHOOK_SECRET
+
+export function maakHubSessie(p: { profielId: string; email: string; klant?: string | null; huizen: number; terugUrl: string; stopUrl: string }) {
+  return stripe<HubSessie>('/checkout/sessions', {
+    mode: 'subscription',
+    locale: 'nl',
+    // Alleen de kaart: Stripe schrijft er elke maand automatisch van af.
+    payment_method_types: ['card'],
+    // Een bestaande klant: Stripe mag naam en adres bijwerken (nodig voor het btw-nummer).
+    ...(p.klant ? { customer: p.klant, customer_update: { name: 'auto', address: 'auto' } } : { customer_email: p.email }),
+    client_reference_id: p.profielId,
+    metadata: { hub_profiel: p.profielId },
+    subscription_data: { metadata: { hub_profiel: p.profielId } },
+    line_items: [{ price: HUB_PRIJS, quantity: Math.max(1, Math.min(999, Math.round(p.huizen))), tax_rates: [HUB_BTW] }],
+    billing_address_collection: 'required',
+    tax_id_collection: { enabled: true },
+    success_url: p.terugUrl,
+    cancel_url: p.stopUrl,
+  })
+}
+
+export function haalHubSessie(id: string) {
+  return stripe<HubSessie>(`/checkout/sessions/${encodeURIComponent(id)}`)
+}
+
 export function haalSessie(id: string) {
   return stripe<CheckoutSessie>(`/checkout/sessions/${encodeURIComponent(id)}`)
 }
@@ -118,8 +170,11 @@ export function betaalTerug(paymentIntent: string, boekingId: string) {
 }
 
 /** Controleert de Stripe-Signature-header. Geeft het event terug of null. */
-export function leesWebhook(ruw: string, handtekening: string | null): { type: string; data: { object: CheckoutSessie } } | null {
-  const geheim = process.env.STRIPE_WEBHOOK_SECRET
+export function leesWebhook<T = CheckoutSessie>(
+  ruw: string,
+  handtekening: string | null,
+  geheim: string | undefined = process.env.STRIPE_WEBHOOK_SECRET,
+): { type: string; data: { object: T } } | null {
   if (!geheim || !handtekening) return null
   const delen = Object.fromEntries(
     handtekening.split(',').map((d) => {

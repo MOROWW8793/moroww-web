@@ -6,6 +6,7 @@ import { basisUrl, geldigEmail, MIN_WACHTWOORD } from '@/lib/hub/toegang';
 import { meldBeheer } from '@/lib/hub/mail';
 import { AanmeldStappen } from '@/components/hub/AanmeldStappen';
 import { AanvraagBinnen } from '@/components/hub/AanvraagBinnen';
+import { activeerSessie, betaalLink, hubBetalenAan } from '@/lib/hub/lidmaatschap';
 
 export const metadata: Metadata = { title: 'Meld je aan', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -55,6 +56,7 @@ async function meldAan(formData: FormData) {
       huis,
       telefoon,
       bericht: bericht || null,
+      huizen: Number(huizen) || 1,
     },
     { onConflict: 'id', ignoreDuplicates: true },
   );
@@ -65,6 +67,18 @@ async function meldAan(formData: FormData) {
     ['streek', streek],
     ['telefoon', telefoon ?? ''],
   ]);
+  // Betalen staat aan: meteen door naar Stripe om de kaart te koppelen.
+  if (hubBetalenAan()) {
+    let link: string | null = null;
+    try {
+      link = await betaalLink({ id: data.user.id, email, huizen: Number(huizen) || 1, stripe_klant: null });
+    } catch (e) {
+      console.error('[hub/aanmelden] stripe', e);
+    }
+    if (link) redirect(link);
+    // Stripe lukte niet: het account staat. In de hub staat de knop om te betalen.
+    redirect(data.session ? '/leden?betalen=fout' : '/aanmelden?verstuurd=1');
+  }
   if (data.session) redirect('/leden');
   redirect('/aanmelden?verstuurd=1');
 }
@@ -79,9 +93,32 @@ const fouten: Record<string, string> = {
   opslaan: 'Aanmelden lukte niet. Probeer het opnieuw, of mail ons op info@moroww.com.',
 };
 
-export default async function Aanmelden({ searchParams }: { searchParams: Promise<{ fout?: string; verstuurd?: string }> }) {
+export default async function Aanmelden({ searchParams }: { searchParams: Promise<{ fout?: string; verstuurd?: string; betaald?: string }> }) {
   const sp = await searchParams;
   const { user } = await hubSessie();
+
+  // Terug uit Stripe. De webhook activeert ook; dit wacht er niet op.
+  if (sp.betaald) {
+    let ok = false;
+    try {
+      ok = await activeerSessie(sp.betaald);
+    } catch (e) {
+      console.error('[hub/aanmelden] sessie nakijken', e);
+    }
+    if (user) redirect(ok ? '/leden' : '/leden?betalen=fout');
+    return (
+      <AanvraagBinnen
+        titel={ok ? 'Gelukt. Je bent lid.' : 'Je betaling is binnen.'}
+        inleiding={ok ? 'Je kaart is gekoppeld. Stripe schrijft elke maand af. Bevestig nog je e-mailadres met de link die we je stuurden en log in.' : 'Bevestig je e-mailadres met de link die we je stuurden en log in. Je toegang staat binnen enkele minuten klaar.'}
+        stappen={[
+          ['Bevestig je e-mailadres', 'Met de link in je mailbox.'],
+          ['Log in op de hub', 'Met je e-mailadres en je wachtwoord.'],
+          ['Zet je huizen en je vaste partners in de hub', 'Daarna kan je je eerste vraag stellen.'],
+        ]}
+        voet={<Link href="/inloggen" className="btn btn-primair">Inloggen</Link>}
+      />
+    );
+  }
   if (user) redirect('/leden');
 
   if (sp.verstuurd) {
@@ -95,5 +132,5 @@ export default async function Aanmelden({ searchParams }: { searchParams: Promis
   }
 
   const fout = sp.fout ? fouten[sp.fout] : undefined;
-  return <AanmeldStappen actie={meldAan} fout={fout} startOp={sp.fout === 'naam' ? 2 : 1} minWachtwoord={MIN_WACHTWOORD} />;
+  return <AanmeldStappen actie={meldAan} fout={fout} startOp={sp.fout === 'naam' ? 2 : 1} minWachtwoord={MIN_WACHTWOORD} betalen={hubBetalenAan()} />;
 }

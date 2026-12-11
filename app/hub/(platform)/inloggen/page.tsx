@@ -7,6 +7,7 @@ import { MerkTeken } from '@/components/merk/Logo';
 import { ToegangBeeld } from '@/components/hub/ToegangBeeld';
 import { SITE_URL } from '@/lib/hub/adres';
 import { site } from '@/lib/merk/site';
+import { hubBetalenAan } from '@/lib/stripe';
 
 // De begroeting volgt het uur in Brussel.
 function groet() {
@@ -118,7 +119,7 @@ export default async function Inloggen({ searchParams }: { searchParams: Promise
             <button type="submit" className="tg-knop">Inloggen</button>
           </form>
 
-          <p className="tg-nieuw">Nog geen lid? <Link href="/aanmelden">Meld je aan</Link>. We bekijken je aanvraag en mailen je zodra je erin kan.</p>
+          <p className="tg-nieuw">Nog geen lid? <Link href="/aanmelden">Meld je aan</Link>. {hubBetalenAan() ? 'Je zit er meteen in.' : 'We bekijken je aanvraag en mailen je zodra je erin kan.'}</p>
         </div>
 
         <footer className="tg-voet">
