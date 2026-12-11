@@ -4,11 +4,12 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { MeldKnop } from '@/components/fout/MeldKnop'
-import { Link } from '@/i18n/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
 import {
   footerKolommen,
   footerJuridisch,
   type FooterLink,
+  isEigenaarsPad,
 } from '@/lib/navigation'
 import { OPEN_COOKIE_INSTELLINGEN } from '@/components/CookieBanner'
 
@@ -73,6 +74,8 @@ export function Footer() {
   }, [])
 
   const wissel = (i: number) => setOpen((o) => o.map((v, j) => (j === i ? !v : v)))
+  const pathname = usePathname()
+  if (isEigenaarsPad(pathname)) return null
 
   return (
     <footer className="bg-moroww-dark text-white w-full">

@@ -1,0 +1,69 @@
+/* moroww.com voor eigenaars (11 dec 2026): de B2B-kant, in de stijl van de hub.
+   Bouwt verder op components/hub/product.css (.hp). */
+.ve-balk { background: #F4EFE9; color: #1A1A1A; font-size: 14px; }
+.ve-balk-binnen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-top: 10px; padding-bottom: 10px; }
+.hp .ve-balk a { color: #1A1A1A; text-decoration: underline; text-underline-offset: 3px; }
+.ve-kop { flex-wrap: wrap; row-gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.ve-kant { display: flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); font-size: 14px; }
+.ve-kant a, .ve-kant span { padding: 7px 15px; border-radius: 999px; text-decoration: none; }
+.hp .ve-kant a { color: var(--hp-grijs); }
+.ve-kant span { background: #EEF1F6; color: #0D1320; font-weight: 500; }
+.hp .ve-inloggen { min-height: 42px; padding: 0 18px; font-size: 14.5px; }
+.ve-held { display: flex; flex-wrap: wrap; gap: clamp(36px, 5vw, 64px); align-items: center; }
+.ve-held-tekst { flex: 1 1 480px; display: flex; flex-direction: column; gap: 26px; }
+.hp .ve-held .hp-titel { max-width: 11ch; }
+.ve-badge { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(127,160,201,.14); border: 1px solid rgba(127,160,201,.35); font-size: 13px; color: #C9D6E8; }
+.ve-acties { display: flex; flex-wrap: wrap; gap: 12px; }
+.ve-held-beeld { flex: 1 1 420px; position: relative; min-height: 460px; }
+.ve-foto { position: absolute; inset: 0 0 0 40px; border-radius: 24px; overflow: hidden; border: 1px solid var(--hp-rand); }
+.ve-voorbeeld { position: absolute; left: 0; bottom: 32px; width: min(300px, 86%); padding: 20px; border-radius: 18px; background: rgba(13,19,32,.8); border: 1px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 30px 70px -30px rgba(0,0,0,.8); display: flex; flex-direction: column; gap: 10px; }
+.ve-voorbeeld strong { font-size: 16px; font-weight: 500; }
+.ve-status { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #C9D6E8; }
+.ve-status span { width: 8px; height: 8px; border-radius: 50%; background: var(--hp-blauw); box-shadow: 0 0 10px rgba(127,160,201,.9); }
+.ve-klein { font-size: 13.5px; line-height: 1.5; color: var(--hp-grijs); }
+.ve-sectie { padding: clamp(64px, 8vw, 112px) 0 0; }
+.ve-sectie:last-of-type { padding-bottom: clamp(72px, 9vw, 120px); }
+.ve-kop-tekst { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin-bottom: 40px; }
+.ve-poorten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ve-poort { padding: 32px; border-radius: 22px; background: var(--hp-glas); border: 1px solid var(--hp-rand); display: flex; flex-direction: column; gap: 18px; }
+.ve-poort-merk { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; }
+.ve-poort h3 { margin: 0; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; }
+.ve-poort p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--hp-grijs); }
+.ve-poort ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.ve-poort li { display: flex; gap: 10px; align-items: flex-start; }
+.ve-poort li span { flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; }
+.ve-poort-voet { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.ve-poort-voet :is(.hp-knop, .hp-knop-lijn) { gap: 8px; }
+.ve-waar { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+.ve-smal { flex: 0 1 340px; margin-bottom: 0; }
+.ve-situaties { flex: 1 1 600px; border-top: 1px solid var(--hp-rand); }
+.ve-situaties a { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 20px; gap: 24px; align-items: center; padding: 22px 4px; border-bottom: 1px solid var(--hp-rand); text-decoration: none; transition: background-color .15s; }
+.ve-situaties a:hover { background: rgba(255,255,255,.03); }
+.ve-vraag { font-size: 20px; letter-spacing: -0.01em; }
+.ve-wie { display: flex; flex-direction: column; gap: 4px; }
+.ve-wie > span:first-child { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.ve-wie i { width: 8px; height: 8px; border-radius: 50%; }
+.ve-tegels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ve-tegel { padding: 36px; border-radius: 22px; background: var(--hp-glas); border: 1px solid var(--hp-rand); display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.ve-tegel-gesprek { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 24px; background: linear-gradient(120deg, rgba(254,160,94,.16), rgba(127,160,201,.14)); border-color: rgba(255,255,255,.12); }
+.ve-tegel-gesprek > div { flex: 1 1 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.ve-portret { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; }
+.ve-tegel h3 { margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+.ve-tegel p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--hp-grijs); }
+.hp .ve-link { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: #C9D6E8; }
+.ve-voet { border-top: 1px solid var(--hp-rand); }
+.ve-voet-binnen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-top: 36px; padding-bottom: 48px; font-size: 14px; color: var(--hp-grijs); }
+.ve-familie { display: inline-flex; align-items: center; gap: 14px; }
+.ve-voet nav { display: flex; gap: 20px; }
+.hp .ve-voet nav a { color: var(--hp-grijs); }
+@media (max-width: 980px) {
+  .ve-poorten { grid-template-columns: minmax(0, 1fr); }
+  .ve-tegels { grid-template-columns: minmax(0, 1fr); }
+  .hp .ve-kop .hp-nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; }
+}
+@media (max-width: 640px) {
+  .ve-situaties a { grid-template-columns: minmax(0, 1fr) 20px; }
+  .ve-situaties .ve-wie { grid-column: 1; }
+  .ve-held-beeld { min-height: 360px; }
+  .ve-foto { left: 0; }
+}

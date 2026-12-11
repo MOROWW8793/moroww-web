@@ -8,6 +8,7 @@ import {
   gastenNavItems,
   nlOnlyRoutes,
   isDarkHeroPath,
+  isEigenaarsPad,
 } from '@/lib/navigation'
 
 export function Navbar() {
@@ -49,6 +50,7 @@ export function Navbar() {
   }
 
   const donker = !effectiveScrolled
+  if (isEigenaarsPad(pathname)) return null
   const actief = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
   const link = (aan: boolean) =>
     `rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-150 ${

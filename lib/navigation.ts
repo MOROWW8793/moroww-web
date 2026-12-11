@@ -196,6 +196,12 @@ export const nlOnlyRoutes: NavHref[] = [
   '/privacy',
 ]
 
+// De kant voor eigenaars (B2B) heeft een eigen donkere kop en voet in de stijl
+// van de hub. Daar tonen de kop en voet van de site voor gasten niet.
+export function isEigenaarsPad(pathname: string): boolean {
+  return /^\/voor-eigenaars\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))
+}
+
 // Pagina's mét een foto-hero die onder de navbar doorloopt. Op alle andere
 // pagina's start de Navbar meteen in 'scrolled' state (blush, donker logo).
 // Pandpagina, afrekenen en bevestiging openen allemaal met een foto tot bovenaan.
