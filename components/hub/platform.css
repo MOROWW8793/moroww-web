@@ -871,3 +871,15 @@ html.mw-js .merk .z.plat-app [data-mw-reveal] { opacity: 1 !important; transform
   .merk .z .hb-lijst a > span:nth-child(3) { display: none; }
   .hb { gap: 28px; }
 }
+
+/* correcties na de eerste live versie (11 dec) */
+.merk .z.plat-app :is(.hb, .vs, .hb-los) { box-sizing: border-box; padding: clamp(32px, 4vw, 56px) clamp(20px, 4vw, 56px) 80px; }
+.merk .z.plat-app .hb-los { padding-left: 24px; padding-right: 24px; }
+.merk .z.plat-app .vs.hub-form { flex-direction: row; max-width: 1232px; }
+.merk .z.plat-app .hb.hub-form { flex-direction: column; max-width: 1232px; }
+.merk .z.plat-app .hb { max-width: 1232px; }
+.merk .z.plat-app .hb > .os-huis { padding: 0; }
+.merk .z.plat-app .plat-wie strong, .merk .z.plat-app .plat-bel strong { color: #FFFFFF; }
+.merk .z.plat-app .hb .plat-blok { margin: 0; }
+.merk .z.plat-app .hb .vo-kop .plat-paneel-titel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.merk .z.plat-app .hb .vo-kop { justify-content: flex-end; }
