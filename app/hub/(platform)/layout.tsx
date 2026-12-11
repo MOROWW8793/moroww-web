@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { MerkTeken } from '@/components/merk/Logo';
 import { PlatNav } from '@/components/hub/PlatNav';
-import { hubSessie, hubBeheerClient } from '@/lib/hub/supabase';
+import { hubSessie, hubBeheerClient, inOpstart } from '@/lib/hub/supabase';
 import { site } from '@/lib/merk/site';
 import '@/components/merk/zwitsers.css';
 import '@/components/hub/platform.css';
@@ -13,7 +13,8 @@ export const dynamic = 'force-dynamic';
 export default async function HubPlatform({ children }: { children: React.ReactNode }) {
   const { user, profiel, beheerder } = await hubSessie();
 
-  if (!user || profiel?.status !== 'actief') {
+  // Buiten de app: niet ingelogd, nog niet actief, of nog in de opstart. Geen menu.
+  if (!user || profiel?.status !== 'actief' || inOpstart(profiel, beheerder)) {
     return (
       <div className="plat plat-los plat-donker z z-hub">
         <header className="plat-los-kop">

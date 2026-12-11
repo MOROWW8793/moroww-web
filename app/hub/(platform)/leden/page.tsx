@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { Sectie } from '@/components/merk/Shell';
-import { hubSessie, hubBeheerClient, tekst, brusselNaarISO } from '@/lib/hub/supabase';
+import { hubSessie, hubBeheerClient, tekst, brusselNaarISO, inOpstart } from '@/lib/hub/supabase';
 import { soorten, berichten, duur, fotoLinks, type Vraag, type VraagUpdate } from '@/lib/hub/vragen';
 import { VragenOverzicht } from '@/components/hub/VragenOverzicht';
 import { meldBeheer } from '@/lib/hub/mail';
@@ -98,9 +98,9 @@ async function betaal() {
   redirect(link ?? '/leden?betalen=fout');
 }
 
-export default async function Leden({ searchParams }: { searchParams: Promise<{ fout?: string; gesteld?: string; huis?: string; toon?: string; vraag?: string; huizen?: string; betalen?: string }> }) {
+export default async function Leden({ searchParams }: { searchParams: Promise<{ fout?: string; gesteld?: string; huis?: string; toon?: string; vraag?: string; huizen?: string; betalen?: string; welkom?: string }> }) {
   const sp = await searchParams;
-  const { sb, user, profiel } = await hubSessie();
+  const { sb, user, profiel, beheerder } = await hubSessie();
   if (!user) redirect('/inloggen?naar=/leden');
 
   if (!profiel) {
@@ -177,6 +177,8 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
 
   // Een partner hoort in zijn portaal, niet in de ledenzone.
   if (profiel.rol === 'partner') redirect('/partner');
+  // Eerst de opstart afronden, dan pas de hub.
+  if (inOpstart(profiel, beheerder)) redirect('/leden/start');
 
   const { data: rijen } = await sb.from('hub_vragen').select('*').eq('eigenaar', user.id).order('created_at', { ascending: false }).limit(500);
   const vragen = (rijen ?? []) as Vraag[];
@@ -223,6 +225,8 @@ export default async function Leden({ searchParams }: { searchParams: Promise<{ 
           <a href="#vraag" className="hub-knopklein primair plat-nieuw">Nieuwe vraag</a>
         </div>
       </header>
+
+      {sp.welkom ? <p className="plat-ok">Je hub staat klaar. Stel hieronder je eerste vraag.</p> : null}
 
       {opstarten ? (
         <section className="opstart" aria-labelledby="opstart-titel">

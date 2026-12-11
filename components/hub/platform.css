@@ -571,3 +571,15 @@ html.mw-js .merk .z.plat-app [data-mw-reveal] { opacity: 1 !important; transform
   .merk .z.plat-app .plat-zij { border-right: 0; border-bottom: 1px solid var(--app-lijn); }
   .merk .z.plat-app .plat-nav a[aria-current='page'] { background: none; box-shadow: inset 0 -2px 0 var(--pd-blauw); }
 }
+
+/* ---------- opstart na het betalen (11 dec) ----------
+   Twee stappen, zonder menu: je huizen, dan je vaste partners. */
+.aanmeld.aanmeld-breed { max-width: 760px; }
+.opstart-mini { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; font-size: 14px; color: #8C8178; }
+.opstart-mini li.nu { color: #1A1A1A; font-weight: 500; }
+.opstart-mini li.klaar::before { content: '✓ '; color: #7FA0C9; }
+.merk .z.plat-donker .opstart-mini { color: var(--pd-grijs); }
+.merk .z.plat-donker .opstart-mini li.nu { color: var(--pd-licht); }
+.merk .z.plat-donker .eigen-partner { border-bottom-color: rgba(255,255,255,.1); }
+.opstart-knoppen { display: flex; flex-wrap: wrap; gap: 10px; }
+.opstart-uit { align-self: center; }

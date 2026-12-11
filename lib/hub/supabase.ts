@@ -45,6 +45,7 @@ export interface Profiel {
   stripe_klant?: string | null;
   stripe_abonnement?: string | null;
   abonnement_status?: string | null;
+  opstart_klaar?: string | null;
   created_at: string;
 }
 
@@ -105,12 +106,19 @@ export function brusselNaarISO(v: string): string | null {
   return new Date(gok - verschil).toISOString();
 }
 
+// Een actief lid dat de opstart (huizen en vaste partners) nog niet rond heeft,
+// ziet alleen de opstart. Het beheer niet: dat moet altijd overal bij kunnen.
+export const inOpstart = (p: Profiel | null, beheerder: boolean) =>
+  !!p && p.status === 'actief' && p.rol === 'lid' && !p.opstart_klaar && !beheerder;
+
 // Voor pagina's binnen de ledenzone: alleen actieve leden, anders naar inloggen of de aanvraag.
+// Wie nog in de opstart zit, gaat terug naar de opstart.
 export async function eisLid(naar: string) {
   const { redirect } = await import('next/navigation');
   const s = await hubSessie();
   if (!s.user) redirect(`/inloggen?naar=${naar}`);
   if (s.profiel?.status !== 'actief') redirect('/leden');
   if (s.profiel?.rol === 'partner') redirect('/partner');
+  if (inOpstart(s.profiel, s.beheerder) && !naar.startsWith('/leden/start')) redirect('/leden/start');
   return s as typeof s & { user: NonNullable<typeof s.user>; profiel: Profiel };
 }

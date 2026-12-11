@@ -3,31 +3,16 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { Sectie } from '@/components/merk/Shell';
-import { eisLid, tekst } from '@/lib/hub/supabase';
-import { soorten } from '@/lib/hub/vragen';
-import { meldBeheer } from '@/lib/hub/mail';
+import { eisLid } from '@/lib/hub/supabase';
+import { partnerRijen as rijen, partnerKort as kort, bewaarEigenPartners } from '@/lib/hub/eigen-partners';
 
 export const metadata: Metadata = { title: 'Mijn partners', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-// Per soort werk één vaste partner. "Iets anders" heeft er geen.
-const rijen = soorten.filter((s) => s.sleutel !== 'andere');
-const kort = (label: string) => label.replace(/^extra /, '');
-
 async function bewaar(formData: FormData) {
   'use server';
   const { sb, user, profiel } = await eisLid('/leden/mijn-partners');
-  const nieuw: [string, string][] = [];
-  for (const r of rijen) {
-    const naam = tekst(formData.get(`naam-${r.sleutel}`), 120);
-    const telefoon = tekst(formData.get(`telefoon-${r.sleutel}`), 40) || null;
-    const { error } = naam
-      ? await sb.from('hub_eigen_partners').upsert({ profiel_id: user.id, soort: r.sleutel, naam, telefoon, updated_at: new Date().toISOString() }, { onConflict: 'profiel_id,soort' })
-      : await sb.from('hub_eigen_partners').delete().eq('profiel_id', user.id).eq('soort', r.sleutel);
-    if (error) redirect('/leden/mijn-partners?fout=opslaan');
-    if (naam) nieuw.push([kort(r.label), [naam, telefoon].filter(Boolean).join(' · ')]);
-  }
-  if (nieuw.length) await meldBeheer(`vaste partners · ${profiel.naam}`, nieuw);
+  if (!(await bewaarEigenPartners(sb, user.id, profiel.naam, formData))) redirect('/leden/mijn-partners?fout=opslaan');
   revalidatePath('/hub/leden');
   redirect('/leden/mijn-partners?bewaard=1');
 }
