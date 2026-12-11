@@ -385,3 +385,210 @@ html.mw-js .merk .z.plat-app [data-mw-reveal] { opacity: 1 !important; transform
   .tg-beeld { min-height: 520px; border-radius: 18px; }
   .tg-stroom { padding: 16px 16px 14px; }
 }
+
+/* ---------- toegang in de donkere stijl (11 dec) ----------
+   Alles buiten de app (aanmelden, merk aanmelden, wachtwoord vergeten,
+   aanvraag binnen, een opdracht via de link) krijgt de stijl van
+   hub.moroww.com: nachtblauw, gloed, raster, glas en de verloopknop.
+   De layout zet .plat-donker op de buitenste schil. */
+.merk .z.plat-donker {
+  --pd-licht: #F4EFE9; --pd-grijs: #A7B0BF; --pd-blauw: #7FA0C9; --pd-perzik: #FEA05E; --pd-rand: rgba(255,255,255,.12);
+  --ink: #F4EFE9; --muted: #A7B0BF; --line: rgba(255,255,255,.12); --bg: #0D1320;
+  position: relative; isolation: isolate; min-height: 100vh; background: #0D1320; color: var(--pd-licht);
+}
+.merk .z.plat-donker::before {
+  content: ''; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(34% 40% at 18% 20%, rgba(127,160,201,.42), transparent 70%),
+    radial-gradient(30% 36% at 28% 95%, rgba(254,160,94,.28), transparent 70%),
+    radial-gradient(28% 32% at 80% 12%, rgba(164,140,214,.22), transparent 70%);
+  filter: blur(40px);
+}
+.merk .z.plat-donker::after {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(70% 70% at 40% 35%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(70% 70% at 40% 35%, #000 25%, transparent 80%);
+}
+.merk .z.plat-donker .plat-los-kop { position: sticky; top: 0; z-index: 5; background: rgba(13,19,32,.72); border-bottom: 1px solid var(--pd-rand); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.merk .z.plat-donker .plat-terug { color: var(--pd-grijs); text-decoration: none; }
+.merk .z.plat-donker .plat-terug:hover { color: var(--pd-licht); }
+
+/* titels en tekst */
+.merk .z.plat-donker :is(.held, .plat-los-vlak) { background: transparent; color: var(--pd-licht); }
+.merk .z.plat-donker .held { padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); }
+.merk .z.plat-donker :is(.titel-1, .titel-2, .aanmeld-titel, .kaart-titel) { color: var(--pd-licht); font-weight: 300; letter-spacing: -0.035em; }
+.merk .z.plat-donker .titel-1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.02; }
+.merk .z.plat-donker .aanmeld-titel { font-size: 28px; }
+.merk .z.plat-donker :is(.inleiding, .boven, .klein, .hub-meta, .kaart-label) { color: var(--pd-grijs); }
+.merk .z.plat-donker :is(.klein, .inleiding, .held p) a:not(.btn) { color: var(--pd-licht); text-decoration: underline; text-underline-offset: 3px; }
+
+/* glazen kaarten: formulieren, aanmelden, opdracht */
+.merk .z.plat-donker :is(.aanmeld-kaart, .hub-form.aanmeld-kaart, .kaart, .held .hub-form, .plat-los-vlak .hub-form) {
+  max-width: 560px; padding: clamp(22px, 3vw, 30px); border-radius: 20px; border: 1px solid var(--pd-rand);
+  background: rgba(255,255,255,.05); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 40px 80px -40px rgba(0,0,0,.65); color: var(--pd-licht);
+}
+.merk .z.plat-donker .raster-2 .kaart { max-width: none; }
+
+/* velden */
+.merk .z.plat-donker .hub-form :is(label, legend) { color: var(--pd-licht); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.merk .z.plat-donker .hub-form :is(input:not([type='radio']):not([type='checkbox']):not([type='file']), select, textarea) {
+  width: 100%; min-height: 48px; padding: 11px 14px; font: inherit; font-size: 16px; color: var(--pd-licht);
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 11px;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.merk .z.plat-donker .hub-form select option { color: #1A1A1A; }
+.merk .z.plat-donker .hub-form :is(input, select, textarea):hover { border-color: rgba(255,255,255,.26); }
+.merk .z.plat-donker .hub-form :is(input, select, textarea):focus { outline: 0; background-color: rgba(255,255,255,.09); border-color: var(--pd-blauw); box-shadow: 0 0 0 4px rgba(127,160,201,.22), 0 0 24px -6px rgba(127,160,201,.7); }
+.merk .z.plat-donker .hub-form input:-webkit-autofill { -webkit-text-fill-color: var(--pd-licht); -webkit-box-shadow: 0 0 0 40px #1B2433 inset; }
+.merk .z.plat-donker .hub-form ::placeholder { color: rgba(167,176,191,.7); }
+.merk .z.plat-donker .hub-chips span { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: var(--pd-licht); border-radius: 999px; }
+.merk .z.plat-donker .hub-chips input:checked + span { background: rgba(127,160,201,.22); border-color: var(--pd-blauw); color: var(--pd-licht); }
+
+/* knoppen */
+.merk .z.plat-donker .btn-primair {
+  min-height: 50px; border: 0; border-radius: 12px; font-weight: 500; color: #1A1A1A;
+  background: linear-gradient(100deg, var(--pd-perzik) 0%, #F7BE97 30%, #C9C4D6 62%, var(--pd-blauw) 100%); background-size: 135% 100%; background-position: 0% 50%;
+  box-shadow: 0 14px 34px -14px rgba(254,160,94,.7), 0 1px 0 rgba(255,255,255,.4) inset; transition: background-position .5s ease, box-shadow .3s ease;
+}
+.merk .z.plat-donker .btn-primair:hover { background-position: 100% 50%; filter: none; }
+.merk .z.plat-donker .btn-lijn { min-height: 50px; border-radius: 12px; border: 1px solid rgba(255,255,255,.22); color: var(--pd-licht); background: transparent; }
+.merk .z.plat-donker .btn-lijn:hover { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.05); }
+.merk .z.plat-donker :is(.btn, a, button):focus-visible { outline: 3px solid var(--pd-blauw); outline-offset: 3px; }
+
+/* meldingen */
+.merk .z.plat-donker .hub-fout { padding: 10px 14px; border-radius: 11px; border: 1px solid rgba(224,122,110,.35); background: rgba(224,122,110,.12); color: #FFC2B8; font-size: 14px; }
+.merk .z.plat-donker .plat-ok { padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(127,160,201,.45); background: rgba(127,160,201,.12); color: var(--pd-licht); font-size: 14px; }
+
+/* aanmelden: stappen en de lijst na het aanmelden */
+.merk .z.plat-donker .aanmeld { padding-top: clamp(40px, 7vw, 80px); }
+.merk .z.plat-donker .aanmeld-stappen { color: var(--pd-grijs); }
+.merk .z.plat-donker .aanmeld-stappen li { border-top-color: rgba(255,255,255,.14); }
+.merk .z.plat-donker .aanmeld-stappen li.aan { border-top-color: var(--pd-blauw); }
+.merk .z.plat-donker .aanmeld-stappen li[aria-current='step'] { color: var(--pd-licht); }
+.merk .z.plat-donker .aanmeld-terug { color: var(--pd-grijs); }
+.merk .z.plat-donker .aanmeld-lijst li > span { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.05); color: var(--pd-licht); }
+.merk .z.plat-donker .aanmeld-lijst p { color: var(--pd-grijs); }
+
+/* ---------- de app in de donkere branding (11 dec) ----------
+   Ledenzone, beheer en partnerportaal in de stijl van hub.moroww.com.
+   De app werkt met variabelen: die zetten we hier om. Daarna de plekken
+   met een vaste witte of inktkleur uit merk.css en zwitsers.css. */
+.merk .z.plat-app {
+  --app-bg: #0D1320;
+  --app-lijn: rgba(255,255,255,.1);
+  --app-veld: rgba(255,255,255,.16);
+  --app-schaduw: 0 1px 0 rgba(255,255,255,.05) inset, 0 30px 60px -36px rgba(0,0,0,.7);
+  --wit: rgba(255,255,255,.045);
+  --bg: rgba(255,255,255,.035);
+  --zacht: rgba(255,255,255,.035);
+  --ink: #F4EFE9; --muted: #A7B0BF; --line: rgba(255,255,255,.1); --accent: #A7B0BF;
+  --ok: #94D6AC; --ok-bg: rgba(84,170,112,.16);
+  --let: #F2C681; --let-bg: rgba(242,198,129,.14);
+  --fout: #FFB4A9; --fout-bg: rgba(224,122,110,.15);
+  --pd-perzik: #FEA05E; --pd-blauw: #7FA0C9;
+  position: relative; isolation: isolate; color: var(--ink); background: #0D1320;
+}
+@media (min-width: 901px) { .merk .z.plat-app { background: #0D1320; } }
+/* gloed en raster, vast achter de app */
+.merk .z.plat-app::before {
+  content: ''; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(30% 36% at 22% 8%, rgba(127,160,201,.32), transparent 70%),
+    radial-gradient(28% 32% at 90% 95%, rgba(254,160,94,.16), transparent 70%),
+    radial-gradient(26% 30% at 70% 6%, rgba(164,140,214,.16), transparent 70%);
+  filter: blur(40px);
+}
+.merk .z.plat-app::after {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(60% 50% at 40% 0%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(60% 50% at 40% 0%, #000 20%, transparent 80%);
+}
+
+/* zijbalk */
+.merk .z.plat-app .plat-zij { background: rgba(13,19,32,.7); color: var(--ink); border-right: 1px solid var(--app-lijn); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.merk .z.plat-app .plat-wie { background: rgba(255,255,255,.04); border-color: var(--app-lijn); }
+.merk .z.plat-app .plat-wie span:not(.plat-avatar) { color: var(--muted); }
+.merk .z.plat-app .plat-avatar { background: linear-gradient(135deg, var(--pd-perzik), var(--pd-blauw)); color: #1A1A1A; }
+.merk .z.plat-app .plat-nav a { color: var(--muted); }
+.merk .z.plat-app .plat-nav a:hover { background: rgba(255,255,255,.05); color: var(--ink); }
+.merk .z.plat-app .plat-nav a[aria-current='page'] { background: rgba(127,160,201,.16); color: var(--ink); box-shadow: inset 2px 0 0 var(--pd-blauw); }
+.merk .z.plat-app .plat-teller { background: var(--pd-blauw); color: #0D1320; }
+.merk .z.plat-app .plat-groep { color: rgba(167,176,191,.7); }
+
+/* koppen, panelen, kaarten */
+.merk .z.plat-app :is(.plat-kop, .plat-main .held) { background: rgba(13,19,32,.55); color: var(--ink); border-bottom: 1px solid var(--app-lijn); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.merk .z.plat-app :is(.titel-1, .titel-2, .plat-paneel-titel, .kaart-titel, h1, h2, h3) { color: var(--ink); }
+.merk .z.plat-app :is(.plat-paneel, .vraag, .kaart, .z-object, .plat-main .sectie > .wrap, .opstart li, .pk) {
+  background: rgba(255,255,255,.045); border-color: var(--app-lijn); color: var(--ink);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+}
+.merk .z.plat-app .sectie .kaart, .merk .z.plat-app .hub-tabel tr.vo-detail .vraag { background: rgba(255,255,255,.035); }
+.merk .z.plat-app :is(.plat-leeg, .hub-leeg) { background: rgba(255,255,255,.03); border-color: var(--app-veld); color: var(--muted); }
+.merk .z.plat-app .hub-cijfers div { background: rgba(255,255,255,.04); border-color: var(--app-lijn); }
+.merk .z.plat-app :is(.kaart-label, .hub-meta, .klein, .inleiding, .boven) { color: var(--muted); }
+.merk .z.plat-app a:not([class]) { color: var(--ink); }
+
+/* tabellen */
+.merk .z.plat-app .hub-tabel { background: transparent; color: var(--ink); }
+.merk .z.plat-app .hub-tabel-wrap { background: rgba(255,255,255,.03); border-color: var(--app-lijn); }
+.merk .z.plat-app .hub-tabel th { background: rgba(255,255,255,.03); color: var(--muted); }
+.merk .z.plat-app .hub-tabel tbody tr:hover td { background: rgba(255,255,255,.035); }
+.merk .z.plat-app .hub-tabel tr.vo-rij[aria-selected='true'] td { background: rgba(127,160,201,.12); }
+.merk .z.plat-app .hub-tabel tr.vo-detail > td, .merk .z.plat-app .hub-tabel tbody tr.vo-detail:hover td { background: rgba(0,0,0,.18); }
+.merk .z.plat-app .vo-nul { color: rgba(255,255,255,.25); }
+.merk .z.plat-app .regie-rij { border-color: var(--app-lijn); color: var(--ink); }
+.merk .z.plat-app .regie-rij:hover { background: rgba(255,255,255,.035); }
+
+/* velden */
+.merk .z.plat-app .hub-form :is(input:not([type='radio']):not([type='checkbox']):not([type='file']), select, textarea),
+.merk .z.plat-app .form-veld :is(input, select, textarea) {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: var(--ink);
+}
+.merk .z.plat-app .hub-form select option, .merk .z.plat-app .form-veld select option { color: #1A1A1A; }
+.merk .z.plat-app .hub-form :is(input, select, textarea):hover { border-color: rgba(255,255,255,.26); }
+.merk .z.plat-app .hub-form :is(input, select, textarea):focus { border-color: var(--pd-blauw); box-shadow: 0 0 0 4px rgba(127,160,201,.22), 0 0 24px -6px rgba(127,160,201,.7); }
+.merk .z.plat-app .hub-form ::placeholder { color: rgba(167,176,191,.65); }
+.merk .z.plat-app .hub-form input:-webkit-autofill { -webkit-text-fill-color: var(--ink); -webkit-box-shadow: 0 0 0 40px #1B2433 inset; }
+.merk .z.plat-app .hub-form label { color: var(--muted); }
+.merk .z.plat-app .hub-chips span { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.16); color: var(--ink); }
+.merk .z.plat-app .hub-chips input:checked + span { background: rgba(127,160,201,.22); border-color: var(--pd-blauw); color: var(--ink); }
+.merk .z.plat-app details > summary { color: var(--muted); }
+
+/* knoppen: de verloopknop van hub.moroww.com */
+.merk .z.plat-app .plat-main .btn-primair, .merk .z.plat-app .hub-knopklein.primair, .merk .z.plat-app .btn-primair {
+  border: 0; color: #1A1A1A;
+  background: linear-gradient(100deg, var(--pd-perzik) 0%, #F7BE97 30%, #C9C4D6 62%, var(--pd-blauw) 100%); background-size: 135% 100%; background-position: 0% 50%;
+  box-shadow: 0 12px 30px -14px rgba(254,160,94,.7), 0 1px 0 rgba(255,255,255,.4) inset; transition: background-position .5s ease, box-shadow .3s ease;
+}
+.merk .z.plat-app .plat-main .btn-primair:hover, .merk .z.plat-app .hub-knopklein.primair:hover { background: linear-gradient(100deg, var(--pd-perzik) 0%, #F7BE97 30%, #C9C4D6 62%, var(--pd-blauw) 100%); background-size: 135% 100%; background-position: 100% 50%; }
+.merk .z.plat-app .plat-main .btn-primair:disabled { background: rgba(255,255,255,.12); color: var(--muted); box-shadow: none; }
+.merk .z.plat-app .hub-knopklein { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.16); color: var(--ink); }
+.merk .z.plat-app .hub-knopklein:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.28); }
+.merk .z.plat-app .plat-main .btn-lijn, .merk .z.plat-app .btn-lijn { border-color: rgba(255,255,255,.22); color: var(--ink); background: transparent; }
+.merk .z.plat-app :is(.btn, a, button, summary):focus-visible { outline: 3px solid var(--pd-blauw); outline-offset: 2px; }
+
+/* meldingen, codes, beelden */
+.merk .z.plat-app .plat-ok { border: 1px solid rgba(148,214,172,.3); background: var(--ok-bg); color: var(--ok); }
+.merk .z.plat-app .hub-fout { border: 1px solid rgba(224,122,110,.35); background: var(--fout-bg); color: var(--fout); }
+.merk .z.plat-app .hub-code { background: rgba(127,160,201,.12); border-color: rgba(127,160,201,.5); color: var(--ink); }
+.merk .z.plat-app .pk-beeld.leeg { background: linear-gradient(135deg, rgba(127,160,201,.35), rgba(254,160,94,.15) 70%); }
+.merk .z.plat-app .pk-logo, .merk .z.plat-app :is(.beeld-vak > img, .beeld-vak > span) { background: #F4EFE9; }
+.merk .z.plat-app .pk-tekst .pk-voordeel { background: rgba(127,160,201,.14); color: var(--ink); }
+.merk .z.plat-app .beeld-vak { background: rgba(255,255,255,.03); }
+.merk .z.plat-app .vraag-stappen span { border-top-color: rgba(255,255,255,.14); }
+.merk .z.plat-app .vraag-stappen span.aan { border-top-color: var(--pd-blauw); color: var(--ink); }
+.merk .z.plat-app .vraag-tijdlijn { border-left-color: rgba(255,255,255,.14); }
+.merk .z.plat-app .opstart-balk { background: rgba(255,255,255,.1); }
+.merk .z.plat-app .opstart-balk span { background: linear-gradient(90deg, var(--pd-perzik), var(--pd-blauw)); }
+.merk .z.plat-app .opstart-nr { background: rgba(255,255,255,.05); border-color: var(--app-lijn); }
+.plat-band { background: linear-gradient(90deg, rgba(254,160,94,.9), rgba(127,160,201,.9)); color: #1A1A1A; }
+.merk .z.plat-app .plat-band a { color: #1A1A1A; }
+@media (max-width: 900px) {
+  .merk .z.plat-app .plat-zij { border-right: 0; border-bottom: 1px solid var(--app-lijn); }
+  .merk .z.plat-app .plat-nav a[aria-current='page'] { background: none; box-shadow: inset 0 -2px 0 var(--pd-blauw); }
+}

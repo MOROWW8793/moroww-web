@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MerkTeken, Logo } from '@/components/merk/Logo';
 import { publiekeMerken, academyThemas } from '@/lib/merk/hub';
 import { soorten } from '@/lib/hub/vragen';
 import { site } from '@/lib/merk/site';
-import '@/components/hub/product.css';
 
-// hub.moroww.com: de productpagina. Donkere techlook, dezelfde als het inloggen.
+// hub.moroww.com: de productpagina. Kop, voet en stijl komen uit app/hub/(site)/layout.tsx.
 // Het venster bovenaan toont het product zelf (de tabel per huis); de cijfers
 // erin zijn een voorbeeld en dat staat erbij.
 
@@ -26,19 +24,19 @@ const stappen = [
 ];
 
 const waarom: [string, string][] = [
-  ['het hele netwerk, op één plek', 'Vakmensen, software en merken rond je huis. Alles op dezelfde plek opgevolgd, zonder vijf nummers in je telefoon.'],
-  ['je eigen mensen eerst', 'Wie vandaag voor je werkt, blijft voor je werken. Het netwerk vangt op als iemand niet kan.'],
-  ['partners die je huis sterker maken', 'Gekozen door moroww, voor wat je huis versterkt en je opbrengst verhoogt. Eerst getest in de huizen van de collectie.'],
-  ['het label erbij', 'Voldoet je huis aan de moroww-standaard, dan krijgt het het label zonder meerkost.'],
+  ['Het hele netwerk, op één plek', 'Vakmensen, software en merken rond je huis. Alles op dezelfde plek opgevolgd, zonder vijf nummers in je telefoon.'],
+  ['Je eigen mensen eerst', 'Wie vandaag voor je werkt, blijft voor je werken. Het netwerk vangt op als iemand niet kan.'],
+  ['Partners die je huis sterker maken', 'Gekozen door moroww, voor wat je huis versterkt en je opbrengst verhoogt. Eerst getest in de huizen van de collectie.'],
+  ['Het label erbij', 'Voldoet je huis aan de moroww-standaard, dan krijgt het het label zonder meerkost.'],
 ];
 
 const inbegrepen = [
-  'vakmensen en experts in de buurt, met opvolging',
-  'softwarepartners voor je verhuur',
-  'merken in je huis, met korting',
-  'shoots en productbeleving van merken',
-  'de academy en de ledenbrief',
-  'het moroww-label, als je huis de standaard haalt',
+  'Vakmensen en experts in de buurt, met opvolging',
+  'Softwarepartners voor je verhuur',
+  'Merken in je huis, met korting',
+  'Shoots en productbeleving van merken',
+  'De academy en de ledenbrief',
+  'Het moroww-label, als je huis de standaard haalt',
 ];
 
 // Het voorbeeld in het venster bovenaan.
@@ -52,21 +50,7 @@ const voorbeeldHuizen = [
 export default function Hub() {
   const tel = site.contact.telefoon;
   return (
-    <div className="hp">
-      <header className="hp-kop">
-        <div className="hp-wrap hp-kop-binnen">
-          <Link href="/" className="hp-logo" aria-label="moroww hub"><MerkTeken merk="hub" op="donker" size={24} /></Link>
-          <nav aria-label="Hub" className="hp-nav">
-            <a href="#hoe">Zo werkt het</a>
-            <Link href="/property-managers">Voor beheerders</Link>
-            <Link href="/partner-worden">Partner worden</Link>
-            <Link href="/inloggen">Inloggen</Link>
-          </nav>
-          <Link href="/aanmelden" className="hp-knop hp-knop-klein">Word lid</Link>
-        </div>
-      </header>
-
-      <main>
+    <>
         {/* ---------- bovenaan: de belofte en het product ---------- */}
         <section className="hp-held">
           <div className="hp-wrap hp-held-binnen">
@@ -231,7 +215,7 @@ export default function Hub() {
         <section className="hp-sectie" id="lid-worden" aria-labelledby="lid-titel">
           <div className="hp-wrap hp-twee hp-lid">
             <div>
-              <h2 id="lid-titel" className="hp-h2">Één lidmaatschap, het hele netwerk rond je huis.</h2>
+              <h2 id="lid-titel" className="hp-h2">Eén lidmaatschap, het hele netwerk rond je huis.</h2>
               <div className="hp-mens">
                 <Image src="/images/noam-portret.jpg" alt="Noam, oprichter van moroww" width={56} height={56} className="hp-mens-foto" />
                 <p>Je praat met moroww, niet met een loket. Vragen over de hub? Bel of stuur Noam een bericht: <a href={`tel:${tel.replace(/\s/g, '')}`}>{tel}</a></p>
@@ -263,23 +247,6 @@ export default function Hub() {
             </Link>
           </div>
         </section>
-      </main>
-
-      <footer className="hp-voet">
-        <div className="hp-wrap hp-voet-binnen">
-          <nav aria-label="Merkfamilie" className="hp-familie">
-            <a href="https://www.moroww.com/"><Logo height={14} ink="#F4EFE9" /></a>
-            <a href="https://www.moroww.com/advisory"><MerkTeken merk="advisory" op="donker" size={16} /></a>
-            <Link href="/"><MerkTeken merk="hub" op="donker" size={16} /></Link>
-          </nav>
-          <p>
-            <span>{site.bedrijf}</span>
-            <span>{site.ondernemingsnummer}</span>
-            <a href={`tel:${tel.replace(/\s/g, '')}`}>{tel}</a>
-            <a href="https://www.moroww.com/privacy">Privacy</a>
-          </p>
-        </div>
-      </footer>
-    </div>
+    </>
   );
 }

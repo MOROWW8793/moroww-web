@@ -1,26 +1,14 @@
-import { Header, Footer } from '@/components/merk/Shell';
-import { MerkTeken } from '@/components/merk/Logo';
-import '@/components/merk/zwitsers.css';
+import { HubKop, HubVoet } from '@/components/hub/HubSchil';
+import '@/components/hub/product.css';
 
-// Kop en voet voor de publieke subpagina's van hub.moroww.com (voor beheerders,
-// partner worden). De productpagina zelf staat in app/hub/(product) en heeft
-// een eigen, donkere kop en voet.
+// De publieke hub op hub.moroww.com: productpagina, voor beheerders en partner
+// worden. Donkere stijl (components/hub/product.css), met een gedeelde kop en voet.
 export default function HubSite({ children }: { children: React.ReactNode }) {
   return (
-    <div className="z z-hub">
-      <Header
-        home="/"
-        merk={<MerkTeken merk="hub" op="licht" size={24} />}
-        nav={[
-          { href: '/#hoe', label: 'Zo werkt het' },
-          { href: '/property-managers', label: 'Voor beheerders' },
-          { href: '/partner-worden', label: 'Partner worden' },
-          { href: '/inloggen', label: 'Inloggen' },
-        ]}
-        cta={{ href: '/aanmelden', label: 'Word lid' }}
-      />
+    <div className="hp">
+      <HubKop />
       <main>{children}</main>
-      <Footer merk={<MerkTeken merk="hub" op="licht" size={22} />} />
+      <HubVoet />
     </div>
   );
 }

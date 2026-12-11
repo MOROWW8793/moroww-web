@@ -156,3 +156,10 @@ Gebouwd, typecontrole groen, routering getest met nagebootste verzoeken. Werkt p
 ## Hoofdletters (11 dec)
 
 In de hub begint elke titel, knop, menu-item, label, tabelkop, status en begroeting met een hoofdletter, zoals in een gewone zin. Midden in een zin niet, na een vraagteken wel ("Al lid? Log in"). moroww en moroww hub blijven altijd klein. Ook de statussen in `lib/hub/vragen.ts` en `lib/hub/opdrachten.ts`, de soorten werk en de knoppen in de mails volgen dit.
+
+## De hele hub in de donkere branding (11 dec)
+
+- **Publiek** (`app/hub/(site)`): de layout levert de donkere kop en voet (`components/hub/HubSchil.tsx`) en `product.css`. De productpagina staat nu in `(site)/page.tsx`. "Voor beheerders" en "Partner worden" zijn herbouwd met dezelfde bouwstenen. Het contactformulier krijgt binnen `.hp` donkere velden en de verloopknop.
+- **Toegang** (buiten de app): de layout zet `.plat-donker` op de schil. Aanmelden, merk aanmelden, wachtwoord vergeten, aanvraag binnen en een opdracht via de link krijgen zo de gloed, het raster, glazen kaarten en de verloopknop. Het inloggen houdt zijn eigen opbouw.
+- **App** (ledenzone, beheer, partnerportaal): blok "de app in de donkere branding" onderaan `platform.css`. Het zet de variabelen om en herstelt de vaste witte en inktkleuren uit `merk.css` en `zwitsers.css`. Het logo in de zijbalk is de lichte versie.
+- **Nog na te kijken op een draaiende site:** de app, want die was niet te bekijken zonder ingelogde sessie op hub.moroww.com.

@@ -79,15 +79,15 @@ export const publiekeMerken = partnerCategorieen
   .flatMap((c) => c.partners.filter((p) => p.status === 'live' && p.naamPubliek && p.naam).map((p) => ({ ...p, naam: p.naam as string, categorie: c.label })));
 
 export const hoeWeKiezen: [string, string][] = [
-  ['het past bij het label', 'Wat een partner doet, moet een gast in een moroww-huis merken. Of net niet merken.'],
-  ['we gebruiken het zelf', 'Een partner werkt eerst in de huizen van de collectie, voor hij in de hub komt.'],
-  ['een voordeel voor leden', 'Elke partner geeft leden van de hub iets wat anderen niet krijgen.'],
-  ['één aanspreekpunt', 'Leden weten wie ze moeten bellen, en krijgen snel antwoord.'],
+  ['Het past bij het label', 'Wat een partner doet, moet een gast in een moroww-huis merken. Of net niet merken.'],
+  ['We gebruiken het zelf', 'Een partner werkt eerst in de huizen van de collectie, voor hij in de hub komt.'],
+  ['Een voordeel voor leden', 'Elke partner geeft leden van de hub iets wat anderen niet krijgen.'],
+  ['Eén aanspreekpunt', 'Leden weten wie ze moeten bellen, en krijgen snel antwoord.'],
 ];
 
 export const academyThemas: [string, string][] = [
-  ['de eerste tien seconden', 'Geur, licht en warmte bij aankomst, en wat dat doet met je reviews.'],
-  ['je cijfers', 'Wat een nacht je echt kost, en hoe je prijzen zet die kloppen.'],
-  ['reviews', 'Waarom gasten vijf sterren geven, en waarom niet.'],
-  ['de regels', 'Wat verandert er, en wat betekent het voor jouw huis. Met moroww advisory.'],
+  ['De eerste tien seconden', 'Geur, licht en warmte bij aankomst, en wat dat doet met je reviews.'],
+  ['Je cijfers', 'Wat een nacht je echt kost, en hoe je prijzen zet die kloppen.'],
+  ['Reviews', 'Waarom gasten vijf sterren geven, en waarom niet.'],
+  ['De regels', 'Wat verandert er, en wat betekent het voor jouw huis. Met moroww advisory.'],
 ];

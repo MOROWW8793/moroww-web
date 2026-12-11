@@ -215,3 +215,50 @@
   .hp-schema li { flex-direction: column; gap: 2px; }
   .hp-schema span { text-align: left; }
 }
+
+/* ---------- subpagina's: voor beheerders, partner worden (11 dec) ---------- */
+.hp-foto-held { position: relative; aspect-ratio: 5 / 4; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 50px 100px -40px rgba(0,0,0,.75); }
+.hp-collage { position: relative; aspect-ratio: 7 / 6; }
+.hp-collage-groot, .hp-collage-klein { position: absolute; overflow: hidden; border-radius: 22px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 50px 100px -40px rgba(0,0,0,.75); }
+/* twee staande foto's (2:3) van Amelie Bauwens: groot links, klein rechts eroverheen */
+.hp-collage-groot { inset: 0 30% 8% 0; }
+.hp-collage-klein { right: 0; bottom: 0; width: 40%; aspect-ratio: 2 / 3; }
+.hp-stappen-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hp .hp-kaartlink, .hp .hp-tekstlink { margin-top: auto; padding-top: 12px; font-size: 14px; color: var(--hp-licht); text-decoration: underline; text-underline-offset: 3px; }
+.hp .hp-tekstlink { padding-top: 0; font-size: 15px; }
+.hp-mens + .hp-mens, .hp-intro + .hp-mens { margin-top: 30px; }
+
+/* het contactformulier (components/merk/ContactForm) in een glazen kaart */
+.hp-formkaart { padding: clamp(22px, 3vw, 32px); border-radius: 22px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(160deg, rgba(127,160,201,.12), rgba(255,255,255,.035) 55%); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); }
+.hp .form { display: flex; flex-direction: column; gap: 16px; }
+.hp .form-veld { display: flex; flex-direction: column; gap: 7px; }
+.hp .form-veld label { font-size: 13px; font-weight: 500; color: var(--hp-licht); }
+.hp .form-veld :is(input, select, textarea) {
+  width: 100%; min-height: 48px; padding: 11px 14px; font: inherit; font-size: 16px; color: var(--hp-licht);
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 11px;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.hp .form-veld textarea { min-height: 120px; resize: vertical; }
+.hp .form-veld select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--hp-grijs) 50%), linear-gradient(135deg, var(--hp-grijs) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+.hp .form-veld select option { color: #1A1A1A; }
+.hp .form-veld :is(input, select, textarea):hover { border-color: rgba(255,255,255,.26); }
+.hp .form-veld :is(input, select, textarea):focus { outline: 0; background-color: rgba(255,255,255,.09); border-color: var(--hp-blauw); box-shadow: 0 0 0 4px rgba(127,160,201,.22), 0 0 24px -6px rgba(127,160,201,.7); }
+.hp .form .btn-primair {
+  margin-top: 6px; min-height: 52px; border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 500; color: #1A1A1A;
+  background: linear-gradient(100deg, var(--hp-perzik) 0%, #F7BE97 30%, #C9C4D6 62%, var(--hp-blauw) 100%); background-size: 135% 100%; background-position: 0% 50%;
+  box-shadow: 0 14px 34px -14px rgba(254,160,94,.7), 0 1px 0 rgba(255,255,255,.4) inset; transition: background-position .5s ease, box-shadow .3s ease;
+}
+.hp .form .btn-primair:hover { background-position: 100% 50%; filter: none; }
+.hp .form .btn-primair:disabled { opacity: .6; cursor: progress; }
+.hp .form-bedankt { margin: 0; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(127,160,201,.45); background: rgba(127,160,201,.12); color: var(--hp-licht); font-size: 16px; line-height: 1.5; }
+.hp .form-fout { margin: 0; padding: 10px 14px; border-radius: 11px; border: 1px solid rgba(224,122,110,.35); background: rgba(224,122,110,.12); color: #FFC2B8; font-size: 14px; }
+.hp .form-fout a { color: inherit; }
+
+@media (max-width: 1000px) {
+  .hp-stappen-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-stappen-4 li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .hp-collage { max-width: 560px; }
+}
+@media (max-width: 760px) {
+  .hp-stappen-4 { grid-template-columns: minmax(0, 1fr); }
+}

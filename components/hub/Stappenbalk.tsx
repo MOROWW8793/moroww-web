@@ -1,5 +1,5 @@
 // De vier stappen van aanmelden tot opstarten, zoals bovenaan elk aanmeldscherm.
-const STAPPEN = ['account', 'over jou', 'goedkeuring', 'opstarten'];
+const STAPPEN = ['Account', 'Over jou', 'Goedkeuring', 'Opstarten'];
 
 export function Stappenbalk({ nu }: { nu: 1 | 2 | 3 | 4 }) {
   return (
