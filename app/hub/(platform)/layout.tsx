@@ -17,7 +17,7 @@ export default async function HubPlatform({ children }: { children: React.ReactN
     return (
       <div className="plat plat-los z z-hub">
         <header className="plat-los-kop">
-          <Link href="/" className="plat-logo" aria-label="Moroww hub"><MerkTeken merk="hub" op="licht" size={26} /></Link>
+          <Link href="/" className="plat-logo" aria-label="moroww hub"><MerkTeken merk="hub" op="licht" size={26} /></Link>
           <Link href="/" className="plat-terug">Naar moroww hub</Link>
         </header>
         <main>{children}</main>

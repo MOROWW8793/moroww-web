@@ -26,7 +26,7 @@ const aanbod = [
     voet: 'Over de academy',
   },
   {
-    titel: 'Moroww advisory',
+    titel: 'moroww advisory',
     tekst: 'Een concrete vraag, zoals een vergunning voor een nieuw adres of een eigen boekingssite? Dan krijg je een plan: wat, wie, wanneer en wat het kost.',
     href: 'https://www.moroww.com/advisory',
     voet: 'Naar advisory',

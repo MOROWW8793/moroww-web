@@ -55,7 +55,7 @@ export default function Hub() {
     <div className="hp">
       <header className="hp-kop">
         <div className="hp-wrap hp-kop-binnen">
-          <Link href="/" className="hp-logo" aria-label="Moroww hub"><MerkTeken merk="hub" op="donker" size={24} /></Link>
+          <Link href="/" className="hp-logo" aria-label="moroww hub"><MerkTeken merk="hub" op="donker" size={24} /></Link>
           <nav aria-label="Hub" className="hp-nav">
             <a href="#hoe">Zo werkt het</a>
             <Link href="/property-managers">Voor beheerders</Link>

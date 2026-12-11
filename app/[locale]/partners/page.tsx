@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import NextLink from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
 
 export async function generateMetadata({

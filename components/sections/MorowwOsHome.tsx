@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server'
 import NextLink from 'next/link'
-import { Link } from '@/i18n/navigation'
 import { SystemenGrid } from './SystemenGrid'
 
 /**

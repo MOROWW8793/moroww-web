@@ -95,7 +95,7 @@ export default async function Inloggen({ searchParams }: { searchParams: Promise
   return (
     <div className="tg">
       <section className="tg-paneel" aria-labelledby="tg-titel">
-        <a href="/" className="tg-logo" aria-label="Moroww hub, naar de website"><MerkTeken merk="hub" op="donker" size={26} /></a>
+        <Link href="/" className="tg-logo" aria-label="moroww hub, naar de website"><MerkTeken merk="hub" op="donker" size={26} /></Link>
 
         <div className="tg-midden">
           <h1 id="tg-titel" className="tg-groet">{groet()}.</h1>
@@ -123,7 +123,7 @@ export default async function Inloggen({ searchParams }: { searchParams: Promise
 
         <footer className="tg-voet">
           <p>Liever even bellen? Noam neemt op: <a href={`tel:${tel.replace(/\s/g, '')}`}>{tel}</a></p>
-          <p><a href="/">Wat is moroww hub</a><a href={`${SITE_URL}/privacy`}>Privacy</a></p>
+          <p><Link href="/">Wat is moroww hub</Link><a href={`${SITE_URL}/privacy`}>Privacy</a></p>
         </footer>
       </section>
 
