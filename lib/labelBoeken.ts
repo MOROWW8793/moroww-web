@@ -16,10 +16,10 @@ import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
 import { liveLabelWoningen, type LabelWoning } from '@/lib/labelWoningen'
 import { HOSTAWAY_LISTINGS } from '@/lib/labelKalender'
-import { hostawayIngesteld } from '@/lib/hostaway'
+import { hostawayAnnulering, hostawayIngesteld } from '@/lib/hostaway'
 import { stripeIngesteld } from '@/lib/stripe'
 import { demoAan } from '@/lib/demo'
-import { annulering } from '@/lib/boekingsvoorwaarden'
+import { annuleringTekst, type Annulering } from '@/lib/boekingsvoorwaarden'
 
 export function labelCheckoutAan(): boolean {
   if (demoAan()) return true
@@ -28,14 +28,27 @@ export function labelCheckoutAan(): boolean {
 
 export type LabelWoningBoekbaar = LabelWoning & { listingId: number; maxGasten: number }
 
-/** Labelhuis dat via moroww te boeken is, of null. B&B's niet: hun feed is die van één kamer.
- *  Ook niet zonder annuleringsregeling: de gast moet ze zien voor hij betaalt. */
+/** Labelhuis dat via moroww te boeken is, of null. B&B's niet: hun feed is die van één kamer. */
 export function boekbaarLabelHuis(id: unknown): LabelWoningBoekbaar | null {
   if (!labelCheckoutAan() || typeof id !== 'string') return null
   const w = liveLabelWoningen().find((x) => x.id === id)
   const listingId = HOSTAWAY_LISTINGS[id]
-  if (!w || !listingId || !w.maxGasten || w.soort === 'b&b' || !annulering(id, true)) return null
+  if (!w || !listingId || !w.maxGasten || w.soort === 'b&b') return null
   return { ...w, listingId, maxGasten: w.maxGasten }
+}
+
+/** Annuleringsregeling van een labelhuis, live uit Hostaway. Null als ze niet op
+ *  te halen is: de pagina toont dan niets en afrekenen gaat niet door, want de
+ *  gast moet de regeling zien voor hij betaalt. */
+export async function labelAnnulering(woningId: string, nl: boolean): Promise<Annulering | null> {
+  const listingId = HOSTAWAY_LISTINGS[woningId]
+  if (!listingId || !hostawayIngesteld()) return null
+  try {
+    return annuleringTekst(await hostawayAnnulering(listingId), nl)
+  } catch (err) {
+    console.error('[label/annulering]', woningId, err instanceof Error ? err.message : err)
+    return null
+  }
 }
 
 /** Labelhuis van de beheerder (staat in Hostaway). Zolang afrekenen via moroww

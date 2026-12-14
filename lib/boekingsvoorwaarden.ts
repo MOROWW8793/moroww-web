@@ -13,57 +13,31 @@ import type { Voorwaarden } from '@/lib/voorwaarden'
 
 export const BOEKINGSVOORWAARDEN_VERSIE = 'L-0.2'
 
-// Annuleringsregels van de beheerder (Studio Rippple), per huis overgenomen uit
-// zijn Hostaway-account en nagekeken op zijn boekingssite op 14 december 2026.
-// Dagen voor aankomst: tot `vol` volledige terugbetaling, tot `half` de helft.
-// Wijzigt de beheerder een regeling, pas ze hier aan en hoog de versie op.
-const REGELINGEN = {
-  soepel: { vol: 14, half: 7 },
-  gematigd: { vol: 30, half: 14 },
-  vast: { vol: 60, half: 30 },
-  strikt: { vol: 60 },
-  geen: {},
-} satisfies Record<string, { vol?: number; half?: number }>
-
-const REGELING_PER_HUIS: Record<string, keyof typeof REGELINGEN> = {
-  'the-lodge': 'gematigd',
-  'le-beaulieu': 'gematigd',
-  'chez-marraine': 'vast',
-  'newstreet10': 'gematigd',
-  'the-millhouse': 'soepel',
-  'ter-winterbeke': 'soepel',
-  'het-klaverhof': 'geen',
-  'hulstehof': 'gematigd',
-  'de-curiositeit': 'soepel',
-  'au-porte-bonheur': 'soepel',
-  'bridgerton': 'soepel',
-  'bastide-garriga': 'vast',
-  'colina-del-mar': 'gematigd',
-  'penthouse-mi-manera': 'gematigd',
-}
-
 export interface Annulering {
   regels: string[]
   /** Eén zin voor de pandpagina. */
   kort: string
 }
 
-/** De annuleringsregeling van een labelhuis, of null als er geen vastligt. */
-export function annulering(woningId: string, nl: boolean): Annulering | null {
-  const naam = REGELING_PER_HUIS[woningId]
-  if (!naam) return null
-  const r: { vol?: number; half?: number } = REGELINGEN[naam]
-  if (!r.vol) {
+/** Maakt leesbare regels van de annuleringstrappen die live uit Hostaway komen
+ *  (hostawayAnnulering in lib/hostaway.ts). Geen trappen = niet terugbetaalbaar. */
+export function annuleringTekst(trappen: { procent: number; dagen: number }[], nl: boolean): Annulering {
+  if (trappen.length === 0) {
     const zin = nl ? 'Deze boeking is niet terugbetaalbaar.' : 'This booking is non-refundable.'
     return { regels: [zin], kort: zin }
   }
-  const regels = [nl ? `Annuleren tot ${r.vol} dagen voor aankomst: volledige terugbetaling.` : `Cancel up to ${r.vol} days before arrival: full refund.`]
-  if (r.half) regels.push(nl ? `Annuleren tot ${r.half} dagen voor aankomst: 50% terugbetaling.` : `Cancel up to ${r.half} days before arrival: 50% refund.`)
+  const terug = (p: number) => (p === 100 ? (nl ? 'volledige terugbetaling' : 'full refund') : nl ? `${p}% terugbetaling` : `${p}% refund`)
+  const regels = trappen.map((t) =>
+    nl ? `Annuleren tot ${t.dagen} dagen voor aankomst: ${terug(t.procent)}.` : `Cancel up to ${t.dagen} days before arrival: ${terug(t.procent)}.`,
+  )
   regels.push(nl ? 'Later annuleren of niet komen opdagen: geen terugbetaling.' : 'Later cancellation or no-show: no refund.')
-  const kort = nl
-    ? `Kosteloos annuleren tot ${r.vol} dagen voor aankomst${r.half ? `, de helft terug tot ${r.half} dagen` : ''}.`
-    : `Free cancellation up to ${r.vol} days before arrival${r.half ? `, half refunded up to ${r.half} days` : ''}.`
-  return { regels, kort }
+  const kort = trappen
+    .map((t, i) => {
+      if (i === 0 && t.procent === 100) return nl ? `Kosteloos annuleren tot ${t.dagen} dagen voor aankomst` : `Free cancellation up to ${t.dagen} days before arrival`
+      return nl ? `${t.procent}% terug tot ${t.dagen} dagen` : `${t.procent}% refunded up to ${t.dagen} days`
+    })
+    .join(', ')
+  return { regels, kort: `${kort}.` }
 }
 
 const nl: Voorwaarden = {

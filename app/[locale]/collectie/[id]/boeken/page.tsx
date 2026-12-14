@@ -4,7 +4,7 @@ import { lw, type Locale } from "@/lib/woningen";
 import { boekbareWoning, isIsoDatum } from "@/lib/boeking";
 import { Checkout } from "./Checkout";
 import { LabelCheckout } from "./LabelCheckout";
-import { boekbaarLabelHuis } from "@/lib/labelBoeken";
+import { boekbaarLabelHuis, labelAnnulering } from "@/lib/labelBoeken";
 import { labelPlaats } from "@/lib/labelWoningen";
 import { huisregels } from "@/lib/huisregels";
 
@@ -26,10 +26,12 @@ export default async function BoekenPage({ params, searchParams }: Props) {
     if (!isIsoDatum(q.aankomst) || !isIsoDatum(q.vertrek) || q.aankomst >= q.vertrek || !Number.isInteger(g) || g < 1 || g > label.maxGasten) {
       notFound();
     }
+    const regeling = await labelAnnulering(label.id, locale !== "en");
+    if (!regeling) notFound();
     return (
       <Register kant="gast">
         <LabelCheckout
-          woning={{ id: label.id, naam: label.naam, plaats: labelPlaats(label, locale), heroFoto: label.heroFoto, huisregels: huisregels(label, locale) }}
+          woning={{ id: label.id, naam: label.naam, plaats: labelPlaats(label, locale), heroFoto: label.heroFoto, huisregels: huisregels(label, locale), annulering: regeling.regels }}
           aankomst={q.aankomst}
           vertrek={q.vertrek}
           gasten={g}

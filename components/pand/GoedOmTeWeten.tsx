@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { CalendarClock, ListChecks, RotateCcw, Receipt, ShieldCheck } from 'lucide-react'
 import type { Woning } from '@/lib/woningen'
+import type { Annulering } from '@/lib/boekingsvoorwaarden'
 import { goedOmTeWeten, type Blok, type Boekwijze } from '@/lib/goedOmTeWeten'
 
 const ICOON: Record<Blok['sleutel'], typeof CalendarClock> = {
@@ -14,9 +15,20 @@ const ICOON: Record<Blok['sleutel'], typeof CalendarClock> = {
 // "Goed om te weten": wat een gast moet weten voor hij boekt. Rustig, zonder
 // kaders: korte kolommen zoals op de grote boekingssites, met wie verhuurt en
 // het registratienummer als één regel eronder. Lokaal ook wat nog ontbreekt.
-export function GoedOmTeWeten({ woning, wijze, locale }: { woning: Woning; wijze: Boekwijze; locale: string }) {
+export function GoedOmTeWeten({
+  woning,
+  wijze,
+  locale,
+  annulering,
+}: {
+  woning: Woning
+  wijze: Boekwijze
+  locale: string
+  /** Regeling van een labelhuis via moroww, live uit Hostaway. */
+  annulering: Annulering | null
+}) {
   const nl = locale !== 'en'
-  const { blokken, verhuur, ontbrekend } = goedOmTeWeten(woning, wijze, locale)
+  const { blokken, verhuur, ontbrekend } = goedOmTeWeten(woning, wijze, locale, annulering)
   const lokaal = process.env.NODE_ENV !== 'production'
 
   return (

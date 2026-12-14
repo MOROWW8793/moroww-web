@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isIsoDatum } from '@/lib/boeking'
-import { boekbaarLabelHuis, db, nachtenTussen } from '@/lib/labelBoeken'
+import { boekbaarLabelHuis, db, labelAnnulering, nachtenTussen } from '@/lib/labelBoeken'
 import { hostawayPrijs, hostawayVrij, HostawayFout } from '@/lib/hostaway'
 import { maakCheckoutSessie, StripeFout } from '@/lib/stripe'
 import { demoAan } from '@/lib/demo'
@@ -44,6 +44,11 @@ export async function POST(req: NextRequest) {
     !EMAIL.test(gast.email)
   ) {
     return NextResponse.json({ error: 'ongeldige gastgegevens' }, { status: 400 })
+  }
+
+  // Zonder regeling heeft de gast niets kunnen aanvaarden.
+  if (!(await labelAnnulering(woning.id, taal === 'nl'))) {
+    return NextResponse.json({ error: 'even niet beschikbaar' }, { status: 503 })
   }
 
   let totaal: number

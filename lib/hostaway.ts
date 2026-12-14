@@ -12,6 +12,7 @@
 //
 // Documentatie: https://api.hostaway.com/documentation
 
+import { unstable_cache } from 'next/cache'
 import type { KalenderDag, Offerte } from '@/lib/boeking'
 import { demoAan, demoKalender, demoPrijs, demoReservaties } from '@/lib/demo'
 import { HOSTAWAY_LISTINGS } from '@/lib/labelKalender'
@@ -159,6 +160,49 @@ export async function hostawayPrijs(
     regels,
     korting: null,
   }
+}
+
+export interface AnnuleringTrap {
+  /** Deel van de totaalprijs dat terugkomt. */
+  procent: number
+  /** Tot hoeveel dagen voor aankomst. */
+  dagen: number
+}
+
+interface Regeling {
+  id: number
+  cancellationPolicyItem: { refundAmount: number; refundType: string; refundField: string; timeDelta: number; event: string }[]
+}
+
+// Alleen de trappen gaan de cache in, niet het antwoord van Hostaway zelf: een
+// listing bevat ook deurcodes en wifi-wachtwoorden.
+const annuleringUitHostaway = unstable_cache(
+  async (listingId: number): Promise<AnnuleringTrap[]> => {
+    const [listing, regelingen] = await Promise.all([
+      api<{ cancellationPolicyId: number | null }>(`/listings/${listingId}`, { cache: 'no-store' }),
+      api<Regeling[]>('/cancellationPolicies', { cache: 'no-store' }),
+    ])
+    const regeling = regelingen.find((r) => r.id === listing.cancellationPolicyId)
+    if (!regeling) throw new HostawayFout(404, `geen annuleringsregeling voor listing ${listingId}`)
+    return regeling.cancellationPolicyItem
+      .map((i) => {
+        // Een trap die we niet kunnen lezen, mag niet stil wegvallen: dan zou de gast een soepelere regel zien dan de echte.
+        if (i.event !== 'arrival' || i.refundType !== 'percentage' || i.refundField !== 'totalPrice' || i.timeDelta >= 0) {
+          throw new HostawayFout(422, `onbekende annuleringstrap voor listing ${listingId}: ${JSON.stringify(i)}`)
+        }
+        return { procent: i.refundAmount, dagen: Math.round(-i.timeDelta / 86_400) }
+      })
+      .sort((a, b) => b.dagen - a.dagen)
+  },
+  ['hostaway-annulering'],
+  { revalidate: 3600 },
+)
+
+/** Annuleringsregeling van een listing zoals de beheerder ze in Hostaway instelt
+ *  (dezelfde als op zijn boekingssite). Geen trappen = niet terugbetaalbaar. */
+export async function hostawayAnnulering(listingId: number): Promise<AnnuleringTrap[]> {
+  if (demoAan()) return [{ procent: 100, dagen: 30 }, { procent: 50, dagen: 14 }]
+  return annuleringUitHostaway(listingId)
 }
 
 export interface NieuweReservatie {

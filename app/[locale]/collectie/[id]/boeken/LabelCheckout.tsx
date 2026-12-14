@@ -7,7 +7,6 @@ import { useLocale } from 'next-intl'
 import { CalendarCheck, Lock, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Offerte } from '@/lib/boeking'
-import { annulering } from '@/lib/boekingsvoorwaarden'
 import { GEZELSCHAPPEN, GEZELSCHAP_KEUZE } from '@/lib/gezelschap'
 
 // Laatste stap voor een labelhuis dat de gast via moroww boekt. Eén scherm:
@@ -20,6 +19,7 @@ export interface LabelCheckoutWoning {
   plaats: string
   heroFoto: string
   huisregels: string[]
+  annulering: string[]
 }
 
 export function LabelCheckout({
@@ -239,7 +239,7 @@ export function LabelCheckout({
             </ul>
             <p className="mt-mw-2 text-sm font-semibold">{nl ? 'Annuleren' : 'Cancellation'}</p>
             <ul className="mt-1 space-y-0.5 text-sm text-moroww-ink-2">
-              {annulering(woning.id, nl)?.regels.map((r) => (
+              {woning.annulering.map((r) => (
                 <li key={r}>· {r}</li>
               ))}
             </ul>
