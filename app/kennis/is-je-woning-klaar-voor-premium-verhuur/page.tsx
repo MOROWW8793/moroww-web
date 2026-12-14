@@ -71,8 +71,7 @@ export default function IsJeWoningKlaarPage() {
         </p>
 
         <Cta
-          kind="poortentoets"
-          intro="De toets stelt dezelfde vragen die wij ter plaatse stellen, op de punten die je zelf kan nagaan."
+          kind="eigenaars"
         />
 
         <H2Section titel="Waar het in de praktijk misloopt" />

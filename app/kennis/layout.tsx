@@ -3,8 +3,8 @@
 // opnieuw op — de root layout in app/layout.tsx is een pass-through, dus die
 // levert dat niet aan.
 //
-// De kennisbank hoort bij de kant voor eigenaars en draagt dus het donkere
-// kader van /voor-eigenaars. De NextIntlClientProvider blijft voor de
+// De kennisbank hoort bij de kant voor eigenaars en draagt dus het kader
+// van /voor-eigenaars, op warm papier zoals advisory en beheer. De NextIntlClientProvider blijft voor de
 // cookiebanner en de onderdelen die uit next-intl hooken, ook al zit deze tree
 // niet in de intl-router.
 
@@ -22,11 +22,11 @@ export default async function KennisLayout({ children }: { children: ReactNode }
 
   return (
     <html lang="nl-BE">
-      <body className="antialiased font-sans" style={{ background: '#0D1320' }}>
+      <body className="antialiased font-sans" style={{ background: '#F4EFE9' }}>
         <OrganizationJsonLd />
         <NextIntlClientProvider messages={messages} locale="nl">
-          <div className="hp ve kennis-nacht tak-kennis">
-            <EigenaarsKop actief="kennis" />
+          <div className="hp ve hp-warm kennis-warm tak-kennis">
+            <EigenaarsKop actief="kennis" warm />
             <main>{children}</main>
             <EigenaarsVoet />
           </div>

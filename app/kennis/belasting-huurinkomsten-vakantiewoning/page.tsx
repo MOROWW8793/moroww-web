@@ -131,7 +131,7 @@ export default function BelastingHuurinkomstenPage() {
           kost.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="advisory" />
 
         <Faq
           items={[

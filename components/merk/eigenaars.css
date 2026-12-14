@@ -73,7 +73,7 @@
    nacht van /voor-eigenaars, elk met een eigen kleur in --tak. */
 .hp.tak-advisory { --tak: #F2C94C; --tak-rgb: 242,201,76; }
 .hp.tak-beheer { --tak: #FEA05E; --tak-rgb: 254,160,94; }
-.hp.tak-kennis { --tak: #C9D6E8; --tak-rgb: 201,214,232; }
+.hp.tak-kennis { --tak: #B4C8E3; --tak-rgb: 180,200,227; --tak-rgb-spatie: 180 200 227; }
 .hp[class*='tak-']::before {
   content: ''; position: absolute; inset: 0 0 auto; height: 780px; z-index: -1; pointer-events: none;
   background:
@@ -104,6 +104,8 @@
 .hp.hp-warm .ve-kant .ve-kant-aan { background: #1A1A1A; color: #F4EFE9; }
 .hp.hp-warm .hp-nav a[aria-current='page'] { color: var(--hp-licht); box-shadow: inset 0 -2px 0 var(--tak); padding-bottom: 4px; }
 .hp.hp-warm a:focus-visible { outline-color: #1A1A1A; }
+.hp.hp-warm .hp-knop-lijn { border-color: rgba(26,26,26,.25); }
+.hp.hp-warm .hp-knop-lijn:hover { border-color: rgba(26,26,26,.5); background: rgba(26,26,26,.04); }
 
 /* Zwitsers raster op warm papier. */
 .merk .z.z-warm {
@@ -116,24 +118,7 @@
 .merk .z.z-warm .z-held { padding-top: clamp(56px, 8vw, 104px); }
 .merk .z.z-warm .z-held-figuur-beeld { border-radius: 24px; }
 
-/* Kennisbank op nacht: de artikels zijn Tailwind en .prose-kennis. De
-   kleurvariabelen van de site krijgen hier hun nachtwaarde. */
-.hp.kennis-nacht {
-  --mw-dark: 244 239 233; --mw-blush: 13 19 32; --mw-paper: 17 26 43; --mw-ink-2: 167 176 191;
-  --mw-rule: 43 50 64; --mw-label: 201 214 232; --mw-label-tekst: 201 214 232; --mw-orange: 201 214 232;
-  --color-text: #F4EFE9; color-scheme: dark;
-}
-.kennis-nacht .bg-moroww-blush { background-color: transparent; }
-.kennis-nacht [class*='bg-white'] { background-color: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.1) !important; box-shadow: none !important; }
-.kennis-nacht .bg-moroww-dark { background-color: rgba(255,255,255,.08) !important; }
-/* Knoppen in de takkleur houden donkere tekst. */
-.kennis-nacht [class*='bg-moroww-orange'], .kennis-nacht [class*='bg-moroww-orange'] * { color: #1A1A1A !important; }
-.kennis-nacht .prose-kennis, .kennis-nacht .prose-kennis :is(h2, h3, h4, strong) { color: #F4EFE9; }
-.kennis-nacht .prose-kennis a { color: #F4EFE9; text-decoration-color: rgba(201,214,232,.5); }
-.kennis-nacht .prose-kennis a:hover { text-decoration-color: #F4EFE9; }
-.kennis-nacht .prose-kennis blockquote { border-left-color: var(--tak); color: var(--hp-grijs); }
-.kennis-nacht .prose-kennis table { background: rgba(255,255,255,.045); box-shadow: none; outline: 1px solid var(--hp-rand); }
-.kennis-nacht .prose-kennis :is(th, td) { border-bottom-color: var(--hp-rand); }
-.kennis-nacht .prose-kennis th { background: rgba(255,255,255,.06); color: #F4EFE9; }
-.kennis-nacht .sectie-label { color: var(--hp-grijs); }
-.kennis-nacht .sectie-hairline { border-top-color: var(--hp-rand); }
+/* Kennisbank op warm papier: de artikels zijn Tailwind en .prose-kennis en
+   houden hun eigen kleuren. Enkel de grond en de actiekleur volgen de tak. */
+.hp.kennis-warm { --mw-blush: 244 239 233; --mw-orange: var(--tak-rgb-spatie); }
+.kennis-warm .bg-moroww-blush { background-color: transparent; }

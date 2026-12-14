@@ -123,7 +123,7 @@ export default function VerschilPage() {
           termijn om te reageren kort is.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="advisory" />
         <Cta kind="gesprek" />
 
         <VerderLezen

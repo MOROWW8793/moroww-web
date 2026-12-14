@@ -137,7 +137,7 @@ export default function LogiesdecreetPage() {
           duurt.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="advisory" />
 
         <Faq
           items={[

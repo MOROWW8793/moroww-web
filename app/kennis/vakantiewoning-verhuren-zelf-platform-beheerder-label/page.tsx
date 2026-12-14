@@ -92,7 +92,7 @@ export default async function VierModellenPage() {
           Wat persoonlijk hoort te blijven, blijft persoonlijk.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="eigenaars" />
 
         <H2Section titel="Wanneer moroww níet de juiste keuze is" />
         <p>Vier situaties waarin je beter iets anders kiest, en we zeggen dat liever nu dan in maand zes.</p>
@@ -148,7 +148,7 @@ export default async function VierModellenPage() {
           ]}
         />
 
-        <Cta kind="poortentoets" />
+        <Cta kind="eigenaars" />
         <Cta kind="gesprek" />
 
         <VerderLezen

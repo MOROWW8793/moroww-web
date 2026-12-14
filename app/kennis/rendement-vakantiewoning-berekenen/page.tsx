@@ -4,10 +4,6 @@ import { Cta, VerderLezen } from '@/components/kennis/Cta'
 import { Faq } from '@/components/kennis/Faq'
 import { Actualiteitsblok } from '@/components/kennis/Actualiteitsblok'
 import { ArticleJsonLd, SoftwareApplicationJsonLd } from '@/components/kennis/JsonLd'
-import { screeningsPubliek } from '@/lib/screenings'
-
-// ISR — cijfers zitten in dit artikel; blijven bij op elke keuring.
-export const revalidate = 3600
 
 const URL = 'https://www.moroww.com/kennis/rendement-vakantiewoning-berekenen'
 
@@ -25,8 +21,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 }
 
-export default async function RendementPage() {
-  const cijfers = await screeningsPubliek()
+export default function RendementPage() {
   return (
     <>
       <ArticleJsonLd
@@ -132,49 +127,14 @@ export default async function RendementPage() {
           intro="De rekenmodule geeft een vork, geen advies over jouw fiscale opzet."
         />
 
-        <h2>De poortentoets: haalt je woning de standaard</h2>
-        <p>
-          Rendement is de helft van het verhaal. De andere helft is of je woning geschikt
-          is voor het segment waarin die prijzen gehaald worden.
-        </p>
-        <p>
-          moroww, een Belgisch kwaliteitslabel voor vakantiewoningen aan de kust en op
-          het platteland, bezoekt elke woning fysiek voor ze in de collectie komt.
-          {cijfers ? (
-            <>
-              {' '}Ruim {cijfers.aantal_dossier} dossiers kwamen die weg al langs,{' '}
-              {cijfers.aantal_bezoek} werden fysiek bezocht en{' '}
-              {cijfers.aantal_opgenomen} haalden het.
-            </>
-          ) : (
-            <> De meeste dossiers die die weg gaan, halen het niet.</>
-          )}
-        </p>
-        <p>De poortentoets stelt je dezelfde harde vragen die wij ter plaatse stellen:</p>
-        <table>
-          <thead>
-            <tr><th>Poort</th><th>Voorwaarde</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Ligging</td><td>natuurlijk, landelijk, kust of rustige regio. Geen drukke stadskern</td></tr>
-            <tr><td>Karakter</td><td>de woning heeft een eigen gezicht. Geen showroom</td></tr>
-            <tr><td>Staat</td><td>klaar vanaf de sleuteloverdracht, volledig ingericht</td></tr>
-          </tbody>
-        </table>
-        <p>
-          De toets kan nee zeggen. Dat is geen fout in de toets. Dat is waar ze voor
-          dient. Van elke woning die wij bekijken, valt de overgrote meerderheid af, en
-          het is eerlijker dat je dat in twee minuten weet dan na drie gesprekken.
-        </p>
-
-        <Cta kind="poortentoets" />
+        <Cta kind="hub" />
 
         <Faq
           items={[
             {
               vraag: 'Moet ik mijn e-mailadres achterlaten?',
               antwoord:
-                'Nee. De rekenmodule en de poortentoets zijn volledig open. Je krijgt je resultaat op het scherm, zonder formulier.',
+                'Nee. De rekenmodule is volledig open. Je krijgt je resultaat op het scherm, zonder formulier.',
             },
             {
               vraag: 'Waar komen de nachtprijzen vandaan?',

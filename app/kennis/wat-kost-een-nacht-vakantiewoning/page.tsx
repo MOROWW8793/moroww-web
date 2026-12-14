@@ -196,7 +196,7 @@ export default function WatKostEenNachtPage() {
           effectief geboekt wordt, niet met wat je vraagt.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="hub" />
 
         <Faq
           items={[

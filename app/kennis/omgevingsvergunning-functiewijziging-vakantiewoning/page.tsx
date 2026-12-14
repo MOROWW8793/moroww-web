@@ -133,7 +133,7 @@ export default function OmgevingsvergunningPage() {
           gecontroleerd wordt, verandert dit van een risico in een probleem.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="advisory" />
 
         <Faq
           items={[

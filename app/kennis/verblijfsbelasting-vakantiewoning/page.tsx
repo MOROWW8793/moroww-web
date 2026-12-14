@@ -155,7 +155,7 @@ export default async function VerblijfsbelastingHubPage() {
           zelf moet meerekenen.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="advisory" />
 
         <H2Section titel="Mag je de belasting doorrekenen aan je gasten?" />
         <p>
@@ -197,7 +197,7 @@ export default async function VerblijfsbelastingHubPage() {
           eerste overtreding en honderd procent bij herhaling.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="advisory" />
 
         <Faq
           items={[

@@ -133,7 +133,7 @@ export default function VerzekeringPage() {
           minst van weet.
         </p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="advisory" />
 
         <Faq
           items={[

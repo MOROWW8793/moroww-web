@@ -110,8 +110,7 @@ export default async function AfvalRedenenPage() {
         </p>
 
         <Cta
-          kind="poortentoets"
-          intro="De toets stelt dezelfde vragen die wij ter plaatse stellen, op de punten die je zelf kan nagaan."
+          kind="eigenaars"
         />
         <Cta
           kind="vraag"

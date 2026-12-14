@@ -211,7 +211,7 @@ export default function BrandattestPage() {
         </p>
         <p>Van de woningen die we tot nu toe bekeken, haalde het overgrote deel de standaard niet.</p>
 
-        <Cta kind="poortentoets" />
+        <Cta kind="advisory" />
 
         <Faq
           items={[

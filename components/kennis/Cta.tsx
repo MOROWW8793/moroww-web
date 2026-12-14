@@ -10,7 +10,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-type CtaKind = 'poortentoets' | 'rekenmodule' | 'vraag' | 'gesprek'
+type CtaKind = 'eigenaars' | 'advisory' | 'hub' | 'rekenmodule' | 'vraag' | 'gesprek'
 
 interface Props {
   kind: CtaKind
@@ -27,7 +27,23 @@ interface Variant {
 }
 
 const VARIANTS: Record<CtaKind, Variant> = {
-  poortentoets: {
+  advisory: {
+    actie:    'moroww advisory',
+    title:    'Loop je hierop vast?',
+    body:     'Vertel ons wat er speelt. Je krijgt een plan op papier: wat er moet gebeuren, wie het doet, wanneer, en wat het kost.',
+    label:    'vertel ons je vraag',
+    href:     '/advisory/contact',
+    external: false,
+  },
+  hub: {
+    actie:    'moroww hub',
+    title:    'Moet er tussen twee gasten iets gebeuren?',
+    body:     'Vraag het in de hub. Wij kiezen de partner die het snelst kan en volgen op tot het geregeld is, met foto.',
+    label:    'naar moroww hub',
+    href:     'https://hub.moroww.com',
+    external: true,
+  },
+  eigenaars: {
     actie:    'voor eigenaars',
     title:    'De juiste mensen rond je huis',
     body:     'moroww brengt eigenaars en beheerders samen met de juiste mensen rond hun huis: partners die je huis draaiende houden, iemand die de weg al kent, en gasten die bij je huis passen.',
