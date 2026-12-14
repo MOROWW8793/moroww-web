@@ -13,7 +13,7 @@ import { MobielBoekBalk, NaarBoekenKnop } from "./MobielBoekBalk";
 import { BewaarKnop } from "./BewaarKnop";
 import { ideaalVoor, GEZELSCHAP_NAAM } from "@/lib/gezelschap";
 import { huisregelsKort } from "@/lib/huisregels";
-import { ANNULERING } from "@/lib/boekingsvoorwaarden";
+import { annulering } from "@/lib/boekingsvoorwaarden";
 import { momentenVan } from "@/lib/momenten";
 import { ervaringVan, MOMENT_NAAM } from "@/lib/ervaring";
 import { ErvaringSlides } from "./ErvaringSlides";
@@ -205,10 +205,10 @@ async function BoekingsPaneel({
             <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
             {nl ? 'Rechtstreeks geboekt via moroww' : 'Booked directly through moroww'}
           </li>
-          {ANNULERING.ingevuld && (
+          {annulering(woning.id, nl) && (
             <li className="flex gap-3">
               <CalendarCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
-              {nl ? ANNULERING.kortNl : ANNULERING.kortEn}
+              {annulering(woning.id, nl)?.kort}
             </li>
           )}
           <li className="flex gap-3">

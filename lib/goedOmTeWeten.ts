@@ -12,7 +12,7 @@
 
 import type { Woning } from '@/lib/woningen'
 import { huisregels } from '@/lib/huisregels'
-import { ANNULERING } from '@/lib/boekingsvoorwaarden'
+import { annulering } from '@/lib/boekingsvoorwaarden'
 import { pandDetails, voorzieningenPerGroep, groepen } from '@/lib/pandDetails'
 
 export type Boekwijze = 'eigen' | 'label' | 'labelAanvraag' | 'extern' | 'aanvraag' | 'geen'
@@ -54,12 +54,13 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string): { bl
       link: { href: '/voorwaarden', tekst: nl ? 'alle voorwaarden' : 'full terms' },
     })
   } else if (wijze === 'label') {
-    if (!ANNULERING.ingevuld) ontbrekend.push('annuleringsregels van de beheerder (lib/boekingsvoorwaarden.ts)')
+    const regeling = annulering(w.id, nl)
+    if (!regeling) ontbrekend.push('annuleringsregels van de beheerder (lib/boekingsvoorwaarden.ts)')
     blokken.push({
       sleutel: 'annuleren',
       titel: nl ? 'annuleren' : 'cancellation',
-      regels: ANNULERING.ingevuld
-        ? [nl ? ANNULERING.kortNl : ANNULERING.kortEn]
+      regels: regeling
+        ? regeling.regels
         : [nl ? 'Je ziet de regels voor je betaalt' : 'You see the rules before you pay'],
       link: { href: '/boekingsvoorwaarden', tekst: nl ? 'alle voorwaarden' : 'full terms' },
     })

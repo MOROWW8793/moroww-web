@@ -19,22 +19,22 @@ import { HOSTAWAY_LISTINGS } from '@/lib/labelKalender'
 import { hostawayIngesteld } from '@/lib/hostaway'
 import { stripeIngesteld } from '@/lib/stripe'
 import { demoAan } from '@/lib/demo'
-import { ANNULERING } from '@/lib/boekingsvoorwaarden'
+import { annulering } from '@/lib/boekingsvoorwaarden'
 
 export function labelCheckoutAan(): boolean {
   if (demoAan()) return true
-  // Zonder ingevulde annuleringsregels gaat boeken via moroww niet live.
-  return process.env.LABEL_CHECKOUT === 'aan' && ANNULERING.ingevuld && hostawayIngesteld() && stripeIngesteld()
+  return process.env.LABEL_CHECKOUT === 'aan' && hostawayIngesteld() && stripeIngesteld()
 }
 
 export type LabelWoningBoekbaar = LabelWoning & { listingId: number; maxGasten: number }
 
-/** Labelhuis dat via moroww te boeken is, of null. B&B's niet: hun feed is die van één kamer. */
+/** Labelhuis dat via moroww te boeken is, of null. B&B's niet: hun feed is die van één kamer.
+ *  Ook niet zonder annuleringsregeling: de gast moet ze zien voor hij betaalt. */
 export function boekbaarLabelHuis(id: unknown): LabelWoningBoekbaar | null {
   if (!labelCheckoutAan() || typeof id !== 'string') return null
   const w = liveLabelWoningen().find((x) => x.id === id)
   const listingId = HOSTAWAY_LISTINGS[id]
-  if (!w || !listingId || !w.maxGasten || w.soort === 'b&b') return null
+  if (!w || !listingId || !w.maxGasten || w.soort === 'b&b' || !annulering(id, true)) return null
   return { ...w, listingId, maxGasten: w.maxGasten }
 }
 

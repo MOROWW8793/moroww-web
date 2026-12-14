@@ -7,7 +7,7 @@ import { useLocale } from 'next-intl'
 import { CalendarCheck, Lock, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Offerte } from '@/lib/boeking'
-import { ANNULERING } from '@/lib/boekingsvoorwaarden'
+import { annulering } from '@/lib/boekingsvoorwaarden'
 import { GEZELSCHAPPEN, GEZELSCHAP_KEUZE } from '@/lib/gezelschap'
 
 // Laatste stap voor een labelhuis dat de gast via moroww boekt. Eén scherm:
@@ -237,7 +237,12 @@ export function LabelCheckout({
                 <li key={r}>· {r}</li>
               ))}
             </ul>
-            <p className="mt-mw-2">{nl ? ANNULERING.kortNl : ANNULERING.kortEn}</p>
+            <p className="mt-mw-2 text-sm font-semibold">{nl ? 'Annuleren' : 'Cancellation'}</p>
+            <ul className="mt-1 space-y-0.5 text-sm text-moroww-ink-2">
+              {annulering(woning.id, nl)?.regels.map((r) => (
+                <li key={r}>· {r}</li>
+              ))}
+            </ul>
             <label className="mt-mw-2 flex gap-3 text-sm text-moroww-ink-2">
               <input type="checkbox" name="akkoord" value="ja" required className="mt-0.5 h-4 w-4 shrink-0 accent-moroww-dark" />
               <span>

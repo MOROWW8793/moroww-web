@@ -2,36 +2,68 @@
 // (dec 2026). Los van de algemene voorwaarden in lib/voorwaarden.ts: die gelden
 // voor de eigen collectie (onder meer kosteloos annuleren tot 30 dagen).
 //
-// ONTWERP. Twee dingen moeten vastliggen voor dit live mag:
-//   1. ANNULERING hieronder: de regels van de beheerder (Studio Rippple).
-//      Zolang `ingevuld` false is, blijft boeken via moroww uit (zie
-//      labelCheckoutAan in lib/labelBoeken.ts). Enkel de demomodus negeert dit.
-//   2. Artikel 1 (wie verkoopt wat aan wie): na het advies van de boekhouder
-//      over btw en wie het geld int. Laat het geheel nalezen door een jurist.
+// ONTWERP. Eén ding moet nog vastliggen voor dit live mag: artikel 1 (wie
+// verkoopt wat aan wie), na het advies van de boekhouder over btw en wie het
+// geld int. Laat het geheel nalezen door een jurist.
 //
 // Gasten aanvaarden een specifieke versie. Bij elke inhoudelijke wijziging de
 // versie ophogen: ze wordt per boeking bewaard.
 
 import type { Voorwaarden } from '@/lib/voorwaarden'
 
-export const BOEKINGSVOORWAARDEN_VERSIE = 'L-0.1'
+export const BOEKINGSVOORWAARDEN_VERSIE = 'L-0.2'
 
-/** In te vullen met de annuleringsregels van de beheerder. */
-export const ANNULERING = {
-  ingevuld: false,
-  nl: [
-    '[IN TE VULLEN] Kosteloos annuleren tot … dagen voor aankomst: volledige terugbetaling.',
-    '[IN TE VULLEN] Annuleren tussen … en … dagen voor aankomst: …% terugbetaling.',
-    '[IN TE VULLEN] Annuleren minder dan … dagen voor aankomst of niet komen opdagen: geen terugbetaling.',
-  ],
-  en: [
-    '[TO FILL IN] Free cancellation up to … days before arrival: full refund.',
-    '[TO FILL IN] Cancellation between … and … days before arrival: …% refund.',
-    '[TO FILL IN] Cancellation less than … days before arrival or no-show: no refund.',
-  ],
-  /** Eén zin voor de afrekenstap. */
-  kortNl: '[IN TE VULLEN] Kosteloos annuleren tot … dagen voor aankomst.',
-  kortEn: '[TO FILL IN] Free cancellation up to … days before arrival.',
+// Annuleringsregels van de beheerder (Studio Rippple), per huis overgenomen uit
+// zijn Hostaway-account en nagekeken op zijn boekingssite op 14 december 2026.
+// Dagen voor aankomst: tot `vol` volledige terugbetaling, tot `half` de helft.
+// Wijzigt de beheerder een regeling, pas ze hier aan en hoog de versie op.
+const REGELINGEN = {
+  soepel: { vol: 14, half: 7 },
+  gematigd: { vol: 30, half: 14 },
+  vast: { vol: 60, half: 30 },
+  strikt: { vol: 60 },
+  geen: {},
+} satisfies Record<string, { vol?: number; half?: number }>
+
+const REGELING_PER_HUIS: Record<string, keyof typeof REGELINGEN> = {
+  'the-lodge': 'gematigd',
+  'le-beaulieu': 'gematigd',
+  'chez-marraine': 'vast',
+  'newstreet10': 'gematigd',
+  'the-millhouse': 'soepel',
+  'ter-winterbeke': 'soepel',
+  'het-klaverhof': 'geen',
+  'hulstehof': 'gematigd',
+  'de-curiositeit': 'soepel',
+  'au-porte-bonheur': 'soepel',
+  'bridgerton': 'soepel',
+  'bastide-garriga': 'vast',
+  'colina-del-mar': 'gematigd',
+  'penthouse-mi-manera': 'gematigd',
+}
+
+export interface Annulering {
+  regels: string[]
+  /** Eén zin voor de pandpagina. */
+  kort: string
+}
+
+/** De annuleringsregeling van een labelhuis, of null als er geen vastligt. */
+export function annulering(woningId: string, nl: boolean): Annulering | null {
+  const naam = REGELING_PER_HUIS[woningId]
+  if (!naam) return null
+  const r: { vol?: number; half?: number } = REGELINGEN[naam]
+  if (!r.vol) {
+    const zin = nl ? 'Deze boeking is niet terugbetaalbaar.' : 'This booking is non-refundable.'
+    return { regels: [zin], kort: zin }
+  }
+  const regels = [nl ? `Annuleren tot ${r.vol} dagen voor aankomst: volledige terugbetaling.` : `Cancel up to ${r.vol} days before arrival: full refund.`]
+  if (r.half) regels.push(nl ? `Annuleren tot ${r.half} dagen voor aankomst: 50% terugbetaling.` : `Cancel up to ${r.half} days before arrival: 50% refund.`)
+  regels.push(nl ? 'Later annuleren of niet komen opdagen: geen terugbetaling.' : 'Later cancellation or no-show: no refund.')
+  const kort = nl
+    ? `Kosteloos annuleren tot ${r.vol} dagen voor aankomst${r.half ? `, de helft terug tot ${r.half} dagen` : ''}.`
+    : `Free cancellation up to ${r.vol} days before arrival${r.half ? `, half refunded up to ${r.half} days` : ''}.`
+  return { regels, kort }
 }
 
 const nl: Voorwaarden = {
@@ -81,7 +113,7 @@ const nl: Voorwaarden = {
       artikelen: [
         {
           titel: 'Artikel 4. Annuleren door de gast',
-          leden: [ANNULERING.nl, '4.2 Annuleren doe je per mail naar info@moroww.com. De datum van je mail telt.', '4.3 Een terugbetaling staat binnen 10 werkdagen op je rekening.'],
+          leden: ['4.1 De annuleringsregeling verschilt per huis. Je ziet ze op de pagina van het huis en bij het afrekenen, voor je betaalt. De regeling die je daar aanvaardt, maakt deel uit van je boeking.', '4.2 Annuleren doe je per mail naar info@moroww.com. De datum van je mail telt.', '4.3 Een terugbetaling staat binnen 10 werkdagen op je rekening.'],
         },
         {
           titel: 'Artikel 5. Annuleren door moroww of de beheerder',
@@ -177,7 +209,7 @@ const en: Voorwaarden = {
       artikelen: [
         {
           titel: 'Article 4. Cancellation by the guest',
-          leden: [ANNULERING.en, '4.2 To cancel, email info@moroww.com. The date of your email counts.', '4.3 A refund reaches your account within 10 working days.'],
+          leden: ['4.1 The cancellation policy differs per home. You see it on the page of the home and at checkout, before you pay. The policy you accept there is part of your booking.', '4.2 To cancel, email info@moroww.com. The date of your email counts.', '4.3 A refund reaches your account within 10 working days.'],
         },
         {
           titel: 'Article 5. Cancellation by moroww or the manager',
