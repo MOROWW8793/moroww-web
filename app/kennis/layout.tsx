@@ -3,16 +3,15 @@
 // opnieuw op — de root layout in app/layout.tsx is een pass-through, dus die
 // levert dat niet aan.
 //
-// De bestaande Navbar en Footer zijn client-componenten die uit next-intl
-// hooken. Daarom een NextIntlClientProvider met de NL-berichten eromheen, ook
-// al is deze tree niet in de intl-router opgenomen. setRequestLocale zorgt dat
-// server-side hooks weten in welke taal we renderen.
+// De kennisbank hoort bij de kant voor eigenaars en draagt dus het donkere
+// kader van /voor-eigenaars. De NextIntlClientProvider blijft voor de
+// cookiebanner en de onderdelen die uit next-intl hooken, ook al zit deze tree
+// niet in de intl-router.
 
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { Analytics } from '@vercel/analytics/next'
-import { Navbar } from '@/components/layout/Navbar'
-import { Footer } from '@/components/layout/Footer'
+import { EigenaarsKop, EigenaarsVoet } from '@/components/merk/EigenaarsKader'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { CookieBanner } from '@/components/CookieBanner'
 import type { ReactNode } from 'react'
@@ -23,12 +22,14 @@ export default async function KennisLayout({ children }: { children: ReactNode }
 
   return (
     <html lang="nl-BE">
-      <body className="antialiased font-sans bg-moroww-blush text-moroww-black">
+      <body className="antialiased font-sans" style={{ background: '#0D1320' }}>
         <OrganizationJsonLd />
         <NextIntlClientProvider messages={messages} locale="nl">
-          <Navbar />
-          <main className="bg-moroww-blush">{children}</main>
-          <Footer />
+          <div className="hp ve kennis-nacht tak-kennis">
+            <EigenaarsKop actief="kennis" />
+            <main>{children}</main>
+            <EigenaarsVoet />
+          </div>
           <CookieBanner />
         </NextIntlClientProvider>
         <Analytics />

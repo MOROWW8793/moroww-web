@@ -67,3 +67,65 @@
   .ve-held-beeld { min-height: 360px; }
   .ve-foto { left: 0; }
 }
+
+/* ---------- de takken in hetzelfde donkere kader (14 dec 2026) ----------
+   Advisory, volledig beheer en de kennisbank krijgen de kop, de voet en de
+   nacht van /voor-eigenaars, elk met een eigen kleur in --tak. */
+.hp.tak-advisory { --tak: #F2C94C; --tak-rgb: 242,201,76; }
+.hp.tak-beheer { --tak: #FEA05E; --tak-rgb: 254,160,94; }
+.hp.tak-kennis { --tak: #C9D6E8; --tak-rgb: 201,214,232; }
+.hp[class*='tak-']::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 780px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 52% at 16% 22%, rgba(var(--tak-rgb), .3), transparent 70%),
+    radial-gradient(32% 44% at 84% 6%, rgba(127,160,201,.24), transparent 70%);
+  filter: blur(40px);
+}
+.hp[class*='tak-'] .hp-nav a[aria-current='page'] { color: var(--tak); }
+.hp[class*='tak-'] a:focus-visible { outline-color: var(--tak); }
+.hp .ve-kant .ve-kant-aan { background: #EEF1F6; color: #0D1320; font-weight: 500; }
+.hp .ve-tak-knop { background: var(--tak); box-shadow: 0 14px 34px -14px rgba(var(--tak-rgb), .7), 0 1px 0 rgba(255,255,255,.4) inset; }
+.hp .ve-tak-knop:hover { filter: brightness(1.06); box-shadow: 0 16px 38px -14px rgba(var(--tak-rgb), .85), 0 1px 0 rgba(255,255,255,.4) inset; }
+
+/* Zwitsers raster op nacht: dezelfde variabelen, andere waarden. */
+.merk .z.z-nacht {
+  --bg: #0D1320; --ink: #F4EFE9; --muted: #A7B0BF; --line: rgba(255,255,255,.1);
+  --zacht: #111A2B; --wit: rgba(255,255,255,.045); --accent: var(--tak); --z-accent: var(--tak);
+  --knop: var(--tak); --knop-ink: #1A1A1A; --schaduw: none; --rond: 22px;
+  background: transparent; color: var(--ink); color-scheme: dark;
+}
+.merk .z.z-nacht :is(.z-h1, .z-h2) { font-family: var(--font-titel); font-weight: 300; letter-spacing: -0.04em; }
+.merk .z.z-nacht :is(.btn, .btn-kop, .z-knop) { border-radius: 12px; }
+/* Op de takkleur staat altijd donkere tekst, ook nu --ink licht is. */
+.merk .z.z-nacht :is(.btn-primair, .btn-kop, .z-knop, a.z-knop, .z-tegel-accent, .z-tegel-accent *) { color: #1A1A1A; }
+.merk .z.z-nacht .z-held { padding-top: clamp(56px, 8vw, 104px); }
+.merk .z.z-nacht .z-held-figuur-beeld { border: 1px solid var(--line); border-radius: 24px; box-shadow: none; }
+.merk .z.z-nacht :is(.z-held-figuur, .z-held-paneel) .z-object {
+  color: var(--ink); background: rgba(13,19,32,.8); border-color: rgba(255,255,255,.14);
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.8);
+}
+.merk .z.z-nacht :is(.z-held-figuur, .z-held-paneel) .z-object :is(.z-object-voet, .z-object-rij, .z-object-kop) { border-color: var(--line); }
+.merk .z.z-nacht .z-tegels > a:hover { box-shadow: none; border-color: rgba(255,255,255,.22); }
+.merk .z.z-nacht .form-fout { color: #FFB4A8; }
+
+/* Kennisbank op nacht: de artikels zijn Tailwind en .prose-kennis. De
+   kleurvariabelen van de site krijgen hier hun nachtwaarde. */
+.hp.kennis-nacht {
+  --mw-dark: 244 239 233; --mw-blush: 13 19 32; --mw-paper: 17 26 43; --mw-ink-2: 167 176 191;
+  --mw-rule: 43 50 64; --mw-label: 201 214 232; --mw-label-tekst: 201 214 232; --mw-orange: 201 214 232;
+  --color-text: #F4EFE9; color-scheme: dark;
+}
+.kennis-nacht .bg-moroww-blush { background-color: transparent; }
+.kennis-nacht [class*='bg-white'] { background-color: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.1) !important; box-shadow: none !important; }
+.kennis-nacht .bg-moroww-dark { background-color: rgba(255,255,255,.08) !important; }
+/* Knoppen in de takkleur houden donkere tekst. */
+.kennis-nacht [class*='bg-moroww-orange'], .kennis-nacht [class*='bg-moroww-orange'] * { color: #1A1A1A !important; }
+.kennis-nacht .prose-kennis, .kennis-nacht .prose-kennis :is(h2, h3, h4, strong) { color: #F4EFE9; }
+.kennis-nacht .prose-kennis a { color: #F4EFE9; text-decoration-color: rgba(201,214,232,.5); }
+.kennis-nacht .prose-kennis a:hover { text-decoration-color: #F4EFE9; }
+.kennis-nacht .prose-kennis blockquote { border-left-color: var(--tak); color: var(--hp-grijs); }
+.kennis-nacht .prose-kennis table { background: rgba(255,255,255,.045); box-shadow: none; outline: 1px solid var(--hp-rand); }
+.kennis-nacht .prose-kennis :is(th, td) { border-bottom-color: var(--hp-rand); }
+.kennis-nacht .prose-kennis th { background: rgba(255,255,255,.06); color: #F4EFE9; }
+.kennis-nacht .sectie-label { color: var(--hp-grijs); }
+.kennis-nacht .sectie-hairline { border-top-color: var(--hp-rand); }

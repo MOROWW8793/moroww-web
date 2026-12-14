@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { OrganizationJsonLd, ServiceJsonLd } from '@/components/JsonLd';
-import { Header } from '@/components/merk/Shell';
-import { NlFooter } from '@/components/layout/NlFooter';
-import { MerkTeken } from '@/components/merk/Logo';
+import { EigenaarsKop, EigenaarsVoet } from '@/components/merk/EigenaarsKader';
 import { Analytics } from '@vercel/analytics/next';
 import { MotionIn } from '@/components/MotionIn';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -28,8 +26,8 @@ export const metadata: Metadata = {
 
 export default function AdvisoryLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl-BE" data-thema="v1">
-      <body>
+    <html lang="nl-BE">
+      <body style={{ background: '#0D1320' }}>
         <OrganizationJsonLd />
         <ServiceJsonLd naam="moroww advisory" beschrijving="Advies op maat voor eigenaars van een vakantiewoning in België: vergunning en regels, opstart, prijzen, foto's, teksten en een eigen boekingswebsite. Per vraag een plan op papier: wat, wie, wanneer en wat het kost." url="https://www.moroww.com/advisory" soort="advies voor vakantieverhuur" />
         {/* mw-js zet een flag vóór render zodat data-mw-reveal zijn hidden
@@ -40,21 +38,14 @@ export default function AdvisoryLayout({ children }: { children: React.ReactNode
           }}
         />
         <div className="merk merk-advisory">
-          <div className="z z-advisory">
-          <Header
-            home="/advisory"
-            merk={<MerkTeken merk="advisory" op="licht" size={24} />}
-            nav={[
-              { href: '/advisory#werkwijze', label: 'werkwijze' },
-              { href: '/advisory/website', label: 'website' },
-            ]}
-            cta={{ href: '/advisory/contact', label: 'vertel je vraag' }}
-            terug={{ href: '/voor-eigenaars', label: 'voor eigenaars' }}
-          />
-          <main>{children}</main>
+          <div className="hp ve tak-advisory">
+            <EigenaarsKop actief="advisory" cta={{ href: '/advisory/contact', label: 'Vertel je vraag' }} />
+            <div className="z z-advisory z-nacht">
+              <main>{children}</main>
+            </div>
+            <EigenaarsVoet />
           </div>
         </div>
-        <NlFooter />
         <SmoothScroll />
         <MotionIn />
         <Analytics />

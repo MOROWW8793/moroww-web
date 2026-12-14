@@ -3,6 +3,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { ContactForm } from '@/components/merk/ContactForm'
 import { ZHeld, ZSectie, ZSectieTwee, ZRaster, ZTijdlijn, ZFaq, ZVink } from '@/components/merk/Zwitsers'
 import { site } from '@/lib/merk/site'
+import { EigenaarsKop, EigenaarsVoet } from '@/components/merk/EigenaarsKader'
 import { siteMetadata } from '@/lib/seo/siteMetadata'
 import { ServiceJsonLd } from '@/components/JsonLd'
 import { liveWoningen, sortForCollectie } from '@/lib/woningen'
@@ -64,7 +65,9 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
         url="https://www.moroww.com/beheer"
         soort="beheer van vakantiewoningen"
       />
-      <div className="z pt-16 md:pt-24">
+      <div className="hp ve tak-beheer">
+      <EigenaarsKop actief="beheer" cta={{ href: '#aanvraag', label: 'Plan een gesprek' }} />
+      <div className="z z-nacht">
         <div className="wrap">
           <ZHeld
             nr="volledig beheer"
@@ -135,6 +138,8 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
             />
           </ZSectieTwee>
         </div>
+      </div>
+      <EigenaarsVoet />
       </div>
     </div>
   )

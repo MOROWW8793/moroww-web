@@ -200,7 +200,7 @@ export const nlOnlyRoutes: NavHref[] = [
 // De kant voor eigenaars (B2B) heeft een eigen donkere kop en voet in de stijl
 // van de hub. Daar tonen de kop en voet van de site voor gasten niet.
 export function isEigenaarsPad(pathname: string): boolean {
-  return /^\/voor-eigenaars\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))
+  return /^\/(voor-eigenaars|beheer)\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))
 }
 
 // Pagina's mét een foto-hero die onder de navbar doorloopt. Op alle andere
