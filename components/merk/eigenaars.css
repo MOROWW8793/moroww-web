@@ -87,26 +87,34 @@
 .hp .ve-tak-knop { background: var(--tak); box-shadow: 0 14px 34px -14px rgba(var(--tak-rgb), .7), 0 1px 0 rgba(255,255,255,.4) inset; }
 .hp .ve-tak-knop:hover { filter: brightness(1.06); box-shadow: 0 16px 38px -14px rgba(var(--tak-rgb), .85), 0 1px 0 rgba(255,255,255,.4) inset; }
 
-/* Zwitsers raster op nacht: dezelfde variabelen, andere waarden. */
-.merk .z.z-nacht {
-  --bg: #0D1320; --ink: #F4EFE9; --muted: #A7B0BF; --line: rgba(255,255,255,.1);
-  --zacht: #111A2B; --wit: rgba(255,255,255,.045); --accent: var(--tak); --z-accent: var(--tak);
-  --knop: var(--tak); --knop-ink: #1A1A1A; --schaduw: none; --rond: 22px;
-  background: transparent; color: var(--ink); color-scheme: dark;
+/* Advisory en volledig beheer zijn mensenwerk, geen software: daar is het
+   kader warm papier in plaats van nacht. Zelfde opbouw, andere waarden. */
+.hp.hp-warm {
+  --hp-nacht: #F4EFE9; --hp-diep: #EFE7DE; --hp-licht: #1A1A1A; --hp-grijs: #5F5148; --hp-zacht: #7A6C62;
+  --hp-rand: rgba(26,26,26,.12); --hp-glas: #FFFFFF;
 }
-.merk .z.z-nacht :is(.z-h1, .z-h2) { font-family: var(--font-titel); font-weight: 300; letter-spacing: -0.04em; }
-.merk .z.z-nacht :is(.btn, .btn-kop, .z-knop) { border-radius: 12px; }
-/* Op de takkleur staat altijd donkere tekst, ook nu --ink licht is. */
-.merk .z.z-nacht :is(.btn-primair, .btn-kop, .z-knop, a.z-knop, .z-tegel-accent, .z-tegel-accent *) { color: #1A1A1A; }
-.merk .z.z-nacht .z-held { padding-top: clamp(56px, 8vw, 104px); }
-.merk .z.z-nacht .z-held-figuur-beeld { border: 1px solid var(--line); border-radius: 24px; box-shadow: none; }
-.merk .z.z-nacht :is(.z-held-figuur, .z-held-paneel) .z-object {
-  color: var(--ink); background: rgba(13,19,32,.8); border-color: rgba(255,255,255,.14);
-  box-shadow: 0 30px 70px -30px rgba(0,0,0,.8);
+.hp.hp-warm::before {
+  height: 640px; filter: blur(60px);
+  background: radial-gradient(46% 60% at 14% 12%, rgba(var(--tak-rgb), .42), transparent 72%), radial-gradient(36% 46% at 88% 4%, rgba(250,228,214,.9), transparent 72%);
 }
-.merk .z.z-nacht :is(.z-held-figuur, .z-held-paneel) .z-object :is(.z-object-voet, .z-object-rij, .z-object-kop) { border-color: var(--line); }
-.merk .z.z-nacht .z-tegels > a:hover { box-shadow: none; border-color: rgba(255,255,255,.22); }
-.merk .z.z-nacht .form-fout { color: #FFB4A8; }
+.hp-warm .ve-balk { background: #1A1A1A; color: #F4EFE9; }
+.hp.hp-warm .ve-balk a { color: #F4EFE9; }
+.hp-warm .hp-kop { background: rgba(244,239,233,.82); }
+.hp-warm .ve-kant { background: rgba(26,26,26,.05); border-color: rgba(26,26,26,.1); }
+.hp.hp-warm .ve-kant .ve-kant-aan { background: #1A1A1A; color: #F4EFE9; }
+.hp.hp-warm .hp-nav a[aria-current='page'] { color: var(--hp-licht); box-shadow: inset 0 -2px 0 var(--tak); padding-bottom: 4px; }
+.hp.hp-warm a:focus-visible { outline-color: #1A1A1A; }
+
+/* Zwitsers raster op warm papier. */
+.merk .z.z-warm {
+  --bg: #F4EFE9; --ink: #1A1A1A; --muted: #5F5148; --line: rgba(26,26,26,.12);
+  --zacht: #EFE7DE; --wit: #FFFFFF; --accent: #1A1A1A; --z-accent: var(--tak);
+  --knop: var(--tak); --knop-ink: #1A1A1A; --rond: 22px;
+  background: transparent; color: var(--ink);
+}
+.merk .z.z-warm :is(.z-h1, .z-h2) { font-family: var(--font-titel); font-weight: 300; letter-spacing: -0.04em; }
+.merk .z.z-warm .z-held { padding-top: clamp(56px, 8vw, 104px); }
+.merk .z.z-warm .z-held-figuur-beeld { border-radius: 24px; }
 
 /* Kennisbank op nacht: de artikels zijn Tailwind en .prose-kennis. De
    kleurvariabelen van de site krijgen hier hun nachtwaarde. */

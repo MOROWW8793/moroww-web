@@ -24,7 +24,7 @@ export function Blaadjes({ kleur, size = 34 }: { kleur: string; size?: number })
   )
 }
 
-export function EigenaarsKop({ actief, cta }: { actief?: Tak; cta?: { href: string; label: string } }) {
+export function EigenaarsKop({ actief, cta, warm = false }: { actief?: Tak; cta?: { href: string; label: string }; warm?: boolean }) {
   const hier = (t: Tak) => (actief === t ? ('page' as const) : undefined)
   return (
     <>
@@ -37,7 +37,7 @@ export function EigenaarsKop({ actief, cta }: { actief?: Tak; cta?: { href: stri
 
       <header className="hp-kop">
         <div className="hp-wrap hp-kop-binnen ve-kop">
-          <Link href={actief ? '/voor-eigenaars' : '/'} className="hp-logo" aria-label={actief ? 'moroww, naar het overzicht voor eigenaars' : 'moroww, naar de site voor gasten'}><Logo ink="#ffffff" height={20} /></Link>
+          <Link href={actief ? '/voor-eigenaars' : '/'} className="hp-logo" aria-label={actief ? 'moroww, naar het overzicht voor eigenaars' : 'moroww, naar de site voor gasten'}><Logo ink={warm ? '#1A1A1A' : '#ffffff'} height={20} /></Link>
           <nav aria-label="Kies je kant" className="ve-kant">
             <Link href="/">Gasten</Link>
             {actief ? <Link href="/voor-eigenaars" className="ve-kant-aan">Eigenaars</Link> : <span aria-current="page">Eigenaars</span>}

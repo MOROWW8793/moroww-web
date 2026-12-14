@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export default function AdvisoryLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="nl-BE">
-      <body style={{ background: '#0D1320' }}>
+      <body style={{ background: '#F4EFE9' }}>
         <OrganizationJsonLd />
         <ServiceJsonLd naam="moroww advisory" beschrijving="Advies op maat voor eigenaars van een vakantiewoning in België: vergunning en regels, opstart, prijzen, foto's, teksten en een eigen boekingswebsite. Per vraag een plan op papier: wat, wie, wanneer en wat het kost." url="https://www.moroww.com/advisory" soort="advies voor vakantieverhuur" />
         {/* mw-js zet een flag vóór render zodat data-mw-reveal zijn hidden
@@ -38,9 +38,9 @@ export default function AdvisoryLayout({ children }: { children: React.ReactNode
           }}
         />
         <div className="merk merk-advisory">
-          <div className="hp ve tak-advisory">
-            <EigenaarsKop actief="advisory" cta={{ href: '/advisory/contact', label: 'Vertel je vraag' }} />
-            <div className="z z-advisory z-nacht">
+          <div className="hp ve hp-warm tak-advisory">
+            <EigenaarsKop actief="advisory" warm cta={{ href: '/advisory/contact', label: 'Vertel je vraag' }} />
+            <div className="z z-advisory z-warm">
               <main>{children}</main>
             </div>
             <EigenaarsVoet />

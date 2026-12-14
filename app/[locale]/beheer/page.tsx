@@ -66,9 +66,9 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
         url="https://www.moroww.com/beheer"
         soort="beheer van vakantiewoningen"
       />
-      <div className="hp ve tak-beheer">
-      <EigenaarsKop actief="beheer" cta={{ href: '#aanvraag', label: 'Plan een gesprek' }} />
-      <div className="z z-nacht">
+      <div className="hp ve hp-warm tak-beheer">
+      <EigenaarsKop actief="beheer" warm cta={{ href: '#aanvraag', label: 'Plan een gesprek' }} />
+      <div className="z z-warm">
         <div className="wrap">
           <ZHeld
             nr="volledig beheer"

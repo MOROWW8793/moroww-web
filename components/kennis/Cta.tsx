@@ -28,7 +28,7 @@ interface Variant {
 
 const VARIANTS: Record<CtaKind, Variant> = {
   poortentoets: {
-    actie:    'poortentoets',
+    actie:    'voor eigenaars',
     title:    'De juiste mensen rond je huis',
     body:     'moroww brengt eigenaars en beheerders samen met de juiste mensen rond hun huis: partners die je huis draaiende houden, iemand die de weg al kent, en gasten die bij je huis passen.',
     label:    'bekijk wat moroww voor eigenaars doet',
