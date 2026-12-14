@@ -61,7 +61,7 @@ ${labelhuizen}
 
 ## Voor eigenaars
 
-- [Volledig beheer](${BASE}/beheer): moroww neemt listings, prijzen, gasten, schoonmaak en onderhoud over.
+- [Volledig beheer](${BASE}/beheer): een gecertificeerde partner van moroww neemt listings, prijzen, gasten, schoonmaak en onderhoud over. moroww bewaakt de standaard over het beheer.
 - [moroww advisory](${BASE}/advisory): per vraag een plan op papier, voor wie start of vastloopt (vergunning, opstart, prijzen, een eigen boekingswebsite).
 - [moroww hub](${BASE}/hub): voor eigenaars, beheerders, B&B's en hotels: vakmensen via moroww, merken in de huizen en de academy. Vanaf 29,99 euro per maand per listing, excl. btw.
 - [Voor eigenaars](${BASE}/voor-eigenaars): overzicht van alle wegen.

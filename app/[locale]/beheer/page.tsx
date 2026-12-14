@@ -13,7 +13,7 @@ import '@/components/merk/zwitsers.css'
 export const metadata = siteMetadata({
   titel: 'Volledig beheer van je vakantiewoning',
   beschrijving:
-    'moroww neemt het volledige beheer van je vakantiewoning over: listings, prijzen, gasten, schoonmaak en onderhoud.',
+    'Volledig beheer van je vakantiewoning door een gecertificeerde partner van moroww: listings, prijzen, gasten, schoonmaak en onderhoud. moroww bewaakt de standaard.',
   pad: '/beheer',
   ogBeeld: '/images/og-eigenaar.jpg',
 })
@@ -25,8 +25,8 @@ const overnemen = [
   { titel: 'je listings', tekst: 'Op de platformen en op moroww.com, met foto\'s en teksten volgens de moroww-standaard.' },
   { titel: 'je prijzen', tekst: 'Per nacht bijgestuurd op seizoen, vraag en wat vergelijkbare huizen effectief halen.' },
   { titel: 'je gasten', tekst: 'Elke vraag, voor, tijdens en na het verblijf. In hun taal, ook \'s avonds en in het weekend.' },
-  { titel: 'schoonmaak en linnen', tekst: 'Onze partners, aan de standaard gehouden. Vers linnen bij elke wissel.' },
-  { titel: 'onderhoud en techniek', tekst: 'Smart lock, sensoren, herstellingen. Wat stuk is, laten we herstellen voor een gast het merkt.' },
+  { titel: 'schoonmaak en linnen', tekst: 'Vaste partners, aan de standaard gehouden. Vers linnen bij elke wissel.' },
+  { titel: 'onderhoud en techniek', tekst: 'Smart lock, sensoren, herstellingen. Wat stuk is, wordt hersteld voor een gast het merkt.' },
   { titel: 'je cijfers', tekst: 'Boekingen, bezetting en opbrengst, per maand, in je eigen portaal.' },
 ]
 
@@ -34,7 +34,7 @@ const stappen = [
   { titel: 'het gesprek', wanneer: 'eerst', tekst: 'Over je huis, wat je ermee wil, en wat je zelf wil blijven doen.' },
   { titel: 'het bezoek', wanneer: 'ter plaatse', tekst: 'We komen langs. Haalt je huis de standaard, dan krijgt het het label.' },
   { titel: 'de opstart', wanneer: 'enkele weken', tekst: 'Foto\'s, listings, techniek, partners voor schoonmaak en linnen.' },
-  { titel: 'het beheer', wanneer: 'doorlopend', tekst: 'Wij verhuren, jij volgt mee in je portaal.' },
+  { titel: 'het beheer', wanneer: 'doorlopend', tekst: 'Onze partner verhuurt, wij bewaken de standaard, jij volgt mee in je portaal.' },
 ]
 
 const vanJou = [
@@ -44,8 +44,9 @@ const vanJou = [
 ]
 
 const faq: [string, string][] = [
-  ['Moet mijn huis het label hebben?', 'Ja. We beheren enkel huizen die de standaard halen. Het bezoek is de eerste stap.'],
-  ['Wat kost het?', 'Dat hangt af van je huis en van wat we overnemen. Je weet het na het eerste gesprek, vooraf.'],
+  ['Wie beheert mijn huis?', 'Een gecertificeerde partner van moroww. moroww bewaakt de standaard over het beheer.'],
+  ['Moet mijn huis het label hebben?', 'Ja. Onze partner beheert enkel huizen die de standaard halen. Het bezoek is de eerste stap.'],
+  ['Wat kost het?', 'Dat hangt af van je huis en van wat je uit handen geeft. Je weet het na het eerste gesprek, vooraf.'],
   ['Kan ik een deel zelf blijven doen?', 'Ja. Wil je bijvoorbeeld zelf de gasten ontvangen, dan spreken we dat af.'],
   ['Kan ik later stoppen?', 'Ja. De voorwaarden daarvoor staan in de overeenkomst, die je vooraf leest.'],
 ]
@@ -60,8 +61,8 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
   return (
     <div className="merk merk-moroww">
       <ServiceJsonLd
-        naam="volledig beheer door moroww"
-        beschrijving="moroww neemt het beheer van een vakantiewoning met het label volledig over: listings, prijzen, gastencommunicatie, schoonmaak, linnen en onderhoud. De eigenaar volgt alles in een eigen portaal."
+        naam="volledig beheer via moroww"
+        beschrijving="Een gecertificeerde partner van moroww neemt het beheer van een vakantiewoning volledig over: listings, prijzen, gastencommunicatie, schoonmaak, linnen en onderhoud. moroww bewaakt de standaard over het beheer. De eigenaar volgt alles in een eigen portaal."
         url="https://www.moroww.com/beheer"
         soort="beheer van vakantiewoningen"
       />
@@ -71,13 +72,13 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
         <div className="wrap">
           <ZHeld
             nr="volledig beheer"
-            titel={<>wij verhuren het<br />voor je.</>}
+            titel={<>volledig beheer,<br />onder onze standaard.</>}
             fotos={fotos}
-            lead="Je huis draagt het label, wij doen de rest: de listings, de prijzen, de gasten, de schoonmaak en het onderhoud. Jij volgt alles mee in je eigen portaal."
+            lead="Een gecertificeerde partner van moroww neemt alles over: de listings, de prijzen, de gasten, de schoonmaak en het onderhoud. Wij bewaken de standaard. Jij volgt alles mee in je eigen portaal."
             acties={
               <>
                 <a href="#aanvraag" className="z-knop">plan een gesprek</a>
-                <a href="#wat" className="z-link">wat we overnemen</a>
+                <a href="#wat" className="z-link">wat je uit handen geeft</a>
               </>
             }
             object={
@@ -89,12 +90,12 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
                     <span>{t}</span>
                   </div>
                 ))}
-                <figcaption className="z-object-voet">De rest regelen wij, met de partners die in elk huis van de collectie werken.</figcaption>
+                <figcaption className="z-object-voet">De rest regelt een gecertificeerde partner van moroww. Wij bewaken de standaard.</figcaption>
               </figure>
             }
           />
 
-          <ZSectie id="wat" nr="wat we overnemen" titel="alles tussen boeking en vertrek.">
+          <ZSectie id="wat" nr="wat je uit handen geeft" titel="alles tussen boeking en vertrek.">
             <ZRaster items={overnemen} />
           </ZSectie>
 
@@ -110,7 +111,7 @@ export default async function BeheerPage({ params }: { params: Promise<{ locale:
             id="aanvraag"
             nr="aanvraag"
             titel="vertel ons over je huis."
-            tekst="Wat het kost, hangt af van je huis en van wat we overnemen. Dat bespreken we in een eerste gesprek."
+            tekst="Wat het kost, hangt af van je huis en van wat je uit handen geeft. Dat bespreken we in een eerste gesprek."
             extra={
               <p className="z-tekst" style={{ fontWeight: 400, lineHeight: 1.7 }}>
                 {site.contact.naam}
