@@ -90,24 +90,13 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Desktop nav: gastenkant, dan de eigenaarskant, taal en de boekknop. */}
+        {/* Desktop nav: alleen voor gasten. Eigenaars vinden hun ingang in de voettekst. */}
         <div className={`pointer-events-auto hidden md:flex h-14 items-center gap-1 pl-2 pr-2 ${eiland}`}>
           {gastenNavItems.map((item) => (
             <Link key={item.href} href={item.href} className={link(actief(item.href))} aria-current={actief(item.href) ? 'page' : undefined}>
               {t(item.labelKey)}
             </Link>
           ))}
-
-          <Link
-            href="/voor-eigenaars"
-            className={`ml-1 rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${
-              donker
-                ? 'border-white/50 text-white hover:bg-white hover:text-moroww-dark'
-                : 'border-moroww-dark/25 text-moroww-dark hover:bg-moroww-dark hover:text-white'
-            }`}
-          >
-            {t('for_owners')}
-          </Link>
 
           <Link
             href="/account"
@@ -168,14 +157,6 @@ export function Navbar() {
                 {t(item.labelKey)}
               </Link>
             ))}
-
-            <Link
-              href="/voor-eigenaars"
-              className="mt-2 border border-moroww-dark/25 text-moroww-dark rounded-full px-6 py-3 text-base font-semibold text-center min-h-[44px] flex items-center justify-center"
-              onClick={() => setOpen(false)}
-            >
-              {t('for_owners')}
-            </Link>
 
             <Link
               href="/account"

@@ -101,7 +101,7 @@ export const footerNavItems: NavItem[] = [
   { labelKey: 'collection', href: '/collectie' },
   { labelKey: 'about',      href: '/over-moroww' },
   { labelKey: 'standard',   href: '/de-standaard' },
-  { labelKey: 'for_owners', href: '/eigenaar-worden' },
+  { labelKey: 'for_owners', href: '/voor-eigenaars' },
   { labelKey: 'partners',   href: '/partners' },
   { labelKey: 'contact',    href: '/contact' },
   { labelKey: 'privacy',    href: '/privacy' },
@@ -136,11 +136,11 @@ export interface FooterLink {
 
 // Voettekst · drie kolommen, één per publiek.
 //   verblijven     → gasten: alles om een huis te kiezen
-//   voor eigenaars → één ingang (het label) + kennis + gesprek
+//   voor eigenaars → het overzicht, beheer, kennis en een gesprek
 //   moroww         → het merk en de twee andere takken (advisory, hub)
 // Juridisch, cookies en socials staan in de onderste balk, niet in een kolom.
-// /eigenaar-worden en /partners blijven bestaan maar staan niet meer in de
-// voettekst: het label is de ingang voor eigenaars, partners leven in de hub.
+// /partners blijft bestaan maar staat niet meer in de voettekst: partners
+// leven in de hub.
 export type FooterKolomKey = 'column_stays' | 'column_for_owners' | 'column_moroww'
 
 export interface FooterKolom {
@@ -161,6 +161,7 @@ export const footerKolommen: FooterKolom[] = [
   {
     titelKey: 'column_for_owners',
     links: [
+      { labelKey: 'for_owners',           href: '/voor-eigenaars' },
       { labelKey: 'management',           href: '/beheer' },
       { labelKey: 'knowledge_for_owners', href: '/kennis' },
       {
