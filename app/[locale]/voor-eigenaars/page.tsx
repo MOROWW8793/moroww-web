@@ -56,7 +56,7 @@ const poorten: Poort[] = [
     kleur: BLAADJES.moroww,
     merk: 'Volledig beheer',
     titel: 'Gasten die bij je huis passen.',
-    tekst: 'Liever alles uit handen? Een gecertificeerde partner van moroww verhuurt je huis voor je. Wij bewaken de standaard.',
+    tekst: 'Liever alles uit handen? moroww verhuurt je huis voor je, samen met zijn gecertificeerde partner. Wij bewaken de standaard.',
     punten: ['Listings en prijzen', 'Gasten, schoonmaak en onderhoud', 'Je cijfers in een eigen portaal'],
     prijs: 'Wat het inhoudt en kost, bespreken we in een eerste gesprek',
     knop: 'Over volledig beheer',
@@ -68,7 +68,7 @@ const situaties = [
   { kleur: BLAADJES.hub, vraag: 'Tussen twee gasten moet er iets gebeuren.', wie: 'moroww hub', tekst: 'Je vraagt het, wij plannen een partner in en volgen op.', href: HUB_URL },
   { kleur: BLAADJES.advisory, vraag: 'Mag ik hier wel verhuren?', wie: 'moroww advisory', tekst: 'We zoeken uit wat geldt voor jouw adres en wat eerst moet.', href: '/advisory' },
   { kleur: BLAADJES.advisory, vraag: 'Ik wil rechtstreeks boekingen.', wie: 'moroww advisory', tekst: 'Een eigen boekingswebsite in jouw naam, zonder platformcommissie.', href: '/advisory/website' },
-  { kleur: BLAADJES.moroww, vraag: 'Ik wil het niet zelf doen.', wie: 'Volledig beheer', tekst: 'Een gecertificeerde partner neemt gasten, prijzen, schoonmaak en onderhoud over.', href: '/beheer' },
+  { kleur: BLAADJES.moroww, vraag: 'Ik wil het niet zelf doen.', wie: 'Volledig beheer', tekst: 'Gasten, prijzen, schoonmaak en onderhoud nemen wij over, samen met onze partner.', href: '/beheer' },
   { kleur: BLAADJES.hub, vraag: 'Ik beheer huizen voor anderen.', wie: 'moroww hub voor beheerders', tekst: 'Eén aanspreekpunt voor al je huizen, en de academy voor je team.', href: `${HUB_URL}/property-managers` },
   { kleur: '#C9D6E8', vraag: 'Ik wil eerst zelf lezen.', wie: 'Kennis', tekst: 'Regels en belasting, wat een nacht kost, verzekering. In gewone taal.', href: '/kennis' },
 ]

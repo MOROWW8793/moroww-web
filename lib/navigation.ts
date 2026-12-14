@@ -85,8 +85,8 @@ export const eigenaarDropdown: EigenaarDropdownItem[] = [
   },
   {
     titel: 'volledig beheer',
-    toelichting: 'een gecertificeerde partner verhuurt je huis',
-    toelichtingEn: 'a certified partner rents out your home',
+    toelichting: 'wij verhuren je huis, samen met onze partner',
+    toelichtingEn: 'we rent out your home, together with our partner',
     href: '/beheer',
     kleur: '#fea05e',
   },
