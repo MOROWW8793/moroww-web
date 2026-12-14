@@ -22,6 +22,8 @@ import '@/components/merk/zwitsers.css';
 export const metadata: Metadata = {
   title: { default: 'moroww advisory · elke vraag, een plan', template: '%s · moroww advisory' },
   description: 'moroww advisory helpt wie een vakantiewoning wil verhuren of ergens op vastloopt: een vergunning, de opstart, je prijzen, foto\'s of teksten. Per vraag een plan, zwart op wit.',
+  openGraph: { type: 'website', locale: 'nl_BE', siteName: 'moroww', images: [{ url: 'https://www.moroww.com/images/og-eigenaar.jpg', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', images: ['https://www.moroww.com/images/og-eigenaar.jpg'] },
 };
 
 export default function AdvisoryLayout({ children }: { children: React.ReactNode }) {

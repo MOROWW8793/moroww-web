@@ -1,9 +1,9 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { setRequestLocale } from 'next-intl/server'
 import { Logo, BLAADJES } from '@/components/merk/Logo'
 import { HUB_URL } from '@/lib/hub/adres'
+import { siteMetadata } from '@/lib/seo/siteMetadata'
 import '@/components/merk/merk.css'
 import '@/components/hub/product.css'
 import '@/components/merk/eigenaars.css'
@@ -13,12 +13,13 @@ import '@/components/merk/eigenaars.css'
 // manieren om samen te werken: hub, advisory, volledig beheer.
 // Ontwerp: canvas "moroww hub · opstart na betaling", moroww.com voor eigenaars.
 
-export const metadata: Metadata = {
-  title: 'Voor eigenaars · hub, advisory en volledig beheer',
-  description:
+export const metadata = siteMetadata({
+  titel: 'Voor eigenaars · hub, advisory en volledig beheer',
+  beschrijving:
     'moroww brengt eigenaars en beheerders samen met de juiste mensen rond hun huis: partners die je huis draaiende houden, iemand die de weg al kent, en gasten die bij je huis passen.',
-  alternates: { canonical: 'https://www.moroww.com/voor-eigenaars' },
-}
+  pad: '/voor-eigenaars',
+  ogBeeld: '/images/og-eigenaar.jpg',
+})
 
 const GESPREK = 'https://calendar.app.google/BH8wYeA9AGf6KrUz7'
 

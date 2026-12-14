@@ -1,5 +1,7 @@
 import { liveWoningen, sortForCollectie, lw } from '@/lib/woningen'
 import { site } from '@/lib/merk/site'
+import { liveLabelWoningen, labelPlaats } from '@/lib/labelWoningen'
+import { labelInhoud } from '@/lib/labelInhoud'
 
 // llms.txt (llmstxt.org): een platte beschrijving van moroww voor taalmodellen
 // en AI-zoekmachines. Gebouwd uit dezelfde data als de site, zodat de huizen
@@ -21,6 +23,20 @@ export function GET() {
     })
     .join('\n')
 
+  const labelhuizen = liveLabelWoningen()
+    .map((w) => {
+      const feiten = [
+        w.soort === 'b&b' ? 'b&b' : '',
+        w.slaapkamers ? `${w.slaapkamers} slaapkamers` : '',
+        w.maxGasten ? `tot ${w.maxGasten} gasten${w.soort === 'b&b' ? ' per kamer' : ''}` : '',
+        w.oppervlakte ?? '',
+        w.prijs ? `vanaf € ${w.prijs} per nacht` : '',
+      ].filter(Boolean).join(', ')
+      const slogan = labelInhoud[w.id]?.slogan.nl
+      return `- [${w.naam}](${BASE}/collectie/${w.id}): ${labelPlaats(w, 'nl')} (${w.collectie}). ${feiten}.${slogan ? ` ${slogan}` : ''}`
+    })
+    .join('\n')
+
   const tekst = `# moroww
 
 > moroww is een kwaliteitslabel voor vakantiewoningen in België. Elk huis in de collectie wordt persoonlijk bezocht en elk jaar opnieuw bekeken op wat een gast het eerst opmerkt: hoe proper het is, hoe het bed voelt en of alles klaarstaat. Gasten boeken de huizen rechtstreeks op moroww.com, zonder servicekosten.
@@ -32,6 +48,12 @@ De naam wordt altijd met kleine letters en dubbele w geschreven: moroww. moroww 
 Twee streken: the shore (de Belgische kust) en the fields (het Vlaamse platteland).
 
 ${huizen}
+
+### Huizen met het label, verhuurd door hun eigenaar of beheerder
+
+Persoonlijk bezocht zoals de rest van de collectie, in België en daarbuiten. Je boekt of vraagt ze aan op moroww.com.
+
+${labelhuizen}
 
 - [De collectie](${BASE}/collectie): alle huizen naast elkaar, met slaapkamers, gasten, buitenruimte, parking en prijs.
 - [Boeken op data](${BASE}/boeken): beschikbaarheid over de hele collectie.

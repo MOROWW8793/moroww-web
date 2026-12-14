@@ -15,7 +15,7 @@ export function OrganizationJsonLd() {
           url: 'https://www.moroww.com',
           logo: 'https://www.moroww.com/images/logo.png',
           image: 'https://www.moroww.com/images/og-default.jpg',
-          description: 'moroww is een kwaliteitslabel voor vakantiewoningen in België. Elk huis in de collectie wordt persoonlijk bezocht, elk jaar opnieuw, en is rechtstreeks te boeken op moroww.com. Voor eigenaars: het label, moroww advisory, moroww hub en volledig beheer.',
+          description: 'moroww is een kwaliteitslabel voor vakantiewoningen in België. Elk huis in de collectie wordt persoonlijk bezocht, elk jaar opnieuw, en is rechtstreeks te boeken op moroww.com. Voor eigenaars: moroww hub, moroww advisory en volledig beheer.',
           '@id': 'https://www.moroww.com',
           contactPoint: {
             '@type': 'ContactPoint',
@@ -25,9 +25,11 @@ export function OrganizationJsonLd() {
           },
           address: {
             '@type': 'PostalAddress',
-            addressCountry: 'BE',
-            addressRegion: 'West-Vlaanderen',
+            streetAddress: 'Neerstraat 10',
+            postalCode: '8790',
             addressLocality: 'Waregem',
+            addressRegion: 'West-Vlaanderen',
+            addressCountry: 'BE',
           },
           sameAs: [
             'https://www.instagram.com/moroww.com_/',

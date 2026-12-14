@@ -71,10 +71,11 @@ const nextConfig = {
       ]),
       { source: "/nl", destination: "/", permanent: true },
       { source: "/nl/:path*", destination: "/:path*", permanent: true },
-      // /en/eigenaar-worden was NL-only en 301'de naar de NL-URL. Sinds
-      // WP K.5 hebben we een echte EN-pagina op /en/become-an-owner; de
-      // oude /en/eigenaar-worden redirect nu naar die nieuwe EN-URL.
-      { source: "/en/eigenaar-worden", destination: "/en/become-an-owner", permanent: true },
+      // Het label wordt niet meer aan eigenaars verkocht (dec 2026): de oude
+      // landingspagina gaat naar het overzicht voor eigenaars (NL-only).
+      { source: "/eigenaar-worden", destination: "/voor-eigenaars", permanent: true },
+      { source: "/en/eigenaar-worden", destination: "/voor-eigenaars", permanent: true },
+      { source: "/en/become-an-owner", destination: "/voor-eigenaars", permanent: true },
       // NL-only pagina's: /en/... redirect naar de NL-URL.
       { source: "/en/vergelijking", destination: "/vergelijking", permanent: true },
       { source: "/en/privacy", destination: "/privacy", permanent: true },

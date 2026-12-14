@@ -97,10 +97,10 @@ export default async function VergelijkingPage({
             bekijk de collectie
           </Link>
           <Link
-            href="/eigenaar-worden"
+            href="/voor-eigenaars"
             className="border border-moroww-dark/30 text-moroww-dark rounded-full px-8 py-4 text-sm font-medium hover:border-moroww-dark transition-colors text-center"
           >
-            eigenaar worden
+            voor eigenaars
           </Link>
         </div>
 

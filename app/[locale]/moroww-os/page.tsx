@@ -118,7 +118,7 @@ export default async function MorowwOsPage({
             {t('cta_body')}
           </p>
           <Link
-            href="/eigenaar-worden"
+            href="/voor-eigenaars"
             className="inline-block bg-moroww-dark text-white rounded-full px-10 py-4 font-semibold hover:bg-[#333] transition-colors"
           >
             {t('cta_button')}

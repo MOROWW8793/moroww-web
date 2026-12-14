@@ -3,19 +3,13 @@ import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Register } from '@/components/Register'
-import { Statrij } from '@/components/sections/Statrij'
 import { siteMetadata } from '@/lib/seo/siteMetadata'
-import { screeningsPubliek } from '@/lib/screenings'
-import { countWord } from '@/lib/getallen'
 
 // De standaard, herschreven nov 2026. De vier harde poorten (oppervlakte,
 // slaapkamers, karakter, stilte) maken plaats voor vier hygiëneregels:
 // wat een gast het eerst opmerkt, keuren we het strengst. Bron van de
 // controlepunten: Schoonmaakstandaard en Linnenprotocol in de holy bible.
 // Beeldtaal volgt de homepage: display-kop, volle beelden, veel lucht.
-
-// ISR: elk uur revalidate zodat de cijfers uit screenings_publiek meebewegen.
-export const revalidate = 3600
 
 type Regel = { titel: string; kern: string; punten: string[]; beeld: string; alt: string }
 
@@ -24,7 +18,6 @@ const NL = {
   h1: 'geen spoor van wie er voor jou was.',
   lead: 'Elk huis in de collectie wordt persoonlijk bezocht en bekeken op wat een gast het eerst opmerkt: hoe proper het is, hoe het bed voelt, of alles klaarstaat. Elk jaar opnieuw. Wat de standaard niet haalt, draagt het label niet.',
   heroAlt: 'Gast leest in een vers opgemaakt bed',
-  stats: ['bekeken', 'bezocht', 'opgenomen'],
   waaromEyebrow: 'waarom we hier beginnen',
   waaromH2: 'een kleinere keuken vergeeft een gast. een haar in de douche niet.',
   waaromP: [
@@ -104,7 +97,6 @@ const EN: typeof NL = {
   h1: 'no trace of whoever was there before you.',
   lead: 'Every home in the collection is visited in person and looked at on what a guest notices first: how clean it is, how the bed feels, whether everything is ready. Every year again. What does not meet the standard does not carry the label.',
   heroAlt: 'A guest reading in a freshly made bed',
-  stats: ['reviewed', 'visited', 'accepted'],
   waaromEyebrow: 'why we start here',
   waaromH2: 'a guest forgives a smaller kitchen. not a hair in the shower.',
   waaromP: [
@@ -189,13 +181,7 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'destandaard' })
   const isNl = locale === 'nl'
-  const s = await screeningsPubliek()
-  const opgenomenWord = s ? countWord(s.aantal_opgenomen, isNl ? 'nl' : 'en', false) : ''
-  const beschrijving = s
-    ? isNl
-      ? `Van de ${s.aantal_dossier} dossiers die moroww bekeek, haalden er ${opgenomenWord} de standaard. Geen spoor van de vorige gast, een badkamer zonder één haar, vers linnen, klaar vóór aankomst.`
-      : `Of the ${s.aantal_dossier} files moroww reviewed, ${opgenomenWord} met the standard. No trace of the last guest, a bathroom without one hair, fresh linen, ready before arrival.`
-    : t('meta_description')
+  const beschrijving = t('meta_description')
   return siteMetadata({
     titel: t('meta_title'),
     beschrijving,
@@ -213,7 +199,6 @@ export default async function DeStandaardPage({
   const { locale } = await params
   setRequestLocale(locale)
   const c = locale === 'nl' ? NL : EN
-  const cijfers = await screeningsPubliek()
 
   return (
     <Register kant="eigenaar">
@@ -232,19 +217,6 @@ export default async function DeStandaardPage({
           <Image src="/images/standaard/V2-40.jpg" alt={c.heroAlt} fill priority className="object-cover" sizes="(max-width: 1280px) 100vw, 1280px" />
         </div>
       </section>
-
-      {/* ── CIJFERS ── */}
-      {cijfers && (
-        <div className="mt-mw-8">
-          <Statrij
-            items={[
-              { cijfer: String(cijfers.aantal_dossier), label: c.stats[0] },
-              { cijfer: String(cijfers.aantal_bezoek), label: c.stats[1] },
-              { cijfer: String(cijfers.aantal_opgenomen), label: c.stats[2] },
-            ]}
-          />
-        </div>
-      )}
 
       {/* ── WAAROM ── */}
       <section className="w-full px-6 md:px-12 mt-mw-8 lg:mt-mw-12">

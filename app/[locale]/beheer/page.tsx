@@ -1,20 +1,21 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { setRequestLocale } from 'next-intl/server'
 import { ContactForm } from '@/components/merk/ContactForm'
 import { ZHeld, ZSectie, ZSectieTwee, ZRaster, ZTijdlijn, ZFaq, ZVink } from '@/components/merk/Zwitsers'
 import { site } from '@/lib/merk/site'
+import { siteMetadata } from '@/lib/seo/siteMetadata'
 import { ServiceJsonLd } from '@/components/JsonLd'
 import { liveWoningen, sortForCollectie } from '@/lib/woningen'
 import '@/components/merk/merk.css'
 import '@/components/merk/zwitsers.css'
 
-export const metadata: Metadata = {
-  title: 'Volledig beheer van je vakantiewoning',
-  description:
-    'moroww neemt het volledige beheer van je vakantiewoning over: listings, prijzen, gasten, schoonmaak en onderhoud. Jouw huis met het label, wij doen de rest.',
-  alternates: { canonical: 'https://www.moroww.com/beheer' },
-}
+export const metadata = siteMetadata({
+  titel: 'Volledig beheer van je vakantiewoning',
+  beschrijving:
+    'moroww neemt het volledige beheer van je vakantiewoning over: listings, prijzen, gasten, schoonmaak en onderhoud.',
+  pad: '/beheer',
+  ogBeeld: '/images/og-eigenaar.jpg',
+})
 
 // Tarieven staan bewust niet op deze pagina: die bespreken we in het eerste
 // gesprek (zie het tarieven-embargo in de projectinstructies).

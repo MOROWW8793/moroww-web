@@ -29,10 +29,10 @@ interface Variant {
 const VARIANTS: Record<CtaKind, Variant> = {
   poortentoets: {
     actie:    'poortentoets',
-    title:    'Haalt jouw woning de standaard?',
-    body:     'moroww neemt woningen op na een persoonlijk bezoek. De toets geeft je in twee minuten hetzelfde oordeel dat wij ter plaatse vellen, op de punten die je zelf kan nagaan.',
-    label:    'Doe de poortentoets',
-    href:     '/eigenaar-worden#poortentoets',
+    title:    'De juiste mensen rond je huis',
+    body:     'moroww brengt eigenaars en beheerders samen met de juiste mensen rond hun huis: partners die je huis draaiende houden, iemand die de weg al kent, en gasten die bij je huis passen.',
+    label:    'bekijk wat moroww voor eigenaars doet',
+    href:     '/voor-eigenaars',
     external: false,
   },
   rekenmodule: {
@@ -119,11 +119,11 @@ interface VerderLezenItem {
 }
 
 // CTA-E · verder lezen. Vier tegels: drie gerelateerde pagina's plus altijd
-// de poortentoets als vierde, per blueprint.
+// het overzicht voor eigenaars als vierde.
 export function VerderLezen({ items }: { items: VerderLezenItem[] }) {
   const withPoort: VerderLezenItem[] = [
     ...items.slice(0, 3),
-    { href: '/eigenaar-worden#poortentoets', title: 'Doe de poortentoets', eyebrow: 'in twee minuten' },
+    { href: '/voor-eigenaars', title: 'Voor eigenaars', eyebrow: 'hub, advisory en beheer' },
   ]
   return (
     <section className="my-16 pt-4">
