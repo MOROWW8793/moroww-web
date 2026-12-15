@@ -16,10 +16,10 @@ import { AuditLijn } from '@/components/AuditLijn'
  * (CollectieStatisch) inzetbaar is.
  */
 
-type TeaserFoto = { src: string; alt: { nl: string; en: string } }
+type TeaserFoto = { src: string; alt: { nl: string; en: string; fr: string } }
 type Teaser = {
   naam: string
-  plaats: { nl: string; en: string }
+  plaats: { nl: string; en: string; fr: string }
   fotos: [TeaserFoto, TeaserFoto, TeaserFoto]
 }
 
@@ -29,7 +29,7 @@ export function SneakPeek({ locale }: { locale: string }) {
   if (TEASERS.length === 0) return null
   const isNl = locale === 'nl'
   const isFr = locale === 'fr'
-  const pick = (v: { nl: string; en: string }) => (isNl ? v.nl : v.en)
+  const pick = (v: { nl: string; en: string; fr: string }) => (isNl ? v.nl : isFr ? v.fr : v.en)
 
   return (
     <section className="w-full px-6 md:px-16 lg:px-24 py-20">

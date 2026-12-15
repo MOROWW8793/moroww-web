@@ -68,6 +68,25 @@ const COPY = {
     bekijkHuis: 'see the home',
     vrijKort: 'available', opAanvraagKort: 'on request', bijEigenaar: 'book with the owner',
   },
+  fr: {
+    nieuw: 'nouveau',
+    streek: 'où', alles: 'toute la collection', aankomst: 'arrivée', vertrek: 'départ', gasten: 'voyageurs',
+    zoek: 'voir les disponibilités', zoeken: 'un instant…',
+    vrij: (n: number, t: number) => `${n} maisons sur ${t} libres à ces dates`,
+    geen: 'Aucune maison adaptée à votre groupe n\'est libre à ces dates. Essayez quelques jours plus tôt ou plus tard.',
+    nachten: (n: number) => (n === 1 ? '1 nuit' : `${n} nuits`),
+    vanaf: 'à partir de', perNacht: '/ nuit', boek: 'réserver cette maison', vraagAan: 'demander cette maison', opAanvraag: 'disponibilité sur demande', bekijk: 'voir les dates',
+    onbekend: 'calendrier momentanément indisponible',
+    fout: 'Choisissez une date d\'arrivée et de départ.',
+    allesLink: 'ou voir toute la collection →',
+    label: 'réservation et conditions auprès du propriétaire',
+    boekExtern: 'réserver auprès du propriétaire ↗',
+    kiesData: 'Choisissez vos dates : vous verrez quelles maisons sont libres.',
+    passen: (n: number) => (n === 1 ? '1 maison convient à votre groupe' : `${n} maisons conviennent à votre groupe`),
+    gastenMax: (n: number) => `jusqu'à ${n} voyageurs`,
+    bekijkHuis: 'voir la maison',
+    vrijKort: 'libre', opAanvraagKort: 'sur demande', bijEigenaar: 'réserver auprès du propriétaire',
+  },
 }
 
 function plusDagen(iso: string, n: number) {
@@ -97,7 +116,7 @@ const VAK = 'flex flex-col gap-0.5 rounded-2xl px-4 py-2.5 hover:bg-white/60 foc
 export type ZoekBegin = { stad?: string; aankomst?: string; vertrek?: string; gasten?: number }
 
 export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWoning[]; locale: string; begin?: ZoekBegin }) {
-  const c = locale === 'nl' ? COPY.nl : COPY.en
+  const c = locale === 'nl' ? COPY.nl : locale === 'fr' ? COPY.fr : COPY.en
   const vandaag = useMemo(() => new Date().toISOString().slice(0, 10), [])
   const maxGasten = Math.max(2, ...woningen.map((w) => w.maxGasten))
 

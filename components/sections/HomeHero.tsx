@@ -23,6 +23,12 @@ const COPY = {
     zoek: 'search', fout: 'Choose an arrival and a departure date.', dia: 'photo',
     pauzeer: 'pause the photos', speel: 'play the photos',
   },
+  fr: {
+    kop: ['des maisons de caractère.', 'un standard qui ne plie pas.'],
+    waar: 'où', alles: 'toute la collection', aankomst: 'arrivée', vertrek: 'départ', gasten: 'voyageurs',
+    zoek: 'chercher', fout: 'Choisissez une date d\'arrivée et de départ.', dia: 'photo',
+    pauzeer: 'mettre les photos en pause', speel: 'lancer les photos',
+  },
 }
 
 const INTERVAL = 6500
@@ -38,7 +44,7 @@ const VELD =
 const LABEL = 'text-audit text-white/65'
 
 export function HomeHero({ slides, locale, maxGasten, steden }: { slides: HeroSlide[]; locale: string; maxGasten: number; steden: string[] }) {
-  const c = locale === 'en' ? COPY.en : COPY.nl
+  const c = locale === 'en' ? COPY.en : locale === 'fr' ? COPY.fr : COPY.nl
   const router = useRouter()
   const vandaag = useMemo(() => new Date().toISOString().slice(0, 10), [])
 

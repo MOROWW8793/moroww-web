@@ -66,7 +66,13 @@ export function ZoBoekJe({ locale }: { locale: string }) {
         { Icoon: Lock, kop: 'Betaal veilig', tekst: 'Met Bancontact, kaart of Apple Pay. Je verblijf staat meteen vast.' },
         { Icoon: Moon, kop: 'Kom aan en land', tekst: 'Het huis staat klaar. Wat je moet weten, krijg je voor je aankomst.' },
       ]
-    : [
+    : fr
+      ? [
+          { Icoon: CalendarCheck, kop: 'Choisissez vos dates', tekst: 'Vous voyez tout de suite ce qui est libre et ce que cela coûte. Tout est inclus, sans frais de service.' },
+          { Icoon: Lock, kop: 'Payez en toute sécurité', tekst: 'Par Bancontact, carte ou Apple Pay. Votre séjour est confirmé immédiatement.' },
+          { Icoon: Moon, kop: 'Arrivez et posez-vous', tekst: 'La maison est prête. Ce que vous devez savoir vous parvient avant votre arrivée.' },
+        ]
+      : [
         { Icoon: CalendarCheck, kop: 'Choose your dates', tekst: 'See right away what is free and what it costs. Everything included, no service fees.' },
         { Icoon: Lock, kop: 'Pay securely', tekst: 'With Bancontact, card or Apple Pay. Your stay is confirmed right away.' },
         { Icoon: Moon, kop: 'Arrive and land', tekst: 'The home is ready. What you need to know reaches you before you arrive.' },

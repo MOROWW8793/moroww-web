@@ -30,7 +30,7 @@ export default async function BevestigdPage({ params, searchParams }: Props) {
 
   const t = await getTranslations("booking");
   const aankomstLabel = isIsoDatum(aankomst)
-    ? new Intl.DateTimeFormat(locale === "nl" ? "nl-BE" : "en-GB", {
+    ? new Intl.DateTimeFormat(locale === "nl" ? "nl-BE" : locale === "fr" ? "fr-BE" : "en-GB", {
         weekday: "long",
         day: "numeric",
         month: "long",

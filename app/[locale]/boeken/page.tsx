@@ -33,6 +33,16 @@ const COPY = {
       'book straight away or send a request: shown for each home',
     ],
   },
+  fr: {
+    eyebrow: 'réserver',
+    h1: 'planifiez votre séjour.',
+    lead: 'Choisissez vos dates et le nombre de voyageurs. Vous voyez tout de suite quelles maisons sont libres, et vous réservez ou envoyez une demande via moroww.',
+    zeker: [
+      'chaque maison visitée et contrôlée en personne',
+      'via moroww, sans frais de service',
+      'réserver tout de suite ou envoyer une demande : indiqué pour chaque maison',
+    ],
+  },
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -70,7 +80,7 @@ export default async function BoekenPagina({
     gasten: een('gasten') && /^\d{1,2}$/.test(een('gasten')!) ? Number(een('gasten')) : undefined,
   }
   setRequestLocale(locale)
-  const c = locale === 'nl' ? COPY.nl : COPY.en
+  const c = locale === 'nl' ? COPY.nl : locale === 'fr' ? COPY.fr : COPY.en
 
   const eigen: ZoekWoning[] = sortForCollectie(liveWoningen())
     .filter((w) => w.maxGasten && w.heroFoto)

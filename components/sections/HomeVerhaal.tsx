@@ -37,7 +37,13 @@ export function HomeVerhaal({ locale }: Props) {
         ['vier regels', 'Geen spoor van de vorige gast, een badkamer zonder één haar, vers linnen bij elke gast, en alles klaar vóór aankomst. Geen uitzonderingen.'],
         ['elk jaar opnieuw', 'Een huis krijgt het label niet voor altijd. Elk jaar komen we terug, en lezen we wat gasten schrijven.'],
       ]
-    : [
+    : fr
+      ? [
+          ['nous y sommes allés', 'Chaque maison est visitée physiquement avant d’entrer dans la collection. Pas sur photos, sur place.'],
+          ['quatre règles', 'Aucune trace du voyageur précédent, une salle de bain sans un seul cheveu, du linge frais pour chaque voyageur, et tout prêt avant l’arrivée. Sans exception.'],
+          ['chaque année à nouveau', 'Une maison ne garde pas le label pour toujours. Nous revenons chaque année, et nous lisons ce que les voyageurs écrivent.'],
+        ]
+      : [
         ['we have been there', 'Every home is visited in person before it joins the collection. Not from photos, on site.'],
         ['four rules', 'No trace of the last guest, a bathroom without one hair, fresh linen for every guest, and everything ready before arrival. No exceptions.'],
         ['every year again', 'A home does not keep the label forever. We come back every year, and read what guests write.'],
@@ -122,6 +128,18 @@ export function HomeVerhaal({ locale }: Props) {
                   vooraf wat ze krijgen.
                 </p>
                 <p className="text-body text-moroww-ink-2">Noam en Brent, oprichters</p>
+              </>
+            ) : fr ? (
+              <>
+                <p>
+                  Un bon séjour dépend de beaucoup de monde : qui nettoie, qui apporte le linge, qui connaît les règles,
+                  qui accueille le voyageur. Pour un propriétaire, c&apos;est un puzzle, pour un voyageur un pari.
+                </p>
+                <p>
+                  Nous réunissons ces personnes autour d&apos;un seul standard. Les propriétaires ont un seul
+                  interlocuteur, les voyageurs savent à l&apos;avance ce qu&apos;ils obtiennent.
+                </p>
+                <p className="text-body text-moroww-ink-2">Noam et Brent, fondateurs</p>
               </>
             ) : (
               <>

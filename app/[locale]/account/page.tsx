@@ -25,8 +25,8 @@ interface Props {
 async function stuurLink(formData: FormData) {
   'use server'
   const email = String(formData.get('email') ?? '').trim().toLowerCase().slice(0, 200)
-  const en = formData.get('taal') === 'en'
-  const account = en ? '/en/account' : '/account'
+  const taal = formData.get('taal')
+  const account = taal === 'en' ? '/en/account' : taal === 'fr' ? '/fr/account' : '/account'
   if (!geldigEmail(email)) redirect(`${account}?fout=email`)
   const naar = veiligeTerug(String(formData.get('naar') ?? '') || account)
   const sb = await gastClient()
@@ -46,7 +46,8 @@ async function logUit(formData: FormData) {
   const sb = await gastClient()
   await sb.auth.signOut()
   revalidatePath('/account')
-  redirect(formData.get('taal') === 'en' ? '/en/account' : '/account')
+  const taal = formData.get('taal')
+  redirect(taal === 'en' ? '/en/account' : taal === 'fr' ? '/fr/account' : '/account')
 }
 
 export default async function AccountPage({ params, searchParams }: Props) {
@@ -119,7 +120,13 @@ export default async function AccountPage({ params, searchParams }: Props) {
                   ['Huizen bewaren', 'Bewaar een huis dat je bevalt en vind het later terug.'],
                   ['Sneller boeken', 'Je gegevens staan de volgende keer al ingevuld.'],
                 ]
-              : [
+              : fr
+                ? [
+                    ['Vos séjours', 'Toutes vos réservations via moroww, avec les dates et ce que vous avez payé.'],
+                    ['Enregistrer des maisons', 'Enregistrez une maison qui vous plaît et retrouvez-la plus tard.'],
+                    ['Réserver plus vite', 'Vos coordonnées sont déjà remplies la prochaine fois.'],
+                  ]
+                : [
                   ['Your stays', 'All your bookings through moroww, with dates and what you paid.'],
                   ['Save homes', 'Save a home you like and find it again later.'],
                   ['Book faster', 'Your details are filled in next time.'],
@@ -153,7 +160,9 @@ export default async function AccountPage({ params, searchParams }: Props) {
   const euro = (n: number) => new Intl.NumberFormat(nl ? 'nl-BE' : fr ? 'fr-BE' : 'en-GB', { style: 'currency', currency: 'EUR' }).format(n)
   const statusTekst: Record<string, string> = nl
     ? { bevestigd: 'bevestigd', geannuleerd: 'geannuleerd', terugbetaald: 'terugbetaald' }
-    : { bevestigd: 'confirmed', geannuleerd: 'cancelled', terugbetaald: 'refunded' }
+    : fr
+      ? { bevestigd: 'confirmé', geannuleerd: 'annulé', terugbetaald: 'remboursé' }
+      : { bevestigd: 'confirmed', geannuleerd: 'cancelled', terugbetaald: 'refunded' }
 
   const VerblijfKaart = ({ b }: { b: (typeof verblijven)[number] }) => {
     const h = huis(b.woning_id)

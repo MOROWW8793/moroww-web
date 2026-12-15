@@ -51,7 +51,9 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
       titel: nl ? 'annuleren' : fr ? 'annulation' : 'cancellation',
       regels: nl
         ? ['Volledig terug tot 30 dagen voor aankomst', 'Daarna de helft terug', 'Niet komen opdagen: niets terug']
-        : ['Full refund up to 30 days before arrival', 'Half refunded after that', 'No-show: no refund'],
+        : fr
+          ? ['Remboursement intégral jusqu\'à 30 jours avant l\'arrivée', 'Ensuite, la moitié est remboursée', 'Non-présentation : aucun remboursement']
+          : ['Full refund up to 30 days before arrival', 'Half refunded after that', 'No-show: no refund'],
       link: { href: '/voorwaarden', tekst: nl ? 'alle voorwaarden' : fr ? 'conditions complètes' : 'full terms' },
     })
   } else if (wijze === 'label') {
@@ -85,7 +87,9 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
       titel: nl ? 'prijs en betalen' : fr ? 'prix et paiement' : 'price and payment',
       regels: nl
         ? ['Schoonmaak, btw en toeristenbelasting inbegrepen', 'De helft bij boeking, de rest 30 dagen voor aankomst', 'Betalen met je kaart']
-        : ['Cleaning, VAT and tourist tax included', 'Half when booking, the rest 30 days before arrival', 'Pay by card'],
+        : fr
+          ? ['Nettoyage, TVA et taxe de séjour inclus', 'La moitié à la réservation, le reste 30 jours avant l\'arrivée', 'Paiement par carte']
+          : ['Cleaning, VAT and tourist tax included', 'Half when booking, the rest 30 days before arrival', 'Pay by card'],
     })
   } else if (wijze === 'label') {
     blokken.push({
@@ -93,7 +97,9 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
       titel: nl ? 'prijs en betalen' : fr ? 'prix et paiement' : 'price and payment',
       regels: nl
         ? ['Schoonmaak en toeristenbelasting inbegrepen', 'Geen servicekosten', 'Alles bij boeking, met je kaart']
-        : ['Cleaning and tourist tax included', 'No service fees', 'Paid in full when booking, by card'],
+        : fr
+          ? ['Nettoyage et taxe de séjour inclus', 'Sans frais de service', 'Paiement intégral à la réservation, par carte']
+          : ['Cleaning and tourist tax included', 'No service fees', 'Paid in full when booking, by card'],
     })
   } else if (wijze === 'labelAanvraag') {
     blokken.push({
@@ -101,7 +107,9 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
       titel: nl ? 'prijs en betalen' : fr ? 'prix et paiement' : 'price and payment',
       regels: nl
         ? ['Je stuurt eerst een aanvraag, nog zonder te betalen', 'moroww bevestigt beschikbaarheid en prijs per mail']
-        : ['You send a request first, without paying', 'moroww confirms availability and price by email'],
+        : fr
+          ? ['Vous envoyez d\'abord une demande, sans payer', 'moroww confirme la disponibilité et le prix par e-mail']
+          : ['You send a request first, without paying', 'moroww confirms availability and price by email'],
     })
   } else if (wijze === 'extern' || wijze === 'aanvraag') {
     blokken.push({
@@ -115,7 +123,7 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
   const details = pandDetails(w.id)
   if (!details) ontbrekend.push('kamers, bedden en voorzieningen (lib/pandDetails.ts)')
   const veilig = details ? voorzieningenPerGroep(details.voorzieningen).find((g) => g.groep === groepen.veiligheid) : undefined
-  const veiligheid = veilig ? veilig.items.map((i) => (nl ? i.nl : i.en)) : []
+  const veiligheid = veilig ? veilig.items.map((i) => (nl ? i.nl : fr ? i.fr : i.en)) : []
   if (w.geluidssensor)
     veiligheid.push(nl ? 'Geluidsmeter, zonder camera of opname' : fr ? 'Sonomètre, pas de caméra ni d\'enregistrement' : 'Noise meter, no camera or recording')
   if (veiligheid.length) blokken.push({ sleutel: 'veiligheid', titel: nl ? 'veiligheid' : fr ? 'sécurité' : 'safety', regels: veiligheid.map(hoofdletter) })

@@ -117,7 +117,7 @@ export function LabelCheckout({
           </div>
         </div>
         <p className="mt-mw-3 text-body text-moroww-ink-2">
-          {nachten} {nl ? (nachten === 1 ? 'nacht' : 'nachten') : nachten === 1 ? 'night' : 'nights'} · {gasten}{' '}
+          {nachten} {nl ? (nachten === 1 ? 'nacht' : 'nachten') : fr ? (nachten === 1 ? 'nuit' : 'nuits') : nachten === 1 ? 'night' : 'nights'} · {gasten}{' '}
           {nl ? 'gasten' : fr ? 'voyageurs' : 'guests'} ·{' '}
           <Link href={{ pathname: '/collectie/[id]', params: { id: woning.id } }} className="underline underline-offset-2 hover:text-moroww-dark">
             {nl ? 'wijzig' : fr ? 'modifier' : 'change'}

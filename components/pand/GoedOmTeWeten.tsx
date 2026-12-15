@@ -50,7 +50,7 @@ export function GoedOmTeWeten({
               </ul>
               {b.link && (
                 <Link
-                  href={nl ? b.link.href : b.link.href === '/voorwaarden' ? '/en/terms' : '/en/booking-terms'}
+                  href={nl ? b.link.href : fr ? (b.link.href === '/voorwaarden' ? '/fr/conditions' : '/fr/conditions-de-reservation') : b.link.href === '/voorwaarden' ? '/en/terms' : '/en/booking-terms'}
                   className="mt-mw-2 inline-block text-sm text-moroww-dark underline underline-offset-4 decoration-moroww-label hover:decoration-moroww-dark"
                 >
                   {b.link.tekst}

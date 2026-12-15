@@ -14,7 +14,7 @@ export interface LabelWoning {
   /** Filterwaarde voor 'waar' in de zoekbalk. */
   stad: string
   /** Alleen invullen buiten België. */
-  land?: { nl: string; en: string }
+  land?: { nl: string; en: string; fr: string }
   collectie: 'the shore' | 'the fields'
   heroFoto: string
   /** De eigen boekingswebsite van de eigenaar. */
@@ -47,8 +47,8 @@ export const labelBeeld = (pad: string) =>
   `https://bookingenginecdn.hostaway.com/listing/${pad}?width=1600&quality=75&format=jpeg&v=2`
 const beeld = labelBeeld
 
-const SPANJE = { nl: 'Spanje', en: 'Spain' }
-const FRANKRIJK = { nl: 'Frankrijk', en: 'France' }
+const SPANJE = { nl: 'Spanje', en: 'Spain', fr: 'Espagne' }
+const FRANKRIJK = { nl: 'Frankrijk', en: 'France', fr: 'France' }
 
 // Volgorde: eerst België, dan het buitenland.
 const alle: LabelWoning[] = [
@@ -259,5 +259,5 @@ export function liveLabelWoningen(): LabelWoning[] {
 
 /** Plaats met het land erachter, voor huizen buiten België. */
 export function labelPlaats(w: LabelWoning, locale: string): string {
-  return w.land ? `${w.locatie}, ${locale === 'en' ? w.land.en : w.land.nl}` : w.locatie
+  return w.land ? `${w.locatie}, ${locale === 'en' ? w.land.en : locale === 'fr' ? w.land.fr : w.land.nl}` : w.locatie
 }

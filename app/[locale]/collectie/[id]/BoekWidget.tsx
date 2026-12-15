@@ -105,7 +105,7 @@ export function BoekWidget({
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(jaar, maand, 1)))
-  const weekdagen = locale === 'nl' ? ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'] : ['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su']
+  const weekdagen = locale === 'nl' ? ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'] : locale === 'fr' ? ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'] : ['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su']
 
   function kanAankomen(datum: string) {
     if (zonderKalender) return datum >= vandaag

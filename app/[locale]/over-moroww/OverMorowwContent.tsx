@@ -86,13 +86,52 @@ const COPY = {
       { href: '/voor-eigenaars', tekst: 'for owners →' },
     ],
   },
+  fr: {
+    eyebrow: 'à propos de moroww',
+    h1: 'un bon séjour ne se fait jamais seul.',
+    lead: 'moroww réunit les propriétaires, les voyageurs et les personnes derrière un bon séjour autour d\'un seul standard. Le label pour la maison, une aide sur mesure pour les propriétaires, et des partenaires que nous choisissons nous-mêmes.',
+    heroAlt: 'Pièce de vie d\'une maison moroww, quelqu\'un ouvre le rideau',
+    begonEyebrow: 'pourquoi nous avons commencé',
+    begonH2: 'beaucoup de bonnes personnes. peu de cohérence.',
+    begonP: [
+      'Un bon séjour dépend de beaucoup de monde. Qui nettoie, qui apporte le linge, qui connaît les règles, qui fixe les prix, qui installe la serrure, qui accueille le voyageur. Ils existent tous, mais ils travaillent rarement ensemble.',
+      'Pour un propriétaire, cela devient un puzzle de dix pièces et de dix numéros de téléphone. Pour un voyageur, cela reste un pari : les photos disent peu de ce qui se passe derrière la porte.',
+      'C\'est pourquoi nous avons fondé moroww. Pour réunir ces personnes, autour d\'un seul standard et avec un seul interlocuteur. Pour que cela devienne simple, pour ceux qui louent et pour ceux qui séjournent.',
+    ],
+    labelEyebrow: 'comment nous faisons',
+    labelH2: 'un nom. trois branches.',
+    labelP: [
+      'moroww est le label de la maison. Nous visitons chaque maison en personne, nous l\'ajoutons à la collection et nous recommençons chaque année. Ainsi un voyageur sait ce qu\'il obtient, avant de partir.',
+      'moroww advisory aide les propriétaires face à ce qu\'ils rencontrent : une autorisation, un lancement, leur propre site de réservation. Sur mesure, car aucune question n\'est la même.',
+      'moroww hub réunit les partenaires qui rendent cela possible : des marques, des artisans et des outils que nous utilisons d\'abord dans nos propres maisons.',
+    ],
+    takkenLink: 'les trois branches pour les propriétaires →',
+    teamEyebrow: 'qui nous sommes',
+    teamH2: 'deux fondateurs, un seul standard.',
+    team: [
+      { naam: 'Noam', rol: 'fondateur · vision, stratégie et propriétaires', tekst: 'Construit le label et réunit propriétaires et partenaires. Celui qui propose une maison parle d\'abord avec lui.' },
+      { naam: 'Brent', rol: 'fondateur · qualité et opérations', tekst: 'Veille au standard sur le terrain : comment nous visitons les maisons, comment elles sont suivies, et que tout soit juste à chaque fois.' },
+    ],
+    teamSlot: 'La simplicité commence par celui qui décroche le téléphone. Voyageur ou propriétaire : vous parlez avec nous, pas avec un centre d\'appels.',
+    noamAlt: 'Noam à table dans une maison moroww',
+    brentAlt: 'Brent, fondateur de moroww',
+    steunEyebrow: 'supported by',
+    steunH2: 'sélectionné pour Start it @KBC.',
+    steunP: 'En octobre, moroww a été sélectionné pour Start it @KBC, l\'accélérateur de KBC pour les jeunes entreprises. L\'accompagnement y a affiné le label pour en faire ce qu\'il est aujourd\'hui.',
+    partnersLink: 'avec qui nous travaillons →',
+    links: [
+      { href: '/de-standaard', tekst: 'le standard →' },
+      { href: '/collectie', tekst: 'la collection →' },
+      { href: '/voor-eigenaars', tekst: 'pour les propriétaires →' },
+    ],
+  },
 } as const
 
 const LINK = 'text-[0.9375rem] text-moroww-dark underline underline-offset-[6px] decoration-moroww-dark/30 hover:decoration-moroww-dark transition-colors'
 const STARTIT_URL = 'https://www.kbc.be/ondernemen/nl/artikel/zelfstandige-worden/eigen-zaak-starten/wat-is-kbc-start-it.html'
 
 export function OverMorowwContent({ locale, brentFoto }: { locale: string; brentFoto: boolean }) {
-  const c = locale === 'nl' ? COPY.nl : COPY.en
+  const c = locale === 'nl' ? COPY.nl : locale === 'fr' ? COPY.fr : COPY.en
 
   return (
     <Register kant="eigenaar">

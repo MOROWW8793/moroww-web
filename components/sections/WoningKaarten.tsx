@@ -79,11 +79,11 @@ export async function WoningKaarten({
             w.oppervlakte ?? '',
             w.soort !== 'b&b' && w.slaapkamers ? `${w.slaapkamers} ${bedroomsLabel}` : '',
             w.soort === 'b&b'
-              ? (w.maxGasten ? (locale === 'en' ? `rooms for ${w.maxGasten}` : `kamers voor ${w.maxGasten}`) : '')
+              ? (w.maxGasten ? (locale === 'en' ? `rooms for ${w.maxGasten}` : locale === 'fr' ? `chambres pour ${w.maxGasten}` : `kamers voor ${w.maxGasten}`) : '')
               : (w.maxGasten ? `${w.maxGasten} ${gastenLabel}` : ''),
             w.prijs ? `${vanaf} €${w.prijs} ${perNacht}` : '',
           ]}
-          label={isNieuw(w.opgenomen) ? t('new_label') : w.gekeurd ? (locale === 'en' ? `moroww label ${w.gekeurd}` : `moroww-label ${w.gekeurd}`) : 'moroww-label'}
+          label={isNieuw(w.opgenomen) ? t('new_label') : w.gekeurd ? (locale === 'en' ? `moroww label ${w.gekeurd}` : locale === 'fr' ? `label moroww ${w.gekeurd}` : `moroww-label ${w.gekeurd}`) : locale === 'fr' ? 'label moroww' : 'moroww-label'}
         />
       ))}
       {plekVoorEigenaar && (
@@ -103,18 +103,20 @@ export async function WoningKaarten({
               </g>
             </svg>
             <p className="text-h3 text-moroww-dark">
-              {locale === 'en' ? 'your home here?' : 'jouw huis hier?'}
+              {locale === 'en' ? 'your home here?' : locale === 'fr' ? 'votre maison ici ?' : 'jouw huis hier?'}
             </p>
             <p className="text-body text-moroww-ink-2 max-w-[30ch]">
               {locale === 'en'
                 ? 'Do you rent out a home yourself? See what moroww does for owners.'
-                : 'Verhuur je zelf een huis? Bekijk wat moroww voor eigenaars doet.'}
+                : locale === 'fr'
+                  ? 'Vous louez vous-même une maison ? Découvrez ce que moroww fait pour les propriétaires.'
+                  : 'Verhuur je zelf een huis? Bekijk wat moroww voor eigenaars doet.'}
             </p>
           </div>
           <div className="mt-mw-4">
-            <h3 className="text-h3 text-moroww-dark">{locale === 'en' ? 'for owners' : 'voor eigenaars'}</h3>
+            <h3 className="text-h3 text-moroww-dark">{locale === 'en' ? 'for owners' : locale === 'fr' ? 'pour les propriétaires' : 'voor eigenaars'}</h3>
             <p className="mt-1 text-body text-moroww-ink-2 underline underline-offset-4 decoration-moroww-label group-hover:decoration-moroww-dark">
-              {locale === 'en' ? 'what moroww does for owners' : 'wat moroww voor eigenaars doet'}
+              {locale === 'en' ? 'what moroww does for owners' : locale === 'fr' ? 'ce que moroww fait pour les propriétaires' : 'wat moroww voor eigenaars doet'}
             </p>
           </div>
         </Link>

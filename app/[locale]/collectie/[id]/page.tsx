@@ -156,7 +156,8 @@ export async function generateMetadata({ params }: Props) {
   const isFr = locale === 'fr'
   const fallbackTitleNl = `${woning.naam} — vakantiewoning in ${woning.locatie}`
   const fallbackTitleEn = `${woning.naam} — holiday home in ${woning.locatie}`
-  const pageTitle = meta?.title?.[locale] ?? (isNl ? fallbackTitleNl : fallbackTitleEn)
+  const fallbackTitleFr = `${woning.naam} — maison de vacances à ${woning.locatie}`
+  const pageTitle = meta?.title?.[locale] ?? (isNl ? fallbackTitleNl : isFr ? fallbackTitleFr : fallbackTitleEn)
   const desc = meta?.description?.[locale] ?? lw(woning.beschrijving, locale)
   return siteMetadata({
     titel: pageTitle,
@@ -411,7 +412,7 @@ export default async function WoningDetailPage({ params }: Props) {
   const collectieUrl = isNl ? `${baseUrl}/collectie` : isFr ? `${baseUrl}/fr/collection` : `${baseUrl}/en/collection`
   const pandUrl = isNl ? `${baseUrl}/collectie/${woning.id}` : isFr ? `${baseUrl}/fr/collection/${woning.id}` : `${baseUrl}/en/collection/${woning.id}`
   const breadcrumbs = [
-    { name: 'Home', url: isNl ? baseUrl : `${baseUrl}/en` },
+    { name: 'Home', url: isNl ? baseUrl : isFr ? `${baseUrl}/fr` : `${baseUrl}/en` },
     { name: isNl ? 'de collectie' : isFr ? 'la collection' : 'the collection', url: collectieUrl },
     { name: woning.naam, url: pandUrl },
   ]

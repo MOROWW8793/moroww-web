@@ -6,18 +6,18 @@
 
 import type { Woning } from '@/lib/woningen'
 
-type Tekst = { nl: string; en: string }
+type Tekst = { nl: string; en: string; fr: string }
 
 const ALTIJD: Tekst[] = [
-  { nl: 'Geen feesten of evenementen', en: 'No parties or events' },
-  { nl: 'Rust na 22 u, ook buiten', en: 'Quiet after 10 pm, outside too' },
-  { nl: 'Niet roken binnen', en: 'No smoking indoors' },
+  { nl: 'Geen feesten of evenementen', en: 'No parties or events', fr: 'Pas de fêtes ni d\'événements' },
+  { nl: 'Rust na 22 u, ook buiten', en: 'Quiet after 10 pm, outside too', fr: 'Calme après 22 h, à l\'extérieur aussi' },
+  { nl: 'Niet roken binnen', en: 'No smoking indoors', fr: 'Interdiction de fumer à l\'intérieur' },
 ]
 
 export function huisregels(w: Pick<Woning, 'maxGasten' | 'geluidssensor'>, locale: string): string[] {
   const nl = locale === 'nl'
   const fr = locale === 'fr'
-  const regels = [...ALTIJD.map((r) => (nl ? r.nl : r.en))]
+  const regels = [...ALTIJD.map((r) => (nl ? r.nl : fr ? r.fr : r.en))]
   if (w.maxGasten) regels.push(nl ? `Maximaal ${w.maxGasten} gasten, ook overdag` : fr ? `Jusqu'à ${w.maxGasten} voyageurs, journée comprise` : `Up to ${w.maxGasten} guests, daytime included`)
   if (w.geluidssensor)
     regels.push(nl ? 'Geluidsmeter in het huis: meet enkel het volume, geen camera, geen opname' : fr ? 'Sonomètre dans la maison : il mesure uniquement le volume, pas de caméra, pas d\'enregistrement' : 'Noise meter in the home: measures volume only, no camera, no recording')
@@ -26,5 +26,5 @@ export function huisregels(w: Pick<Woning, 'maxGasten' | 'geluidssensor'>, local
 
 /** Korte versie voor het boekingspaneel. */
 export function huisregelsKort(locale: string): string {
-  return locale === 'en' ? 'No parties · quiet after 10 pm · no smoking indoors' : 'Geen feesten · rust na 22 u · niet roken binnen'
+  return locale === 'en' ? 'No parties · quiet after 10 pm · no smoking indoors' : locale === 'fr' ? 'Pas de fêtes · calme après 22 h · interdiction de fumer à l\'intérieur' : 'Geen feesten · rust na 22 u · niet roken binnen'
 }
