@@ -4,50 +4,32 @@ import Image from 'next/image';
 import { publiekeMerken, academyThemas } from '@/lib/merk/hub';
 import { soorten } from '@/lib/hub/vragen';
 import { site } from '@/lib/merk/site';
+import { HUB_URL } from '@/lib/hub/adres';
+import { hubPad, soortLabelIn } from '@/lib/hub/taal';
+import { hubSiteTekst } from '@/lib/hub/tekst-site';
+import { taalVanVerzoek } from '@/lib/eigenaars/verzoek';
 
 // hub.moroww.com: de productpagina. Kop, voet en stijl komen uit app/hub/(site)/layout.tsx.
 // Het venster bovenaan toont het product zelf (de tabel per huis); de cijfers
-// erin zijn een voorbeeld en dat staat erbij.
+// erin zijn een voorbeeld en dat staat erbij. De teksten, de prijs incluis,
+// staan per taal in lib/hub/tekst-site.ts.
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://hub.moroww.com' },
-  title: { absolute: 'moroww hub · de juiste partners rond je vakantiewoning' },
-};
+const talen = (pad: string) => ({ 'nl-BE': `${HUB_URL}${pad}`, en: `${HUB_URL}/en${pad}`, fr: `${HUB_URL}/fr${pad}`, 'x-default': `${HUB_URL}${pad}` });
 
-// De prijs van de hub, op één plek. Excl. btw.
-const prijs = { bedrag: '29,99', voet: 'Per maand, per listing, excl. btw. Korting vanaf 5 listings.' };
+export async function generateMetadata(): Promise<Metadata> {
+  const l = await taalVanVerzoek();
+  return {
+    alternates: { canonical: `${HUB_URL}${hubPad(l, '')}`, languages: talen('') },
+    title: { absolute: hubSiteTekst(l).home.metaTitel },
+  };
+}
 
-const stappen = [
-  { titel: 'Je vraagt', tekst: 'In de hub, of gewoon via WhatsApp of telefoon. Wat moet er gebeuren, in welk huis, en tegen wanneer.' },
-  { titel: 'Wij plannen in', tekst: 'De hub zoekt de partner die het snelst bij het huis kan. Je ziet wie er komt, en wanneer.' },
-  { titel: 'Het is geregeld', tekst: 'We volgen op tot het klaar is. Je ziet het resultaat met een foto en zegt hoe het ging.' },
-];
-
-const waarom: [string, string][] = [
-  ['Het hele netwerk, op één plek', 'Vakmensen, software en merken rond je huis. Alles op dezelfde plek opgevolgd, zonder vijf nummers in je telefoon.'],
-  ['Je eigen mensen eerst', 'Wie vandaag voor je werkt, blijft voor je werken. Het netwerk vangt op als iemand niet kan.'],
-  ['Partners die je huis sterker maken', 'Gekozen door moroww, voor wat je huis versterkt en je opbrengst verhoogt. Eerst getest in de huizen van de collectie.'],
-  ['Het label erbij', 'Voldoet je huis aan de moroww-standaard, dan krijgt het het label zonder meerkost.'],
-];
-
-const inbegrepen = [
-  'Vakmensen en experts in de buurt, met opvolging',
-  'Softwarepartners voor je verhuur',
-  'Merken in je huis, met korting',
-  'Shoots en productbeleving van merken',
-  'De academy en de ledenbrief',
-  'Het moroww-label, als je huis de standaard haalt',
-];
-
-// Het voorbeeld in het venster bovenaan.
-const voorbeeldHuizen = [
-  { huis: 'Villa aan de duinen, De Panne', binnen: 0, ingepland: 1, geregeld: 4, volgende: 'morgen 9u30' },
-  { huis: 'Hoeve in het Meetjesland', binnen: 1, ingepland: 0, geregeld: 2, volgende: 'vandaag 16u' },
-  { huis: 'Appartement op de dijk, Nieuwpoort', binnen: 0, ingepland: 0, geregeld: 7, volgende: '' },
-  { huis: 'Loft in Gent', binnen: 0, ingepland: 0, geregeld: 3, volgende: '' },
-];
-
-export default function Hub() {
+export default async function Hub() {
+  const l = await taalVanVerzoek();
+  const t = hubSiteTekst(l).home;
+  const v = t.venster;
+  const academy = l === 'nl' ? academyThemas : t.academy;
+  const aanmelden = hubPad(l, '/aanmelden');
   const tel = site.contact.telefoon;
   return (
     <>
@@ -55,41 +37,39 @@ export default function Hub() {
         <section className="hp-held">
           <div className="hp-wrap hp-held-binnen">
             <div className="hp-held-tekst">
-              <p className="hp-voor">Voor eigenaars, beheerders en hotels</p>
-              <h1 className="hp-titel">De juiste partners rond je vakantiewoning.</h1>
-              <p className="hp-lead">Vakmensen, software en merken die je huis versterken en je opbrengst verhogen. Moet er tussen twee gasten iets gebeuren, dan vraag je het in de hub en lossen wij het op.</p>
+              <p className="hp-voor">{t.voor}</p>
+              <h1 className="hp-titel">{t.h1}</h1>
+              <p className="hp-lead">{t.lead}</p>
               <div className="hp-acties">
-                <Link href="/aanmelden" className="hp-knop">Word lid</Link>
-                <a href="#hoe" className="hp-knop-lijn">Zo werkt het</a>
+                <Link href={aanmelden} className="hp-knop">{t.wordLid}</Link>
+                <a href="#hoe" className="hp-knop-lijn">{t.hoe}</a>
               </div>
-              <p className="hp-prijsregel">Vanaf <b>€ {prijs.bedrag}</b> per maand per listing, excl. btw</p>
+              <p className="hp-prijsregel">{t.prijs.regel[0]} <b>€ {t.prijs.bedrag}</b> {t.prijs.regel[1]}</p>
             </div>
 
-            <div className="hp-venster" aria-label="Voorbeeld van de hub: je huizen en wat er loopt">
+            <div className="hp-venster" aria-label={v.aria}>
               <div className="hp-venster-balk" aria-hidden>
                 <span /><span /><span />
                 <em>hub.moroww.com/leden</em>
               </div>
               <div className="hp-venster-kop">
                 <div>
-                  <p className="hp-venster-groet">Goeiemorgen, Sofie.</p>
-                  <p className="hp-venster-sub">4 huizen in de hub</p>
+                  <p className="hp-venster-groet">{v.groet}</p>
+                  <p className="hp-venster-sub">{v.sub}</p>
                 </div>
-                <span className="hp-voorbeeld">Voorbeeld</span>
+                <span className="hp-voorbeeld">{v.voorbeeld}</span>
               </div>
               <div className="hp-cijfers">
-                <div><b>2</b><span>Lopen nu</span></div>
-                <div><b>16</b><span>Geregeld</span></div>
-                <div><b>1u 48</b><span>Van vraag tot geregeld</span></div>
+                {v.cijfers.map(([cijfer, wat]) => <div key={wat}><b>{cijfer}</b><span>{wat}</span></div>)}
               </div>
               <table className="hp-tabel">
                 <thead>
-                  <tr><th>Huis</th><th>Binnen</th><th>Ingepland</th><th>Geregeld</th></tr>
+                  <tr>{v.kolommen.map((k) => <th key={k}>{k}</th>)}</tr>
                 </thead>
                 <tbody>
-                  {voorbeeldHuizen.map((h, i) => (
+                  {v.huizen.map((h, i) => (
                     <tr key={h.huis} className={i === 1 ? 'hp-rij-live' : ''}>
-                      <td>{h.huis}<span>{h.volgende ? `Eerstvolgende ${h.volgende}` : 'Niets open'}</span></td>
+                      <td>{h.huis}<span>{h.volgende ? `${v.eerstvolgende} ${h.volgende}` : v.nietsOpen}</span></td>
                       {i === 1 ? (
                         <>
                           <td><span className="hp-wissel"><span className="hp-w1">1</span><span className="hp-w2 hp-nul">0</span></span></td>
@@ -108,7 +88,7 @@ export default function Hub() {
               </table>
               <div className="hp-melding" aria-hidden>
                 <span className="hp-melding-punt" />
-                <p><b>Ingepland.</b> Een partner op 3,1 km komt vandaag om 13u voor de extra schoonmaak.</p>
+                <p><b>{v.melding[0]}</b> {v.melding[1]}</p>
               </div>
             </div>
           </div>
@@ -117,10 +97,10 @@ export default function Hub() {
         {/* ---------- zo werkt het ---------- */}
         <section className="hp-sectie" id="hoe" aria-labelledby="hoe-titel">
           <div className="hp-wrap">
-            <h2 id="hoe-titel" className="hp-h2">Jij vraagt, wij regelen.</h2>
-            <p className="hp-intro">Eén aanspreekpunt voor alles wat je huis tussen twee verblijven nodig heeft.</p>
+            <h2 id="hoe-titel" className="hp-h2">{t.hoeH2}</h2>
+            <p className="hp-intro">{t.hoeIntro}</p>
             <ol className="hp-stappen">
-              {stappen.map((s, i) => (
+              {t.stappen.map((s, i) => (
                 <li key={s.titel}>
                   <span className="hp-stapnr">{i + 1}</span>
                   <h3>{s.titel}</h3>
@@ -131,14 +111,13 @@ export default function Hub() {
 
             <div className="hp-volgorde">
               <div className="hp-volgorde-tekst">
-                <h3>Wie krijgt je vraag?</h3>
-                <p>De hub vraagt het eerst aan wie al voor jou werkt. Kan die niet, dan gaat de vraag naar een partner in de buurt, en daarna naar de rest van het netwerk. Vinden we niemand, dan hoor je dat binnen de 2 uur, op tijd om zelf nog te schakelen.</p>
+                <h3>{t.wieH3}</h3>
+                <p>{t.wieP}</p>
               </div>
-              <ol className="hp-schema" aria-label="De volgorde waarin partners je vraag krijgen">
-                <li><b>Je eigen partner</b><span>Wie vandaag al voor je werkt</span></li>
-                <li><b>Een partner van moroww</b><span>Dicht bij het huis, gekozen door ons</span></li>
-                <li><b>Het netwerk</b><span>Wie in de regio kan</span></li>
-                <li className="hp-schema-belofte"><b>Binnen 2 uur</b><span>Een antwoord, ook als niemand kan</span></li>
+              <ol className="hp-schema" aria-label={t.schemaAria}>
+                {t.schema.map(([wie, wat], i) => (
+                  <li key={wie} className={i === t.schema.length - 1 ? 'hp-schema-belofte' : undefined}><b>{wie}</b><span>{wat}</span></li>
+                ))}
               </ol>
             </div>
           </div>
@@ -148,11 +127,11 @@ export default function Hub() {
         <section className="hp-sectie hp-sectie-smal" aria-labelledby="vragen-titel">
           <div className="hp-wrap hp-twee">
             <div>
-              <h2 id="vragen-titel" className="hp-h2">Wat je kan vragen.</h2>
-              <p className="hp-intro">Staat het er niet bij? Vraag het toch. moroww zoekt wie het kan.</p>
+              <h2 id="vragen-titel" className="hp-h2">{t.vragenH2}</h2>
+              <p className="hp-intro">{t.vragenIntro}</p>
             </div>
             <ul className="hp-chips">
-              {soorten.map((s) => <li key={s.sleutel}>{s.label}</li>)}
+              {soorten.map((s) => <li key={s.sleutel}>{soortLabelIn(l, s.sleutel, s.label)}</li>)}
             </ul>
           </div>
         </section>
@@ -161,13 +140,13 @@ export default function Hub() {
         <section className="hp-sectie" aria-labelledby="waarom-titel">
           <div className="hp-wrap hp-twee">
             <div className="hp-waarom-beeld">
-              <Image src="/images/hub/huis-moro-badkamer.jpg" alt="Handdoek en MORO-producten in een badkamer van een moroww-huis" fill sizes="(min-width: 960px) 40vw, 100vw" style={{ objectFit: 'cover' }} />
+              <Image src="/images/hub/huis-moro-badkamer.jpg" alt={t.waaromAlt} fill sizes="(min-width: 960px) 40vw, 100vw" style={{ objectFit: 'cover' }} />
             </div>
             <div>
-              <h2 id="waarom-titel" className="hp-h2">Waarom eigenaars lid worden.</h2>
+              <h2 id="waarom-titel" className="hp-h2">{t.waaromH2}</h2>
               <dl className="hp-lijst">
-                {waarom.map(([t, x]) => (
-                  <div key={t}><dt>{t}</dt><dd>{x}</dd></div>
+                {t.waarom.map(([kop, x]) => (
+                  <div key={kop}><dt>{kop}</dt><dd>{x}</dd></div>
                 ))}
               </dl>
             </div>
@@ -177,20 +156,20 @@ export default function Hub() {
         {/* ---------- merken en software ---------- */}
         <section className="hp-sectie" aria-labelledby="merken-titel">
           <div className="hp-wrap">
-            <h2 id="merken-titel" className="hp-h2">Merken en software, met een voordeel.</h2>
-            <p className="hp-intro">Zet je hun producten in je huis, dan krijg je korting. Merken die een locatie zoeken voor een shoot of productbeleving, brengen we in contact met de juiste eigenaars. De vakmensen zie je als lid in de hub.</p>
+            <h2 id="merken-titel" className="hp-h2">{t.merkenH2}</h2>
+            <p className="hp-intro">{t.merkenIntro}</p>
             <ul className="hp-merken">
               {publiekeMerken.map((m) => (
                 <li key={m.naam}>
                   <b>{m.naam}</b>
-                  <span>{m.wat}</span>
-                  <em>{m.categorie}</em>
+                  <span>{t.merken[m.naam]?.wat ?? m.wat}</span>
+                  <em>{t.merken[m.naam]?.categorie ?? m.categorie}</em>
                 </li>
               ))}
               <li className="hp-merk-open">
-                <b>Jouw merk of tool?</b>
-                <span>Past het bij de huizen van moroww, dan horen we het graag.</span>
-                <Link href="/partner-worden">Word partner</Link>
+                <b>{t.merkOpen[0]}</b>
+                <span>{t.merkOpen[1]}</span>
+                <Link href={hubPad(l, '/partner-worden')}>{t.merkOpen[2]}</Link>
               </li>
             </ul>
           </div>
@@ -200,12 +179,12 @@ export default function Hub() {
         <section className="hp-sectie" id="academy" aria-labelledby="academy-titel">
           <div className="hp-wrap hp-twee">
             <div>
-              <h2 id="academy-titel" className="hp-h2">De academy.</h2>
-              <p className="hp-intro">Kleine sessies in een moroww-huis, voor eigenaars, hosts en de teams van beheerders. En één keer per maand de ledenbrief met wat er verandert. Leden schrijven zich in via de hub.</p>
+              <h2 id="academy-titel" className="hp-h2">{t.academyH2}</h2>
+              <p className="hp-intro">{t.academyIntro}</p>
             </div>
             <dl className="hp-lijst hp-lijst-compact">
-              {academyThemas.map(([t, x]) => (
-                <div key={t}><dt>{t}</dt><dd>{x}</dd></div>
+              {academy.map(([kop, x]) => (
+                <div key={kop}><dt>{kop}</dt><dd>{x}</dd></div>
               ))}
             </dl>
           </div>
@@ -215,21 +194,21 @@ export default function Hub() {
         <section className="hp-sectie" id="lid-worden" aria-labelledby="lid-titel">
           <div className="hp-wrap hp-twee hp-lid">
             <div>
-              <h2 id="lid-titel" className="hp-h2">Eén lidmaatschap, het hele netwerk rond je huis.</h2>
+              <h2 id="lid-titel" className="hp-h2">{t.lidH2}</h2>
               <div className="hp-mens">
-                <Image src="/images/noam-portret.jpg" alt="Noam, oprichter van moroww" width={56} height={56} className="hp-mens-foto" />
-                <p>Je praat met moroww, niet met een loket. Vragen over de hub? Bel of stuur Noam een bericht: <a href={`tel:${tel.replace(/\s/g, '')}`}>{tel}</a></p>
+                <Image src="/images/noam-portret.jpg" alt={t.noamAlt} width={56} height={56} className="hp-mens-foto" />
+                <p>{t.mens} <a href={`tel:${tel.replace(/\s/g, '')}`}>{tel}</a></p>
               </div>
             </div>
             <div className="hp-prijs">
               <p className="hp-prijs-naam">moroww hub</p>
-              <p className="hp-prijs-bedrag"><span>€</span>{prijs.bedrag}</p>
-              <p className="hp-prijs-voet">{prijs.voet}</p>
+              <p className="hp-prijs-bedrag"><span>€</span>{t.prijs.bedrag}</p>
+              <p className="hp-prijs-voet">{t.prijs.voet}</p>
               <ul>
-                {inbegrepen.map((x) => <li key={x}>{x}</li>)}
+                {t.inbegrepen.map((x) => <li key={x}>{x}</li>)}
               </ul>
-              <Link href="/aanmelden" className="hp-knop">Word lid</Link>
-              <p className="hp-prijs-login">Al lid? <Link href="/inloggen">Log in</Link></p>
+              <Link href={aanmelden} className="hp-knop">{t.wordLid}</Link>
+              <p className="hp-prijs-login">{t.alLid} <Link href={hubPad(l, '/inloggen')}>{t.logIn}</Link></p>
             </div>
           </div>
         </section>
@@ -237,13 +216,13 @@ export default function Hub() {
         {/* ---------- doorverwijzen ---------- */}
         <section className="hp-sectie hp-sectie-smal">
           <div className="hp-wrap hp-door">
-            <Link href="/property-managers">
-              <b>Beheer je huizen voor anderen?</b>
-              <span>De hub voor beheerders: één aanspreekpunt voor je hele portefeuille.</span>
+            <Link href={hubPad(l, '/property-managers')}>
+              <b>{t.door[0][0]}</b>
+              <span>{t.door[0][1]}</span>
             </Link>
-            <Link href="/partner-worden">
-              <b>Een vakman, softwarepartner of merk?</b>
-              <span>Word partner van de hub en kom in de huizen van moroww.</span>
+            <Link href={hubPad(l, '/partner-worden')}>
+              <b>{t.door[1][0]}</b>
+              <span>{t.door[1][1]}</span>
             </Link>
           </div>
         </section>

@@ -55,21 +55,30 @@ const isHubHost = (host: string) => host.startsWith('hub.')
 const isSiteHost = (host: string) => /(^|\.)moroww\.com$/.test(host.split(':')[0]) && !isHubHost(host)
 
 function hubPlatform(request: NextRequest) {
-  const { pathname, search } = request.nextUrl
+  const { search } = request.nextUrl
+  // Engels en Frans: hub.moroww.com/en/... en /fr/... tonen dezelfde pagina's.
+  // Het taaldeel gaat van het adres af en als header mee naar de pagina; de
+  // header van de bezoeker zelf telt nooit mee.
+  const metTaal = request.nextUrl.pathname.match(/^\/(en|fr)(\/.*)?$/)
+  const voor = metTaal ? `/${metTaal[1]}` : ''
+  const pathname = metTaal ? metTaal[2] || '/' : request.nextUrl.pathname
+  request.headers.delete(TAAL_HEADER)
+  if (metTaal) request.headers.set(TAAL_HEADER, metTaal[1])
+  const toon = (pad: string) => NextResponse.rewrite(new URL(pad, request.url), { request })
   // Een oud adres (hub.moroww.com/hub/leden): naar het korte pad.
   const oud = pathname.match(PLATFORM_OUD)
-  if (oud) return NextResponse.redirect(new URL(`${oud[1]}${search}`, request.url), 308)
-  if (PUBLIEK_OUD.test(pathname)) return NextResponse.redirect(new URL(`${kortPubliek(pathname)}`, request.url), 308)
+  if (oud) return NextResponse.redirect(new URL(`${voor}${oud[1]}${search}`, request.url), 308)
+  if (PUBLIEK_OUD.test(pathname)) return NextResponse.redirect(new URL(`${voor}${kortPubliek(pathname)}`, request.url), 308)
   // De productpagina en de publieke pagina's.
-  if (pathname === '/') return NextResponse.rewrite(new URL(`/hub${search}`, request.url))
-  if (PUBLIEK.test(pathname)) return NextResponse.rewrite(new URL(`/hub${pathname.replace(/\/$/, '')}${search}`, request.url))
-  if (GESCHRAPT.test(pathname)) return NextResponse.redirect(new URL(kortPubliek(pathname), request.url), 308)
+  if (pathname === '/') return toon(`/hub${search}`)
+  if (PUBLIEK.test(pathname)) return toon(`/hub${pathname.replace(/\/$/, '')}${search}`)
+  if (GESCHRAPT.test(pathname)) return NextResponse.redirect(new URL(`${voor}${kortPubliek(pathname)}`, request.url), 308)
   if (PLATFORM.test(pathname)) {
     const doel = new URL(`/hub${pathname}${search}`, request.url)
-    return AFGESCHERMD.test(pathname) ? hubSessie(request, doel) : NextResponse.rewrite(doel)
+    return AFGESCHERMD.test(pathname) ? hubSessie(request, doel) : NextResponse.rewrite(doel, { request })
   }
   // Alles wat niet bij het platform hoort, staat op moroww.com.
-  return NextResponse.redirect(new URL(`${pathname}${search}`, SITE_URL), 308)
+  return NextResponse.redirect(new URL(`${voor}${pathname}${search}`, SITE_URL), 308)
 }
 
 // moroww hub: vernieuwt de Supabase-sessie in de cookies voor de afgeschermde delen.
@@ -115,9 +124,9 @@ export default async function middleware(request: NextRequest) {
   if (/^\/hub\/(leden|partner|beheer)(\/|$)/.test(pathname)) {
     return hubSessie(request)
   }
-  // Engels en Frans: /en/advisory en /fr/advisory tonen dezelfde pagina's, met
-  // de taal in een header. De header van de bezoeker zelf telt nooit mee.
-  const advisoryTaal = pathname.match(/^\/(en|fr)(\/advisory(?:\/.*)?)$/)
+  // Engels en Frans: /en/advisory en /fr/advisory (en op previews /en/hub)
+  // tonen dezelfde pagina's, met de taal in een header. De header van de bezoeker zelf telt nooit mee.
+  const advisoryTaal = pathname.match(/^\/(en|fr)(\/(?:advisory|hub)(?:\/.*)?)$/)
   if (advisoryTaal || /^\/(advisory|how|hub)(\/|$)/.test(pathname)) {
     const headers = new Headers(request.headers)
     headers.delete(TAAL_HEADER)

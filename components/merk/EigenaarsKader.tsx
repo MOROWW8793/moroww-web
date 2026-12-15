@@ -80,7 +80,7 @@ export function EigenaarsKop({ actief, cta, warm = false, locale = 'nl' }: { act
             {actief ? <Naar naar="overzicht" className="ve-kant-aan">{t.eigenaars}</Naar> : <span aria-current="page">{t.eigenaars}</span>}
           </nav>
           <nav aria-label={t.nav} className="hp-nav">
-            {opHub ? <Link href="/" aria-current="page">Hub</Link> : <a href={hubAdres(locale)}>Hub</a>}
+            {opHub ? <Link href={locale === 'nl' ? '/' : `/${locale}`} aria-current="page">Hub</Link> : <a href={hubAdres(locale)}>Hub</a>}
             <Naar naar="advisory" aria-current={hier('advisory')}>Advisory</Naar>
             <Naar naar="beheer" aria-current={hier('beheer')}>{t.beheer}</Naar>
             {locale === 'nl' && (opHub ? <a href={`${SITE_URL}/kennis`}>{t.kennis}</a> : <Link href="/kennis" aria-current={hier('kennis')}>{t.kennis}</Link>)}
