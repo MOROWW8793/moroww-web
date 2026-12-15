@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Logo, BLAADJES } from '@/components/merk/Logo'
-import { HUB_URL, SITE_URL } from '@/lib/hub/adres'
+import { SITE_URL } from '@/lib/hub/adres'
+import { eigenaarsPad, hubAdres, type EigenaarsPad } from '@/lib/eigenaars/taal'
+import type { Locale } from '@/lib/woningen'
 import '@/components/hub/product.css'
 import '@/components/merk/eigenaars.css'
 
@@ -24,40 +26,69 @@ export function Blaadjes({ kleur, size = 34 }: { kleur: string; size?: number })
   )
 }
 
+const T = {
+  nl: {
+    balk: 'Je bekijkt moroww voor eigenaars en beheerders.', naarHuizen: 'Op zoek naar een verblijf? Naar de huizen',
+    logoOverzicht: 'moroww, naar het overzicht voor eigenaars', logoGasten: 'moroww, naar de site voor gasten',
+    kant: 'Kies je kant', gasten: 'Gasten', eigenaars: 'Eigenaars', nav: 'Voor eigenaars',
+    beheer: 'Volledig beheer', kennis: 'Kennis', inloggen: 'Inloggen',
+    voet: 'Voet', voorEigenaars: 'Voor eigenaars', contact: 'Contact', privacy: 'Privacy', huizen: 'Naar de huizen',
+  },
+  en: {
+    balk: 'You are viewing moroww for owners and managers.', naarHuizen: 'Looking for a stay? To the homes',
+    logoOverzicht: 'moroww, to the overview for owners', logoGasten: 'moroww, to the site for guests',
+    kant: 'Choose your side', gasten: 'Guests', eigenaars: 'Owners', nav: 'For owners',
+    beheer: 'Full management', kennis: 'Kennis', inloggen: 'Log in',
+    voet: 'Footer', voorEigenaars: 'For owners', contact: 'Contact', privacy: 'Privacy', huizen: 'To the homes',
+  },
+  fr: {
+    balk: 'Vous consultez moroww pour les propriétaires et les gestionnaires.', naarHuizen: 'Vous cherchez un séjour ? Vers les maisons',
+    logoOverzicht: 'moroww, vers l’aperçu pour les propriétaires', logoGasten: 'moroww, vers le site pour les voyageurs',
+    kant: 'Choisissez votre côté', gasten: 'Voyageurs', eigenaars: 'Propriétaires', nav: 'Pour les propriétaires',
+    beheer: 'Gestion complète', kennis: 'Kennis', inloggen: 'Se connecter',
+    voet: 'Pied de page', voorEigenaars: 'Pour les propriétaires', contact: 'Contact', privacy: 'Confidentialité', huizen: 'Vers les maisons',
+  },
+} as const
+
 // De hub draait op een eigen domein (hub.moroww.com). Daar wijzen de links
 // naar de andere takken met het volledige adres terug naar moroww.com, zodat
 // je vanuit de hub even vlot wisselt als op de rest van de eigenaarskant.
-export function EigenaarsKop({ actief, cta, warm = false }: { actief?: Tak; cta?: { href: string; label: string }; warm?: boolean }) {
+// De kennisbank bestaat alleen in het Nederlands en staat daarom niet in de
+// Engelse en Franse kop.
+export function EigenaarsKop({ actief, cta, warm = false, locale = 'nl' }: { actief?: Tak; cta?: { href: string; label: string }; warm?: boolean; locale?: Locale }) {
   const hier = (t: Tak) => (actief === t ? ('page' as const) : undefined)
   const opHub = actief === 'hub'
-  const Naar = ({ href, ...rest }: { href: string; className?: string; 'aria-label'?: string; 'aria-current'?: 'page'; children: React.ReactNode }) =>
-    opHub ? <a href={`${SITE_URL}${href}`} {...rest} /> : <Link href={href} {...rest} />
+  const t = T[locale]
+  const Naar = ({ naar, ...rest }: { naar: EigenaarsPad; className?: string; 'aria-label'?: string; 'aria-current'?: 'page'; children: React.ReactNode }) => {
+    const href = eigenaarsPad(naar, locale)
+    return opHub ? <a href={`${SITE_URL}${href}`} {...rest} /> : <Link href={href} {...rest} />
+  }
   return (
     <>
       <div className="ve-balk">
         <div className="hp-wrap ve-balk-binnen">
-          <span>Je bekijkt moroww voor eigenaars en beheerders.</span>
-          <Naar href="/">Op zoek naar een verblijf? Naar de huizen</Naar>
+          <span>{t.balk}</span>
+          <Naar naar="gasten">{t.naarHuizen}</Naar>
         </div>
       </div>
 
       <header className="hp-kop">
         <div className="hp-wrap hp-kop-binnen ve-kop">
-          <Naar href={actief ? '/voor-eigenaars' : '/'} className="hp-logo" aria-label={actief ? 'moroww, naar het overzicht voor eigenaars' : 'moroww, naar de site voor gasten'}><Logo ink={warm ? '#1A1A1A' : '#ffffff'} height={20} /></Naar>
-          <nav aria-label="Kies je kant" className="ve-kant">
-            <Naar href="/">Gasten</Naar>
-            {actief ? <Naar href="/voor-eigenaars" className="ve-kant-aan">Eigenaars</Naar> : <span aria-current="page">Eigenaars</span>}
+          <Naar naar={actief ? 'overzicht' : 'gasten'} className="hp-logo" aria-label={actief ? t.logoOverzicht : t.logoGasten}><Logo ink={warm ? '#1A1A1A' : '#ffffff'} height={20} /></Naar>
+          <nav aria-label={t.kant} className="ve-kant">
+            <Naar naar="gasten">{t.gasten}</Naar>
+            {actief ? <Naar naar="overzicht" className="ve-kant-aan">{t.eigenaars}</Naar> : <span aria-current="page">{t.eigenaars}</span>}
           </nav>
-          <nav aria-label="Voor eigenaars" className="hp-nav">
-            {opHub ? <Link href="/" aria-current="page">Hub</Link> : <a href={HUB_URL}>Hub</a>}
-            <Naar href="/advisory" aria-current={hier('advisory')}>Advisory</Naar>
-            <Naar href="/beheer" aria-current={hier('beheer')}>Volledig beheer</Naar>
-            <Naar href="/kennis" aria-current={hier('kennis')}>Kennis</Naar>
+          <nav aria-label={t.nav} className="hp-nav">
+            {opHub ? <Link href="/" aria-current="page">Hub</Link> : <a href={hubAdres(locale)}>Hub</a>}
+            <Naar naar="advisory" aria-current={hier('advisory')}>Advisory</Naar>
+            <Naar naar="beheer" aria-current={hier('beheer')}>{t.beheer}</Naar>
+            {locale === 'nl' && (opHub ? <a href={`${SITE_URL}/kennis`}>{t.kennis}</a> : <Link href="/kennis" aria-current={hier('kennis')}>{t.kennis}</Link>)}
           </nav>
           {cta ? (
             <Link href={cta.href} className={opHub ? 'hp-knop hp-knop-klein' : 'hp-knop hp-knop-klein ve-tak-knop'}>{cta.label}</Link>
           ) : (
-            <a href={`${HUB_URL}/inloggen`} className="hp-knop-lijn ve-inloggen">Inloggen</a>
+            <a href={hubAdres(locale, '/inloggen')} className="hp-knop-lijn ve-inloggen">{t.inloggen}</a>
           )}
         </div>
       </header>
@@ -65,12 +96,13 @@ export function EigenaarsKop({ actief, cta, warm = false }: { actief?: Tak; cta?
   )
 }
 
-export function EigenaarsVoet() {
+export function EigenaarsVoet({ locale = 'nl' }: { locale?: Locale }) {
+  const t = T[locale]
   return (
     <footer className="ve-voet">
       <div className="hp-wrap ve-voet-binnen">
         <span className="ve-familie"><Blaadjes kleur={BLAADJES.moroww} size={26} /><Blaadjes kleur={BLAADJES.hub} size={26} /><Blaadjes kleur={BLAADJES.advisory} size={26} /><span>moroww · hub · advisory</span></span>
-        <nav aria-label="Voet"><Link href="/voor-eigenaars">Voor eigenaars</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><Link href="/">Naar de huizen</Link></nav>
+        <nav aria-label={t.voet}><Link href={eigenaarsPad('overzicht', locale)}>{t.voorEigenaars}</Link><Link href={eigenaarsPad('contact', locale)}>{t.contact}</Link><Link href={eigenaarsPad('privacy', locale)}>{t.privacy}</Link><Link href={eigenaarsPad('gasten', locale)}>{t.huizen}</Link></nav>
       </div>
     </footer>
   )

@@ -17,13 +17,22 @@ type Props = {
   velden: Veld[];
   knop?: string;
   bedankt?: string;
+  /** Taal van de vaste teksten in het formulier. */
+  taal?: 'nl' | 'en' | 'fr';
   // tw = opmaak met de Tailwind-tokens van moroww.com (voor pagina's buiten how en hub)
   tw?: boolean;
 };
 
 type Status = 'idle' | 'bezig' | 'verzonden' | 'fout';
 
-export function ContactForm({ merk, soort, velden, knop = 'verstuur', bedankt = 'bedankt. we nemen snel contact op.', tw = false }: Props) {
+const VAST = {
+  nl: { knop: 'verstuur', bedankt: 'bedankt. we nemen snel contact op.', kies: 'kies', bezig: 'bezig…', fout: 'Dat lukte niet. Mail ons op ' },
+  en: { knop: 'send', bedankt: 'thank you. we will be in touch soon.', kies: 'choose', bezig: 'sending…', fout: 'That did not work. Email us at ' },
+  fr: { knop: 'envoyer', bedankt: 'merci. nous vous contactons rapidement.', kies: 'choisir', bezig: 'envoi…', fout: 'Cela n’a pas fonctionné. Écrivez-nous à ' },
+} as const;
+
+export function ContactForm({ merk, soort, velden, knop, bedankt, taal = 'nl', tw = false }: Props) {
+  const vast = VAST[taal];
   const c = tw
     ? {
         form: 'flex flex-col gap-mw-4',
@@ -64,7 +73,7 @@ export function ContactForm({ merk, soort, velden, knop = 'verstuur', bedankt = 
   }
 
   if (status === 'verzonden') {
-    return <p className={c.bedankt} role="status">{bedankt}</p>;
+    return <p className={c.bedankt} role="status">{bedankt ?? vast.bedankt}</p>;
   }
 
   return (
@@ -79,7 +88,7 @@ export function ContactForm({ merk, soort, velden, knop = 'verstuur', bedankt = 
               <textarea id={id} name={v.naam} rows={4} required={v.verplicht} className={c.input || undefined} />
             ) : v.type === 'select' ? (
               <select id={id} name={v.naam} required={v.verplicht} defaultValue="" className={c.input || undefined}>
-                <option value="" disabled>kies</option>
+                <option value="" disabled>{vast.kies}</option>
                 {v.opties?.map((o) => (
                   <option key={o} value={o}>{o}</option>
                 ))}
@@ -91,11 +100,11 @@ export function ContactForm({ merk, soort, velden, knop = 'verstuur', bedankt = 
         );
       })}
       <button type="submit" className={c.knop} disabled={status === 'bezig'}>
-        {status === 'bezig' ? 'bezig…' : knop}
+        {status === 'bezig' ? vast.bezig : (knop ?? vast.knop)}
       </button>
       {status === 'fout' && (
         <p className={c.fout} role="alert">
-          Dat lukte niet. Mail ons op <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+          {vast.fout}<a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
         </p>
       )}
     </form>
