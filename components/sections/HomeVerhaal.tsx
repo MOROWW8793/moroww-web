@@ -28,7 +28,8 @@ const reviews = [
 ]
 
 export function HomeVerhaal({ locale }: Props) {
-  const nl = locale !== 'en'
+  const nl = locale === 'nl'
+  const fr = locale === 'fr'
 
   const beloftes = nl
     ? [
@@ -49,18 +50,18 @@ export function HomeVerhaal({ locale }: Props) {
         <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-3 gap-mw-6">
           <div>
             <h2 className="text-h2 text-moroww-dark text-balance">
-              {nl ? 'je weet vooraf wat je krijgt.' : 'you know what you get, before you go.'}
+              {nl ? 'je weet vooraf wat je krijgt.' : fr ? 'vous savez ce que vous obtenez, avant de partir.' : 'you know what you get, before you go.'}
             </h2>
             <p className="mt-mw-4 text-body text-moroww-ink-2">
               {nl
                 ? 'Elk huis in de collectie draagt het moroww-label. Dat betekent dat iemand van ons er was, het huis doorliep zoals jij het zou doen, en het pas toeliet toen alles klopte: het slot, de warmte, het licht, de geur en het gewone.'
-                : 'Every home in the collection carries the moroww label. Someone from our team was there, walked through it as you would, and only let it in when everything was right: the lock, the warmth, the light, the scent and the ordinary.'}
+                : fr ? 'Chaque maison de la collection porte le label moroww. Quelqu\'un de notre équipe y est allé, l\'a parcourue comme vous le feriez, et ne l\'a laissée entrer que lorsque tout était juste : la serrure, la chaleur, la lumière, le parfum et l\'ordinaire.' : 'Every home in the collection carries the moroww label. Someone from our team was there, walked through it as you would, and only let it in when everything was right: the lock, the warmth, the light, the scent and the ordinary.'}
             </p>
             <Link
               href="/de-standaard"
               className="mt-mw-5 inline-block text-body text-moroww-dark underline underline-offset-4 decoration-moroww-label"
             >
-              {nl ? 'zo verloopt ons bezoek' : 'how our visit works'}
+              {nl ? 'zo verloopt ons bezoek' : fr ? 'comment se déroule notre visite' : 'how our visit works'}
             </Link>
           </div>
           <ol className="lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-mw-5">
@@ -80,7 +81,7 @@ export function HomeVerhaal({ locale }: Props) {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-mw-4">
             <div>
               <h2 className="text-h2 text-moroww-dark text-balance">
-                {nl ? 'geen beloften. alleen ervaringen.' : 'no promises. only experiences.'}
+                {nl ? 'geen beloften. alleen ervaringen.' : fr ? 'pas de promesses. seulement des expériences.' : 'no promises. only experiences.'}
               </h2>
             </div>
           </div>
@@ -106,7 +107,7 @@ export function HomeVerhaal({ locale }: Props) {
         <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-mw-8">
           <div>
             <h2 className="text-h2 md:text-[clamp(2.25rem,4vw,3.5rem)] md:leading-[1.05] text-moroww-dark max-w-[16ch] text-balance">
-              {nl ? 'de juiste mensen samen. zodat het eenvoudig wordt.' : 'the right people together. so it becomes simple.'}
+              {nl ? 'de juiste mensen samen. zodat het eenvoudig wordt.' : fr ? 'les bonnes personnes réunies. pour que cela devienne simple.' : 'the right people together. so it becomes simple.'}
             </h2>
           </div>
           <div className="flex flex-col gap-mw-4 text-body-lg text-moroww-dark">
@@ -137,7 +138,7 @@ export function HomeVerhaal({ locale }: Props) {
             )}
             <div className="mt-mw-2 flex flex-wrap gap-x-mw-5 gap-y-mw-2 text-body">
               <Link href="/over-moroww" className="underline underline-offset-4 decoration-moroww-label">
-                {nl ? 'lees ons verhaal' : 'read our story'}
+                {nl ? 'lees ons verhaal' : fr ? 'lire notre histoire' : 'read our story'}
               </Link>
               {nl && (
                 <Link href="/voor-eigenaars" className="underline underline-offset-4 decoration-moroww-label">

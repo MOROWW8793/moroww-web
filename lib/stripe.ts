@@ -73,7 +73,7 @@ export function maakCheckoutSessie(p: {
   detail: string
   bedragCent: number
   email: string
-  locale: 'nl' | 'en'
+  locale: 'nl' | 'en' | 'fr'
   succesUrl: string
   annuleerUrl: string
 }) {

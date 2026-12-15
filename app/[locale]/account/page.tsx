@@ -53,6 +53,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
   const { locale } = await params
   const q = await searchParams
   const nl = locale === 'nl'
+  const fr = locale === 'fr'
   const gast = await gastSessie().catch(() => null)
 
   if (!gast) {
@@ -60,24 +61,24 @@ export default async function AccountPage({ params, searchParams }: Props) {
       <Register kant="gast">
         <div className="mx-auto max-w-6xl px-mw-4 pb-mw-10 pt-32 lg:grid lg:grid-cols-12 lg:gap-mw-8">
           <div className="lg:col-span-6">
-            <p className="text-audit text-moroww-label-tekst">{nl ? 'je account' : 'your account'}</p>
+            <p className="text-audit text-moroww-label-tekst">{nl ? 'je account' : fr ? 'votre compte' : 'your account'}</p>
             <h1 className="mt-mw-2 text-h2 text-moroww-dark">
-              {nl ? 'Al je verblijven op één plek.' : 'All your stays in one place.'}
+              {nl ? 'Al je verblijven op één plek.' : fr ? 'Tous vos séjours au même endroit.' : 'All your stays in one place.'}
             </h1>
             <p className="mt-mw-3 max-w-mw-gast text-body-lg text-moroww-ink-2">
               {nl
                 ? 'Vul je e-mail in. Je krijgt een link om aan te melden. Geen wachtwoord nodig.'
-                : 'Enter your email. You receive a link to sign in. No password needed.'}
+                : fr ? 'Saisissez votre e-mail. Vous recevez un lien pour vous connecter. Pas de mot de passe.' : 'Enter your email. You receive a link to sign in. No password needed.'}
             </p>
 
             {q.verstuurd ? (
               <div className="mt-mw-6 rounded-3xl border border-moroww-rule bg-white p-mw-5" role="status">
-                <p className="text-h3 text-moroww-dark">{nl ? 'Kijk in je mailbox.' : 'Check your inbox.'}</p>
+                <p className="text-h3 text-moroww-dark">{nl ? 'Kijk in je mailbox.' : fr ? 'Consultez votre boîte mail.' : 'Check your inbox.'}</p>
                 <p className="mt-mw-2 text-body text-moroww-ink-2">
-                  {nl ? `We stuurden een link naar ${q.verstuurd}. Klik erop en je bent aangemeld.` : `We sent a link to ${q.verstuurd}. Click it and you are signed in.`}
+                  {nl ? `We stuurden een link naar ${q.verstuurd}. Klik erop en je bent aangemeld.` : fr ? `Nous avons envoyé un lien à ${q.verstuurd}. Cliquez dessus et vous êtes connecté.` : `We sent a link to ${q.verstuurd}. Click it and you are signed in.`}
                 </p>
                 <Link href={{ pathname: '/account' }} className="mt-mw-3 inline-block text-sm text-moroww-ink-2 underline underline-offset-2">
-                  {nl ? 'ander e-mailadres' : 'different email'}
+                  {nl ? 'ander e-mailadres' : fr ? 'autre e-mail' : 'different email'}
                 </Link>
               </div>
             ) : (
@@ -97,15 +98,15 @@ export default async function AccountPage({ params, searchParams }: Props) {
                 {q.fout && (
                   <p className="text-body text-moroww-dark" role="alert">
                     {q.fout === 'link'
-                      ? nl ? 'Die link werkt niet meer. Vraag een nieuwe aan.' : 'That link no longer works. Request a new one.'
-                      : nl ? 'Dat lukte niet. Kijk je e-mailadres na en probeer opnieuw.' : 'That did not work. Check your email and try again.'}
+                      ? nl ? 'Die link werkt niet meer. Vraag een nieuwe aan.' : fr ? 'Ce lien ne fonctionne plus. Demandez-en un nouveau.' : 'That link no longer works. Request a new one.'
+                      : nl ? 'Dat lukte niet. Kijk je e-mailadres na en probeer opnieuw.' : fr ? 'Cela n\'a pas fonctionné. Vérifiez votre e-mail et réessayez.' : 'That did not work. Check your email and try again.'}
                   </p>
                 )}
                 <button
                   type="submit"
                   className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-moroww-orange px-mw-5 font-semibold text-moroww-dark transition-colors hover:bg-moroww-orange/85"
                 >
-                  {nl ? 'stuur me een link' : 'send me a link'}
+                  {nl ? 'stuur me een link' : fr ? 'envoyez-moi un lien' : 'send me a link'}
                 </button>
               </form>
             )}
@@ -148,8 +149,8 @@ export default async function AccountPage({ params, searchParams }: Props) {
     return w ? { id, naam: w.naam, plaats: w.locatie, foto: w.heroFoto, prijs: w.prijs } : null
   }
   const datum = (d: string) =>
-    new Intl.DateTimeFormat(nl ? 'nl-BE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`))
-  const euro = (n: number) => new Intl.NumberFormat(nl ? 'nl-BE' : 'en-GB', { style: 'currency', currency: 'EUR' }).format(n)
+    new Intl.DateTimeFormat(nl ? 'nl-BE' : fr ? 'fr-BE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`))
+  const euro = (n: number) => new Intl.NumberFormat(nl ? 'nl-BE' : fr ? 'fr-BE' : 'en-GB', { style: 'currency', currency: 'EUR' }).format(n)
   const statusTekst: Record<string, string> = nl
     ? { bevestigd: 'bevestigd', geannuleerd: 'geannuleerd', terugbetaald: 'terugbetaald' }
     : { bevestigd: 'confirmed', geannuleerd: 'cancelled', terugbetaald: 'refunded' }
@@ -170,7 +171,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
           <p className="text-body font-semibold text-moroww-dark group-hover:underline">{h?.naam ?? b.woning_id}</p>
           <p className="text-sm text-moroww-ink-2">{h?.plaats}</p>
           <p className="mt-1 text-sm text-moroww-dark">
-            {datum(b.aankomst)} – {datum(b.vertrek)} · {nachtenTussen(b.aankomst, b.vertrek)} {nl ? 'nachten' : 'nights'}
+            {datum(b.aankomst)} – {datum(b.vertrek)} · {nachtenTussen(b.aankomst, b.vertrek)} {nl ? 'nachten' : fr ? 'nuits' : 'nights'}
           </p>
           <p className="text-sm text-moroww-ink-2">
             {euro(Number(b.bedrag))} · {statusTekst[b.status] ?? b.status}
@@ -187,33 +188,33 @@ export default async function AccountPage({ params, searchParams }: Props) {
           <div>
             <p className="text-audit text-moroww-label-tekst">{gast.email}</p>
             <h1 className="mt-mw-2 text-h2 text-moroww-dark">
-              {gast.voornaam ? (nl ? `Dag ${gast.voornaam}.` : `Hi ${gast.voornaam}.`) : nl ? 'Je account.' : 'Your account.'}
+              {gast.voornaam ? (nl ? `Dag ${gast.voornaam}.` : fr ? `Bonjour ${gast.voornaam}.` : `Hi ${gast.voornaam}.`) : nl ? 'Je account.' : fr ? 'Votre compte.' : 'Your account.'}
             </h1>
           </div>
           <form action={logUit}>
             <input type="hidden" name="taal" value={locale} />
             <button type="submit" className="text-sm text-moroww-ink-2 underline underline-offset-2 hover:text-moroww-dark">
-              {nl ? 'afmelden' : 'sign out'}
+              {nl ? 'afmelden' : fr ? 'se déconnecter' : 'sign out'}
             </button>
           </form>
         </div>
 
         <section className="mt-mw-8">
-          <h2 className="text-h3 text-moroww-dark">{nl ? 'Komende verblijven' : 'Upcoming stays'}</h2>
+          <h2 className="text-h3 text-moroww-dark">{nl ? 'Komende verblijven' : fr ? 'Séjours à venir' : 'Upcoming stays'}</h2>
           {komend.length ? (
             <div className="mt-mw-4 grid gap-mw-4 md:grid-cols-2">{komend.map((b) => <VerblijfKaart key={b.id} b={b} />)}</div>
           ) : (
             <p className="mt-mw-3 text-body text-moroww-ink-2">
-              {nl ? 'Nog niets gepland. ' : 'Nothing planned yet. '}
+              {nl ? 'Nog niets gepland. ' : fr ? 'Rien de prévu pour l\'instant. ' : 'Nothing planned yet. '}
               <Link href={{ pathname: '/collectie' }} className="underline underline-offset-2 hover:text-moroww-dark">
-                {nl ? 'Bekijk de collectie' : 'See the collection'}
+                {nl ? 'Bekijk de collectie' : fr ? 'Voir la collection' : 'See the collection'}
               </Link>
             </p>
           )}
         </section>
 
         <section className="mt-mw-8">
-          <h2 className="text-h3 text-moroww-dark">{nl ? 'Bewaarde huizen' : 'Saved homes'}</h2>
+          <h2 className="text-h3 text-moroww-dark">{nl ? 'Bewaarde huizen' : fr ? 'Maisons enregistrées' : 'Saved homes'}</h2>
           {favorieten.length ? (
             <div className="mt-mw-4 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {favorieten.map((id) => {
@@ -226,21 +227,21 @@ export default async function AccountPage({ params, searchParams }: Props) {
                     beeldAlt={h.naam}
                     titel={h.naam}
                     plaats={h.plaats}
-                    auditItems={[h.prijs ? `${nl ? 'vanaf' : 'from'} €${h.prijs} ${nl ? 'per nacht' : 'per night'}` : '']}
+                    auditItems={[h.prijs ? `${nl ? 'vanaf' : fr ? 'à partir de' : 'from'} €${h.prijs} ${nl ? 'per nacht' : fr ? 'par nuit' : 'per night'}` : '']}
                   />
                 ) : null
               })}
             </div>
           ) : (
             <p className="mt-mw-3 text-body text-moroww-ink-2">
-              {nl ? 'Tik op "bewaar" bij een huis om het hier terug te vinden.' : 'Tap "save" on a home to find it here.'}
+              {nl ? 'Tik op "bewaar" bij een huis om het hier terug te vinden.' : fr ? 'Touchez « enregistrer » sur une maison pour la retrouver ici.' : 'Tap "save" on a home to find it here.'}
             </p>
           )}
         </section>
 
         {voorbij.length > 0 && (
           <section className="mt-mw-8">
-            <h2 className="text-h3 text-moroww-dark">{nl ? 'Eerdere verblijven' : 'Past stays'}</h2>
+            <h2 className="text-h3 text-moroww-dark">{nl ? 'Eerdere verblijven' : fr ? 'Séjours passés' : 'Past stays'}</h2>
             <div className="mt-mw-4 grid gap-mw-4 md:grid-cols-2">{voorbij.map((b) => <VerblijfKaart key={b.id} b={b} />)}</div>
           </section>
         )}

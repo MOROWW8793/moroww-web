@@ -15,8 +15,9 @@ import { StreekNav } from './StreekNav'
 export async function StreekPagina({ streek, locale }: { streek: 'the shore' | 'the fields'; locale: string }) {
   const ns = streek === 'the shore' ? 'theshore' : 'thefields'
   const t = await getTranslations(ns)
-  const isNl = locale !== 'en'
-  const loc: Locale = isNl ? 'nl' : 'en'
+  const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
+  const loc: Locale = isNl ? 'nl' : isFr ? 'fr' : 'en'
   const panden = sortForCollectie(alleWoningen(locale).filter((w) => w.collectie === streek))
   const slides = panden.map((w) => ({ id: w.id, src: w.heroFoto, naam: w.naam, plaats: w.locatie }))
   // Het streekbeeld is een tweede foto van het eerste huis, zodat het niet
@@ -28,9 +29,9 @@ export async function StreekPagina({ streek, locale }: { streek: 'the shore' | '
       <CollectieHero
         slides={slides}
         labels={{
-          pauzeer: isNl ? 'pauzeer de foto’s' : 'pause the photos',
-          speel: isNl ? 'speel de foto’s af' : 'play the photos',
-          dia: isNl ? 'foto' : 'photo',
+          pauzeer: isNl ? 'pauzeer de foto’s' : isFr ? 'mettre les photos en pause' : 'pause the photos',
+          speel: isNl ? 'speel de foto’s af' : isFr ? 'lancer les photos' : 'play the photos',
+          dia: isNl ? 'foto' : isFr ? 'photo' : 'photo',
         }}
       >
         <p className="text-audit text-white/80">{t('hero_label')}</p>
@@ -38,7 +39,7 @@ export async function StreekPagina({ streek, locale }: { streek: 'the shore' | '
         <p className="mt-mw-4 text-body-lg text-white/90 max-w-[56ch]">
           {t('hero_intro', { countWord: countWord(panden.length, loc, true) })}
         </p>
-        <StreekNav actief={streek} isNl={isNl} />
+        <StreekNav actief={streek} locale={loc} />
       </CollectieHero>
 
       <section className="w-full px-6 md:px-12 mt-mw-8 mb-mw-8 lg:mb-mw-10">

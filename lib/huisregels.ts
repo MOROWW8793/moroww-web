@@ -15,11 +15,12 @@ const ALTIJD: Tekst[] = [
 ]
 
 export function huisregels(w: Pick<Woning, 'maxGasten' | 'geluidssensor'>, locale: string): string[] {
-  const nl = locale !== 'en'
+  const nl = locale === 'nl'
+  const fr = locale === 'fr'
   const regels = [...ALTIJD.map((r) => (nl ? r.nl : r.en))]
-  if (w.maxGasten) regels.push(nl ? `Maximaal ${w.maxGasten} gasten, ook overdag` : `Up to ${w.maxGasten} guests, daytime included`)
+  if (w.maxGasten) regels.push(nl ? `Maximaal ${w.maxGasten} gasten, ook overdag` : fr ? `Jusqu'à ${w.maxGasten} voyageurs, journée comprise` : `Up to ${w.maxGasten} guests, daytime included`)
   if (w.geluidssensor)
-    regels.push(nl ? 'Geluidsmeter in het huis: meet enkel het volume, geen camera, geen opname' : 'Noise meter in the home: measures volume only, no camera, no recording')
+    regels.push(nl ? 'Geluidsmeter in het huis: meet enkel het volume, geen camera, geen opname' : fr ? 'Sonomètre dans la maison : il mesure uniquement le volume, pas de caméra, pas d\'enregistrement' : 'Noise meter in the home: measures volume only, no camera, no recording')
   return regels
 }
 

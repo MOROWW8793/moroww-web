@@ -19,7 +19,7 @@ function tekst(s: unknown, max = 100): s is string {
 
 export async function POST(req: NextRequest) {
   const { woningId, aankomst, vertrek, gasten, gast, locale, akkoord, gezelschap, reden } = await req.json().catch(() => ({}))
-  const taal: 'nl' | 'en' = locale === 'en' ? 'en' : 'nl'
+  const taal: 'nl' | 'en' | 'fr' = locale === 'en' ? 'en' : locale === 'fr' ? 'fr' : 'nl'
 
   const woning = boekbaarLabelHuis(woningId)
   if (!woning) return NextResponse.json({ error: 'onbekende woning' }, { status: 404 })
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Zonder regeling heeft de gast niets kunnen aanvaarden.
-  if (!(await labelAnnulering(woning.id, taal === 'nl'))) {
+  if (!(await labelAnnulering(woning.id, taal))) {
     return NextResponse.json({ error: 'even niet beschikbaar' }, { status: 503 })
   }
 
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
 
   // Demomodus: geen database, geen Stripe. Meteen naar de bevestiging.
   if (demoAan()) {
-    const pad = taal === 'nl' ? `/collectie/${woning.id}/bevestigd` : `/en/collection/${woning.id}/confirmed`
+    const pad = taal === 'nl' ? `/collectie/${woning.id}/bevestigd` : taal === 'fr' ? `/fr/collection/${woning.id}/confirmation` : `/en/collection/${woning.id}/confirmed`
     const q = new URLSearchParams({ sessie: `cs_demo_${Date.now()}`, aankomst, vertrek, gasten: String(gasten), voornaam: gast.voornaam.trim(), bedrag: String(totaal) })
     return NextResponse.json({ url: `${pad}?${q}` })
   }
@@ -113,8 +113,8 @@ export async function POST(req: NextRequest) {
   }
 
   const basis = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin
-  const pad = taal === 'nl' ? `/collectie/${woning.id}` : `/en/collection/${woning.id}`
-  const bevestigd = taal === 'nl' ? `${pad}/bevestigd` : `${pad}/confirmed`
+  const pad = taal === 'nl' ? `/collectie/${woning.id}` : taal === 'fr' ? `/fr/collection/${woning.id}` : `/en/collection/${woning.id}`
+  const bevestigd = taal === 'nl' ? `${pad}/bevestigd` : taal === 'fr' ? `${pad}/confirmation` : `${pad}/confirmed`
   const nachten = nachtenTussen(aankomst, vertrek)
 
   try {
@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
       detail:
         taal === 'nl'
           ? `${aankomst} tot ${vertrek} · ${nachten} ${nachten === 1 ? 'nacht' : 'nachten'} · ${gasten} gasten`
-          : `${aankomst} to ${vertrek} · ${nachten} ${nachten === 1 ? 'night' : 'nights'} · ${gasten} guests`,
+          : taal === 'fr' ? `${aankomst} au ${vertrek} · ${nachten} ${nachten === 1 ? 'nuit' : 'nuits'} · ${gasten} voyageurs` : `${aankomst} to ${vertrek} · ${nachten} ${nachten === 1 ? 'night' : 'nights'} · ${gasten} guests`,
       bedragCent: Math.round(totaal * 100),
       email: gast.email.trim(),
       locale: taal,

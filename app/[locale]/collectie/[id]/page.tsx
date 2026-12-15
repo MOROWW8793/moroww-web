@@ -153,6 +153,7 @@ export async function generateMetadata({ params }: Props) {
   if (!woning) return { title: "Woning" };
   const meta = woningMeta[woning.id];
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   const fallbackTitleNl = `${woning.naam} — vakantiewoning in ${woning.locatie}`
   const fallbackTitleEn = `${woning.naam} — holiday home in ${woning.locatie}`
   const pageTitle = meta?.title?.[locale] ?? (isNl ? fallbackTitleNl : fallbackTitleEn)
@@ -160,8 +161,8 @@ export async function generateMetadata({ params }: Props) {
   return siteMetadata({
     titel: pageTitle,
     beschrijving: desc,
-    pad: isNl ? `/collectie/${woning.id}` : `/en/collection/${woning.id}`,
-    locale: isNl ? 'nl' : 'en',
+    pad: isNl ? `/collectie/${woning.id}` : isFr ? `/fr/collection/${woning.id}` : `/en/collection/${woning.id}`,
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
     // heroFoto is een absoluut of relatief pad in /public. Als het pand
     // status='wacht_op_beeld' had zou heroFoto leeg zijn, maar wachtende
     // panden komen niet in generateStaticParams dus die case gebeurt niet.
@@ -169,6 +170,7 @@ export async function generateMetadata({ params }: Props) {
     hreflang: {
       nl: `/collectie/${woning.id}`,
       en: `/en/collection/${woning.id}`,
+      fr: `/fr/collection/${woning.id}`,
     },
   });
 }
@@ -176,7 +178,7 @@ export async function generateMetadata({ params }: Props) {
 function maandLang(iso: string | undefined, locale: Locale) {
   const d = iso ? new Date(iso) : null
   if (!d || Number.isNaN(d.getTime())) return null
-  return new Intl.DateTimeFormat(locale === 'nl' ? 'nl-BE' : 'en-GB', {
+  return new Intl.DateTimeFormat(locale === 'nl' ? 'nl-BE' : locale === 'fr' ? 'fr-BE' : 'en-GB', {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
@@ -199,10 +201,11 @@ async function BoekingsPaneel({
   const viaMoroww = woning.externBoeken ? boekbaarLabelHuis(woning.id) : null
   if (viaMoroww) {
     const nl = locale === 'nl'
-    const regeling = await labelAnnulering(woning.id, nl)
+    const fr = locale === 'fr'
+    const regeling = await labelAnnulering(woning.id, locale)
     return (
       <div className="bg-white border border-moroww-rule rounded-3xl p-mw-5 shadow-[0_30px_60px_-40px_rgba(26,26,26,0.45)]">
-        <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : 'moroww label'}</p>
+        <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : fr ? 'label moroww' : 'moroww label'}</p>
         {woning.prijs ? (
           <p className="mt-mw-3 text-h3 text-moroww-dark">
             <span className="text-body text-moroww-ink-2">{t('from_label')} </span>
@@ -219,7 +222,7 @@ async function BoekingsPaneel({
         <ul className="mt-mw-4 space-y-mw-2 border-t border-moroww-rule pt-mw-4 text-sm text-moroww-ink-2">
           <li className="flex gap-3">
             <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
-            {nl ? 'Rechtstreeks geboekt via moroww' : 'Booked directly through moroww'}
+            {nl ? 'Rechtstreeks geboekt via moroww' : fr ? 'Réservé en direct via moroww' : 'Booked directly through moroww'}
           </li>
           {regeling && (
             <li className="flex gap-3">
@@ -233,7 +236,7 @@ async function BoekingsPaneel({
           </li>
           <li className="flex gap-3">
             <BadgeCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
-            {nl ? 'Persoonlijk bezocht en gekeurd' : 'Personally visited and checked'}
+            {nl ? 'Persoonlijk bezocht en gekeurd' : fr ? 'Visitée et contrôlée en personne' : 'Personally visited and checked'}
           </li>
         </ul>
       </div>
@@ -245,10 +248,11 @@ async function BoekingsPaneel({
   // moroww. Geen link naar de site van de eigenaar.
   if (woning.externBoeken && labelAanvraagHuis(woning.id)) {
     const nl = locale === 'nl'
+    const fr = locale === 'fr'
     const maxGasten = woning.maxGasten ?? labelMaxGasten(woning.id)
     return (
       <div className="bg-white border border-moroww-rule rounded-3xl p-mw-5 shadow-[0_30px_60px_-40px_rgba(26,26,26,0.45)]">
-        <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : 'moroww label'}</p>
+        <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : fr ? 'label moroww' : 'moroww label'}</p>
         {woning.prijs ? (
           <p className="mt-mw-3 text-h3 text-moroww-dark">
             <span className="text-body text-moroww-ink-2">{t('from_label')} </span>
@@ -259,13 +263,13 @@ async function BoekingsPaneel({
         <p className="mt-mw-3 text-body text-moroww-dark">
           {nl
             ? 'Kies je data en stuur een boekingsaanvraag. moroww bevestigt de beschikbaarheid en de prijs per mail.'
-            : 'Choose your dates and send a booking request. moroww confirms availability and price by email.'}
+            : fr ? 'Choisissez vos dates et envoyez une demande de réservation. moroww confirme la disponibilité et le prix par e-mail.' : 'Choose your dates and send a booking request. moroww confirms availability and price by email.'}
         </p>
         <BoekWidget woningId={woning.id} maxGasten={maxGasten} aanvraag={{ naam: woning.naam, viaMoroww: true }} />
         <ul className="mt-mw-4 space-y-mw-2 border-t border-moroww-rule pt-mw-4 text-sm text-moroww-ink-2">
           <li className="flex gap-3">
             <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
-            {nl ? 'Aanvraag via moroww, nog niets betalen' : 'Request through moroww, nothing to pay yet'}
+            {nl ? 'Aanvraag via moroww, nog niets betalen' : fr ? 'Demande via moroww, rien à payer pour l\'instant' : 'Request through moroww, nothing to pay yet'}
           </li>
           <li className="flex gap-3">
             <Users className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
@@ -273,7 +277,7 @@ async function BoekingsPaneel({
           </li>
           <li className="flex gap-3">
             <BadgeCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
-            {nl ? 'Persoonlijk bezocht en gekeurd' : 'Personally visited and checked'}
+            {nl ? 'Persoonlijk bezocht en gekeurd' : fr ? 'Visitée et contrôlée en personne' : 'Personally visited and checked'}
           </li>
         </ul>
       </div>
@@ -283,9 +287,10 @@ async function BoekingsPaneel({
   // Labelhuis: de eigenaar verhuurt zelf, dus geen boekwidget maar een link.
   if (woning.externBoeken) {
     const nl = locale === 'nl'
+    const fr = locale === 'fr'
     return (
       <div className="bg-white border border-moroww-rule rounded-3xl p-mw-5 shadow-[0_30px_60px_-40px_rgba(26,26,26,0.45)]">
-        <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : 'moroww label'}</p>
+        <p className="text-audit text-moroww-label-tekst">{nl ? 'moroww-label' : fr ? 'label moroww' : 'moroww label'}</p>
         {woning.prijs ? (
           <p className="mt-mw-3 text-h3 text-moroww-dark">
             <span className="text-body text-moroww-ink-2">{t('from_label')} </span>
@@ -296,7 +301,7 @@ async function BoekingsPaneel({
         <p className="mt-mw-3 text-body text-moroww-dark">
           {nl
             ? 'Dit huis draagt het moroww-label. Je boekt het rechtstreeks bij de eigenaar.'
-            : 'This home carries the moroww label. You book it directly with the owner.'}
+            : fr ? 'Cette maison porte le label moroww. Vous la réservez directement auprès du propriétaire.' : 'This home carries the moroww label. You book it directly with the owner.'}
         </p>
         <a
           href={woning.externBoeken}
@@ -304,12 +309,12 @@ async function BoekingsPaneel({
           rel="noopener"
           className="mt-mw-4 flex min-h-[52px] w-full items-center justify-center rounded-full bg-moroww-orange px-mw-5 py-3 font-semibold text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
         >
-          {nl ? 'bekijk data en prijs ↗' : 'see dates and price ↗'}
+          {nl ? 'bekijk data en prijs ↗' : fr ? 'voir les dates et le prix ↗' : 'see dates and price ↗'}
         </a>
         <ul className="mt-mw-4 space-y-mw-2 border-t border-moroww-rule pt-mw-4 text-sm text-moroww-ink-2">
           <li className="flex gap-3">
             <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
-            {nl ? 'Boeking, prijs en voorwaarden bij de eigenaar' : 'Booking, price and terms with the owner'}
+            {nl ? 'Boeking, prijs en voorwaarden bij de eigenaar' : fr ? 'Réservation, prix et conditions auprès du propriétaire' : 'Booking, price and terms with the owner'}
           </li>
         </ul>
       </div>
@@ -345,13 +350,13 @@ async function BoekingsPaneel({
           <p className="mt-mw-3 text-body text-moroww-dark">
             {locale === 'nl'
               ? 'Dit huis boek je op aanvraag. Kies je data en stuur je aanvraag: wij brengen je in contact met de eigenaars.'
-              : 'This home is booked on request. Choose your dates and send your request: we put you in touch with the owners.'}
+              : locale === 'fr' ? 'Cette maison se réserve sur demande. Choisissez vos dates et envoyez votre demande : nous vous mettons en contact avec les propriétaires.' : 'This home is booked on request. Choose your dates and send your request: we put you in touch with the owners.'}
           </p>
           <BoekWidget woningId={woning.id} maxGasten={woning.maxGasten as number} aanvraag={{ naam: woning.naam }} />
           <ul className="mt-mw-4 space-y-mw-2 border-t border-moroww-rule pt-mw-4 text-sm text-moroww-ink-2">
             <li className="flex gap-3">
               <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
-              {locale === 'nl' ? 'Prijs en voorwaarden bij de eigenaars' : 'Price and terms with the owners'}
+              {locale === 'nl' ? 'Prijs en voorwaarden bij de eigenaars' : locale === 'fr' ? 'Prix et conditions auprès des propriétaires' : 'Price and terms with the owners'}
             </li>
             {auditMaand && (
               <li className="flex gap-3">
@@ -401,12 +406,13 @@ export default async function WoningDetailPage({ params }: Props) {
   if (woning.status === 'wacht_op_beeld') notFound();
 
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   const baseUrl = 'https://www.moroww.com'
-  const collectieUrl = isNl ? `${baseUrl}/collectie` : `${baseUrl}/en/collection`
-  const pandUrl = isNl ? `${baseUrl}/collectie/${woning.id}` : `${baseUrl}/en/collection/${woning.id}`
+  const collectieUrl = isNl ? `${baseUrl}/collectie` : isFr ? `${baseUrl}/fr/collection` : `${baseUrl}/en/collection`
+  const pandUrl = isNl ? `${baseUrl}/collectie/${woning.id}` : isFr ? `${baseUrl}/fr/collection/${woning.id}` : `${baseUrl}/en/collection/${woning.id}`
   const breadcrumbs = [
     { name: 'Home', url: isNl ? baseUrl : `${baseUrl}/en` },
-    { name: isNl ? 'de collectie' : 'the collection', url: collectieUrl },
+    { name: isNl ? 'de collectie' : isFr ? 'la collection' : 'the collection', url: collectieUrl },
     { name: woning.naam, url: pandUrl },
   ]
 
@@ -414,7 +420,7 @@ export default async function WoningDetailPage({ params }: Props) {
   const opAanvraag = !!woning.opAanvraag && !woning.comingSoon && !!woning.maxGasten
   // Labelhuis via moroww: dezelfde weg als de eigen collectie (kalender, prijs, betalen).
   const labelViaMoroww = woning.externBoeken ? !!boekbaarLabelHuis(woning.id) : false
-  const labelRegeling = labelViaMoroww ? await labelAnnulering(woning.id, locale !== 'en') : null
+  const labelRegeling = labelViaMoroww ? await labelAnnulering(woning.id, locale) : null
   // Zolang afrekenen via moroww uit staat: een boekingsaanvraag naar moroww.
   const labelAanvraag = !labelViaMoroww && !!woning.externBoeken && labelAanvraagHuis(woning.id)
   const kiesData = !!boekbaar || opAanvraag || labelViaMoroww || labelAanvraag
@@ -512,7 +518,7 @@ export default async function WoningDetailPage({ params }: Props) {
             de galerij. Op mobiel één beeld met de knop naar alle foto's. */}
         <section className="mx-auto max-w-7xl px-6 md:px-12 pt-28 md:pt-32">
           <nav className="text-audit text-moroww-ink-2">
-            <Link href={isNl ? '/collectie' : '/en/collection'} className="hover:text-moroww-dark transition-colors">
+            <Link href={isNl ? '/collectie' : isFr ? '/fr/collection' : '/en/collection'} className="hover:text-moroww-dark transition-colors">
               {t('breadcrumb_collection')}
             </Link>
             <span className="mx-2">·</span>
@@ -551,17 +557,17 @@ export default async function WoningDetailPage({ params }: Props) {
               {/* Samenvatting: wat voor huis, voor hoeveel mensen. */}
               <div className="border-b border-moroww-rule pb-mw-5">
                 <h2 className="text-h3 text-moroww-dark">
-                  {isNl ? `Volledig huis in ${woning.locatie}` : `Entire home in ${woning.locatie}`}
+                  {isNl ? `Volledig huis in ${woning.locatie}` : isFr ? `Maison entière à ${woning.locatie}` : `Entire home in ${woning.locatie}`}
                 </h2>
                 {kerncijfers.length > 0 && (
                   <p className="mt-1 text-body text-moroww-ink-2">{kerncijfers.map((k) => k.tekst).join(' · ')}</p>
                 )}
                 {ideaalVoor(woning).length > 0 && (
                   <p className="mt-mw-3 flex flex-wrap items-center gap-2 text-sm text-moroww-ink-2">
-                    <span>{isNl ? 'ideaal voor' : 'ideal for'}</span>
+                    <span>{isNl ? 'ideaal voor' : isFr ? 'idéal pour' : 'ideal for'}</span>
                     {ideaalVoor(woning).map((g) => (
                       <span key={g} className="rounded-full border border-moroww-rule bg-white px-3 py-1 text-moroww-dark">
-                        {GEZELSCHAP_NAAM[g][isNl ? 'nl' : 'en']}
+                        {GEZELSCHAP_NAAM[g][isNl ? 'nl' : isFr ? 'fr' : 'en']}
                       </span>
                     ))}
                   </p>
@@ -572,16 +578,16 @@ export default async function WoningDetailPage({ params }: Props) {
               <div className="mt-mw-5 flex items-center gap-mw-4 rounded-3xl border border-moroww-rule bg-white p-mw-4">
                 <Image src="/images/Moroww_Certified_01_RGB.png" alt="moroww certified" width={64} height={64} className="h-12 w-12 shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-body font-semibold text-moroww-dark">{isNl ? 'moroww-label' : 'moroww label'}</p>
+                  <p className="text-body font-semibold text-moroww-dark">{isNl ? 'moroww-label' : isFr ? 'label moroww' : 'moroww label'}</p>
                   <p className="text-sm text-moroww-ink-2">
-                    {isNl ? 'Persoonlijk bezocht en gekeurd' : 'Personally visited and checked'}
+                    {isNl ? 'Persoonlijk bezocht en gekeurd' : isFr ? 'Visitée et contrôlée en personne' : 'Personally visited and checked'}
                     {auditMaand ? ` · ${auditMaand}` : ''}
                   </p>
                 </div>
                 {reviews.length > 0 && (
                   <a href="#reviews" className="ml-auto shrink-0 border-l border-moroww-rule pl-mw-4 text-center hover:opacity-80">
                     <span className="block text-h3 leading-none text-moroww-dark">{reviews.length}</span>
-                    <span className="mt-1 block text-xs text-moroww-ink-2">{isNl ? 'gastenreviews' : 'guest reviews'}</span>
+                    <span className="mt-1 block text-xs text-moroww-ink-2">{isNl ? 'gastenreviews' : isFr ? 'avis de voyageurs' : 'guest reviews'}</span>
                   </a>
                 )}
               </div>
@@ -640,7 +646,7 @@ export default async function WoningDetailPage({ params }: Props) {
                   (lib/ervaring.ts) de redenen uit de audit, zoals voorheen. */}
               {ervaring.length > 0 ? (
                 <section className="mt-mw-8 border-t border-moroww-rule pt-mw-8">
-                  <h2 className="text-h3 text-moroww-dark">{isNl ? `een verblijf in ${woning.naam}` : `staying at ${woning.naam}`}</h2>
+                  <h2 className="text-h3 text-moroww-dark">{isNl ? `een verblijf in ${woning.naam}` : isFr ? `un séjour à ${woning.naam}` : `staying at ${woning.naam}`}</h2>
                   <ErvaringSlides
                     slides={ervaring.map((hs) => ({
                       label: lw(MOMENT_NAAM[hs.moment], locale),
@@ -648,11 +654,11 @@ export default async function WoningDetailPage({ params }: Props) {
                       tekst: lw(hs.tekst, locale),
                       index: woning.fotos.indexOf(hs.foto),
                     }))}
-                    labels={{ vorige: isNl ? 'vorig moment' : 'previous moment', volgende: isNl ? 'volgend moment' : 'next moment' }}
+                    labels={{ vorige: isNl ? 'vorig moment' : isFr ? 'moment précédent' : 'previous moment', volgende: isNl ? 'volgend moment' : isFr ? 'moment suivant' : 'next moment' }}
                   />
                   <p className="mt-mw-6">
                     <Link
-                      href={isNl ? '/de-standaard' : '/en/the-standard'}
+                      href={isNl ? '/de-standaard' : isFr ? '/fr/le-standard' : '/en/the-standard'}
                       className="text-audit text-moroww-dark underline underline-offset-4 decoration-moroww-label hover:decoration-moroww-dark transition-colors"
                     >
                       {t('label_link_short')}
@@ -694,7 +700,7 @@ export default async function WoningDetailPage({ params }: Props) {
                   )}
                   <p className="mt-mw-5">
                     <Link
-                      href={isNl ? '/de-standaard' : '/en/the-standard'}
+                      href={isNl ? '/de-standaard' : isFr ? '/fr/le-standard' : '/en/the-standard'}
                       className="text-audit text-moroww-dark underline underline-offset-4 decoration-moroww-label hover:decoration-moroww-dark transition-colors"
                     >
                       {t('label_link_short')}
@@ -806,7 +812,7 @@ export default async function WoningDetailPage({ params }: Props) {
               <div className={`${GLAS_LICHT} max-w-lg rounded-3xl p-mw-5 md:p-mw-6`}>
                 <h2 className="text-h2 text-moroww-dark">{t('closing_title', { name: woning.naam })}</h2>
                 <p className="mt-mw-3 text-body text-moroww-ink-2">
-                  {[prijsLabel, opAanvraag || labelAanvraag ? (isNl ? 'op aanvraag' : 'on request') : labelViaMoroww ? (isNl ? 'rechtstreeks via moroww' : 'directly through moroww') : t('trust_cancel')].filter(Boolean).join(' · ')}
+                  {[prijsLabel, opAanvraag || labelAanvraag ? (isNl ? 'op aanvraag' : isFr ? 'sur demande' : 'on request') : labelViaMoroww ? (isNl ? 'rechtstreeks via moroww' : isFr ? 'en direct via moroww' : 'directly through moroww') : t('trust_cancel')].filter(Boolean).join(' · ')}
                 </p>
                 <NaarBoekenKnop
                   doelIds={['boeken', 'boeken-mobiel']}
@@ -828,7 +834,7 @@ export default async function WoningDetailPage({ params }: Props) {
               <div className={`${GLAS_LICHT} max-w-lg rounded-3xl p-mw-5 md:p-mw-6`}>
                 <h2 className="text-h2 text-moroww-dark">{t('closing_title', { name: woning.naam })}</h2>
                 <p className="mt-mw-3 text-body text-moroww-ink-2">
-                  {isNl ? 'Je boekt rechtstreeks bij de eigenaar.' : 'You book directly with the owner.'}
+                  {isNl ? 'Je boekt rechtstreeks bij de eigenaar.' : isFr ? 'Vous réservez directement auprès du propriétaire.' : 'You book directly with the owner.'}
                 </p>
                 <a
                   href={extern}
@@ -836,7 +842,7 @@ export default async function WoningDetailPage({ params }: Props) {
                   rel="noopener"
                   className="mt-mw-5 inline-flex rounded-full px-mw-5 py-3 font-semibold bg-moroww-orange text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
                 >
-                  {isNl ? 'bekijk data en prijs ↗' : 'see dates and price ↗'}
+                  {isNl ? 'bekijk data en prijs ↗' : isFr ? 'voir les dates et le prix ↗' : 'see dates and price ↗'}
                 </a>
               </div>
             </div>
@@ -849,7 +855,7 @@ export default async function WoningDetailPage({ params }: Props) {
       {verwant.length > 0 && (
         <section className="mx-auto max-w-7xl px-6 md:px-12 mt-mw-10 pb-mw-10">
           <h2 className="text-h2 text-moroww-dark">
-            {woning.buitenland ? (isNl ? 'ook in de collectie' : 'also in the collection') : t('more_in', { collection: woning.collectie })}
+            {woning.buitenland ? (isNl ? 'ook in de collectie' : isFr ? 'aussi dans la collection' : 'also in the collection') : t('more_in', { collection: woning.collectie })}
           </h2>
           <div className="mt-mw-5 grid grid-cols-1 md:grid-cols-2 gap-8">
             {verwant.map((w) => (

@@ -58,6 +58,7 @@ export function BoekWidget({
   const [melding, setMelding] = useState<string | null>(null)
   const [verzend, setVerzend] = useState<'idle' | 'bezig' | 'klaar' | 'fout'>('idle')
   const nl = locale === 'nl'
+  const fr = locale === 'fr'
   // Op aanvraag en de iCal antwoordt niet: de gast kan toch data kiezen, de
   // eigenaar bevestigt de beschikbaarheid.
   const zonderKalender = !!aanvraag && kalenderFout
@@ -99,7 +100,7 @@ export function BoekWidget({
   const jaar = nu.getUTCFullYear()
   const maand = nu.getUTCMonth() + maandIndex
   const raster = useMemo(() => maandRaster(jaar, maand), [jaar, maand])
-  const maandLabel = new Intl.DateTimeFormat(locale === 'nl' ? 'nl-BE' : 'en-GB', {
+  const maandLabel = new Intl.DateTimeFormat(locale === 'nl' ? 'nl-BE' : locale === 'fr' ? 'fr-BE' : 'en-GB', {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
@@ -183,14 +184,14 @@ export function BoekWidget({
   // Kosteloos annuleren tot 30 dagen vóór aankomst (voorwaarden art. 5.2).
   const annulerenTot = aankomst ? plusDagen(aankomst, -30) : ''
   const kort = (d: string) =>
-    new Intl.DateTimeFormat(locale === 'nl' ? 'nl-BE' : 'en-GB', {
+    new Intl.DateTimeFormat(locale === 'nl' ? 'nl-BE' : locale === 'fr' ? 'fr-BE' : 'en-GB', {
       day: 'numeric',
       month: 'long',
       timeZone: 'UTC',
     }).format(new Date(`${d}T00:00:00Z`))
 
   const fmt = (n: number, valuta: string) =>
-    new Intl.NumberFormat(locale === 'nl' ? 'nl-BE' : 'en-GB', {
+    new Intl.NumberFormat(locale === 'nl' ? 'nl-BE' : locale === 'fr' ? 'fr-BE' : 'en-GB', {
       style: 'currency',
       currency: valuta,
       maximumFractionDigits: 0,
@@ -302,7 +303,7 @@ export function BoekWidget({
               }}
               className="text-sm underline underline-offset-2 hover:text-moroww-dark"
             >
-              {nl ? 'andere data' : 'change dates'}
+              {nl ? 'andere data' : fr ? 'modifier les dates' : 'change dates'}
             </button>
           </p>
           {offerteStatus === 'laden' && <p className="mt-1 text-moroww-ink-2">{t('calculating')}</p>}
@@ -327,7 +328,7 @@ export function BoekWidget({
               </p>
               {viaMoroww && (
                 <p className="mt-1 text-sm text-moroww-ink-2">
-                  {nl ? 'Alles inbegrepen. Geen servicekosten.' : 'Everything included. No service fees.'}
+                  {nl ? 'Alles inbegrepen. Geen servicekosten.' : fr ? 'Tout est inclus. Sans frais de service.' : 'Everything included. No service fees.'}
                 </p>
               )}
               {!viaMoroww && annulerenTot > vandaag && (
@@ -346,16 +347,16 @@ export function BoekWidget({
             {aanvraag.viaMoroww
               ? nl
                 ? `Je aanvraag voor ${aanvraag.naam} is verstuurd. moroww bevestigt de beschikbaarheid, de prijs en de voorwaarden per mail.`
-                : `Your request for ${aanvraag.naam} has been sent. moroww confirms availability, price and terms by email.`
+                : fr ? `Votre demande pour ${aanvraag.naam} a été envoyée. moroww confirme la disponibilité, le prix et les conditions par e-mail.` : `Your request for ${aanvraag.naam} has been sent. moroww confirms availability, price and terms by email.`
               : nl
                 ? `Je aanvraag is verstuurd. We brengen je in contact met de eigenaars van ${aanvraag.naam}. Zij bevestigen de beschikbaarheid, de prijs en de voorwaarden.`
-                : `Your request has been sent. We put you in touch with the owners of ${aanvraag.naam}. They confirm availability, price and terms.`}
+                : fr ? `Votre demande a été envoyée. Nous vous mettons en contact avec les propriétaires de ${aanvraag.naam}. Ils confirment la disponibilité, le prix et les conditions.` : `Your request has been sent. We put you in touch with the owners of ${aanvraag.naam}. They confirm availability, price and terms.`}
           </p>
         ) : aankomst && vertrek ? (
           <form onSubmit={stuurAanvraag} className="mt-mw-4 space-y-mw-3">
             <input type="text" name="website_url" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
             {[
-              { naam: 'naam', label: nl ? 'Naam' : 'Name', type: 'text', auto: 'name', verplicht: true },
+              { naam: 'naam', label: nl ? 'Naam' : fr ? 'Nom' : 'Name', type: 'text', auto: 'name', verplicht: true },
               { naam: 'email', label: t('email'), type: 'email', auto: 'email', verplicht: true },
               { naam: 'telefoon', label: t('phone'), type: 'tel', auto: 'tel', verplicht: false },
             ].map((v) => (
@@ -372,7 +373,7 @@ export function BoekWidget({
               </label>
             ))}
             <label className="block text-sm text-moroww-ink-2">
-              {nl ? 'Je vraag of gelegenheid (optioneel)' : 'Your question or occasion (optional)'}
+              {nl ? 'Je vraag of gelegenheid (optioneel)' : fr ? 'Votre question ou votre occasion (facultatif)' : 'Your question or occasion (optional)'}
               <textarea
                 name="bericht"
                 rows={3}
@@ -382,13 +383,13 @@ export function BoekWidget({
               />
             </label>
             <p className="text-sm text-moroww-ink-2">
-              {nl ? 'De eigenaars bevestigen of je data vrij zijn.' : 'The owners confirm whether your dates are free.'}
+              {nl ? 'De eigenaars bevestigen of je data vrij zijn.' : fr ? 'Les propriétaires confirment si vos dates sont libres.' : 'The owners confirm whether your dates are free.'}
             </p>
             {verzend === 'fout' && (
               <p className="text-sm text-moroww-dark" role="alert">
                 {nl
                   ? 'Je aanvraag is niet verstuurd. Probeer opnieuw of mail naar info@moroww.com.'
-                  : 'Your request was not sent. Try again or email info@moroww.com.'}
+                  : fr ? 'Votre demande n\'a pas été envoyée. Réessayez ou écrivez à info@moroww.com.' : 'Your request was not sent. Try again or email info@moroww.com.'}
               </p>
             )}
             {verzend === 'fout' && (
@@ -399,7 +400,7 @@ export function BoekWidget({
               disabled={verzend === 'bezig'}
               className="flex w-full justify-center rounded-full px-mw-4 py-3 font-semibold bg-moroww-orange text-moroww-dark hover:bg-moroww-orange/85 transition-colors disabled:opacity-60"
             >
-              {verzend === 'bezig' ? t('processing') : nl ? 'verstuur je aanvraag' : 'send your request'}
+              {verzend === 'bezig' ? t('processing') : nl ? 'verstuur je aanvraag' : fr ? 'envoyer votre demande' : 'send your request'}
             </button>
           </form>
         ) : (
@@ -416,7 +417,7 @@ export function BoekWidget({
           }}
           className="mt-mw-4 flex w-full justify-center rounded-full px-mw-4 py-3 font-semibold bg-moroww-orange text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
         >
-          {viaMoroww ? (nl ? 'boek dit verblijf' : 'book this stay') : t('continue')}
+          {viaMoroww ? (nl ? 'boek dit verblijf' : fr ? 'réserver ce séjour' : 'book this stay') : t('continue')}
         </Link>
       ) : (
         <p className="mt-mw-4 text-audit text-moroww-ink-2 text-center">

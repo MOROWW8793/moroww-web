@@ -10,14 +10,15 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const isNl = locale === "nl";
+  const isFr = locale === "fr";
   return siteMetadata({
-    titel: isNl ? "Boekingsvoorwaarden via moroww" : "Booking terms through moroww",
+    titel: isNl ? "Boekingsvoorwaarden via moroww" : isFr ? "Conditions de réservation via moroww" : "Booking terms through moroww",
     beschrijving: isNl
       ? "De voorwaarden voor een verblijf dat je via moroww.com boekt en betaalt: boeking, betaling en annulering."
-      : "The terms for a stay you book and pay for on moroww.com: booking, payment and cancellation.",
-    pad: isNl ? "/boekingsvoorwaarden" : "/en/booking-terms",
-    locale: isNl ? "nl" : "en",
-    hreflang: { nl: "/boekingsvoorwaarden", en: "/en/booking-terms" },
+      : isFr ? "Les conditions d'un séjour que vous réservez et payez sur moroww.com : réservation, paiement et annulation." : "The terms for a stay you book and pay for on moroww.com: booking, payment and cancellation.",
+    pad: isNl ? "/boekingsvoorwaarden" : isFr ? "/fr/conditions-de-reservation" : "/en/booking-terms",
+    locale: isNl ? "nl" : isFr ? "fr" : "en",
+    hreflang: { nl: "/boekingsvoorwaarden", en: "/en/booking-terms", fr: "/fr/conditions-de-reservation" },
   });
 }
 

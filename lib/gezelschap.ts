@@ -11,32 +11,32 @@ import type { Woning } from '@/lib/woningen'
 export type Gezelschap = 'koppels' | 'gezinnen' | 'samen'
 export const GEZELSCHAPPEN: Gezelschap[] = ['koppels', 'gezinnen', 'samen']
 
-export const GEZELSCHAP_NAAM: Record<Gezelschap, { nl: string; en: string }> = {
-  koppels: { nl: 'koppels', en: 'couples' },
-  gezinnen: { nl: 'gezinnen', en: 'families' },
-  samen: { nl: 'familie of vrienden samen', en: 'family or friends together' },
+export const GEZELSCHAP_NAAM: Record<Gezelschap, { nl: string; en: string; fr: string }> = {
+  koppels: { nl: 'koppels', en: 'couples', fr: 'couples' },
+  gezinnen: { nl: 'gezinnen', en: 'families', fr: 'familles' },
+  samen: { nl: 'familie of vrienden samen', en: 'family or friends together', fr: 'en famille ou entre amis' },
 }
 
 /** Voor de afrekenstap: wie komt er mee. */
-export const GEZELSCHAP_KEUZE: Record<Gezelschap, { nl: string; en: string }> = {
-  koppels: { nl: 'met z’n tweeën', en: 'the two of us' },
-  gezinnen: { nl: 'met het gezin', en: 'with the family' },
-  samen: { nl: 'met familie of vrienden', en: 'with family or friends' },
+export const GEZELSCHAP_KEUZE: Record<Gezelschap, { nl: string; en: string; fr: string }> = {
+  koppels: { nl: 'met z’n tweeën', en: 'the two of us', fr: 'à deux' },
+  gezinnen: { nl: 'met het gezin', en: 'with the family', fr: 'en famille' },
+  samen: { nl: 'met familie of vrienden', en: 'with family or friends', fr: 'avec la famille ou des amis' },
 }
 
 /** Voor de ingangen op de homepage. */
-export const GEZELSCHAP_INGANG: Record<Gezelschap, { kop: { nl: string; en: string }; zin: { nl: string; en: string } }> = {
+export const GEZELSCHAP_INGANG: Record<Gezelschap, { kop: { nl: string; en: string; fr: string }; zin: { nl: string; en: string; fr: string } }> = {
   koppels: {
-    kop: { nl: 'met z’n tweeën', en: 'the two of you' },
-    zin: { nl: 'Huizen om samen even helemaal weg te zijn.', en: 'Homes to get away together, properly.' },
+    kop: { nl: 'met z’n tweeën', en: 'the two of you', fr: 'à deux' },
+    zin: { nl: 'Huizen om samen even helemaal weg te zijn.', en: 'Homes to get away together, properly.', fr: 'Des maisons pour s\'évader vraiment, à deux.' },
   },
   gezinnen: {
-    kop: { nl: 'met het gezin', en: 'with the family' },
-    zin: { nl: 'Ruimte voor iedereen, en een tuin of het strand vlakbij.', en: 'Room for everyone, with a garden or the beach nearby.' },
+    kop: { nl: 'met het gezin', en: 'with the family', fr: 'en famille' },
+    zin: { nl: 'Ruimte voor iedereen, en een tuin of het strand vlakbij.', en: 'Room for everyone, with a garden or the beach nearby.', fr: 'De la place pour tous, avec un jardin ou la plage tout près.' },
   },
   samen: {
-    kop: { nl: 'met familie of vrienden', en: 'with family or friends' },
-    zin: { nl: 'Grote huizen voor wie samen wil zijn, rustig en met elkaar.', en: 'Large homes for being together, calm and with each other.' },
+    kop: { nl: 'met familie of vrienden', en: 'with family or friends', fr: 'avec la famille ou des amis' },
+    zin: { nl: 'Grote huizen voor wie samen wil zijn, rustig en met elkaar.', en: 'Large homes for being together, calm and with each other.', fr: 'De grandes maisons pour être ensemble, au calme.' },
   },
 }
 

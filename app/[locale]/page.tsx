@@ -54,16 +54,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   return siteMetadata({
     titel: isNl
       ? 'moroww — geselecteerde vakantiewoningen in België'
-      : 'moroww — selected holiday homes in Belgium',
+      : isFr ? 'moroww — maisons de vacances choisies en Belgique' : 'moroww — selected holiday homes in Belgium',
     beschrijving: isNl
       ? 'Twee collecties, één standaard. Elke woning persoonlijk bezocht voor ze in de collectie komt.'
-      : 'Two collections, one standard. Every home visited in person before it joins the collection.',
-    pad: isNl ? '/' : '/en',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/', en: '/en' },
+      : isFr ? 'Deux collections, un seul standard. Chaque maison est visitée en personne avant d\'entrer dans la collection.' : 'Two collections, one standard. Every home visited in person before it joins the collection.',
+    pad: isNl ? '/' : isFr ? '/fr' : '/en',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/', en: '/en', fr: '/fr' },
   })
 }
 
@@ -76,9 +77,10 @@ export default async function HomePage({
   setRequestLocale(locale)
   await getTranslations({ locale, namespace: 'home' })
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   // Prefix voor de Deur-hrefs: NL zonder prefix, EN met /en. Deur gebruikt
   // een gewone next/link (geen next-intl Link) en verwacht een absoluut pad.
-  const prefix = isNl ? '' : '/en'
+  const prefix = isNl ? '' : isFr ? '/fr' : '/en'
   const collectie = alleWoningen(locale)
   const uitgelicht = UITGELICHT.map((id) => collectie.find((w) => w.id === id)).filter((w) => w !== undefined)
 
@@ -111,10 +113,10 @@ export default async function HomePage({
           <WoningKaarten woningen={uitgelicht} locale={locale as Locale} plekVoorEigenaar vasteVolgorde />
           <p className="mt-mw-8 flex justify-center">
             <Link
-              href={`${prefix}${isNl ? '/collectie' : '/collection'}`}
+              href={`${prefix}${isNl ? '/collectie' : isFr ? '/collection' : '/collection'}`}
               className="inline-flex items-center min-h-[52px] rounded-full bg-moroww-orange px-mw-6 py-3 font-semibold text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
             >
-              {isNl ? `bekijk alle ${collectie.length} huizen →` : `see all ${collectie.length} homes →`}
+              {isNl ? `bekijk alle ${collectie.length} huizen →` : isFr ? `voir les ${collectie.length} maisons →` : `see all ${collectie.length} homes →`}
             </Link>
           </p>
         </div>
@@ -139,17 +141,17 @@ export default async function HomePage({
         <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-mw-4">
           <Deur
             naam="the shore"
-            tagline={isNl ? 'waar het licht verandert' : 'where the light shifts'}
+            tagline={isNl ? 'waar het licht verandert' : isFr ? 'là où la lumière change' : 'where the light shifts'}
             href={`${prefix}/the-shore`}
             beeld={beeldOfNull('/images/home/shore-door.jpg')}
-            beeldAlt={isNl ? 'de Belgische kust' : 'the Belgian coast'}
+            beeldAlt={isNl ? 'de Belgische kust' : isFr ? 'la côte belge' : 'the Belgian coast'}
           />
           <Deur
             naam="the fields"
-            tagline={isNl ? 'waar het stil blijft' : 'where the quiet stays'}
+            tagline={isNl ? 'waar het stil blijft' : isFr ? 'là où le calme demeure' : 'where the quiet stays'}
             href={`${prefix}/the-fields`}
             beeld={beeldOfNull('/images/home/fields-door.jpg')}
-            beeldAlt={isNl ? 'het platteland' : 'the countryside'}
+            beeldAlt={isNl ? 'het platteland' : isFr ? 'la campagne' : 'the countryside'}
           />
         </div>
       </section>

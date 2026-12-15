@@ -12,12 +12,13 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'morowwos' })
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   return siteMetadata({
     titel: t('meta_title'),
     beschrijving: t('meta_description'),
-    pad: isNl ? '/moroww-os' : '/en/moroww-os',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/moroww-os', en: '/en/moroww-os' },
+    pad: isNl ? '/moroww-os' : isFr ? '/fr/moroww-os' : '/en/moroww-os',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/moroww-os', en: '/en/moroww-os', fr: '/fr/moroww-os' },
   })
 }
 

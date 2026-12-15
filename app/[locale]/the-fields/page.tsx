@@ -13,15 +13,16 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'thefields' })
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   const fieldsCount = alleWoningen(locale).filter((w) => w.collectie === 'the fields').length
   return siteMetadata({
     titel: t('meta_title'),
     beschrijving: t('meta_description', {
-      countWord: countWord(fieldsCount, isNl ? 'nl' : 'en', true),
+      countWord: countWord(fieldsCount, isNl ? 'nl' : isFr ? 'fr' : 'en', true),
     }),
-    pad: isNl ? '/the-fields' : '/en/the-fields',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/the-fields', en: '/en/the-fields' },
+    pad: isNl ? '/the-fields' : isFr ? '/fr/the-fields' : '/en/the-fields',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/the-fields', en: '/en/the-fields', fr: '/fr/the-fields' },
   })
 }
 

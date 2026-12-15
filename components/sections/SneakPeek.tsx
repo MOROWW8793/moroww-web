@@ -27,15 +27,16 @@ const TEASERS: Teaser[] = []
 
 export function SneakPeek({ locale }: { locale: string }) {
   if (TEASERS.length === 0) return null
-  const isNl = locale !== 'en'
+  const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   const pick = (v: { nl: string; en: string }) => (isNl ? v.nl : v.en)
 
   return (
     <section className="w-full px-6 md:px-16 lg:px-24 py-20">
       <div className="max-w-6xl mx-auto">
-        <AuditLijn density="quiet" items={[isNl ? 'binnenkort' : 'coming soon']} />
+        <AuditLijn density="quiet" items={[isNl ? 'binnenkort' : isFr ? 'bientôt' : 'coming soon']} />
         <h2 className="mt-mw-4 text-h2 text-moroww-dark max-w-[52ch]">
-          {isNl ? 'een nieuwe woning aan de kust.' : 'a new home on the coast.'}
+          {isNl ? 'een nieuwe woning aan de kust.' : isFr ? 'une nouvelle maison à la côte.' : 'a new home on the coast.'}
         </h2>
         <div className="mt-mw-8 flex flex-col gap-mw-8">
           {TEASERS.map((teaser) => (

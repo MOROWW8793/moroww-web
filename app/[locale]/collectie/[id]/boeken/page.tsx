@@ -26,7 +26,7 @@ export default async function BoekenPage({ params, searchParams }: Props) {
     if (!isIsoDatum(q.aankomst) || !isIsoDatum(q.vertrek) || q.aankomst >= q.vertrek || !Number.isInteger(g) || g < 1 || g > label.maxGasten) {
       notFound();
     }
-    const regeling = await labelAnnulering(label.id, locale !== "en");
+    const regeling = await labelAnnulering(label.id, locale === "en" ? "en" : locale === "fr" ? "fr" : "nl");
     if (!regeling) notFound();
     return (
       <Register kant="gast">

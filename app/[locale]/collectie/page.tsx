@@ -19,14 +19,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   return siteMetadata({
-    titel: isNl ? 'De collectie — geselecteerde vakantiewoningen' : 'The collection — selected holiday homes',
+    titel: isNl ? 'De collectie — geselecteerde vakantiewoningen' : isFr ? 'La collection — maisons de vacances choisies' : 'The collection — selected holiday homes',
     beschrijving: isNl
       ? 'Karaktervolle vakantiewoningen, elk persoonlijk bezocht en geselecteerd. Per huis alles op een rij: slaapkamers, gasten, buitenruimte, parking en prijs.'
-      : 'Holiday homes with character, each visited in person and selected. Everything per home side by side: bedrooms, guests, outdoor space, parking and price.',
-    pad: isNl ? '/collectie' : '/en/collection',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/collectie', en: '/en/collection' },
+      : isFr ? 'Des maisons de vacances de caractère, chacune visitée en personne et choisie. Tout, maison par maison, côte à côte : chambres, voyageurs, espace extérieur, parking et prix.' : 'Holiday homes with character, each visited in person and selected. Everything per home side by side: bedrooms, guests, outdoor space, parking and price.',
+    pad: isNl ? '/collectie' : isFr ? '/fr/collection' : '/en/collection',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/collectie', en: '/en/collection', fr: '/fr/collection' },
   })
 }
 
@@ -42,7 +43,8 @@ export default async function CollectiePage({
   const gezelschap = isGezelschap(voor) ? voor : null
   setRequestLocale(locale)
   const isNl = locale === 'nl'
-  const loc: Locale = isNl ? 'nl' : 'en'
+  const isFr = locale === 'fr'
+  const loc: Locale = isNl ? 'nl' : isFr ? 'fr' : 'en'
   const woningen = alleWoningen(locale)
   const aantalHoofd = countWord(woningen.length, loc, true)
   const slides = sortForCollectie(woningen).map((w) => ({ id: w.id, src: w.heroFoto, naam: w.naam, plaats: w.locatie }))
@@ -52,27 +54,27 @@ export default async function CollectiePage({
       <CollectieHero
         slides={slides}
         labels={{
-          pauzeer: isNl ? 'pauzeer de foto’s' : 'pause the photos',
-          speel: isNl ? 'speel de foto’s af' : 'play the photos',
-          dia: isNl ? 'foto' : 'photo',
+          pauzeer: isNl ? 'pauzeer de foto’s' : isFr ? 'mettre les photos en pause' : 'pause the photos',
+          speel: isNl ? 'speel de foto’s af' : isFr ? 'lancer les photos' : 'play the photos',
+          dia: isNl ? 'foto' : isFr ? 'photo' : 'photo',
         }}
       >
-        <p className="text-audit text-white/80">{isNl ? 'de collectie' : 'the collection'}</p>
+        <p className="text-audit text-white/80">{isNl ? 'de collectie' : isFr ? 'la collection' : 'the collection'}</p>
         <h1 className="mt-mw-3 text-[clamp(2.4rem,5vw,4.75rem)] leading-[1.02] tracking-[-0.02em] font-semibold text-white max-w-[18ch] drop-shadow-md">
-          {isNl ? 'verblijven die kloppen.' : 'stays that are right.'}
+          {isNl ? 'verblijven die kloppen.' : isFr ? 'des séjours qui sonnent juste.' : 'stays that are right.'}
         </h1>
         <p className="mt-mw-4 text-body-lg text-white/90 max-w-[56ch] drop-shadow">
           {/* Op een gsm enkel het tweede deel: korter, en leesbaar op de foto. */}
           <span className="hidden sm:inline">
             {isNl
               ? 'We bouwen de plek waar je overal ter wereld een verblijf vindt dat klopt. '
-              : 'We are building the place where you find a stay that is right, anywhere in the world. '}
+              : isFr ? 'Nous construisons l\'endroit où vous trouvez un séjour qui sonne juste, partout dans le monde. ' : 'We are building the place where you find a stay that is right, anywhere in the world. '}
           </span>
           {isNl
             ? `${aantalHoofd} karaktervolle huizen onder één label, van de Belgische kust tot de Provence en Spanje.`
-            : `${aantalHoofd} homes with character under one label, from the Belgian coast to Provence and Spain.`}
+            : isFr ? `${aantalHoofd} maisons de caractère sous un seul label, de la côte belge à la Provence et à l'Espagne.` : `${aantalHoofd} homes with character under one label, from the Belgian coast to Provence and Spain.`}
         </p>
-        <StreekNav actief="alles" isNl={isNl} />
+        <StreekNav actief="alles" locale={loc} />
       </CollectieHero>
 
       {/* ── OVERZICHT ── */}

@@ -25,55 +25,56 @@ export interface Blok {
 }
 
 export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regeling: Annulering | null): { blokken: Blok[]; verhuur: string[]; ontbrekend: string[] } {
-  const nl = locale !== 'en'
+  const nl = locale === 'nl'
+  const fr = locale === 'fr'
   const blokken: Blok[] = []
   const ontbrekend: string[] = []
   const viaMoroww = wijze === 'eigen' || wijze === 'label' || wijze === 'labelAanvraag'
 
   // Aankomst en vertrek
   const aankomst: string[] = []
-  if (w.inCheckin) aankomst.push(nl ? `Inchecken vanaf ${w.inCheckin}` : `Check-in from ${w.inCheckin}`)
+  if (w.inCheckin) aankomst.push(nl ? `Inchecken vanaf ${w.inCheckin}` : fr ? `Arrivée à partir de ${w.inCheckin}` : `Check-in from ${w.inCheckin}`)
   else ontbrekend.push('incheckuur')
-  if (w.uitCheckin) aankomst.push(nl ? `Uitchecken voor ${w.uitCheckin}` : `Check-out before ${w.uitCheckin}`)
+  if (w.uitCheckin) aankomst.push(nl ? `Uitchecken voor ${w.uitCheckin}` : fr ? `Départ avant ${w.uitCheckin}` : `Check-out before ${w.uitCheckin}`)
   else ontbrekend.push('uitcheckuur')
-  if (viaMoroww) aankomst.push(nl ? 'Aankomstinfo na je boeking' : 'Arrival details after booking')
-  if (aankomst.length) blokken.push({ sleutel: 'aankomst', titel: nl ? 'aankomst en vertrek' : 'arrival and departure', regels: aankomst })
+  if (viaMoroww) aankomst.push(nl ? 'Aankomstinfo na je boeking' : fr ? 'Détails de l\'arrivée après la réservation' : 'Arrival details after booking')
+  if (aankomst.length) blokken.push({ sleutel: 'aankomst', titel: nl ? 'aankomst en vertrek' : fr ? 'arrivée et départ' : 'arrival and departure', regels: aankomst })
 
   // Huisregels
   if (!w.maxGasten) ontbrekend.push('maximum aantal gasten')
-  blokken.push({ sleutel: 'regels', titel: nl ? 'huisregels' : 'house rules', regels: huisregels(w, locale) })
+  blokken.push({ sleutel: 'regels', titel: nl ? 'huisregels' : fr ? 'règlement de la maison' : 'house rules', regels: huisregels(w, locale) })
 
   // Annuleren
   if (wijze === 'eigen') {
     blokken.push({
       sleutel: 'annuleren',
-      titel: nl ? 'annuleren' : 'cancellation',
+      titel: nl ? 'annuleren' : fr ? 'annulation' : 'cancellation',
       regels: nl
         ? ['Volledig terug tot 30 dagen voor aankomst', 'Daarna de helft terug', 'Niet komen opdagen: niets terug']
         : ['Full refund up to 30 days before arrival', 'Half refunded after that', 'No-show: no refund'],
-      link: { href: '/voorwaarden', tekst: nl ? 'alle voorwaarden' : 'full terms' },
+      link: { href: '/voorwaarden', tekst: nl ? 'alle voorwaarden' : fr ? 'conditions complètes' : 'full terms' },
     })
   } else if (wijze === 'label') {
     if (!regeling) ontbrekend.push('annuleringsregeling uit Hostaway (niet op te halen)')
     blokken.push({
       sleutel: 'annuleren',
-      titel: nl ? 'annuleren' : 'cancellation',
+      titel: nl ? 'annuleren' : fr ? 'annulation' : 'cancellation',
       regels: regeling
         ? regeling.regels
-        : [nl ? 'Je ziet de regels voor je betaalt' : 'You see the rules before you pay'],
-      link: { href: '/boekingsvoorwaarden', tekst: nl ? 'alle voorwaarden' : 'full terms' },
+        : [nl ? 'Je ziet de regels voor je betaalt' : fr ? 'Vous voyez les règles avant de payer' : 'You see the rules before you pay'],
+      link: { href: '/boekingsvoorwaarden', tekst: nl ? 'alle voorwaarden' : fr ? 'conditions complètes' : 'full terms' },
     })
   } else if (wijze === 'labelAanvraag') {
     blokken.push({
       sleutel: 'annuleren',
-      titel: nl ? 'annuleren' : 'cancellation',
-      regels: [nl ? 'Je krijgt de voorwaarden bij de bevestiging, voor je iets betaalt' : 'You receive the terms with the confirmation, before you pay anything'],
+      titel: nl ? 'annuleren' : fr ? 'annulation' : 'cancellation',
+      regels: [nl ? 'Je krijgt de voorwaarden bij de bevestiging, voor je iets betaalt' : fr ? 'Vous recevez les conditions avec la confirmation, avant de payer quoi que ce soit' : 'You receive the terms with the confirmation, before you pay anything'],
     })
   } else if (wijze === 'extern' || wijze === 'aanvraag') {
     blokken.push({
       sleutel: 'annuleren',
-      titel: nl ? 'annuleren' : 'cancellation',
-      regels: [nl ? 'Volgens de voorwaarden van de eigenaar' : "According to the owner's terms"],
+      titel: nl ? 'annuleren' : fr ? 'annulation' : 'cancellation',
+      regels: [nl ? 'Volgens de voorwaarden van de eigenaar' : fr ? "Selon les conditions du propriétaire" : "According to the owner's terms"],
     })
   }
 
@@ -81,7 +82,7 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
   if (wijze === 'eigen') {
     blokken.push({
       sleutel: 'prijs',
-      titel: nl ? 'prijs en betalen' : 'price and payment',
+      titel: nl ? 'prijs en betalen' : fr ? 'prix et paiement' : 'price and payment',
       regels: nl
         ? ['Schoonmaak, btw en toeristenbelasting inbegrepen', 'De helft bij boeking, de rest 30 dagen voor aankomst', 'Betalen met je kaart']
         : ['Cleaning, VAT and tourist tax included', 'Half when booking, the rest 30 days before arrival', 'Pay by card'],
@@ -89,7 +90,7 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
   } else if (wijze === 'label') {
     blokken.push({
       sleutel: 'prijs',
-      titel: nl ? 'prijs en betalen' : 'price and payment',
+      titel: nl ? 'prijs en betalen' : fr ? 'prix et paiement' : 'price and payment',
       regels: nl
         ? ['Schoonmaak en toeristenbelasting inbegrepen', 'Geen servicekosten', 'Alles bij boeking, met je kaart']
         : ['Cleaning and tourist tax included', 'No service fees', 'Paid in full when booking, by card'],
@@ -97,7 +98,7 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
   } else if (wijze === 'labelAanvraag') {
     blokken.push({
       sleutel: 'prijs',
-      titel: nl ? 'prijs en betalen' : 'price and payment',
+      titel: nl ? 'prijs en betalen' : fr ? 'prix et paiement' : 'price and payment',
       regels: nl
         ? ['Je stuurt eerst een aanvraag, nog zonder te betalen', 'moroww bevestigt beschikbaarheid en prijs per mail']
         : ['You send a request first, without paying', 'moroww confirms availability and price by email'],
@@ -105,8 +106,8 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
   } else if (wijze === 'extern' || wijze === 'aanvraag') {
     blokken.push({
       sleutel: 'prijs',
-      titel: nl ? 'prijs en betalen' : 'price and payment',
-      regels: [nl ? 'Bij de eigenaar' : 'With the owner'],
+      titel: nl ? 'prijs en betalen' : fr ? 'prix et paiement' : 'price and payment',
+      regels: [nl ? 'Bij de eigenaar' : fr ? 'Auprès du propriétaire' : 'With the owner'],
     })
   }
 
@@ -116,20 +117,20 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
   const veilig = details ? voorzieningenPerGroep(details.voorzieningen).find((g) => g.groep === groepen.veiligheid) : undefined
   const veiligheid = veilig ? veilig.items.map((i) => (nl ? i.nl : i.en)) : []
   if (w.geluidssensor)
-    veiligheid.push(nl ? 'Geluidsmeter, zonder camera of opname' : 'Noise meter, no camera or recording')
-  if (veiligheid.length) blokken.push({ sleutel: 'veiligheid', titel: nl ? 'veiligheid' : 'safety', regels: veiligheid.map(hoofdletter) })
+    veiligheid.push(nl ? 'Geluidsmeter, zonder camera of opname' : fr ? 'Sonomètre, pas de caméra ni d\'enregistrement' : 'Noise meter, no camera or recording')
+  if (veiligheid.length) blokken.push({ sleutel: 'veiligheid', titel: nl ? 'veiligheid' : fr ? 'sécurité' : 'safety', regels: veiligheid.map(hoofdletter) })
   else ontbrekend.push('veiligheid (rookmelder, CO-melder, brandblusser)')
 
   // Wie verhuurt
   const verhuur: string[] = []
   if (wijze === 'eigen')
-    verhuur.push(nl ? 'Verhuurd door de eigenaar, geboekt en betaald via moroww' : 'Rented out by the owner, booked and paid through moroww')
+    verhuur.push(nl ? 'Verhuurd door de eigenaar, geboekt en betaald via moroww' : fr ? 'Louée par le propriétaire, réservée et payée via moroww' : 'Rented out by the owner, booked and paid through moroww')
   else if (wijze === 'label')
-    verhuur.push(nl ? 'Geboekt en betaald via moroww, verblijf verzorgd door de beheerder' : 'Booked and paid through moroww, stay looked after by the manager')
+    verhuur.push(nl ? 'Geboekt en betaald via moroww, verblijf verzorgd door de beheerder' : fr ? 'Réservée et payée via moroww, séjour pris en charge par le gestionnaire' : 'Booked and paid through moroww, stay looked after by the manager')
   else if (wijze === 'labelAanvraag')
-    verhuur.push(nl ? 'Aangevraagd via moroww, verblijf verzorgd door de beheerder' : 'Requested through moroww, stay looked after by the manager')
-  else if (wijze === 'extern' || wijze === 'aanvraag') verhuur.push(nl ? 'Verhuurd door de eigenaar zelf' : 'Rented out by the owner directly')
-  if (w.vergunningsnummer) verhuur.push(nl ? `Registratienummer ${w.vergunningsnummer}` : `Registration number ${w.vergunningsnummer}`)
+    verhuur.push(nl ? 'Aangevraagd via moroww, verblijf verzorgd door de beheerder' : fr ? 'Demandée via moroww, séjour pris en charge par le gestionnaire' : 'Requested through moroww, stay looked after by the manager')
+  else if (wijze === 'extern' || wijze === 'aanvraag') verhuur.push(nl ? 'Verhuurd door de eigenaar zelf' : fr ? 'Louée directement par le propriétaire' : 'Rented out by the owner directly')
+  if (w.vergunningsnummer) verhuur.push(nl ? `Registratienummer ${w.vergunningsnummer}` : fr ? `Numéro d'enregistrement ${w.vergunningsnummer}` : `Registration number ${w.vergunningsnummer}`)
   else ontbrekend.push('registratienummer (Toerisme Vlaanderen of het lokale register)')
   if (viaMoroww) verhuur.push('moroww BV · BE1030.667.956')
 

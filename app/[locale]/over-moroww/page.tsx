@@ -12,16 +12,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   return siteMetadata({
     titel: isNl
       ? 'Over moroww — het kwaliteitslabel voor vakantiewoningen'
-      : 'About moroww — the quality label for holiday homes',
+      : isFr ? 'À propos de moroww — le label de qualité pour les maisons de vacances' : 'About moroww — the quality label for holiday homes',
     beschrijving: isNl
       ? 'moroww brengt eigenaars, gasten en de juiste vakmensen samen rond één standaard. Waarom we moroww oprichtten, de drie takken en wie erachter staat.'
-      : 'moroww brings owners, guests and the right people together around one standard. Why we founded moroww, the three branches and who is behind it.',
-    pad: isNl ? '/over-moroww' : '/en/about',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/over-moroww', en: '/en/about' },
+      : isFr ? 'moroww réunit propriétaires, voyageurs et les bonnes personnes autour d\'un seul standard. Pourquoi nous avons fondé moroww, les trois branches et qui se trouve derrière.' : 'moroww brings owners, guests and the right people together around one standard. Why we founded moroww, the three branches and who is behind it.',
+    pad: isNl ? '/over-moroww' : isFr ? '/fr/a-propos' : '/en/about',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/over-moroww', en: '/en/about', fr: '/fr/a-propos' },
   })
 }
 

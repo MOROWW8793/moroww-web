@@ -12,12 +12,13 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'partners' });
   const isNl = locale === 'nl';
+  const isFr = locale === 'fr';
   return siteMetadata({
     titel: t('meta_title'),
     beschrijving: t('meta_description'),
-    pad: isNl ? '/partners' : '/en/partners',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/partners', en: '/en/partners' },
+    pad: isNl ? '/partners' : isFr ? '/fr/partners' : '/en/partners',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/partners', en: '/en/partners', fr: '/fr/partners' },
   });
 }
 

@@ -39,7 +39,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
   const messages = await getMessages()
 
-  const htmlLang = locale === 'nl' ? 'nl-BE' : 'en'
+  const htmlLang = locale === 'nl' ? 'nl-BE' : locale === 'fr' ? 'fr-BE' : 'en'
 
   return (
     // data-thema="v1": look uit het brandbook (verloop, glow, korrel) (app/thema-v1.css).

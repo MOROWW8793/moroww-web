@@ -40,11 +40,11 @@ export function boekbaarLabelHuis(id: unknown): LabelWoningBoekbaar | null {
 /** Annuleringsregeling van een labelhuis, live uit Hostaway. Null als ze niet op
  *  te halen is: de pagina toont dan niets en afrekenen gaat niet door, want de
  *  gast moet de regeling zien voor hij betaalt. */
-export async function labelAnnulering(woningId: string, nl: boolean): Promise<Annulering | null> {
+export async function labelAnnulering(woningId: string, taal: 'nl' | 'en' | 'fr'): Promise<Annulering | null> {
   const listingId = HOSTAWAY_LISTINGS[woningId]
   if (!listingId || !hostawayIngesteld()) return null
   try {
-    return annuleringTekst(await hostawayAnnulering(listingId), nl)
+    return annuleringTekst(await hostawayAnnulering(listingId), taal)
   } catch (err) {
     console.error('[label/annulering]', woningId, err instanceof Error ? err.message : err)
     return null
@@ -77,7 +77,7 @@ export interface LabelBoeking {
   email: string
   telefoon: string
   bedrag: number
-  taal: 'nl' | 'en'
+  taal: 'nl' | 'en' | 'fr'
   status: BoekingStatus
   stripe_sessie: string | null
   stripe_betaling: string | null
@@ -96,8 +96,8 @@ export function db() {
   })
 }
 
-const datumFmt = (d: string, taal: 'nl' | 'en') =>
-  new Intl.DateTimeFormat(taal === 'nl' ? 'nl-BE' : 'en-GB', {
+const datumFmt = (d: string, taal: 'nl' | 'en' | 'fr') =>
+  new Intl.DateTimeFormat(taal === 'nl' ? 'nl-BE' : taal === 'fr' ? 'fr-BE' : 'en-GB', {
     weekday: 'short',
     day: 'numeric',
     month: 'long',
@@ -114,29 +114,30 @@ export async function mailBoeking(b: LabelBoeking, huisNaam: string, opties: { a
   if (!process.env.RESEND_API_KEY) return
   const resend = new Resend(process.env.RESEND_API_KEY)
   const nl = b.taal === 'nl'
+  const fr = b.taal === 'fr'
   const periode = `${datumFmt(b.aankomst, b.taal)} – ${datumFmt(b.vertrek, b.taal)}`
   const bedrag = new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR' }).format(b.bedrag)
 
   const gast =
     b.status === 'bevestigd'
       ? {
-          onderwerp: nl ? `je verblijf in ${huisNaam} staat vast` : `your stay at ${huisNaam} is confirmed`,
+          onderwerp: nl ? `je verblijf in ${huisNaam} staat vast` : fr ? `votre séjour à ${huisNaam} est confirmé` : `your stay at ${huisNaam} is confirmed`,
           tekst: nl
             ? `Dag ${b.voornaam},\n\nJe verblijf in ${huisNaam} staat vast.\n\n${periode}\n${b.gasten} gasten\nbetaald: ${bedrag}\n\nEnkele dagen voor aankomst krijg je alles wat je nodig hebt om binnen te komen.\n\nWarme groet,\nmoroww`
-            : `Hi ${b.voornaam},\n\nYour stay at ${huisNaam} is confirmed.\n\n${periode}\n${b.gasten} guests\npaid: ${bedrag}\n\nA few days before arrival you receive everything you need to get in.\n\nWarm regards,\nmoroww`,
+            : fr ? `Bonjour ${b.voornaam},\n\nVotre séjour à ${huisNaam} est confirmé.\n\n${periode}\n${b.gasten} voyageurs\npayé : ${bedrag}\n\nQuelques jours avant l'arrivée, vous recevez tout ce qu'il faut pour entrer.\n\nBien cordialement,\nmoroww` : `Hi ${b.voornaam},\n\nYour stay at ${huisNaam} is confirmed.\n\n${periode}\n${b.gasten} guests\npaid: ${bedrag}\n\nA few days before arrival you receive everything you need to get in.\n\nWarm regards,\nmoroww`,
         }
       : b.status === 'geannuleerd'
         ? {
-            onderwerp: nl ? `je verblijf in ${huisNaam} is geannuleerd` : `your stay at ${huisNaam} has been cancelled`,
+            onderwerp: nl ? `je verblijf in ${huisNaam} is geannuleerd` : fr ? `votre séjour à ${huisNaam} a été annulé` : `your stay at ${huisNaam} has been cancelled`,
             tekst: nl
               ? `Dag ${b.voornaam},\n\nJe verblijf in ${huisNaam} (${periode}) is geannuleerd. Je betaling van ${bedrag} is teruggestort en staat binnen enkele werkdagen op je rekening.\n\nVragen? Antwoord gewoon op deze mail.\n\nWarme groet,\nmoroww`
-              : `Hi ${b.voornaam},\n\nYour stay at ${huisNaam} (${periode}) has been cancelled. Your payment of ${bedrag} has been refunded and reaches your account within a few working days.\n\nQuestions? Just reply to this email.\n\nWarm regards,\nmoroww`,
+              : fr ? `Bonjour ${b.voornaam},\n\nVotre séjour à ${huisNaam} (${periode}) a été annulé. Votre paiement de ${bedrag} a été remboursé et arrive sur votre compte dans quelques jours ouvrables.\n\nDes questions ? Répondez simplement à cet e-mail.\n\nBien cordialement,\nmoroww` : `Hi ${b.voornaam},\n\nYour stay at ${huisNaam} (${periode}) has been cancelled. Your payment of ${bedrag} has been refunded and reaches your account within a few working days.\n\nQuestions? Just reply to this email.\n\nWarm regards,\nmoroww`,
           }
       : {
-          onderwerp: nl ? `je boeking van ${huisNaam} is niet gelukt` : `your booking of ${huisNaam} did not go through`,
+          onderwerp: nl ? `je boeking van ${huisNaam} is niet gelukt` : fr ? `votre réservation de ${huisNaam} n'a pas abouti` : `your booking of ${huisNaam} did not go through`,
           tekst: nl
             ? `Dag ${b.voornaam},\n\nJe data in ${huisNaam} werden net door iemand anders geboekt. Je betaling van ${bedrag} is teruggestort en staat binnen enkele werkdagen op je rekening.\n\nWe helpen je graag aan andere data of een ander huis: antwoord gewoon op deze mail.\n\nWarme groet,\nmoroww`
-            : `Hi ${b.voornaam},\n\nYour dates at ${huisNaam} were just booked by someone else. Your payment of ${bedrag} has been refunded and reaches your account within a few working days.\n\nWe are happy to help with other dates or another home: just reply to this email.\n\nWarm regards,\nmoroww`,
+            : fr ? `Bonjour ${b.voornaam},\n\nVos dates à ${huisNaam} viennent d'être réservées par quelqu'un d'autre. Votre paiement de ${bedrag} a été remboursé et arrive sur votre compte dans quelques jours ouvrables.\n\nNous vous aidons volontiers pour d'autres dates ou une autre maison : répondez simplement à cet e-mail.\n\nBien cordialement,\nmoroww` : `Hi ${b.voornaam},\n\nYour dates at ${huisNaam} were just booked by someone else. Your payment of ${bedrag} has been refunded and reaches your account within a few working days.\n\nWe are happy to help with other dates or another home: just reply to this email.\n\nWarm regards,\nmoroww`,
         }
 
   const intern = [

@@ -128,7 +128,7 @@ export function Checkout({ woning, aankomst, vertrek, gasten }: Props) {
       .then((s) => {
         if (!actief || !s || !kaartRef.current) return
         const el = s
-          .elements({ locale: locale === 'nl' ? 'nl' : 'en' })
+          .elements({ locale: locale === 'nl' ? 'nl' : locale === 'fr' ? 'fr' : 'en' })
           .create('card', {
             hidePostalCode: true,
             style: {
@@ -198,7 +198,7 @@ export function Checkout({ woning, aankomst, vertrek, gasten }: Props) {
     }
   }
 
-  const taal = locale === 'nl' ? 'nl-BE' : 'en-GB'
+  const taal = locale === 'nl' ? 'nl-BE' : locale === 'fr' ? 'fr-BE' : 'en-GB'
   const fmt = (n: number) =>
     new Intl.NumberFormat(taal, { style: 'currency', currency: offerte!.valuta }).format(n)
   const datum = (d: string, lang = false) =>

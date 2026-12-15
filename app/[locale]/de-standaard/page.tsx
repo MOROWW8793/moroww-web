@@ -181,13 +181,14 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'destandaard' })
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   const beschrijving = t('meta_description')
   return siteMetadata({
     titel: t('meta_title'),
     beschrijving,
-    pad: isNl ? '/de-standaard' : '/en/the-standard',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/de-standaard', en: '/en/the-standard' },
+    pad: isNl ? '/de-standaard' : isFr ? '/fr/le-standard' : '/en/the-standard',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/de-standaard', en: '/en/the-standard', fr: '/fr/le-standard' },
   })
 }
 

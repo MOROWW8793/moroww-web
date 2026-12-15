@@ -17,12 +17,18 @@ const EN_WOORDEN: readonly string[] = [
   'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
 ]
 
+const FR_WOORDEN: readonly string[] = [
+  'zéro', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit',
+  'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze',
+  'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt',
+]
+
 export function countWord(
   n: number,
-  locale: 'nl' | 'en',
+  locale: 'nl' | 'en' | 'fr',
   capitalize = false,
 ): string {
-  const table = locale === 'nl' ? NL_WOORDEN : EN_WOORDEN
+  const table = locale === 'nl' ? NL_WOORDEN : locale === 'fr' ? FR_WOORDEN : EN_WOORDEN
   const word = n >= 0 && n <= 20 ? table[n] : String(n)
   if (!capitalize) return word
   // Nederlands "één" (accenten op beide e's) wordt aan zinsbegin "Eén":

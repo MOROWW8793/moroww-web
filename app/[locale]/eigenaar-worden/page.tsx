@@ -19,17 +19,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   return siteMetadata({
     titel: isNl
       ? 'Vakantiewoning verhuren in België met kwaliteitslabel'
-      : 'Rent out your holiday home in Belgium with a certified label',
+      : isFr ? 'Louez votre maison de vacances en Belgique avec un label certifié' : 'Rent out your holiday home in Belgium with a certified label',
     beschrijving: isNl
       ? 'Het moroww-label voor karaktervolle vakantiewoningen in België: persoonlijk bezocht, elk jaar opnieuw. Je verhuurt zelf, wij staan in voor de standaard.'
-      : 'The moroww label for holiday homes with character in Belgium: visited in person, every year again. You rent it out, we vouch for the standard.',
-    pad: isNl ? '/eigenaar-worden' : '/en/become-an-owner',
-    locale: isNl ? 'nl' : 'en',
+      : isFr ? 'Le label moroww pour les maisons de vacances de caractère en Belgique : visitées en personne, chaque année à nouveau. Vous louez, nous répondons du standard.' : 'The moroww label for holiday homes with character in Belgium: visited in person, every year again. You rent it out, we vouch for the standard.',
+    pad: isNl ? '/eigenaar-worden' : isFr ? '/fr/devenir-proprietaire' : '/en/become-an-owner',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
     ogBeeld: '/images/og-eigenaar.jpg',
-    hreflang: { nl: '/eigenaar-worden', en: '/en/become-an-owner' },
+    hreflang: { nl: '/eigenaar-worden', en: '/en/become-an-owner', fr: '/fr/devenir-proprietaire' },
   })
 }
 

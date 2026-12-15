@@ -21,13 +21,14 @@ export async function LabelBevestiging({
   demo?: Record<string, string | undefined>
 }) {
   const nl = locale === 'nl'
+  const fr = locale === 'fr'
   let b: LabelBoeking | null
   if (demoAan() && sessie.startsWith('cs_demo_') && demo?.aankomst && demo.vertrek) {
     b = {
       id: 'demo', aangemaakt_op: new Date().toISOString(), woning_id: woning.id, listing_id: woning.listingId,
       aankomst: demo.aankomst, vertrek: demo.vertrek, gasten: Number(demo.gasten) || 2,
       voornaam: demo.voornaam ?? '', achternaam: '', email: '', telefoon: '', bedrag: Number(demo.bedrag) || 0,
-      taal: nl ? 'nl' : 'en', status: 'bevestigd', stripe_sessie: sessie, stripe_betaling: null,
+      taal: nl ? 'nl' : fr ? 'fr' : 'en', status: 'bevestigd', stripe_sessie: sessie, stripe_betaling: null,
       hostaway_id: null, fout: null, geannuleerd_op: null,
     }
   } else {
@@ -41,34 +42,34 @@ export async function LabelBevestiging({
   }
 
   const datum = (d: string) =>
-    new Intl.DateTimeFormat(nl ? 'nl-BE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(
+    new Intl.DateTimeFormat(nl ? 'nl-BE' : fr ? 'fr-BE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(
       new Date(`${d}T00:00:00Z`),
     )
 
   const bezig = !b || b.status === 'open' || b.status === 'betaald'
   const kop = !b
-    ? nl ? 'We vinden deze boeking niet.' : 'We cannot find this booking.'
+    ? nl ? 'We vinden deze boeking niet.' : fr ? 'Nous ne trouvons pas cette réservation.' : 'We cannot find this booking.'
     : b.status === 'bevestigd'
-      ? nl ? `Tot in ${woning.naam}.` : `See you at ${woning.naam}.`
+      ? nl ? `Tot in ${woning.naam}.` : fr ? `À bientôt à ${woning.naam}.` : `See you at ${woning.naam}.`
       : bezig
-        ? nl ? 'We zetten je verblijf vast.' : 'We are confirming your stay.'
-        : nl ? 'Je boeking is niet gelukt.' : 'Your booking did not go through.'
+        ? nl ? 'We zetten je verblijf vast.' : fr ? 'Nous confirmons votre séjour.' : 'We are confirming your stay.'
+        : nl ? 'Je boeking is niet gelukt.' : fr ? 'Votre réservation n\'a pas abouti.' : 'Your booking did not go through.'
 
   const tekst = !b
-    ? nl ? 'Mail naar info@moroww.com, dan zoeken we het voor je uit.' : 'Email info@moroww.com and we will look into it.'
+    ? nl ? 'Mail naar info@moroww.com, dan zoeken we het voor je uit.' : fr ? 'Écrivez à info@moroww.com et nous regardons cela.' : 'Email info@moroww.com and we will look into it.'
     : b.status === 'bevestigd'
       ? nl
         ? `Je verblijf van ${datum(b.aankomst)} tot ${datum(b.vertrek)} staat vast. De bevestiging staat in je mailbox. Enkele dagen voor aankomst krijg je alles om binnen te komen.`
-        : `Your stay from ${datum(b.aankomst)} to ${datum(b.vertrek)} is confirmed. The confirmation is in your inbox. A few days before arrival you receive everything you need to get in.`
+        : fr ? `Votre séjour du ${datum(b.aankomst)} au ${datum(b.vertrek)} est confirmé. La confirmation se trouve dans votre boîte mail. Quelques jours avant l'arrivée, vous recevez tout ce qu'il faut pour entrer.` : `Your stay from ${datum(b.aankomst)} to ${datum(b.vertrek)} is confirmed. The confirmation is in your inbox. A few days before arrival you receive everything you need to get in.`
       : bezig
-        ? nl ? 'Je betaling is binnen. Dit duurt enkele seconden.' : 'Your payment is in. This takes a few seconds.'
+        ? nl ? 'Je betaling is binnen. Dit duurt enkele seconden.' : fr ? 'Votre paiement est arrivé. Cela prend quelques secondes.' : 'Your payment is in. This takes a few seconds.'
         : b.status === 'terugbetaald'
           ? nl
             ? 'Je data werden net door iemand anders geboekt. Je betaling is teruggestort. We helpen je graag aan andere data: mail naar info@moroww.com.'
-            : 'Your dates were just booked by someone else. Your payment has been refunded. We are happy to help with other dates: email info@moroww.com.'
+            : fr ? 'Vos dates viennent d\'être réservées par quelqu\'un d\'autre. Votre paiement a été remboursé. Nous vous aidons volontiers pour d\'autres dates : écrivez à info@moroww.com.' : 'Your dates were just booked by someone else. Your payment has been refunded. We are happy to help with other dates: email info@moroww.com.'
           : nl
             ? 'Er liep iets mis bij het vastzetten. We nemen vandaag nog contact met je op.'
-            : 'Something went wrong while confirming. We will contact you today.'
+            : fr ? 'Un problème est survenu lors de la confirmation. Nous vous contactons aujourd\'hui.' : 'Something went wrong while confirming. We will contact you today.'
 
   return (
     <Register kant="gast">
@@ -92,7 +93,7 @@ export async function LabelBevestiging({
           href={{ pathname: '/collectie/[id]', params: { id: woning.id } }}
           className="mt-mw-6 inline-block text-body text-moroww-dark underline underline-offset-4"
         >
-          {nl ? `terug naar ${woning.naam}` : `back to ${woning.naam}`}
+          {nl ? `terug naar ${woning.naam}` : fr ? `retour à ${woning.naam}` : `back to ${woning.naam}`}
         </Link>
       </div>
     </Register>

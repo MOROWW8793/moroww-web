@@ -21,20 +21,22 @@ export interface Annulering {
 
 /** Maakt leesbare regels van de annuleringstrappen die live uit Hostaway komen
  *  (hostawayAnnulering in lib/hostaway.ts). Geen trappen = niet terugbetaalbaar. */
-export function annuleringTekst(trappen: { procent: number; dagen: number }[], nl: boolean): Annulering {
+export function annuleringTekst(trappen: { procent: number; dagen: number }[], taal: 'nl' | 'en' | 'fr'): Annulering {
+  const nl = taal === 'nl'
+  const fr = taal === 'fr'
   if (trappen.length === 0) {
-    const zin = nl ? 'Deze boeking is niet terugbetaalbaar.' : 'This booking is non-refundable.'
+    const zin = nl ? 'Deze boeking is niet terugbetaalbaar.' : fr ? 'Cette réservation n\'est pas remboursable.' : 'This booking is non-refundable.'
     return { regels: [zin], kort: zin }
   }
-  const terug = (p: number) => (p === 100 ? (nl ? 'volledige terugbetaling' : 'full refund') : nl ? `${p}% terugbetaling` : `${p}% refund`)
+  const terug = (p: number) => (p === 100 ? (nl ? 'volledige terugbetaling' : fr ? 'remboursement intégral' : 'full refund') : nl ? `${p}% terugbetaling` : fr ? `remboursement de ${p} %` : `${p}% refund`)
   const regels = trappen.map((t) =>
-    nl ? `Annuleren tot ${t.dagen} dagen voor aankomst: ${terug(t.procent)}.` : `Cancel up to ${t.dagen} days before arrival: ${terug(t.procent)}.`,
+    nl ? `Annuleren tot ${t.dagen} dagen voor aankomst: ${terug(t.procent)}.` : fr ? `Annulation jusqu'à ${t.dagen} jours avant l'arrivée : ${terug(t.procent)}.` : `Cancel up to ${t.dagen} days before arrival: ${terug(t.procent)}.`,
   )
-  regels.push(nl ? 'Later annuleren of niet komen opdagen: geen terugbetaling.' : 'Later cancellation or no-show: no refund.')
+  regels.push(nl ? 'Later annuleren of niet komen opdagen: geen terugbetaling.' : fr ? 'Annulation plus tardive ou non-présentation : pas de remboursement.' : 'Later cancellation or no-show: no refund.')
   const kort = trappen
     .map((t, i) => {
-      if (i === 0 && t.procent === 100) return nl ? `Kosteloos annuleren tot ${t.dagen} dagen voor aankomst` : `Free cancellation up to ${t.dagen} days before arrival`
-      return nl ? `${t.procent}% terug tot ${t.dagen} dagen` : `${t.procent}% refunded up to ${t.dagen} days`
+      if (i === 0 && t.procent === 100) return nl ? `Kosteloos annuleren tot ${t.dagen} dagen voor aankomst` : fr ? `Annulation gratuite jusqu'à ${t.dagen} jours avant l'arrivée` : `Free cancellation up to ${t.dagen} days before arrival`
+      return nl ? `${t.procent}% terug tot ${t.dagen} dagen` : fr ? `${t.procent} % remboursés jusqu'à ${t.dagen} jours` : `${t.procent}% refunded up to ${t.dagen} days`
     })
     .join(', ')
   return { regels, kort: `${kort}.` }

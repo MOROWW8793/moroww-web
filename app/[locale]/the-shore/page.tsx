@@ -13,15 +13,16 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'theshore' })
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   const shoreCount = alleWoningen(locale).filter((w) => w.collectie === 'the shore').length
   return siteMetadata({
     titel: t('meta_title'),
     beschrijving: t('meta_description', {
-      countWord: countWord(shoreCount, isNl ? 'nl' : 'en', true),
+      countWord: countWord(shoreCount, isNl ? 'nl' : isFr ? 'fr' : 'en', true),
     }),
-    pad: isNl ? '/the-shore' : '/en/the-shore',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/the-shore', en: '/en/the-shore' },
+    pad: isNl ? '/the-shore' : isFr ? '/fr/the-shore' : '/en/the-shore',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/the-shore', en: '/en/the-shore', fr: '/fr/the-shore' },
   })
 }
 

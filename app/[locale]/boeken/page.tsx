@@ -38,14 +38,15 @@ const COPY = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const isNl = locale === 'nl'
+  const isFr = locale === 'fr'
   return siteMetadata({
-    titel: isNl ? 'Boek een geselecteerde vakantiewoning — moroww' : 'Book a selected holiday home — moroww',
+    titel: isNl ? 'Boek een geselecteerde vakantiewoning — moroww' : isFr ? 'Réserver une maison de vacances choisie — moroww' : 'Book a selected holiday home — moroww',
     beschrijving: isNl
       ? 'Kies je data en zie meteen welke karaktervolle vakantiewoningen van moroww vrij zijn. Rechtstreeks boeken, zonder servicekosten.'
-      : 'Choose your dates and see right away which moroww homes are free. Book directly, without service fees.',
-    pad: isNl ? '/boeken' : '/en/book',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/boeken', en: '/en/book' },
+      : isFr ? 'Choisissez vos dates et voyez tout de suite quelles maisons moroww sont libres. Réservez en direct, sans frais de service.' : 'Choose your dates and see right away which moroww homes are free. Book directly, without service fees.',
+    pad: isNl ? '/boeken' : isFr ? '/fr/reserver' : '/en/book',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/boeken', en: '/en/book', fr: '/fr/reserver' },
   })
 }
 

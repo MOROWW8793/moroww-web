@@ -19,11 +19,11 @@ interface Options {
   /** Absoluut pad zonder trailing slash, bv. '/over-moroww' of '/en/about'. */
   pad: string
   /** Locale — bepaalt og:locale en helpt bij twitter:label. */
-  locale?: 'nl' | 'en'
+  locale?: 'nl' | 'en' | 'fr'
   /** Optioneel: absolute of relatieve URL naar og-beeld. Fallback: og-default.jpg. */
   ogBeeld?: string
-  /** Optioneel: hreflang-mapping wanneer de pagina in beide talen bestaat. */
-  hreflang?: { nl: string; en: string }
+  /** Optioneel: hreflang-mapping wanneer de pagina in de drie talen bestaat. */
+  hreflang?: { nl: string; en: string; fr: string }
   /** Optioneel: wanneer de pagina noindex moet. */
   noindex?: boolean
 }
@@ -46,6 +46,7 @@ export function siteMetadata({
       'nl-BE': hreflang.nl.startsWith('http') ? hreflang.nl : `${BASE}${hreflang.nl}`,
       nl: hreflang.nl.startsWith('http') ? hreflang.nl : `${BASE}${hreflang.nl}`,
       en: hreflang.en.startsWith('http') ? hreflang.en : `${BASE}${hreflang.en}`,
+      fr: hreflang.fr.startsWith('http') ? hreflang.fr : `${BASE}${hreflang.fr}`,
       'x-default': hreflang.nl.startsWith('http') ? hreflang.nl : `${BASE}${hreflang.nl}`,
     }
   }
@@ -62,7 +63,7 @@ export function siteMetadata({
     ...(noindex ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: 'website',
-      locale: locale === 'nl' ? 'nl_BE' : 'en_US',
+      locale: locale === 'nl' ? 'nl_BE' : locale === 'fr' ? 'fr_BE' : 'en_US',
       url,
       siteName: 'moroww',
       title: titel,

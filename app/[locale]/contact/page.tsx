@@ -10,12 +10,13 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'contact' });
   const isNl = locale === 'nl';
+  const isFr = locale === 'fr';
   return siteMetadata({
     titel: t('meta_title'),
     beschrijving: t('meta_description'),
-    pad: isNl ? '/contact' : '/en/contact',
-    locale: isNl ? 'nl' : 'en',
-    hreflang: { nl: '/contact', en: '/en/contact' },
+    pad: isNl ? '/contact' : isFr ? '/fr/contact' : '/en/contact',
+    locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
+    hreflang: { nl: '/contact', en: '/en/contact', fr: '/fr/contact' },
   });
 }
 

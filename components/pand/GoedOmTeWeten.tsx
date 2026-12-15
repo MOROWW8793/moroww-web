@@ -27,13 +27,14 @@ export function GoedOmTeWeten({
   /** Regeling van een labelhuis via moroww, live uit Hostaway. */
   annulering: Annulering | null
 }) {
-  const nl = locale !== 'en'
+  const nl = locale === 'nl'
+  const fr = locale === 'fr'
   const { blokken, verhuur, ontbrekend } = goedOmTeWeten(woning, wijze, locale, annulering)
   const lokaal = process.env.NODE_ENV !== 'production'
 
   return (
     <section id="goed-om-te-weten" className="mt-mw-8 border-t border-moroww-rule pt-mw-8 scroll-mt-24">
-      <h2 className="text-h3 text-moroww-dark">{nl ? 'goed om te weten' : 'good to know'}</h2>
+      <h2 className="text-h3 text-moroww-dark">{nl ? 'goed om te weten' : fr ? 'bon à savoir' : 'good to know'}</h2>
 
       <div className="mt-mw-5 grid grid-cols-1 gap-x-mw-6 gap-y-mw-6 sm:grid-cols-2">
         {blokken.map((b) => {
