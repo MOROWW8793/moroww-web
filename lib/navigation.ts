@@ -191,15 +191,13 @@ export const footerJuridisch: FooterLink[] = [
 // NL-only pagina's: taalwissel-knop is verborgen op deze pagina's, want
 // een taalwissel die naar een 404 of home leidt suggereert dat er iets stuk is.
 export const nlOnlyRoutes: NavHref[] = [
-  '/beheer',
-  '/voor-eigenaars',
   '/vergelijking',
 ]
 
 // De kant voor eigenaars (B2B) heeft een eigen donkere kop en voet in de stijl
 // van de hub. Daar tonen de kop en voet van de site voor gasten niet.
 export function isEigenaarsPad(pathname: string): boolean {
-  return /^\/(voor-eigenaars|beheer)\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))
+  return /^\/(voor-eigenaars|beheer)\/?$/.test(pathname.replace(/^\/(en|fr)(?=\/)/, ''))
 }
 
 // Pagina's mét een foto-hero die onder de navbar doorloopt. Op alle andere
@@ -211,7 +209,7 @@ export function isDarkHeroPath(pathname: string): boolean {
   // /collectie heeft net als de pandpagina's een slideshow onder de navbar.
   if (/\/(collectie|collection)\/?$/.test(pathname)) return true
   // Streekpagina's en de eigenaarspagina's openen met een foto over de volle breedte.
-  if (/^\/(the-shore|the-fields)\/?$/.test(pathname.replace(/^\/en(?=\/)/, ''))) return true
+  if (/^\/(the-shore|the-fields)\/?$/.test(pathname.replace(/^\/(en|fr)(?=\/)/, ''))) return true
   // De pandpagina zelf opent sinds dec 2026 met een lichte kop en een fotomozaïek;
   // de stappen erna (boeken, bevestigd) openen nog met een foto.
   return /\/(collectie|collection)\/[^/]+\/(boeken|book|bevestigd|confirmed)\/?$/.test(pathname)

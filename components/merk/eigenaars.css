@@ -134,3 +134,8 @@
 .ve-sub-binnen { display: flex; gap: 26px; padding-top: 11px; padding-bottom: 11px; overflow-x: auto; white-space: nowrap; }
 .hp .ve-sub a { color: var(--hp-grijs); text-decoration: none; }
 .hp .ve-sub a:hover { color: var(--hp-licht); }
+
+/* Taalkeuze in de bovenste balk van de eigenaarskant. */
+.hp .ve-talen { display: inline-flex; gap: 12px; margin-left: 18px; }
+.hp .ve-talen a { color: inherit; opacity: .75; text-decoration: none; }
+.hp .ve-talen a:hover { opacity: 1; }

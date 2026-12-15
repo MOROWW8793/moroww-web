@@ -11,6 +11,8 @@ import {
   isEigenaarsPad,
 } from '@/lib/navigation'
 
+const TALEN: [string, string, string][] = [['nl', 'NL', 'Nederlands'], ['en', 'EN', 'English'], ['fr', 'FR', 'Français']]
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -44,9 +46,10 @@ export function Navbar() {
   const isDarkHero = isDarkHeroPath(pathname)
   const effectiveScrolled = scrolled || !isDarkHero
 
-  function toggleLocale() {
+  const andereTalen = TALEN.filter(([code]) => code !== locale)
+  function kiesTaal(code: string) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    router.replace(pathname as any, { locale: locale === 'nl' ? 'en' : 'nl' })
+    router.replace(pathname as any, { locale: code })
   }
 
   const donker = !effectiveScrolled
@@ -108,16 +111,19 @@ export function Navbar() {
             {locale === 'nl' ? 'account' : locale === 'fr' ? 'compte' : 'account'}
           </Link>
 
-          {!isNlOnly && (
+          {!isNlOnly && andereTalen.map(([code, kort, naam]) => (
             <button
-              onClick={toggleLocale}
-              className={`rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+              key={code}
+              onClick={() => kiesTaal(code)}
+              lang={code}
+              aria-label={naam}
+              className={`rounded-full px-2 py-2 text-sm font-medium transition-colors duration-150 ${
                 donker ? 'text-white/70 hover:bg-white/15 hover:text-white' : 'text-moroww-dark/60 hover:bg-moroww-dark/[0.06] hover:text-moroww-dark'
               }`}
             >
-              {locale === 'nl' ? 'EN' : 'NL'}
+              {kort}
             </button>
-          )}
+          ))}
 
           {/* CTA rechts: leidt naar /boeken (nov 2026), zoeken op data over de
               hele collectie op moroww.com. Niet naar book.moroww.com. */}
@@ -165,14 +171,16 @@ export function Navbar() {
             >
               {locale === 'nl' ? 'je account' : locale === 'fr' ? 'votre compte' : 'your account'}
             </Link>
-            {!isNlOnly && (
+            {!isNlOnly && andereTalen.map(([code, , naam]) => (
               <button
-                onClick={() => { toggleLocale(); setOpen(false) }}
+                key={code}
+                onClick={() => { kiesTaal(code); setOpen(false) }}
+                lang={code}
                 className="rounded-2xl px-4 text-base font-medium text-moroww-dark/60 py-3 min-h-[44px] flex items-center text-left"
               >
-                {locale === 'nl' ? 'English' : 'Nederlands'}
+                {naam}
               </button>
-            )}
+            ))}
             <Link
               href="/boeken"
               className="bg-moroww-orange text-moroww-dark rounded-full px-6 py-3 text-base font-semibold text-center min-h-[44px] flex items-center justify-center"

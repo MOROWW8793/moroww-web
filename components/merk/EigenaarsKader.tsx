@@ -69,6 +69,13 @@ export function EigenaarsKop({ actief, cta, warm = false, locale = 'nl' }: { act
         <div className="hp-wrap ve-balk-binnen">
           <span>{t.balk}</span>
           <Naar naar="gasten">{t.naarHuizen}</Naar>
+          {actief !== 'kennis' && (
+            <span className="ve-talen">
+              {(['nl', 'en', 'fr'] as const).filter((code) => code !== locale).map((code) => (
+                <a key={code} href={opHub ? hubAdres(code) : eigenaarsPad(actief === 'advisory' ? 'advisory' : actief === 'beheer' ? 'beheer' : 'overzicht', code)} lang={code} hrefLang={code}>{code.toUpperCase()}</a>
+              ))}
+            </span>
+          )}
         </div>
       </div>
 

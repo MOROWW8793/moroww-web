@@ -29,23 +29,31 @@ const KENNIS_ROUTES: Array<{ path: string; priority: number }> = [
   { path: '/kennis/verzekering-vakantiewoning',                       priority: 0.8  },
 ]
 
-// Routes die in beide talen bestaan. Voor NL: pad direct; voor EN: 'en'-alias.
+// Routes die in de drie talen bestaan. Voor NL: pad direct; voor EN en FR het eigen pad.
 // Zie i18n/routing.ts voor de pathname-mapping.
 const BILINGUAL_ROUTES: Array<{
   nl: string
   en: string
+  fr: string
   freq: 'weekly' | 'monthly' | 'yearly'
   priority: number
 }> = [
-  { nl: '/',              en: '/en',                    freq: 'weekly',  priority: 1.0 },
-  { nl: '/collectie',     en: '/en/collection',         freq: 'weekly',  priority: 0.9 },
-  { nl: '/boeken',        en: '/en/book',               freq: 'weekly',  priority: 0.8 },
-  { nl: '/the-shore',     en: '/en/the-shore',          freq: 'monthly', priority: 0.8 },
-  { nl: '/the-fields',    en: '/en/the-fields',         freq: 'monthly', priority: 0.8 },
-  { nl: '/over-moroww',   en: '/en/about',              freq: 'monthly', priority: 0.7 },
-  { nl: '/de-standaard',  en: '/en/the-standard',       freq: 'monthly', priority: 0.8 },
-  { nl: '/partners',        en: '/en/partners',           freq: 'monthly', priority: 0.5 },
-  { nl: '/contact',         en: '/en/contact',            freq: 'yearly',  priority: 0.4 },
+  { nl: '/',              en: '/en', fr: '/fr', freq: 'weekly',  priority: 1.0 },
+  { nl: '/collectie',     en: '/en/collection', fr: '/fr/collection', freq: 'weekly',  priority: 0.9 },
+  { nl: '/boeken',        en: '/en/book', fr: '/fr/reserver', freq: 'weekly',  priority: 0.8 },
+  { nl: '/the-shore',     en: '/en/the-shore', fr: '/fr/the-shore', freq: 'monthly', priority: 0.8 },
+  { nl: '/the-fields',    en: '/en/the-fields', fr: '/fr/the-fields', freq: 'monthly', priority: 0.8 },
+  { nl: '/over-moroww',   en: '/en/about', fr: '/fr/a-propos', freq: 'monthly', priority: 0.7 },
+  { nl: '/de-standaard',  en: '/en/the-standard', fr: '/fr/le-standard', freq: 'monthly', priority: 0.8 },
+  { nl: '/partners',        en: '/en/partners', fr: '/fr/partners', freq: 'monthly', priority: 0.5 },
+  { nl: '/contact',         en: '/en/contact', fr: '/fr/contact', freq: 'yearly',  priority: 0.4 },
+  { nl: '/privacy',         en: '/en/privacy', fr: '/fr/privacy', freq: 'yearly',  priority: 0.3 },
+  // Eigenaarskant: overzicht, volledig beheer en advisory.
+  { nl: '/voor-eigenaars',  en: '/en/for-owners', fr: '/fr/proprietaires', freq: 'monthly', priority: 0.8 },
+  { nl: '/beheer',          en: '/en/management', fr: '/fr/gestion', freq: 'monthly', priority: 0.7 },
+  { nl: '/advisory',        en: '/en/advisory', fr: '/fr/advisory', freq: 'monthly', priority: 0.8 },
+  { nl: '/advisory/website', en: '/en/advisory/website', fr: '/fr/advisory/website', freq: 'monthly', priority: 0.7 },
+  { nl: '/advisory/contact', en: '/en/advisory/contact', fr: '/fr/advisory/contact', freq: 'yearly', priority: 0.4 },
 ]
 
 // NL-only routes (zie next.config.mjs voor 301 vanuit /en/...).
@@ -57,14 +65,7 @@ const NL_ONLY_ROUTES: Array<{
   freq: 'weekly' | 'monthly' | 'yearly'
   priority: number
 }> = [
-  { path: '/privacy',         freq: 'yearly',  priority: 0.3 },
-  { path: '/beheer',          freq: 'monthly', priority: 0.7 },
-  // Eigenaarskant: het label, advisory en hub (NL-only).
-  { path: '/voor-eigenaars',            freq: 'monthly', priority: 0.8 },
   { path: '/webinar',                   freq: 'monthly', priority: 0.6 },
-  { path: '/advisory',                  freq: 'monthly', priority: 0.8 },
-  { path: '/advisory/website',          freq: 'monthly', priority: 0.7 },
-  { path: '/advisory/contact',          freq: 'yearly',  priority: 0.4 },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -77,6 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const languages = {
       nl: `${BASE}${r.nl}`,
       en: `${BASE}${r.en}`,
+      fr: `${BASE}${r.fr}`,
       'x-default': `${BASE}${r.nl}`,
     }
     entries.push({
@@ -86,13 +88,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: r.priority,
       alternates: { languages },
     })
-    entries.push({
-      url: `${BASE}${r.en}`,
-      lastModified: now,
-      changeFrequency: r.freq,
-      priority: Math.max(0.3, r.priority - 0.1),
-      alternates: { languages },
-    })
+    for (const pad of [r.en, r.fr]) {
+      entries.push({
+        url: `${BASE}${pad}`,
+        lastModified: now,
+        changeFrequency: r.freq,
+        priority: Math.max(0.3, r.priority - 0.1),
+        alternates: { languages },
+      })
+    }
   }
 
   // Pandpagina's — NL en EN paarsgewijs met hreflang-alternates. Wachtende
@@ -101,6 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const languages = {
       nl: `${BASE}/collectie/${w.id}`,
       en: `${BASE}/en/collection/${w.id}`,
+      fr: `${BASE}/fr/collection/${w.id}`,
       'x-default': `${BASE}/collectie/${w.id}`,
     }
     entries.push({
@@ -110,13 +115,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       alternates: { languages },
     })
-    entries.push({
-      url: `${BASE}/en/collection/${w.id}`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-      alternates: { languages },
-    })
+    for (const taal of ['en', 'fr']) {
+      entries.push({
+        url: `${BASE}/${taal}/collection/${w.id}`,
+        lastModified: now,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+        alternates: { languages },
+      })
+    }
   }
 
   // NL-only routes

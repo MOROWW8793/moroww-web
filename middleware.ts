@@ -12,7 +12,7 @@ const TAAL_COOKIE = 'hub_taal'
 
 const intlMiddleware = createIntlMiddleware(routing)
 
-const NL_ONLY = /^\/(voor-eigenaars|beheer|webinar|vergelijking|privacy)\/?$/
+const NL_ONLY = /^\/(webinar|vergelijking)\/?$/
 
 // Verlengt de partnercookie bij elk bezoek (Chrome houdt een cookie maximaal
 // 400 dagen bij) en zet ze meteen bij een partnerlink als de bezoeker al
@@ -171,7 +171,7 @@ export default async function middleware(request: NextRequest) {
   const response = intlMiddleware(request)
   partnerCookie(request, response)
   // Gastenaccount: Supabase-sessie vernieuwen, zoals bij de hub.
-  if (/^\/(en\/)?account(\/|$)/.test(pathname)) await vernieuwSessie(request, response)
+  if (/^\/((en|fr)\/)?account(\/|$)/.test(pathname)) await vernieuwSessie(request, response)
   return response
 }
 

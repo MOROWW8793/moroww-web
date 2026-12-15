@@ -65,6 +65,7 @@ const nextConfig = {
       // moroww os heet sinds nov 2026 moroww hub; de aparte app is weg (dec 2026).
       { source: "/moroww-os", destination: "https://hub.moroww.com", permanent: true },
       { source: "/en/moroww-os", destination: "https://hub.moroww.com", permanent: true },
+      { source: "/fr/moroww-os", destination: "https://hub.moroww.com/fr", permanent: false },
       ...Object.entries(HERNOEMDE_HUIZEN).flatMap(([oud, nieuw]) => [
         { source: `/collectie/${oud}`, destination: `/collectie/${nieuw}`, permanent: true },
         { source: `/en/collection/${oud}`, destination: `/en/collection/${nieuw}`, permanent: true },
@@ -76,19 +77,26 @@ const nextConfig = {
       { source: "/eigenaar-worden", destination: "/voor-eigenaars", permanent: true },
       { source: "/en/eigenaar-worden", destination: "/voor-eigenaars", permanent: true },
       { source: "/en/become-an-owner", destination: "/voor-eigenaars", permanent: true },
+      { source: "/fr/devenir-proprietaire", destination: "/fr/proprietaires", permanent: false },
       // Kennisbank (dec 2026): de drie artikels over de selectie voor het label zijn weg.
       { source: "/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label", destination: "/kennis/beheerder-vakantiewoning-kosten", permanent: true },
       { source: "/kennis/is-je-woning-klaar-voor-premium-verhuur", destination: "/de-standaard", permanent: true },
       { source: "/kennis/waarom-vakantiewoningen-afvallen", destination: "/de-standaard", permanent: true },
       // NL-only pagina's: /en/... redirect naar de NL-URL.
       { source: "/en/vergelijking", destination: "/vergelijking", permanent: true },
+      { source: "/fr/vergelijking", destination: "/vergelijking", permanent: false },
       // Merkfamilie (nov 2026): het label, how en hub zijn NL-only.
       // Het label wordt niet meer aan eigenaars aangeboden (dec 2026): de pagina verwijst naar de hub.
       { source: "/het-label", destination: "https://hub.moroww.com", permanent: false },
       { source: "/en/het-label", destination: "https://hub.moroww.com", permanent: false },
-      { source: "/en/voor-eigenaars", destination: "/voor-eigenaars", permanent: false },
-      { source: "/en/beheer", destination: "/beheer", permanent: false },
+      { source: "/fr/het-label", destination: "https://hub.moroww.com/fr", permanent: false },
+      // De eigenaarskant heeft sinds dec 2026 eigen Engelse en Franse adressen.
+      { source: "/en/voor-eigenaars", destination: "/en/for-owners", permanent: false },
+      { source: "/en/beheer", destination: "/en/management", permanent: false },
+      { source: "/fr/voor-eigenaars", destination: "/fr/proprietaires", permanent: false },
+      { source: "/fr/beheer", destination: "/fr/gestion", permanent: false },
       { source: "/en/webinar", destination: "/webinar", permanent: false },
+      { source: "/fr/webinar", destination: "/webinar", permanent: false },
       // moroww how heet sinds nov 2026 moroww advisory. Oude adressen verwijzen door.
       { source: "/how/scan", destination: "/advisory", permanent: true },
       { source: "/how/traject", destination: "/advisory", permanent: true },
@@ -99,7 +107,8 @@ const nextConfig = {
       { source: "/how/:path*", destination: "/advisory/:path*", permanent: true },
       { source: "/en/how", destination: "/advisory", permanent: true },
       { source: "/en/how/:path*", destination: "/advisory/:path*", permanent: true },
-      { source: "/en/hub", destination: "https://hub.moroww.com", permanent: false },
+      { source: "/en/hub", destination: "https://hub.moroww.com/en", permanent: false },
+      { source: "/fr/hub", destination: "https://hub.moroww.com/fr", permanent: false },
       { source: "/en/hub/:path*", destination: "/hub/:path*", permanent: false },
       // Slug-fix Anna-Helena: oude URL bewaart permanent 301 → nieuwe URL.
       { source: "/collectie/ann-helena-ursel", destination: "/collectie/anna-helena-ursel", permanent: true },
