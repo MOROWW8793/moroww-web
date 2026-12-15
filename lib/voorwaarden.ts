@@ -219,7 +219,7 @@ const en: Voorwaarden = {
   titel: 'General terms and conditions for guests',
   intro: [
     'Applies to every stay in a moroww home booked via www.moroww.com or via another booking channel on which moroww offers the home.',
-    'Version 1.4 — October 2026. Replaces version 1.3. In case of any discrepancy, the Dutch version prevails.',
+    'Version 1.4 — October 2026. Replaces version 1.3.',
   ],
   delen: [
     {
@@ -409,4 +409,198 @@ const en: Voorwaarden = {
   ],
 }
 
-export const voorwaarden: Record<'nl' | 'en', Voorwaarden> = { nl, en }
+const fr: Voorwaarden = {
+  titel: 'Conditions générales pour les voyageurs',
+  intro: [
+    'Applicables à tout séjour dans une maison moroww réservé via www.moroww.com ou via un autre canal de réservation sur lequel moroww propose la maison.',
+    'Version 1.4 — octobre 2026. Remplace la version 1.3.',
+  ],
+  delen: [
+    {
+      titel: 'Partie A — Définitions et champ d’application',
+      artikelen: [
+        {
+          titel: 'Article 1. Définitions',
+          leden: [
+            [
+              '« moroww » ou « nous » : moroww BV, société à responsabilité limitée de droit belge, établie Neerstraat 10, 8790 Waregem, Belgique, numéro d’entreprise BE1030.667.956.',
+              '« Plateforme » : les services numériques et physiques de moroww, dont www.moroww.com, l’ensemble technologique et les canaux de communication associés.',
+              '« Hôte » : le propriétaire ou l’utilisateur légitime d’une maison de la collection moroww, qui donne la maison en location.',
+              '« Voyageur » : toute personne physique qui réserve un séjour dans une maison moroww.',
+              '« Maison » : une maison de vacances privée certifiée par moroww et reprise dans la collection.',
+              '« Label moroww » : le label de qualité que moroww attribue aux maisons qui satisfont à son protocole de certification.',
+              '« Ensemble technologique » : la technologie que moroww installe dans la maison, dont la serrure connectée, le sonomètre, l’automatisation de l’ambiance, le diffuseur de parfum et les logiciels associés.',
+              '« Séjour » : la période continue pour laquelle un voyageur a effectué une réservation.',
+              '« Montant total » : le prix du séjour tel qu’affiché lors de la réservation, comprenant le nettoyage, la TVA, la taxe de séjour et les éventuels suppléments optionnels.',
+              '« Canal de réservation » : www.moroww.com, Airbnb, Booking.com ou tout autre canal sur lequel la maison est proposée par l’intermédiaire de moroww.',
+              '« Réservation directe » : une réservation que le voyageur effectue et paie sur www.moroww.com.',
+            ],
+          ],
+        },
+        {
+          titel: 'Article 2. Champ d’application',
+          leden: [
+            '2.1 Les présentes conditions s’appliquent à toutes les relations juridiques entre moroww et les voyageurs.',
+            '2.2 Pour une réservation directe, le voyageur accepte expressément les présentes conditions en cochant la case avant le paiement. Pour une réservation via un autre canal de réservation, les présentes conditions s’appliquent en plus de celles de ce canal.',
+            '2.3 moroww peut modifier les présentes conditions. Les modifications sont publiées sur www.moroww.com au moins 30 jours avant leur entrée en vigueur. Les réservations existantes restent soumises aux conditions en vigueur au moment de la réservation.',
+          ],
+        },
+        {
+          titel: 'Article 2bis. Rôle de moroww',
+          leden: [
+            '2bis.1 moroww est un label de qualité et fournit une technologie et une infrastructure de réservation. moroww certifie les maisons et met à disposition le canal de réservation, l’ensemble technologique et une ligne d’assistance.',
+            '2bis.2 Le contrat de location est conclu directement entre l’hôte, en qualité de bailleur, et le voyageur. moroww n’est pas le bailleur et n’est pas partie à ce contrat de location.',
+            '2bis.3 L’hôte est responsable de l’état et de la sécurité de la maison ainsi que du respect de la réglementation applicable à la location.',
+            '2bis.4 Pour une réservation directe, moroww encaisse les montants dus au nom et pour le compte de l’hôte. Un paiement à moroww vaut paiement à l’hôte. Cela ne fait pas de moroww une partie au contrat de location.',
+          ],
+        },
+      ],
+    },
+    {
+      titel: 'Partie B — Réservation et séjour',
+      artikelen: [
+        {
+          titel: 'Article 3. La réservation',
+          leden: [
+            '3.1 Une réservation est définitive dès que moroww ou le canal de réservation la confirme par écrit. Pour une réservation directe, il s’agit de la confirmation avec code de réservation à l’écran et par e-mail.',
+            '3.2 Le voyageur déclare que les informations fournies sont exactes et complètes. moroww peut refuser ou annuler une réservation si ces informations se révèlent inexactes ou si la réservation ne répond pas aux critères de sélection de moroww.',
+            '3.3 Le voyageur qui réserve est le voyageur principal et répond du respect des présentes conditions par tous ses compagnons de voyage.',
+            '3.4 Le nombre maximal de voyageurs est indiqué sur la page de la maison. En cas de dépassement, moroww et l’hôte peuvent refuser l’accès ou mettre fin au séjour sans remboursement.',
+            '3.5 Le voyageur principal est majeur au moment de la réservation.',
+          ],
+        },
+        {
+          titel: 'Article 4. Paiement',
+          leden: [
+            '4.1 Une réservation via un autre canal de réservation est payée selon les règles de ce canal. Une réservation directe est payée par carte via Stripe. Les données de la carte sont traitées directement par Stripe ; moroww ne les reçoit pas et ne les conserve pas.',
+            '4.2 Pour une réservation directe, le voyageur paie 50 % du montant total lors de la réservation. Les 50 % restants sont dus au plus tard 30 jours avant l’arrivée. Pour une réservation effectuée dans les 30 jours précédant l’arrivée, le montant total est dû en totalité lors de la réservation.',
+            '4.3 Le solde est débité automatiquement à sa date d’échéance sur la carte utilisée lors de la réservation. Le montant et la date d’échéance figurent dans la confirmation.',
+            '4.4 Si le solde n’est pas payé 7 jours avant l’arrivée, la réservation est annulée et l’acompte versé reste acquis.',
+            '4.5 Tous les prix s’entendent TVA et taxe de séjour comprises.',
+          ],
+        },
+        {
+          titel: 'Article 5. Annulation par le voyageur',
+          leden: [
+            '5.1 Pour une réservation via un autre canal de réservation, la politique d’annulation de ce canal s’applique.',
+            '5.2 Pour une réservation directe :',
+            [
+              'Annulation jusqu’à 30 jours avant l’arrivée : remboursement intégral de tous les montants payés.',
+              'Annulation dans les 30 jours précédant l’arrivée : 50 % du prix total du séjour restent dus, le reste est remboursé.',
+              'Non-présentation : aucun remboursement.',
+            ],
+            '5.3 L’annulation se fait par écrit à info@moroww.com. La date de réception fait foi. Les remboursements sont effectués sur la carte utilisée.',
+            '5.4 moroww n’est pas responsable des circonstances extérieures qui empêchent un séjour, sauf si moroww en est elle-même la cause.',
+            '5.5 Le droit de rétractation applicable aux contrats à distance ne s’applique pas à l’hébergement à une date déterminée, conformément à l’article VI.53, 12° du Code de droit économique belge et à l’article 16, l) de la directive 2011/83/UE.',
+          ],
+        },
+        {
+          titel: 'Article 6. Annulation par moroww ou par l’hôte',
+          leden: [
+            '6.1 Si moroww ou l’hôte annule une réservation confirmée, le voyageur reçoit le remboursement intégral de tous les montants payés.',
+            '6.2 moroww s’efforce raisonnablement de proposer une alternative équivalente dans la collection moroww pour la même période. Le voyageur n’est pas tenu de l’accepter.',
+            '6.3 moroww n’est pas responsable des dommages indirects, tels que les frais de voyage ou d’autres services réservés, sauf si l’annulation résulte directement d’une erreur de moroww.',
+          ],
+        },
+        {
+          titel: 'Article 7. Règlement de la maison',
+          leden: [
+            '7.1 Le voyageur utilise la maison en personne prudente et raisonnable, dans le respect du bien, de ses abords et du voisinage.',
+            '7.2 Sauf autorisation écrite de l’hôte, sont interdits :',
+            [
+              'les fêtes, événements ou rassemblements réunissant plus de personnes que le nombre réservé ;',
+              'l’usage commercial de la maison ou de ses équipements ;',
+              'le fait de fumer à l’intérieur de la maison ;',
+              'les animaux de compagnie dans les maisons qui ne sont pas indiquées comme les acceptant ;',
+              'les activités qui troublent l’ordre public ou la tranquillité du voisinage.',
+            ],
+            '7.3 La maison peut être équipée d’un sonomètre. Cela est toujours mentionné dans l’annonce. Un sonomètre mesure uniquement le niveau en décibels. En cas de dépassement des limites sonores entre 22 h et 8 h, moroww peut prendre contact avec le voyageur. Des manquements répétés ou graves peuvent entraîner la fin du séjour sans remboursement.',
+            '7.4 Au départ, le voyageur laisse la maison dans l’état où il l’a trouvée, en suivant les instructions du guide numérique du voyageur.',
+            '7.5 Les dommages causés par le voyageur ou ses compagnons de voyage sont facturés au coût réel de la réparation. moroww signale par écrit tout dommage constaté dans les 48 heures suivant le départ.',
+          ],
+        },
+        {
+          titel: 'Article 8. Arrivée et départ',
+          leden: [
+            '8.1 L’accès se fait par une serrure connectée ou une boîte à clés. Le code d’accès est envoyé par e-mail ou par message au plus tard 24 heures avant l’arrivée.',
+            '8.2 L’arrivée est possible à partir de l’heure indiquée sur la page de la maison et dans la confirmation. Une arrivée anticipée n’est possible qu’après confirmation écrite.',
+            '8.3 Le départ a lieu au plus tard à l’heure indiquée sur la page de la maison et dans la confirmation. Un départ tardif peut être facturé 50 € par heure entamée.',
+            '8.4 Si l’accès ne fonctionne pas, le voyageur contacte immédiatement la ligne 24 h/24 et 7 j/7 de moroww. moroww fournit dans les 2 heures un accès fonctionnel ou un séjour de remplacement équivalent. Si cela n’est pas possible, le voyageur reçoit le remboursement intégral du montant total.',
+          ],
+        },
+        {
+          titel: 'Article 9. Réclamations',
+          leden: [
+            '9.1 Les réclamations relatives à l’état de la maison à l’arrivée doivent être signalées via la ligne 24 h/24 et 7 j/7 de moroww dans les 2 heures suivant l’arrivée.',
+            '9.2 Les réclamations signalées plus tard peuvent être irrecevables, sauf si elles portent sur des défauts qui n’étaient pas visibles à l’arrivée.',
+            '9.3 moroww reçoit la réclamation, met le voyageur et l’hôte en contact et en suit le traitement, sans devenir partie au contrat de location.',
+            '9.4 moroww apprécie au cas par cas si un remboursement partiel ou une alternative est raisonnable. Il n’y a pas d’indemnisation automatique.',
+            '9.5 Les consommateurs peuvent également s’adresser au Service de Médiation pour le Consommateur (www.consumentenombudsdienst.be) ou au Point de contact du SPF Économie (meldpunt.belgie.be).',
+          ],
+        },
+      ],
+    },
+    {
+      titel: 'Partie C — Responsabilité et vie privée',
+      artikelen: [
+        {
+          titel: 'Article 10. Responsabilité de moroww',
+          leden: [
+            '10.1 moroww n’est pas responsable des dommages résultant du séjour lui-même, sauf en cas de dol ou de faute lourde de moroww.',
+            '10.2 moroww garantit la qualité d’une maison au moment de la certification, et non les changements intervenus entre deux audits que l’hôte n’a pas signalés à temps.',
+            '10.3 moroww est responsable des dommages démontrables causés par une défaillance de l’ensemble technologique, si moroww n’apporte pas de solution dans le délai prévu à l’article 8.4.',
+            '10.4 La responsabilité totale de moroww envers un voyageur est limitée au montant total du séjour concerné.',
+          ],
+        },
+        {
+          titel: 'Article 11. Données à caractère personnel',
+          leden: [
+            '11.1 moroww traite les données à caractère personnel conformément au RGPD et à la législation belge. La politique de confidentialité est disponible sur www.moroww.com/privacy.',
+            '11.2 moroww utilise les coordonnées et les données de séjour du voyageur pour exécuter la réservation et pour le suivi de la qualité. Pour une réservation directe, elles sont partagées à cette fin avec Guesty (système de réservation), Stripe (paiements) et l’hôte. moroww demande un consentement distinct pour le marketing.',
+            '11.3 Lorsqu’il est présent, un sonomètre mesure uniquement le niveau en décibels. Aucun son, aucune voix ni aucune conversation ne sont enregistrés.',
+            '11.4 Quiconque partage un avis ou un autre contenu via la plateforme accorde à moroww une licence non exclusive et gratuite pour l’utiliser dans sa communication et son marketing.',
+            '11.5 Le voyageur a le droit d’accéder à ses données, de les faire rectifier et de les faire effacer via info@moroww.com.',
+          ],
+        },
+      ],
+    },
+    {
+      titel: 'Partie D — Autres dispositions',
+      artikelen: [
+        {
+          titel: 'Article 12. Propriété intellectuelle',
+          leden: [
+            'Le label moroww, le nom de marque, le logo, les photos et les textes de la plateforme sont la propriété de moroww BV et ne peuvent être utilisés sans autorisation.',
+          ],
+        },
+        {
+          titel: 'Article 13. Force majeure',
+          leden: [
+            '13.1 Aucune des parties n’est responsable d’une inexécution due à un cas de force majeure : une circonstance échappant à son contrôle raisonnable, telle que des mesures des autorités, une pandémie, une catastrophe naturelle, un incendie ou une défaillance grave de prestataires externes.',
+            '13.2 La partie qui invoque la force majeure en informe immédiatement l’autre par écrit. Les réservations existantes sont réglées d’un commun accord.',
+          ],
+        },
+        {
+          titel: 'Article 14. Droit applicable et litiges',
+          leden: [
+            '14.1 Les présentes conditions sont régies par le droit belge.',
+            '14.2 Les litiges relèvent de la compétence des tribunaux de Flandre occidentale, division de Courtrai, sauf si le droit impératif désigne un autre tribunal.',
+            '14.3 Les parties recherchent d’abord une solution amiable par écrit, avec un délai de réponse de 14 jours. Les consommateurs peuvent également s’adresser au Service de Médiation pour le Consommateur (art. 9.5).',
+          ],
+        },
+        {
+          titel: 'Article 15. Divisibilité et intégralité de l’accord',
+          leden: [
+            '15.1 Si une disposition est nulle ou inapplicable, les autres dispositions restent en vigueur. Elle est remplacée par une disposition valable aussi proche que possible de son intention.',
+            '15.2 Les présentes conditions et la confirmation de réservation forment ensemble l’intégralité de l’accord entre moroww et le voyageur.',
+          ],
+        },
+      ],
+    },
+  ],
+  voet: [
+    'moroww BV — Neerstraat 10, 8790 Waregem, Belgique — BE1030.667.956 — info@moroww.com — www.moroww.com',
+  ],
+}
+
+export const voorwaarden: Record<'nl' | 'en' | 'fr', Voorwaarden> = { nl, en, fr }

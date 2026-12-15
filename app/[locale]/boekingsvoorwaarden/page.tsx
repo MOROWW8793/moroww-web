@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BoekingsvoorwaardenPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const v = boekingsvoorwaarden[locale === "en" ? "en" : "nl"];
+  const v = boekingsvoorwaarden[locale === "en" ? "en" : locale === "fr" ? "fr" : "nl"];
 
   return (
     <div className="bg-moroww-blush min-h-screen">

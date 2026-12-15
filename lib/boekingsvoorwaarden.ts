@@ -234,4 +234,98 @@ const en: Voorwaarden = {
   voet: ['Questions about these terms? Email info@moroww.com.'],
 }
 
-export const boekingsvoorwaarden: Record<'nl' | 'en', Voorwaarden> = { nl, en }
+const fr: Voorwaarden = {
+  titel: 'Conditions de réservation via moroww',
+  intro: [
+    'Elles s’appliquent à un séjour dans une maison portant le label moroww que vous réservez et payez directement sur www.moroww.com.',
+    `Version ${BOEKINGSVOORWAARDEN_VERSIE} — décembre 2026.`,
+  ],
+  delen: [
+    {
+      titel: 'Partie A — Qui est qui',
+      artikelen: [
+        {
+          titel: 'Article 1. Parties',
+          leden: [
+            [
+              '« moroww » : moroww BV, Neerstraat 10, 8790 Waregem, Belgique, numéro d’entreprise BE1030.667.956.',
+              '« Gestionnaire » : la partie qui loue la maison pour le compte du propriétaire et prend en charge le séjour : arrivée, nettoyage, contact pendant le séjour.',
+              '« Voyageur » : la personne qui réserve le séjour, et celles qui séjournent avec elle.',
+            ],
+            '1.2 moroww propose le séjour sur www.moroww.com, enregistre la réservation et encaisse le paiement. Le gestionnaire prend en charge le séjour.',
+          ],
+        },
+      ],
+    },
+    {
+      titel: 'Partie B — Réservation et paiement',
+      artikelen: [
+        {
+          titel: 'Article 2. La réservation',
+          leden: [
+            '2.1 Votre réservation est confirmée dès que votre paiement a abouti et que vous recevez la confirmation par e-mail.',
+            '2.2 Le prix que vous voyez au moment de payer est le prix complet : séjour, nettoyage et taxe de séjour tels qu’indiqués. Aucuns frais de service ne s’y ajoutent.',
+            '2.3 Si la maison a été réservée par quelqu’un d’autre juste avant votre paiement, nous remboursons automatiquement la totalité du montant et vous en informons par e-mail.',
+          ],
+        },
+        {
+          titel: 'Article 3. Paiement',
+          leden: ['3.1 Vous payez la totalité du montant lors de la réservation, via Stripe. Les données de votre carte vont directement chez Stripe ; moroww ne les voit pas.'],
+        },
+      ],
+    },
+    {
+      titel: 'Partie C — Annulation',
+      artikelen: [
+        {
+          titel: 'Article 4. Annulation par le voyageur',
+          leden: ['4.1 La politique d’annulation diffère selon la maison. Vous la voyez sur la page de la maison et au moment de payer, avant le paiement. La politique que vous y acceptez fait partie de votre réservation.', '4.2 Pour annuler, écrivez à info@moroww.com. La date de votre e-mail fait foi.', '4.3 Un remboursement arrive sur votre compte dans les 10 jours ouvrables.'],
+        },
+        {
+          titel: 'Article 5. Annulation par moroww ou par le gestionnaire',
+          leden: [
+            '5.1 Si le séjour ne peut pas avoir lieu pour une raison imputable à moroww, au gestionnaire ou au propriétaire, vous récupérez la totalité du montant. Nous vous aidons volontiers à trouver une maison comparable dans la collection.',
+            '5.2 Le droit de rétractation applicable aux contrats à distance ne s’applique pas à l’hébergement à une date déterminée, conformément à l’article VI.53, 12° du Code de droit économique belge et à l’article 16, l) de la directive 2011/83/UE.',
+          ],
+        },
+      ],
+    },
+    {
+      titel: 'Partie D — Le séjour',
+      artikelen: [
+        {
+          titel: 'Article 6. Pendant votre séjour',
+          leden: [
+            '6.1 Les heures d’arrivée et de départ, le nombre maximal de voyageurs et le règlement de la maison figurent sur la page de la maison et dans les messages du gestionnaire. Ils font partie de votre réservation.',
+            '6.2 Prenez soin de la maison. Le gestionnaire peut vous facturer les dommages causés par vous ou par les personnes qui vous accompagnent.',
+            '6.3 Si quelque chose ne va pas à l’arrivée, signalez-le immédiatement au gestionnaire ou à info@moroww.com afin que cela puisse être résolu.',
+          ],
+        },
+        {
+          titel: 'Article 7. Responsabilité',
+          leden: ['7.1 moroww répond du traitement correct de votre réservation et de votre paiement. Le gestionnaire répond du déroulement du séjour.'],
+        },
+      ],
+    },
+    {
+      titel: 'Partie E — Dispositions finales',
+      artikelen: [
+        {
+          titel: 'Article 8. Vie privée',
+          leden: ['8.1 moroww partage votre nom, votre e-mail et votre numéro de téléphone avec le gestionnaire, uniquement pour le déroulement de votre séjour. Plus d’informations dans notre politique de confidentialité sur www.moroww.com/privacy.'],
+        },
+        {
+          titel: 'Article 9. Réclamations et litiges',
+          leden: [
+            '9.1 Envoyez vos réclamations à info@moroww.com. Nous répondons dans les 14 jours.',
+            '9.2 Les consommateurs peuvent également s’adresser au Service de Médiation pour le Consommateur (www.consumentenombudsdienst.be).',
+            '9.3 Le droit belge est applicable. Les litiges relèvent des tribunaux de Flandre occidentale, division de Courtrai, sauf si le droit impératif désigne un autre tribunal.',
+          ],
+        },
+      ],
+    },
+  ],
+  voet: ['Des questions sur ces conditions ? Écrivez à info@moroww.com.'],
+}
+
+export const boekingsvoorwaarden: Record<'nl' | 'en' | 'fr', Voorwaarden> = { nl, en, fr }

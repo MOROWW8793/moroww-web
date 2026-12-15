@@ -194,7 +194,6 @@ export const nlOnlyRoutes: NavHref[] = [
   '/beheer',
   '/voor-eigenaars',
   '/vergelijking',
-  '/privacy',
 ]
 
 // De kant voor eigenaars (B2B) heeft een eigen donkere kop en voet in de stijl

@@ -82,7 +82,6 @@ const nextConfig = {
       { source: "/kennis/waarom-vakantiewoningen-afvallen", destination: "/de-standaard", permanent: true },
       // NL-only pagina's: /en/... redirect naar de NL-URL.
       { source: "/en/vergelijking", destination: "/vergelijking", permanent: true },
-      { source: "/en/privacy", destination: "/privacy", permanent: true },
       // Merkfamilie (nov 2026): het label, how en hub zijn NL-only.
       // Het label wordt niet meer aan eigenaars aangeboden (dec 2026): de pagina verwijst naar de hub.
       { source: "/het-label", destination: "https://hub.moroww.com", permanent: false },

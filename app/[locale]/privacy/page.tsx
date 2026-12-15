@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { siteMetadata } from "@/lib/seo/siteMetadata";
+import { privacyVertaald, type PrivacyTekst } from "@/lib/privacy";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  await params;
-  // NL-only pagina — geen hreflang naar EN.
+  const { locale } = await params;
+  const hreflang = { nl: '/privacy', en: '/en/privacy', fr: '/fr/privacy' };
+  if (locale === 'en' || locale === 'fr') {
+    const t = privacyVertaald[locale];
+    return siteMetadata({ titel: t.metaTitel, beschrijving: t.metaBeschrijving, pad: `/${locale}/privacy`, locale, hreflang });
+  }
   return siteMetadata({
     titel: 'Privacybeleid',
     beschrijving:
       'Het privacybeleid van moroww — hoe wij omgaan met uw persoonsgegevens.',
     pad: '/privacy',
     locale: 'nl',
+    hreflang,
   });
 }
 
@@ -47,6 +53,60 @@ function B({ children }: { children: React.ReactNode }) {
   return <strong className="font-semibold text-moroww-black">{children}</strong>;
 }
 
+const MAIL = "info@moroww.com";
+
+// Zet **vet** en het mailadres om naar opmaak; regeleinden blijven staan.
+function Opmaak({ tekst }: { tekst: string }) {
+  return (
+    <>
+      {tekst.split(/(\*\*[^*]+\*\*|info@moroww\.com|\n)/).map((deel, i) => {
+        if (deel === "\n") return <br key={i} />;
+        if (deel === MAIL)
+          return (
+            <a key={i} href={`mailto:${MAIL}`} className="underline underline-offset-2 hover:text-moroww-orange transition-colors">
+              {MAIL}
+            </a>
+          );
+        if (deel.startsWith("**")) return <B key={i}>{deel.slice(2, -2)}</B>;
+        return deel;
+      })}
+    </>
+  );
+}
+
+function Vertaald({ t }: { t: PrivacyTekst }) {
+  return (
+    <div className="bg-moroww-blush min-h-screen">
+      <div className="mx-auto max-w-2xl px-6 py-24 md:py-32">
+        <p className="text-xs font-semibold uppercase tracking-widest text-moroww-orange mb-4">{t.label}</p>
+        <h1 className="font-bold text-moroww-black text-4xl md:text-5xl mb-3 leading-tight">{t.titel}</h1>
+        <p className="text-sm text-moroww-black/40 mb-10">{t.versie}</p>
+        <P>{t.intro}</P>
+        {t.secties.map((s) => (
+          <div key={s.titel}>
+            <Divider />
+            <Section title={s.titel}>
+              {s.blokken.map((b, i) =>
+                "kop" in b ? (
+                  <p key={i} className="font-semibold text-moroww-black mb-2 mt-4">{b.kop}</p>
+                ) : "ul" in b ? (
+                  <Ul key={i}>
+                    {b.ul.map((li) => (
+                      <Li key={li}><Opmaak tekst={li} /></Li>
+                    ))}
+                  </Ul>
+                ) : (
+                  <P key={i}><Opmaak tekst={b.p} /></P>
+                ),
+              )}
+            </Section>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default async function PrivacyPage({
   params,
 }: {
@@ -54,19 +114,11 @@ export default async function PrivacyPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (locale === "en" || locale === "fr") return <Vertaald t={privacyVertaald[locale]} />;
 
   return (
     <div className="bg-moroww-blush min-h-screen">
       <div className="mx-auto max-w-2xl px-6 py-24 md:py-32">
-
-        {/* Notice voor Engelstalige lezers — dit document bestaat alleen in het Nederlands. */}
-        <p className="text-sm text-moroww-black/50 italic border-l-2 border-moroww-orange pl-4 mb-10">
-          This privacy policy is available in Dutch. For questions in English, contact{" "}
-          <a href="mailto:info@moroww.com" className="underline underline-offset-2 hover:text-moroww-orange transition-colors">
-            info@moroww.com
-          </a>
-          .
-        </p>
 
         <p className="text-xs font-semibold uppercase tracking-widest text-moroww-orange mb-4">
           Privacybeleid
