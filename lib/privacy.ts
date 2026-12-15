@@ -21,7 +21,7 @@ const en: PrivacyTekst = {
   metaBeschrijving: 'The moroww privacy policy: how we handle your personal data.',
   label: 'Privacy policy',
   titel: 'Your data, clearly explained.',
-  versie: 'Version 1.3 — Last updated: 6 November 2026',
+  versie: 'Version 1.4 — Last updated: 15 December 2026',
   intro:
     'This policy explains which personal data moroww processes, why, with whom we share it, how long we keep it and which rights you have. It applies to guests, owners and hosts, prospective hosts and visitors of moroww.com.',
   secties: [
@@ -140,7 +140,7 @@ const en: PrivacyTekst = {
         { p: 'To measure the use of the site we use a cookieless analytics tool, which stores no personal data or unique identifiers. In addition we place:' },
         {
           ul: [
-            '**Necessary cookies:** your language choice (NEXT_LOCALE) and your cookie choice (moroww_toestemming, 6 months). Without these the site does not work as it should; they require no consent.',
+            '**Necessary cookies:** your language choice (NEXT_LOCALE, and on hub.moroww.com hub_taal, 1 year) and your cookie choice (moroww_toestemming, 6 months). Without these the site does not work as it should; they require no consent.',
             '**Partner link** (moroww_partner, up to 18 months), only with your consent. If you arrive through the link of a partner, such as a real estate agency, this cookie contains the name of that partner and the time of your first visit. If you book within 18 months of that visit, we note with your reservation through which partner you came. Because some browsers delete a cookie after about 13 months, we renew it at each visit, but never beyond those 18 months.',
           ],
         },
@@ -181,7 +181,7 @@ const fr: PrivacyTekst = {
   metaBeschrijving: 'La politique de confidentialité de moroww : comment nous traitons vos données à caractère personnel.',
   label: 'Politique de confidentialité',
   titel: 'Vos données, expliquées clairement.',
-  versie: 'Version 1.3 — Dernière mise à jour : 6 novembre 2026',
+  versie: 'Version 1.4 — Dernière mise à jour : 15 décembre 2026',
   intro:
     'Cette politique explique quelles données à caractère personnel moroww traite, pourquoi, avec qui nous les partageons, combien de temps nous les conservons et quels sont vos droits. Elle s’applique aux voyageurs, aux propriétaires et hôtes, aux candidats hôtes et aux visiteurs de moroww.com.',
   secties: [
@@ -300,7 +300,7 @@ const fr: PrivacyTekst = {
         { p: 'Pour mesurer l’utilisation du site, nous utilisons un outil d’analyse sans cookies, qui ne stocke ni données à caractère personnel ni identifiants uniques. Nous plaçons en outre :' },
         {
           ul: [
-            '**Cookies nécessaires :** votre choix de langue (NEXT_LOCALE) et votre choix en matière de cookies (moroww_toestemming, 6 mois). Sans eux, le site ne fonctionne pas comme il le devrait ; ils ne requièrent pas de consentement.',
+            '**Cookies nécessaires :** votre choix de langue (NEXT_LOCALE, et sur hub.moroww.com hub_taal, 1 an) et votre choix en matière de cookies (moroww_toestemming, 6 mois). Sans eux, le site ne fonctionne pas comme il le devrait ; ils ne requièrent pas de consentement.',
             '**Lien partenaire** (moroww_partner, jusqu’à 18 mois), uniquement avec votre consentement. Si vous arrivez par le lien d’un partenaire, comme une agence immobilière, ce cookie contient le nom de ce partenaire et le moment de votre première visite. Si vous réservez dans les 18 mois suivant cette visite, nous notons avec votre réservation par quel partenaire vous êtes venu. Comme certains navigateurs effacent un cookie après environ 13 mois, nous le renouvelons à chaque visite, mais jamais au-delà de ces 18 mois.',
           ],
         },

@@ -127,7 +127,7 @@ export default async function PrivacyPage({
           Uw gegevens, helder uitgelegd.
         </h1>
         <p className="text-sm text-moroww-black/40 mb-10">
-          Versie 1.3 — Laatst bijgewerkt: 6 november 2026
+          Versie 1.4 — Laatst bijgewerkt: 15 december 2026
         </p>
 
         <P>
@@ -292,8 +292,8 @@ export default async function PrivacyPage({
           </P>
           <Ul>
             <Li>
-              <B>Noodzakelijke cookies:</B> uw taalkeuze (NEXT_LOCALE) en uw cookiekeuze
-              (moroww_toestemming, 6 maanden). Zonder deze werkt de site niet zoals het hoort; ze
+              <B>Noodzakelijke cookies:</B> uw taalkeuze (NEXT_LOCALE, en op
+              hub.moroww.com hub_taal, 1 jaar) en uw cookiekeuze (moroww_toestemming, 6 maanden). Zonder deze werkt de site niet zoals het hoort; ze
               vragen geen toestemming.
             </Li>
             <Li>
