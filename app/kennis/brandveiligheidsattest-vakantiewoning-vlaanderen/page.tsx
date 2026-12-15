@@ -263,9 +263,9 @@ export default function BrandattestPage() {
               eyebrow: 'opbrengst en rendement',
             },
             {
-              href: '/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label',
-              title: 'Zelf, platform, beheerder of label?',
-              eyebrow: 'kiezen hoe je verhuurt',
+              href: '/kennis/smart-lock-zelf-inchecken-vakantiewoning',
+              title: 'Smart locks en zelf inchecken',
+              eyebrow: 'het huis draaiende houden',
             },
           ]}
         />

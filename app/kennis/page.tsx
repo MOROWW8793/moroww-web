@@ -9,7 +9,7 @@ import { KennisHero } from '@/components/kennis/KennisHero'
 export const metadata = kennisMetadata({
   titel: 'Kennisbank vakantieverhuur België · moroww',
   beschrijving:
-    'Onderwerpen over rendement, btw, verblijfsbelasting per gemeente, brandveiligheid en de vier manieren om een vakantiewoning te verhuren.',
+    'Onderwerpen over rendement, btw, verblijfsbelasting per gemeente, brandveiligheid, schoonmaak en de keuze tussen zelf verhuren en uit handen geven.',
   pad: '/kennis',
 })
 
@@ -55,9 +55,9 @@ function HubIntro({ count }: { count: number }) {
   )
 }
 
-// /rendement-vakantiewoning-berekenen en /waarom-vakantiewoningen-afvallen
-// staan bewust niet in de hub — hun content is nog niet klaar. Zie de
-// robots-metadata op die pagina's zelf en de comment in app/sitemap.ts.
+// /rendement-vakantiewoning-berekenen staat bewust niet in de hub: de content
+// is nog niet klaar. Zie de robots-metadata op die pagina zelf en de comment
+// in app/sitemap.ts.
 const KAARTEN: Kaart[] = [
   {
     href: '/kennis/logiesdecreet-vakantiewoning-vlaanderen',
@@ -116,18 +116,39 @@ const KAARTEN: Kaart[] = [
       'Een gewone brandpolis dekt toeristische verhuur niet automatisch. Wat je nodig hebt, wat er misgaat, en welke vraag je aan je makelaar moet stellen.',
   },
   {
-    href: '/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label',
-    eyebrow: 'kiezen hoe je verhuurt',
-    titel: 'Zelf verhuren, platform, beheerder of label?',
+    href: '/kennis/btw-vakantieverhuur-12-procent',
+    eyebrow: 'opbrengst en rendement',
+    titel: 'Btw op vakantieverhuur: 12 procent sinds 1 maart 2026',
     intro:
-      'Vier manieren, met hun echte kosten en tijdsbesteding. Inclusief de vier situaties waarin je beter iets anders kiest dan moroww.',
+      'Wanneer je verhuur belast is, wat de overgangsregeling was en wat je terugkrijgt. Eén dienst volstaat om btw-plichtig te zijn, en een drempel is er niet.',
   },
   {
-    href: '/kennis/is-je-woning-klaar-voor-premium-verhuur',
-    eyebrow: 'wat het label anders doet',
-    titel: 'Is je woning klaar voor het hogere segment?',
+    href: '/kennis/schoonmaak-linnen-vakantiewoning',
+    eyebrow: 'het huis draaiende houden',
+    titel: 'Schoonmaak en linnen tussen twee gasten',
     intro:
-      'De meeste woningen die we bekijken halen de standaard niet. Wat vast is en wat op te lossen is. De enige bottom-of-funnel-pagina die eerlijk durft nee te zeggen.',
+      'Wie het doet, hoe je de kost per wissel berekent en waarom dienstencheques niet mogen. Linnen aanbieden maakt je verhuur bovendien btw-plichtig.',
+  },
+  {
+    href: '/kennis/smart-lock-zelf-inchecken-vakantiewoning',
+    eyebrow: 'het huis draaiende houden',
+    titel: 'Smart locks en zelf inchecken',
+    intro:
+      'Een code in plaats van een sleutel mag. De registratie van je gasten blijft verplicht, en een camera binnen is op Airbnb verboden.',
+  },
+  {
+    href: '/kennis/eigen-boekingswebsite-vakantiewoning',
+    eyebrow: 'kiezen hoe je verhuurt',
+    titel: 'Een eigen boekingswebsite: wat je wint tegenover de platformen',
+    intro:
+      'De platformen houden rond 15 procent in, een betaling op je eigen site kost een fractie daarvan. Wat je ervoor in de plaats zelf moet doen.',
+  },
+  {
+    href: '/kennis/beheerder-vakantiewoning-kosten',
+    eyebrow: 'kiezen hoe je verhuurt',
+    titel: 'Wat een beheerder doet en kost',
+    intro:
+      'Wat erin zit, waarop de commissie berekend wordt en welke vragen je stelt voor je tekent. Met de gevallen waarin zelf doen de betere keuze is.',
   },
 ]
 

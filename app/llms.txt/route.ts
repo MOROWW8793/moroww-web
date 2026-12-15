@@ -81,7 +81,11 @@ Praktische artikels over vakantieverhuur in België, met bron en datum van laats
 - [Wat kost een nacht in je vakantiewoning](${BASE}/kennis/wat-kost-een-nacht-vakantiewoning)
 - [Belasting op huurinkomsten](${BASE}/kennis/belasting-huurinkomsten-vakantiewoning)
 - [Verzekering voor een vakantiewoning](${BASE}/kennis/verzekering-vakantiewoning)
-- [Zelf verhuren, platform, beheerder of label](${BASE}/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label)
+- [Btw op vakantieverhuur: 12 procent sinds 1 maart 2026](${BASE}/kennis/btw-vakantieverhuur-12-procent)
+- [Schoonmaak en linnen tussen twee gasten](${BASE}/kennis/schoonmaak-linnen-vakantiewoning)
+- [Een eigen boekingswebsite](${BASE}/kennis/eigen-boekingswebsite-vakantiewoning)
+- [Wat een beheerder doet en kost](${BASE}/kennis/beheerder-vakantiewoning-kosten)
+- [Smart locks en zelf inchecken](${BASE}/kennis/smart-lock-zelf-inchecken-vakantiewoning)
 
 ## Contact
 

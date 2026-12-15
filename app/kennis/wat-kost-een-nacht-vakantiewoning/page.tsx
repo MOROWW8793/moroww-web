@@ -248,9 +248,9 @@ export default function WatKostEenNachtPage() {
               eyebrow: 'regels en vergunningen',
             },
             {
-              href: '/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label',
-              title: 'Zelf, platform, beheerder of label?',
-              eyebrow: 'kiezen hoe je verhuurt',
+              href: '/kennis/schoonmaak-linnen-vakantiewoning',
+              title: 'Schoonmaak en linnen',
+              eyebrow: 'het huis draaiende houden',
             },
           ]}
         />

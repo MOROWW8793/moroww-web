@@ -9,22 +9,24 @@ const GEMEENTE_URL_RE = /\/kennis\/verblijfsbelasting-vakantiewoning\/([^/]+)$/
 
 // NL-only kennispagina's onder /kennis. Één bron van waarheid.
 //
-// /rendement-vakantiewoning-berekenen en /waarom-vakantiewoningen-afvallen
-// zijn bewust weggelaten: de eerste heeft nog geen echte module, de tweede
-// mist de redenen-per-categorie. Beide pagina's staan op noindex en horen
-// hier terug zodra de content klaar is.
+// /rendement-vakantiewoning-berekenen is bewust weggelaten: de pagina heeft
+// nog geen echte module, staat op noindex en hoort hier terug zodra de
+// content klaar is.
 const KENNIS_ROUTES: Array<{ path: string; priority: number }> = [
   { path: '/kennis',                                                  priority: 0.85 },
   { path: '/kennis/wat-kost-een-nacht-vakantiewoning',                priority: 0.85 },
   { path: '/kennis/brandveiligheidsattest-vakantiewoning-vlaanderen', priority: 0.85 },
   { path: '/kennis/verblijfsbelasting-vakantiewoning',                priority: 0.85 },
   { path: '/kennis/tweedeverblijfsbelasting-of-logiesbelasting',      priority: 0.8  },
-  { path: '/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label', priority: 0.8 },
+  { path: '/kennis/btw-vakantieverhuur-12-procent',                   priority: 0.85 },
+  { path: '/kennis/schoonmaak-linnen-vakantiewoning',                 priority: 0.8  },
+  { path: '/kennis/eigen-boekingswebsite-vakantiewoning',             priority: 0.8  },
+  { path: '/kennis/beheerder-vakantiewoning-kosten',                  priority: 0.8  },
+  { path: '/kennis/smart-lock-zelf-inchecken-vakantiewoning',         priority: 0.8  },
   { path: '/kennis/logiesdecreet-vakantiewoning-vlaanderen',          priority: 0.85 },
   { path: '/kennis/omgevingsvergunning-functiewijziging-vakantiewoning', priority: 0.85 },
   { path: '/kennis/belasting-huurinkomsten-vakantiewoning',           priority: 0.85 },
   { path: '/kennis/verzekering-vakantiewoning',                       priority: 0.8  },
-  { path: '/kennis/is-je-woning-klaar-voor-premium-verhuur',          priority: 0.8  },
 ]
 
 // Routes die in beide talen bestaan. Voor NL: pad direct; voor EN: 'en'-alias.

@@ -173,9 +173,9 @@ export default function BelastingHuurinkomstenPage() {
               eyebrow: 'regels en vergunningen',
             },
             {
-              href: '/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label',
-              title: 'Zelf, platform, beheerder of label?',
-              eyebrow: 'kiezen hoe je verhuurt',
+              href: '/kennis/btw-vakantieverhuur-12-procent',
+              title: 'Btw op vakantieverhuur',
+              eyebrow: 'opbrengst en rendement',
             },
           ]}
         />

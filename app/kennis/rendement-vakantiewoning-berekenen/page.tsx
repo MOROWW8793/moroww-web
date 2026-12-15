@@ -159,8 +159,8 @@ export default function RendementPage() {
               eyebrow: 'opbrengst en rendement',
             },
             {
-              href: '/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label',
-              title: 'Zelf, platform, beheerder of label?',
+              href: '/kennis/beheerder-vakantiewoning-kosten',
+              title: 'Wat een beheerder doet en kost',
               eyebrow: 'kiezen hoe je verhuurt',
             },
             {

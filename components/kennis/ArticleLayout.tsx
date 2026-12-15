@@ -12,7 +12,7 @@ const CLUSTERBEELD: Record<string, KennisBeeld> = {
   'regels en vergunningen': { src: '/images/standaard/V2-56.jpg', alt: 'Een interieurboek op een stenen tafel in een moroww-huis' },
   'opbrengst en rendement': { src: '/images/standaard/V2-210.jpg', alt: 'Een glas met citrus op een stenen blad' },
   'kiezen hoe je verhuurt': { src: '/images/over-hero.jpg', alt: 'Leefruimte van een moroww-huis' },
-  'wat het label anders doet': { src: '/images/standaard/V2-12.jpg', alt: 'Handdoeken worden klaargelegd op een opgemaakt bed' },
+  'het huis draaiende houden': { src: '/images/standaard/V2-12.jpg', alt: 'Handdoeken worden klaargelegd op een opgemaakt bed' },
 }
 const STANDAARDBEELD: KennisBeeld = { src: '/images/collectie-4.jpg', alt: 'Interieur van een moroww-huis' }
 

@@ -76,6 +76,10 @@ const nextConfig = {
       { source: "/eigenaar-worden", destination: "/voor-eigenaars", permanent: true },
       { source: "/en/eigenaar-worden", destination: "/voor-eigenaars", permanent: true },
       { source: "/en/become-an-owner", destination: "/voor-eigenaars", permanent: true },
+      // Kennisbank (dec 2026): de drie artikels over de selectie voor het label zijn weg.
+      { source: "/kennis/vakantiewoning-verhuren-zelf-platform-beheerder-label", destination: "/kennis/beheerder-vakantiewoning-kosten", permanent: true },
+      { source: "/kennis/is-je-woning-klaar-voor-premium-verhuur", destination: "/de-standaard", permanent: true },
+      { source: "/kennis/waarom-vakantiewoningen-afvallen", destination: "/de-standaard", permanent: true },
       // NL-only pagina's: /en/... redirect naar de NL-URL.
       { source: "/en/vergelijking", destination: "/vergelijking", permanent: true },
       { source: "/en/privacy", destination: "/privacy", permanent: true },
