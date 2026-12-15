@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Logo, BLAADJES } from '@/components/merk/Logo'
-import { HUB_URL } from '@/lib/hub/adres'
+import { HUB_URL, SITE_URL } from '@/lib/hub/adres'
 import '@/components/hub/product.css'
 import '@/components/merk/eigenaars.css'
 
@@ -8,7 +8,7 @@ import '@/components/merk/eigenaars.css'
 // stijl van de hub, gedeeld door /voor-eigenaars, advisory, volledig beheer en
 // de kennisbank. De tak waar je bent kleurt mee via .tak-<naam> op de .hp-wrapper.
 
-export type Tak = 'advisory' | 'beheer' | 'kennis'
+export type Tak = 'hub' | 'advisory' | 'beheer' | 'kennis'
 
 export function Blaadjes({ kleur, size = 34 }: { kleur: string; size?: number }) {
   return (
@@ -24,32 +24,38 @@ export function Blaadjes({ kleur, size = 34 }: { kleur: string; size?: number })
   )
 }
 
+// De hub draait op een eigen domein (hub.moroww.com). Daar wijzen de links
+// naar de andere takken met het volledige adres terug naar moroww.com, zodat
+// je vanuit de hub even vlot wisselt als op de rest van de eigenaarskant.
 export function EigenaarsKop({ actief, cta, warm = false }: { actief?: Tak; cta?: { href: string; label: string }; warm?: boolean }) {
   const hier = (t: Tak) => (actief === t ? ('page' as const) : undefined)
+  const opHub = actief === 'hub'
+  const Naar = ({ href, ...rest }: { href: string; className?: string; 'aria-label'?: string; 'aria-current'?: 'page'; children: React.ReactNode }) =>
+    opHub ? <a href={`${SITE_URL}${href}`} {...rest} /> : <Link href={href} {...rest} />
   return (
     <>
       <div className="ve-balk">
         <div className="hp-wrap ve-balk-binnen">
           <span>Je bekijkt moroww voor eigenaars en beheerders.</span>
-          <Link href="/">Op zoek naar een verblijf? Naar de huizen</Link>
+          <Naar href="/">Op zoek naar een verblijf? Naar de huizen</Naar>
         </div>
       </div>
 
       <header className="hp-kop">
         <div className="hp-wrap hp-kop-binnen ve-kop">
-          <Link href={actief ? '/voor-eigenaars' : '/'} className="hp-logo" aria-label={actief ? 'moroww, naar het overzicht voor eigenaars' : 'moroww, naar de site voor gasten'}><Logo ink={warm ? '#1A1A1A' : '#ffffff'} height={20} /></Link>
+          <Naar href={actief ? '/voor-eigenaars' : '/'} className="hp-logo" aria-label={actief ? 'moroww, naar het overzicht voor eigenaars' : 'moroww, naar de site voor gasten'}><Logo ink={warm ? '#1A1A1A' : '#ffffff'} height={20} /></Naar>
           <nav aria-label="Kies je kant" className="ve-kant">
-            <Link href="/">Gasten</Link>
-            {actief ? <Link href="/voor-eigenaars" className="ve-kant-aan">Eigenaars</Link> : <span aria-current="page">Eigenaars</span>}
+            <Naar href="/">Gasten</Naar>
+            {actief ? <Naar href="/voor-eigenaars" className="ve-kant-aan">Eigenaars</Naar> : <span aria-current="page">Eigenaars</span>}
           </nav>
           <nav aria-label="Voor eigenaars" className="hp-nav">
-            <a href={HUB_URL}>Hub</a>
-            <Link href="/advisory" aria-current={hier('advisory')}>Advisory</Link>
-            <Link href="/beheer" aria-current={hier('beheer')}>Volledig beheer</Link>
-            <Link href="/kennis" aria-current={hier('kennis')}>Kennis</Link>
+            {opHub ? <Link href="/" aria-current="page">Hub</Link> : <a href={HUB_URL}>Hub</a>}
+            <Naar href="/advisory" aria-current={hier('advisory')}>Advisory</Naar>
+            <Naar href="/beheer" aria-current={hier('beheer')}>Volledig beheer</Naar>
+            <Naar href="/kennis" aria-current={hier('kennis')}>Kennis</Naar>
           </nav>
           {cta ? (
-            <Link href={cta.href} className="hp-knop hp-knop-klein ve-tak-knop">{cta.label}</Link>
+            <Link href={cta.href} className={opHub ? 'hp-knop hp-knop-klein' : 'hp-knop hp-knop-klein ve-tak-knop'}>{cta.label}</Link>
           ) : (
             <a href={`${HUB_URL}/inloggen`} className="hp-knop-lijn ve-inloggen">Inloggen</a>
           )}

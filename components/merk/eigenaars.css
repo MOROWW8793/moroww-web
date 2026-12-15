@@ -59,7 +59,12 @@
 @media (max-width: 980px) {
   .ve-poorten { grid-template-columns: minmax(0, 1fr); }
   .ve-tegels { grid-template-columns: minmax(0, 1fr); }
-  .hp .ve-kop .hp-nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; }
+  .hp .ve-kop .hp-nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; white-space: nowrap; }
+}
+/* product.css verbergt op smal scherm alle links behalve de laatste; hier
+   moeten de vier takken zichtbaar blijven. */
+@media (max-width: 760px) {
+  .hp .ve-kop .hp-nav a:not(:last-child) { display: inline; }
 }
 @media (max-width: 640px) {
   .ve-situaties a { grid-template-columns: minmax(0, 1fr) 20px; }
@@ -71,10 +76,11 @@
 /* ---------- de takken in hetzelfde donkere kader (14 dec 2026) ----------
    Advisory, volledig beheer en de kennisbank krijgen de kop, de voet en de
    nacht van /voor-eigenaars, elk met een eigen kleur in --tak. */
+.hp.tak-hub { --tak: #7FA0C9; --tak-rgb: 127,160,201; }
 .hp.tak-advisory { --tak: #F2C94C; --tak-rgb: 242,201,76; }
 .hp.tak-beheer { --tak: #FEA05E; --tak-rgb: 254,160,94; }
 .hp.tak-kennis { --tak: #B4C8E3; --tak-rgb: 180,200,227; --tak-rgb-spatie: 180 200 227; }
-.hp[class*='tak-']::before {
+.hp[class*='tak-']:not(.tak-hub)::before {
   content: ''; position: absolute; inset: 0 0 auto; height: 780px; z-index: -1; pointer-events: none;
   background:
     radial-gradient(38% 52% at 16% 22%, rgba(var(--tak-rgb), .3), transparent 70%),
@@ -122,3 +128,9 @@
    houden hun eigen kleuren. Enkel de grond en de actiekleur volgen de tak. */
 .hp.kennis-warm { --mw-blush: 244 239 233; --mw-orange: var(--tak-rgb-spatie); }
 .kennis-warm .bg-moroww-blush { background-color: transparent; }
+
+/* De hub op hub.moroww.com: de eigen links van de hub in een rij onder de kop. */
+.ve-sub { border-bottom: 1px solid var(--hp-rand); font-size: 14px; }
+.ve-sub-binnen { display: flex; gap: 26px; padding-top: 11px; padding-bottom: 11px; overflow-x: auto; white-space: nowrap; }
+.hp .ve-sub a { color: var(--hp-grijs); text-decoration: none; }
+.hp .ve-sub a:hover { color: var(--hp-licht); }

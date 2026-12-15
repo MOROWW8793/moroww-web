@@ -1,24 +1,25 @@
 import Link from 'next/link';
 import { MerkTeken, Logo } from '@/components/merk/Logo';
+import { EigenaarsKop } from '@/components/merk/EigenaarsKader';
 import { site } from '@/lib/merk/site';
 
 // Kop en voet van de publieke hub op hub.moroww.com, in de donkere stijl van
 // de productpagina (components/hub/product.css). Gebruikt door app/hub/(site).
+// De kop is die van de eigenaarskant, met de eigen links van de hub eronder.
 
 export function HubKop() {
   return (
-    <header className="hp-kop">
-      <div className="hp-wrap hp-kop-binnen">
-        <Link href="/" className="hp-logo" aria-label="moroww hub"><MerkTeken merk="hub" op="donker" size={24} /></Link>
-        <nav aria-label="hub" className="hp-nav">
+    <>
+      <EigenaarsKop actief="hub" cta={{ href: '/aanmelden', label: 'Word lid' }} />
+      <nav aria-label="hub" className="ve-sub">
+        <div className="hp-wrap ve-sub-binnen">
           <Link href="/#hoe">Zo werkt het</Link>
           <Link href="/property-managers">Voor beheerders</Link>
           <Link href="/partner-worden">Partner worden</Link>
           <Link href="/inloggen">Inloggen</Link>
-        </nav>
-        <Link href="/aanmelden" className="hp-knop hp-knop-klein">Word lid</Link>
-      </div>
-    </header>
+        </div>
+      </nav>
+    </>
   );
 }
 
