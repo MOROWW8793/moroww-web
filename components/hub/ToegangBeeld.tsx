@@ -1,9 +1,12 @@
 import Image from 'next/image';
+import { toegangTekst } from '@/lib/hub/tekst-toegang';
+import type { Locale } from '@/lib/woningen';
 
 // Het beeld naast het inloggen op hub.moroww.com: een foto uit een moroww-huis
 // met onderaan in één regel wat de hub doet. Geen kaart, geen voorbeeldstroom.
 
-export function ToegangBeeld() {
+export function ToegangBeeld({ taal = 'nl' }: { taal?: Locale }) {
+  const [kop, tekst] = toegangTekst(taal).inloggen.beeld;
   return (
     <aside className="tg-beeld" aria-label="moroww hub">
       <Image
@@ -16,8 +19,8 @@ export function ToegangBeeld() {
         style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
       />
       <div className="tg-onderschrift">
-        <p className="tg-onderschrift-kop">Vraag het moroww.</p>
-        <p className="tg-onderschrift-tekst">Van een extra schoonmaak tot een vraag over btw of de verkoop van je woning. Binnen 2 uur een antwoord, ook als niemand kan.</p>
+        <p className="tg-onderschrift-kop">{kop}</p>
+        <p className="tg-onderschrift-tekst">{tekst}</p>
       </div>
     </aside>
   );

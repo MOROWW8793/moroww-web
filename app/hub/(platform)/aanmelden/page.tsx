@@ -7,8 +7,13 @@ import { meldBeheer } from '@/lib/hub/mail';
 import { AanmeldStappen } from '@/components/hub/AanmeldStappen';
 import { AanvraagBinnen } from '@/components/hub/AanvraagBinnen';
 import { activeerSessie, betaalLink, hubBetalenAan } from '@/lib/hub/lidmaatschap';
+import { hubPad } from '@/lib/hub/taal';
+import { toegangTekst } from '@/lib/hub/tekst-toegang';
+import { taalVanVerzoek } from '@/lib/eigenaars/verzoek';
 
-export const metadata: Metadata = { title: 'Meld je aan', robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: toegangTekst(await taalVanVerzoek()).aanmelden.metaTitel, robots: { index: false } };
+}
 export const dynamic = 'force-dynamic';
 
 async function meldAan(formData: FormData) {
@@ -83,18 +88,10 @@ async function meldAan(formData: FormData) {
   redirect('/aanmelden?verstuurd=1');
 }
 
-const fouten: Record<string, string> = {
-  naam: 'Vul je naam in.',
-  email: 'Dat e-mailadres klopt niet.',
-  kort: `Kies een wachtwoord van minstens ${MIN_WACHTWOORD} tekens.`,
-  zwak: 'Dat wachtwoord is te makkelijk te raden. Kies een ander.',
-  bestaat: 'Er is al een account met dit e-mailadres. Log in, of vraag een link als je je wachtwoord niet meer weet.',
-  teveel: 'Te veel aanmeldingen op korte tijd. Probeer het binnen een uur opnieuw.',
-  opslaan: 'Aanmelden lukte niet. Probeer het opnieuw, of mail ons op info@moroww.com.',
-};
-
 export default async function Aanmelden({ searchParams }: { searchParams: Promise<{ fout?: string; verstuurd?: string; betaald?: string }> }) {
   const sp = await searchParams;
+  const l = await taalVanVerzoek();
+  const t = toegangTekst(l).aanmelden;
   const { user } = await hubSessie();
 
   // Terug uit Stripe. De webhook activeert ook; dit wacht er niet op.
@@ -108,14 +105,11 @@ export default async function Aanmelden({ searchParams }: { searchParams: Promis
     if (user) redirect(ok ? '/leden' : '/leden?betalen=fout');
     return (
       <AanvraagBinnen
-        titel={ok ? 'Gelukt. Je bent lid.' : 'Je betaling is binnen.'}
-        inleiding={ok ? 'Je kaart is gekoppeld. Stripe schrijft elke maand af. Bevestig nog je e-mailadres met de link die we je stuurden en log in.' : 'Bevestig je e-mailadres met de link die we je stuurden en log in. Je toegang staat binnen enkele minuten klaar.'}
-        stappen={[
-          ['Bevestig je e-mailadres', 'Met de link in je mailbox.'],
-          ['Log in op de hub', 'Met je e-mailadres en je wachtwoord.'],
-          ['Zet je huizen en je vaste partners in de hub', 'Daarna kan je je eerste vraag stellen.'],
-        ]}
-        voet={<Link href="/inloggen" className="btn btn-primair">Inloggen</Link>}
+        taal={l}
+        titel={ok ? t.gelukt : t.betalingBinnen}
+        inleiding={ok ? t.geluktTekst : t.betalingTekst}
+        stappen={t.naBetalen}
+        voet={<Link href="/inloggen" className="btn btn-primair">{t.inloggen}</Link>}
       />
     );
   }
@@ -124,13 +118,14 @@ export default async function Aanmelden({ searchParams }: { searchParams: Promis
   if (sp.verstuurd) {
     return (
       <AanvraagBinnen
-        titel="Bedankt. je aanvraag is binnen."
-        inleiding="Bevestig eerst je e-mailadres met de link die we je net stuurden. Je hoort daarna van ons binnen enkele werkdagen."
-        voet={<Link href="/" className="btn btn-lijn">Naar moroww hub</Link>}
+        taal={l}
+        titel={t.bedankt}
+        inleiding={t.bedanktTekst}
+        voet={<Link href={hubPad(l, '/')} className="btn btn-lijn">{toegangTekst(l).naarHub}</Link>}
       />
     );
   }
 
-  const fout = sp.fout ? fouten[sp.fout] : undefined;
-  return <AanmeldStappen actie={meldAan} fout={fout} startOp={sp.fout === 'naam' ? 2 : 1} minWachtwoord={MIN_WACHTWOORD} betalen={hubBetalenAan()} />;
+  const fout = sp.fout === 'kort' ? t.kort(MIN_WACHTWOORD) : sp.fout && sp.fout in t.fouten ? t.fouten[sp.fout as keyof typeof t.fouten] : undefined;
+  return <AanmeldStappen taal={l} actie={meldAan} fout={fout} startOp={sp.fout === 'naam' ? 2 : 1} minWachtwoord={MIN_WACHTWOORD} betalen={hubBetalenAan()} />;
 }

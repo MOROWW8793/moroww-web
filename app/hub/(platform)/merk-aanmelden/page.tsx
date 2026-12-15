@@ -4,10 +4,17 @@ import { redirect } from 'next/navigation';
 import { hubClient, hubBeheerClient, hubSessie, tekst } from '@/lib/hub/supabase';
 import { basisUrl, geldigEmail, MIN_WACHTWOORD } from '@/lib/hub/toegang';
 import { meldBeheer } from '@/lib/hub/mail';
+import { TaalKeuze } from '@/components/hub/TaalKeuze';
+import { hubPad } from '@/lib/hub/taal';
+import { toegangTekst } from '@/lib/hub/tekst-toegang';
+import { taalVanVerzoek } from '@/lib/eigenaars/verzoek';
 
-export const metadata: Metadata = { title: 'Meld je merk aan', robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: toegangTekst(await taalVanVerzoek()).merk.metaTitel, robots: { index: false } };
+}
 export const dynamic = 'force-dynamic';
 
+// De waarde blijft Nederlands (zo staat ze in de databank); het label volgt de taal.
 const plekken = ['in de badkamer', 'in de keuken', 'in de living', 'in de slaapkamer', 'aan de voordeur', 'buiten', 'ergens anders'];
 
 async function meldMerkAan(formData: FormData) {
@@ -79,19 +86,11 @@ async function meldMerkAan(formData: FormData) {
   redirect('/merk-aanmelden?verstuurd=1');
 }
 
-const fouten: Record<string, string> = {
-  leeg: 'Vul je naam, je merk en wat je maakt in.',
-  email: 'Dat e-mailadres klopt niet.',
-  kort: `Kies een wachtwoord van minstens ${MIN_WACHTWOORD} tekens.`,
-  zwak: 'Dat wachtwoord is te makkelijk te raden. Kies een ander.',
-  anders: 'De twee wachtwoorden zijn niet hetzelfde.',
-  bestaat: 'Er is al een account met dit e-mailadres. Log in, of vraag een link als je je wachtwoord niet meer weet.',
-  teveel: 'Te veel aanmeldingen op korte tijd. Probeer het binnen een uur opnieuw.',
-  opslaan: 'Aanmelden lukte niet. Probeer het opnieuw, of mail ons op info@moroww.com.',
-};
-
 export default async function MerkAanmelden({ searchParams }: { searchParams: Promise<{ fout?: string; verstuurd?: string }> }) {
   const sp = await searchParams;
+  const l = await taalVanVerzoek();
+  const t = toegangTekst(l).merk;
+  const fout = sp.fout === 'kort' ? t.kort(MIN_WACHTWOORD) : sp.fout && sp.fout in t.fouten ? t.fouten[sp.fout as keyof typeof t.fouten] : null;
   const { user } = await hubSessie();
   if (user) redirect('/leden');
 
@@ -99,10 +98,10 @@ export default async function MerkAanmelden({ searchParams }: { searchParams: Pr
     return (
       <section className="held" style={{ minHeight: '70vh' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 22, maxWidth: 680 }}>
-          <span className="boven">moroww hub · voor merken</span>
-          <h1 className="titel-1">Kijk in je <i>mailbox.</i></h1>
-          <p className="inleiding">We stuurden je een link om je e-mailadres te bevestigen. Daarna kan je je fiche aanvullen en producten toevoegen. Wij kijken alles na en laten je weten wanneer je merk in de hub staat.</p>
-          <p className="klein"><Link href="/" style={{ color: '#C9D8E8' }}>Naar moroww hub</Link></p>
+          <span className="boven">{t.boven}</span>
+          <h1 className="titel-1">{t.mailTitel[0]} <i>{t.mailTitel[1]}</i></h1>
+          <p className="inleiding">{t.mailTekst}</p>
+          <p className="klein"><Link href={hubPad(l, '/')} style={{ color: '#C9D8E8' }}>{toegangTekst(l).naarHub}</Link></p>
         </div>
       </section>
     );
@@ -112,42 +111,43 @@ export default async function MerkAanmelden({ searchParams }: { searchParams: Pr
     <>
       <section className="held" style={{ paddingBottom: 48 }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <span className="boven">moroww hub · voor merken</span>
-          <h1 className="titel-1">Meld je merk <i>aan.</i></h1>
-          <p className="inleiding">Voor merken die in de huizen van moroww willen staan. Je kiest een wachtwoord en vult je fiche in. Wij kijken ze na. Daarna zien eigenaars je merk in de hub en vragen ze het aan voor hun huis.</p>
+          <span className="boven">{t.boven}</span>
+          <h1 className="titel-1">{t.titel[0]} <i>{t.titel[1]}</i></h1>
+          <p className="inleiding">{t.inleiding}</p>
         </div>
       </section>
       <section className="plat-los-vlak">
         <div className="wrap">
           <form action={meldMerkAan} className="hub-form" style={{ maxWidth: 720 }}>
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="merk">Je merk</label><input id="merk" name="merk" required autoComplete="organization" /></div>
-              <div className="veld"><label htmlFor="naam">Je naam</label><input id="naam" name="naam" required autoComplete="name" /></div>
+              <div className="veld"><label htmlFor="merk">{t.merk}</label><input id="merk" name="merk" required autoComplete="organization" /></div>
+              <div className="veld"><label htmlFor="naam">{t.naam}</label><input id="naam" name="naam" required autoComplete="name" /></div>
             </div>
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="email">E-mail</label><input id="email" name="email" type="email" required autoComplete="email" /></div>
-              <div className="veld"><label htmlFor="telefoon">Telefoon</label><input id="telefoon" name="telefoon" type="tel" autoComplete="tel" /></div>
+              <div className="veld"><label htmlFor="email">{t.email}</label><input id="email" name="email" type="email" required autoComplete="email" /></div>
+              <div className="veld"><label htmlFor="telefoon">{t.telefoon}</label><input id="telefoon" name="telefoon" type="tel" autoComplete="tel" /></div>
             </div>
             <div className="rij-velden">
-              <div className="veld"><label htmlFor="wachtwoord">Wachtwoord</label><input id="wachtwoord" name="wachtwoord" type="password" required minLength={MIN_WACHTWOORD} autoComplete="new-password" /></div>
-              <div className="veld"><label htmlFor="herhaal">Nog eens</label><input id="herhaal" name="herhaal" type="password" required minLength={MIN_WACHTWOORD} autoComplete="new-password" /></div>
+              <div className="veld"><label htmlFor="wachtwoord">{t.wachtwoord}</label><input id="wachtwoord" name="wachtwoord" type="password" required minLength={MIN_WACHTWOORD} autoComplete="new-password" /></div>
+              <div className="veld"><label htmlFor="herhaal">{t.herhaal}</label><input id="herhaal" name="herhaal" type="password" required minLength={MIN_WACHTWOORD} autoComplete="new-password" /></div>
             </div>
-            <p className="klein" style={{ margin: 0 }}>Minstens {MIN_WACHTWOORD} tekens.</p>
-            <div className="veld"><label htmlFor="wat">Wat je maakt, in één zin</label><input id="wat" name="wat" required maxLength={300} /></div>
+            <p className="klein" style={{ margin: 0 }}>{t.minstens(MIN_WACHTWOORD)}</p>
+            <div className="veld"><label htmlFor="wat">{t.wat}</label><input id="wat" name="wat" required maxLength={300} /></div>
             <div className="rij-velden">
               <div className="veld">
-                <label htmlFor="plek">Waar in het huis</label>
+                <label htmlFor="plek">{t.plek}</label>
                 <select id="plek" name="plek" defaultValue={plekken[0]}>
-                  {plekken.map((p) => <option key={p} value={p}>{p}</option>)}
+                  {plekken.map((p) => <option key={p} value={p}>{t.plekken[p] ?? p}</option>)}
                 </select>
               </div>
-              <div className="veld"><label htmlFor="url">Website</label><input id="url" name="url" type="url" placeholder="https://" /></div>
+              <div className="veld"><label htmlFor="url">{t.website}</label><input id="url" name="url" type="url" placeholder="https://" /></div>
             </div>
-            <div className="veld"><label htmlFor="voordeel">Voordeel voor eigenaars die je product plaatsen</label><input id="voordeel" name="voordeel" maxLength={300} /></div>
-            <div className="veld"><label htmlFor="bericht">Iets dat we moeten weten</label><textarea id="bericht" name="bericht" /></div>
-            {sp.fout && fouten[sp.fout] ? <p className="hub-fout">{fouten[sp.fout]}</p> : null}
-            <button type="submit" className="btn btn-primair">Meld mijn merk aan</button>
-            <p className="klein">Al een account? <Link href="/inloggen?naar=/partner">Log in</Link> · Vakman of tool? <Link href="/partner-worden#aanmelden">Vertel ons wat je doet</Link></p>
+            <div className="veld"><label htmlFor="voordeel">{t.voordeel}</label><input id="voordeel" name="voordeel" maxLength={300} /></div>
+            <div className="veld"><label htmlFor="bericht">{t.bericht}</label><textarea id="bericht" name="bericht" /></div>
+            {fout ? <p className="hub-fout">{fout}</p> : null}
+            <button type="submit" className="btn btn-primair">{t.knop}</button>
+            <p className="klein">{t.alAccount} <Link href="/inloggen?naar=/partner">{t.logIn}</Link> · {t.vakman} <Link href={hubPad(l, '/partner-worden#aanmelden')}>{t.vertel}</Link></p>
+            <TaalKeuze taal={l} pad="/merk-aanmelden" />
           </form>
         </div>
       </section>

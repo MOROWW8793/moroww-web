@@ -7,6 +7,8 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 
 // Zelfde naam als in lib/eigenaars/verzoek.ts; dat bestand kan hier niet in (next/headers).
 const TAAL_HEADER = 'x-moroww-taal'
+// Taalkeuze binnen het platform van de hub (functioneel, geen toestemming nodig).
+const TAAL_COOKIE = 'hub_taal'
 
 const intlMiddleware = createIntlMiddleware(routing)
 
@@ -59,11 +61,23 @@ function hubPlatform(request: NextRequest) {
   // Engels en Frans: hub.moroww.com/en/... en /fr/... tonen dezelfde pagina's.
   // Het taaldeel gaat van het adres af en als header mee naar de pagina; de
   // header van de bezoeker zelf telt nooit mee.
-  const metTaal = request.nextUrl.pathname.match(/^\/(en|fr)(\/.*)?$/)
-  const voor = metTaal ? `/${metTaal[1]}` : ''
+  const metTaal = request.nextUrl.pathname.match(/^\/(nl|en|fr)(\/.*)?$/)
   const pathname = metTaal ? metTaal[2] || '/' : request.nextUrl.pathname
+  // Het platform (inloggen, ledenzone) heeft geen taal in het adres: de keuze
+  // staat in een cookie. Een adres met taal ervoor bewaart de keuze en stuurt
+  // door; /nl wist ze. Voor de publieke pagina's is Nederlands het adres zonder.
+  if (metTaal && PLATFORM.test(pathname)) {
+    const door = NextResponse.redirect(new URL(`${pathname}${search}`, request.url), 307)
+    if (metTaal[1] === 'nl') door.cookies.delete(TAAL_COOKIE)
+    else door.cookies.set(TAAL_COOKIE, metTaal[1], { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax', secure: true })
+    return door
+  }
+  if (metTaal?.[1] === 'nl') return NextResponse.redirect(new URL(`${pathname}${search}`, request.url), 308)
+  const voor = metTaal ? `/${metTaal[1]}` : ''
+  const bewaard = request.cookies.get(TAAL_COOKIE)?.value
+  const taal = metTaal ? metTaal[1] : PLATFORM.test(pathname) && (bewaard === 'en' || bewaard === 'fr') ? bewaard : null
   request.headers.delete(TAAL_HEADER)
-  if (metTaal) request.headers.set(TAAL_HEADER, metTaal[1])
+  if (taal) request.headers.set(TAAL_HEADER, taal)
   const toon = (pad: string) => NextResponse.rewrite(new URL(pad, request.url), { request })
   // Een oud adres (hub.moroww.com/hub/leden): naar het korte pad.
   const oud = pathname.match(PLATFORM_OUD)
