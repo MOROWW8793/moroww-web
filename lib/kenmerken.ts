@@ -6,14 +6,14 @@ import type { Woning } from '@/lib/woningen'
 
 export type Kenmerk = 'zeezicht' | 'strand' | 'zwembad' | 'wellness' | 'buiten' | 'parking' | 'smartlock'
 
-export const KENMERK_LABELS: Record<Kenmerk, { nl: string; en: string }> = {
-  zeezicht: { nl: 'zeezicht', en: 'sea view' },
-  strand: { nl: 'strand dichtbij', en: 'beach nearby' },
-  zwembad: { nl: 'zwembad', en: 'pool' },
-  wellness: { nl: 'sauna of hottub', en: 'sauna or hot tub' },
-  buiten: { nl: 'eigen buitenruimte', en: 'private outdoor space' },
-  parking: { nl: 'parking', en: 'parking' },
-  smartlock: { nl: 'zelf inchecken', en: 'self check-in' },
+export const KENMERK_LABELS: Record<Kenmerk, { nl: string; en: string; fr: string }> = {
+  zeezicht: { nl: 'zeezicht', en: 'sea view', fr: 'vue sur mer' },
+  strand: { nl: 'strand dichtbij', en: 'beach nearby', fr: 'plage à proximité' },
+  zwembad: { nl: 'zwembad', en: 'pool', fr: 'piscine' },
+  wellness: { nl: 'sauna of hottub', en: 'sauna or hot tub', fr: 'sauna ou bain nordique' },
+  buiten: { nl: 'eigen buitenruimte', en: 'private outdoor space', fr: 'espace extérieur privé' },
+  parking: { nl: 'parking', en: 'parking', fr: 'parking' },
+  smartlock: { nl: 'zelf inchecken', en: 'self check-in', fr: 'arrivée autonome' },
 }
 
 const REGELS: Array<[Kenmerk, RegExp]> = [

@@ -1,6 +1,6 @@
 import { isNieuw } from '@/lib/nieuw'
-export type Locale = 'nl' | 'en'
-export type BilingualText = { nl: string; en: string; fr?: string }
+export type Locale = 'nl' | 'en' | 'fr'
+export type BilingualText = { nl: string; en: string; fr: string }
 
 // Curatie-grens: gecureerde selectie, geen export. De huisstijl zegt
 // letterlijk 'witruimte is je beste vriend, less is more'. Meer dan

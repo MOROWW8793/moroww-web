@@ -25,6 +25,15 @@ const T = {
     kol: { woning: 'home', streek: 'region', m2: 'm²', slk: 'bedr.', badk: 'bathr.', gasten: 'guests', prijs: 'from / night' },
     ja: 'yes', nee: 'no', opAanvraag: 'see dates', vorige: 'previous photo', volgende: 'next photo',
   },
+  fr: {
+    slk: (n: number) => (n === 1 ? '1 chambre' : `${n} chambres`),
+    badk: (n: number) => (n === 1 ? '1 salle de bain' : `${n} salles de bain`),
+    gasten: (n: number) => `jusqu'à ${n} voyageurs`,
+    vanaf: 'à partir de', nacht: '/ nuit', bekijk: 'voir la maison', boek: 'réserver', nieuw: 'nouveau',
+    tabelKop: 'tout côte à côte', tabelIntro: 'Mettez les maisons côte à côte et choisissez ce qui convient à votre séjour.',
+    kol: { woning: 'maison', streek: 'région', m2: 'm²', slk: 'ch.', badk: 'sdb', gasten: 'voyageurs', prijs: 'à partir de / nuit' },
+    ja: 'oui', nee: 'non', opAanvraag: 'voir les dates', vorige: 'photo précédente', volgende: 'photo suivante',
+  },
 }
 
 

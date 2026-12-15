@@ -46,86 +46,102 @@ export function generateStaticParams() {
 // onder 60 (idem, plus ruimte voor het `| moroww`-suffix).
 const woningMeta: Record<
   string,
-  { title: { nl: string; en: string }; description: { nl: string; en: string } }
+  { title: { nl: string; en: string; fr: string }; description: { nl: string; en: string; fr: string } }
 > = {
   'nosso-knokke': {
     title: {
       nl: 'Nosso Logies — vakantiewoning Knokke-Heist',
       en: 'Nosso Logies — holiday home in Knokke-Heist',
+      fr: 'Nosso Logies — maison de vacances à Knokke-Heist',
     },
     description: {
       nl: 'Appartement van 110 m² in Heist-aan-Zee, op twee minuten van het strand. 2 slaapkamers, max 6. Gecertificeerd door moroww. Vanaf €230/nacht.',
       en: 'Apartment of 110 sqm in Heist-aan-Zee, two minutes from the beach. 2 bedrooms, up to 6 guests. Certified by moroww. From €230/night.',
+      fr: 'Appartement de 110 m² à Heist-aan-Zee, à deux minutes de la plage. 2 chambres, 6 personnes max. Certifié par moroww. À partir de 230 €/nuit.',
     },
   },
   'moroww-oostende': {
     title: {
       nl: 'The Sixteenth — vakantiewoning Oostende met zeezicht',
       en: 'The Sixteenth — Ostend holiday home with sea view',
+      fr: 'The Sixteenth — maison de vacances à Ostende avec vue sur mer',
     },
     description: {
       nl: 'The Sixteenth — vakantiewoning op de 16e verdieping in Oostende. Panoramisch zeezicht, 2 slaapkamers, max 4. Gecertificeerd. Vanaf €210/nacht.',
       en: 'The Sixteenth — 16th-floor holiday home in Ostend. Panoramic sea view, 2 bedrooms, up to 4 guests. Certified by moroww. From €210/night.',
+      fr: 'The Sixteenth — maison de vacances au 16e étage à Ostende. Vue panoramique sur la mer, 2 chambres, 4 personnes max. Certifiée par moroww. À partir de 210 €/nuit.',
     },
   },
   'anna-helena-ursel': {
     title: {
       nl: 'Chalet Anna-Helena — vakantiewoning Ursel Meetjesland',
       en: 'Chalet Anna-Helena — holiday home in Ursel, Meetjesland',
+      fr: 'Chalet Anna-Helena — maison de vacances à Ursel, Meetjesland',
     },
     description: {
       nl: 'Chalet Anna-Helena — privétuin en vijver in Ursel, Meetjesland. 2 slaapkamers, max 5, gezinsvriendelijk. Gecertificeerd. Vanaf €220/nacht.',
       en: 'Chalet Anna-Helena — private garden and pond in Ursel, Meetjesland. 2 bedrooms, up to 5 guests, family-friendly. Certified. From €220/night.',
+      fr: 'Chalet Anna-Helena — jardin privé et étang à Ursel, Meetjesland. 2 chambres, 5 personnes max, idéal pour les familles. Certifié. À partir de 220 €/nuit.',
     },
   },
   'cozy-relax-beernem': {
     title: {
       nl: 'The Cozy Relax Home — vakantiewoning Beernem met zwembad',
       en: 'The Cozy Relax Home — Beernem holiday home with pool',
+      fr: 'The Cozy Relax Home — maison de vacances à Beernem avec piscine',
     },
     description: {
       nl: 'Ruime vakantiewoning in Beernem met zwembad, hottub en BBQ-tuin. 4 slaapkamers, max 10, ideaal voor groepen. Gecertificeerd. Vanaf €600/nacht.',
       en: 'Spacious holiday home in Beernem with pool, hot tub and BBQ garden. 4 bedrooms, up to 10 guests, ideal for groups. Certified. From €600/night.',
+      fr: 'Grande maison de vacances à Beernem avec piscine, bain nordique et jardin avec barbecue. 4 chambres, 10 personnes max, idéale pour les groupes. Certifiée. À partir de 600 €/nuit.',
     },
   },
   'sophora': {
     title: {
       nl: 'Sophora — vakantiewoning Elst, Vlaamse Ardennen',
       en: 'Sophora — holiday home in Elst, Flemish Ardennes',
+      fr: 'Sophora — maison de vacances à Elst, Ardennes flamandes',
     },
     description: {
       nl: 'Familiehuis in Elst, Vlaamse Ardennen. Gedragen door drie zussen. 9 en-suite slaapkamers, zwembad, sauna, max 18. Gecertificeerd. Vanaf €800/nacht.',
       en: 'Family home in Elst, Flemish Ardennes, run by three sisters. 9 en-suite bedrooms, pool, sauna, up to 18 guests. Certified. From €800/night.',
+      fr: 'Maison de famille à Elst, Ardennes flamandes, portée par trois sœurs. 9 chambres avec salle de bain, piscine, sauna, 18 personnes max. Certifiée. À partir de 800 €/nuit.',
     },
   },
   'house-1783-11': {
     title: {
       nl: 'House 1783-11 — vakantiewoning Knokke-Heist aan zee',
       en: 'House 1783-11 — holiday home in Knokke-Heist by the sea',
+      fr: 'House 1783-11 — maison de vacances à Knokke-Heist, en bord de mer',
     },
     description: {
       nl: 'House 1783-11 — appartement in Heist-aan-Zee, twee minuten van het strand. 3 slaapkamers, 2 badkamers, twee terrassen, max 6. Gecertificeerd.',
       en: 'House 1783-11 — apartment in Heist-aan-Zee, two minutes from the beach. 3 bedrooms, 2 bathrooms, two terraces, up to 6 guests. Certified.',
+      fr: 'House 1783-11 — appartement à Heist-aan-Zee, à deux minutes de la plage. 3 chambres, 2 salles de bain, deux terrasses, 6 personnes max. Certifié.',
     },
   },
   'penthouse-v8b': {
     title: {
       nl: 'Penthouse V8B — vakantiewoning Oostende met zeezicht',
       en: 'Penthouse V8B — Ostend holiday home with sea view',
+      fr: 'Penthouse V8B — maison de vacances à Ostende avec vue sur mer',
     },
     description: {
       nl: 'Penthouse V8B — 8e verdieping in Oostende, terras recht op zee. 2 slaapkamers, max 7, zwembad, parking. Gecertificeerd. Vanaf €300/nacht.',
       en: 'Penthouse V8B — 8th-floor holiday home in Ostend, terrace onto the sea. 2 bedrooms, up to 7 guests, pool, parking. Certified. From €300/night.',
+      fr: 'Penthouse V8B — 8e étage à Ostende, terrasse face à la mer. 2 chambres, 7 personnes max, piscine, parking. Certifié. À partir de 300 €/nuit.',
     },
   },
   'zeedijk-nieuwpoort': {
     title: {
       nl: 'The Eighth — vakantiewoning Nieuwpoort met zeezicht',
       en: 'The Eighth — Nieuwpoort holiday home with sea view',
+      fr: 'The Eighth — maison de vacances à Nieuport avec vue sur mer',
     },
     description: {
       nl: 'The Eighth — 8e verdieping op de Zeedijk in Nieuwpoort-Bad. Zicht op staketsel en vuurtoren, 3 slaapkamers, max 8. Gecertificeerd. Vanaf €270/nacht.',
       en: 'The Eighth — 8th-floor apartment on the Zeedijk in Nieuwpoort-Bad. Views of pier and lighthouse, 3 bedrooms, up to 8 guests. Certified. From €270/night.',
+      fr: 'The Eighth — 8e étage sur la Zeedijk à Nieuwpoort-Bad. Vue sur l\'estacade et le phare, 3 chambres, 8 personnes max. Certifié. À partir de 270 €/nuit.',
     },
   },
 };
