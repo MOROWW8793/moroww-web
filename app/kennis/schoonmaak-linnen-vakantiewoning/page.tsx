@@ -92,8 +92,10 @@ export default function SchoonmaakLinnenPage() {
 
         <H2Section titel="Zo bereken je de kost per wissel" />
         <p>
-          De bedragen verschillen te sterk per huis en per streek om er hier
-          cijfers op te plakken. De posten zijn overal dezelfde.
+          Bedragen noemen we hier niet. De prijs hangt af van het huis, de
+          streek en vooral van hoeveel je afneemt: wie meer wissels of meer
+          linnen bestelt, betaalt minder per stuk. De posten zijn overal
+          dezelfde.
         </p>
         <table>
           <thead>

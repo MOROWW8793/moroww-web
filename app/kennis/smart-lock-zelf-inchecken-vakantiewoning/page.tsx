@@ -96,10 +96,10 @@ export default function SmartLockPage() {
         <h3>Hoe doe je dat als er niemand aan de deur staat?</h3>
         <p>
           De wet dateert van voor het slimme slot en zegt niet hoe de
-          controle verloopt zonder onthaal. De meeste uitbaters vragen de
-          gegevens vooraf op met een formulier en geven de toegangscode pas
-          vrij als het ingevuld is. Of dat in jouw gemeente volstaat, vraag
-          je best na bij de lokale politie. Zij is het die komt controleren.
+          controle verloopt zonder onthaal. Wij raden aan om met een
+          check-informulier te werken dat je naar je gasten doorstuurt. De
+          gast vult vóór aankomst de gegevens in die de wet vraagt, en jij
+          geeft de toegangscode pas vrij als het formulier ingevuld is.
         </p>
         <p>
           Noteer alleen wat de wet vraagt. Wie logies verstrekt, mag een

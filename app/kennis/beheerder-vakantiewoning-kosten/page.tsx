@@ -122,12 +122,10 @@ export default function BeheerderPage() {
             rekening staat het tot het aan jou wordt doorgestort?
           </li>
           <li>
-            <strong>Onder welk statuut werk je?</strong> Bemiddelen bij
-            verhuur en vastgoed beheren voor rekening van derden zijn in
-            België activiteiten van de vastgoedmakelaar, een gereglementeerd
-            beroep. Een erkende makelaar heeft een derdenrekening, een
-            beroepsaansprakelijkheidsverzekering en een borgstelling. Vraag
-            hoe je beheerder dat geregeld heeft.
+            <strong>In wiens naam wordt verhuurd?</strong> Verhuurt de
+            beheerder in jouw naam en voor jouw rekening, of in eigen naam?
+            Dat bepaalt wie de overeenkomst met de gast sluit en wie
+            aansprakelijk is als er iets misloopt.
           </li>
           <li>
             <strong>Wie is de uitbater?</strong> Op wiens naam staan de
@@ -236,11 +234,6 @@ export default function BeheerderPage() {
           <li>
             <a href="https://www.hostfully.com/nl/blog/een-beknopte-gids-voor-beheerkosten-van-korte-termijnverhuur/" target="_blank" rel="noopener noreferrer">
               Hostfully, beheerkosten van kortetermijnverhuur, met cijfers uit een AirDNA-rapport van 2025
-            </a>
-          </li>
-          <li>
-            <a href="https://www.biv.be/de-vastgoedmakelaar/over-de-vastgoedmakelaar" target="_blank" rel="noopener noreferrer">
-              Beroepsinstituut van Vastgoedmakelaars, over de vastgoedmakelaar
             </a>
           </li>
           <li>
