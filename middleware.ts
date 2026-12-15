@@ -5,6 +5,9 @@ import { PARTNER_COOKIE, isPartner, leesPartnerCookie, zetPartnerCookie } from '
 import { TOESTEMMING_COOKIE, leesToestemming } from './lib/toestemming'
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 
+// Zelfde naam als in lib/eigenaars/verzoek.ts; dat bestand kan hier niet in (next/headers).
+const TAAL_HEADER = 'x-moroww-taal'
+
 const intlMiddleware = createIntlMiddleware(routing)
 
 const NL_ONLY = /^\/(voor-eigenaars|beheer|webinar|vergelijking|privacy)\/?$/
@@ -107,13 +110,20 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(`${HUB_URL}${kortPubliek(pathname)}`, 308)
   }
 
-  // moroww advisory en moroww hub hebben hun eigen layout buiten [locale] (NL-only).
+  // moroww advisory en moroww hub hebben hun eigen layout buiten [locale].
   // /how blijft hier staan zodat de doorverwijzing naar /advisory niet door next-intl gaat.
   if (/^\/hub\/(leden|partner|beheer)(\/|$)/.test(pathname)) {
     return hubSessie(request)
   }
-  if (/^\/(advisory|how|hub)(\/|$)/.test(pathname)) {
-    return NextResponse.next()
+  // Engels en Frans: /en/advisory en /fr/advisory tonen dezelfde pagina's, met
+  // de taal in een header. De header van de bezoeker zelf telt nooit mee.
+  const advisoryTaal = pathname.match(/^\/(en|fr)(\/advisory(?:\/.*)?)$/)
+  if (advisoryTaal || /^\/(advisory|how|hub)(\/|$)/.test(pathname)) {
+    const headers = new Headers(request.headers)
+    headers.delete(TAAL_HEADER)
+    if (!advisoryTaal) return NextResponse.next({ request: { headers } })
+    headers.set(TAAL_HEADER, advisoryTaal[1])
+    return NextResponse.rewrite(new URL(`${advisoryTaal[2]}${request.nextUrl.search}`, request.url), { request: { headers } })
   }
 
   // Admin protection

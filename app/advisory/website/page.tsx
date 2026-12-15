@@ -1,109 +1,100 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Image from 'next/image';
 import { ContactForm } from '@/components/merk/ContactForm';
 import { ZHeld, ZSectie, ZSectieTwee, ZRaster, ZRegister, ZTijdlijn } from '@/components/merk/Zwitsers';
 import { site } from '@/lib/merk/site';
+import { advisoryTekst } from '@/lib/eigenaars/advisory';
+import { eigenaarsPad, hubAdres } from '@/lib/eigenaars/taal';
+import { taalVanVerzoek } from '@/lib/eigenaars/verzoek';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/advisory/website' },
-  title: 'je eigen boekingssite',
-  description: 'Een eigen boekingswebsite voor je vakantiewoning. Gasten boeken rechtstreeks bij jou, zonder platformcommissie.',
-};
+const talen = (sleutel: 'advisory' | 'advisoryWebsite' | 'advisoryContact') => ({
+  'nl-BE': eigenaarsPad(sleutel, 'nl'), en: eigenaarsPad(sleutel, 'en'), fr: eigenaarsPad(sleutel, 'fr'), 'x-default': eigenaarsPad(sleutel, 'nl'),
+});
 
-const inbegrepen = [
-  { titel: 'een site met je huis, foto\'s en de omgeving' },
-  { titel: 'beschikbaarheid en prijzen, gekoppeld aan je kalender' },
-  { titel: 'rechtstreeks boeken en betalen' },
-  { titel: 'je eigen domeinnaam' },
-  { titel: 'vindbaar in Google, in het Nederlands en het Engels' },
-];
+export async function generateMetadata(): Promise<Metadata> {
+  const l = await taalVanVerzoek();
+  const t = advisoryTekst(l).website;
+  return {
+    alternates: { canonical: eigenaarsPad('advisoryWebsite', l), languages: talen('advisoryWebsite') },
+    title: t.metaTitel,
+    description: t.metaBeschrijving,
+  };
+}
 
-const waarom = [
-  { titel: 'geen commissie per boeking', tekst: 'Wie via je eigen site boekt, betaalt geen platform. Wat de gast betaalt, komt bij jou.' },
-  { titel: 'je kent je gast', tekst: 'Naam en e-mail zijn van jou. Wie terugkomt, boekt de volgende keer meteen rechtstreeks.' },
-  { titel: 'jouw regels', tekst: 'Annulering, waarborg, huisregels: jij beslist, niet het platform.' },
-  { titel: 'naast de platformen', tekst: 'Airbnb en Booking.com blijven gewoon draaien. Eén kalender houdt alles gelijk.' },
-];
-
-const stappen = [
-  { titel: 'een gesprek', tekst: 'Over je huis, je gasten en hoe je vandaag verhuurt.' },
-  { titel: 'foto\'s en tekst', tekst: 'Heb je nog geen goede foto\'s? Dan brengen we je bij een fotograaf die met de moroww-standaard werkt.' },
-  { titel: 'we bouwen', tekst: 'Je site, gekoppeld aan je kalender en je prijzen. Jij keurt goed voor ze online gaat.' },
-  { titel: 'online', tekst: 'Op je eigen domeinnaam, vindbaar in Google. Je eerste gasten boeken rechtstreeks.' },
-];
-
-export default function Website() {
+export default async function Website() {
+  const l = await taalVanVerzoek();
+  const t = advisoryTekst(l).website;
   return (
     <div className="wrap">
       <ZHeld
-        nr="je eigen boekingssite"
-        titel={<>je eigen boekingswebsite.<br />in jouw naam.</>}
+        nr={t.nr}
+        titel={<>{t.titel[0]}<br />{t.titel[1]}</>}
         fotos={[
-          { src: '/images/collectie-3.jpg', alt: 'Living van een vakantiewoning' },
-          { src: '/images/woningen/nieuwpoort/the-eight-01.jpg', alt: 'Woonkamer met zicht op de Noordzee' },
+          { src: '/images/collectie-3.jpg', alt: t.fotoAlts[0] },
+          { src: '/images/woningen/nieuwpoort/the-eight-01.jpg', alt: t.fotoAlts[1] },
         ]}
-        lead="Voor eigenaars die zelf verhuren. Wij bouwen een website voor je huis waar gasten rechtstreeks boeken, zonder platformcommissie."
+        lead={t.lead}
         acties={
           <>
-            <a href="#aanvraag" className="z-knop">vraag een website aan</a>
-            <a href="#hoe" className="z-link">hoe het werkt</a>
+            <a href="#aanvraag" className="z-knop">{t.knop}</a>
+            <a href="#hoe" className="z-link">{t.linkHoe}</a>
           </>
         }
         object={
-          <figure className="z-object" style={{ margin: 0 }} aria-label="Voorbeeld van een eigen boekingswebsite">
-            <div className="z-object-kop"><span>jouwhuis.be</span><span className="z-nr">voorbeeld</span></div>
+          <figure className="z-object" style={{ margin: 0 }} aria-label={t.voorbeeldAria}>
+            <div className="z-object-kop"><span>{t.voorbeeld.domein}</span><span className="z-nr">{t.voorbeeld.label}</span></div>
             <div className="z-foto" style={{ aspectRatio: '16 / 10' }}>
-              <Image src="/images/collectie-3.jpg" alt="Living van een vakantiewoning" fill sizes="(min-width: 900px) 40vw, 100vw" style={{ objectFit: 'cover' }} />
+              <Image src="/images/collectie-3.jpg" alt={t.fotoAlts[0]} fill sizes="(min-width: 900px) 40vw, 100vw" style={{ objectFit: 'cover' }} />
             </div>
             <div className="z-object-rij" style={{ borderTop: '1px solid var(--line)', flexWrap: 'wrap' }}>
-              <span style={{ fontWeight: 500 }}>jouw huis</span>
-              <span className="z-nr">aankomst · vertrek · gasten</span>
-              <span className="z-knop" style={{ minHeight: 36, padding: '0 14px', fontSize: 14 }} aria-hidden="true">boek</span>
+              <span style={{ fontWeight: 500 }}>{t.voorbeeld.huis}</span>
+              <span className="z-nr">{t.voorbeeld.velden}</span>
+              <span className="z-knop" style={{ minHeight: 36, padding: '0 14px', fontSize: 14 }} aria-hidden="true">{t.voorbeeld.boek}</span>
             </div>
           </figure>
         }
       />
 
-      <ZSectieTwee nr="inbegrepen" titel="klaar om te boeken.">
-        <ZRegister items={inbegrepen} />
+      <ZSectieTwee nr={t.inbegrepenNr} titel={t.inbegrepenTitel}>
+        <ZRegister items={t.inbegrepen} />
       </ZSectieTwee>
 
-      <ZSectie id="hoe" nr="waarom rechtstreeks" titel="je gasten, je voorwaarden.">
-        <ZRaster items={waarom} />
+      <ZSectie id="hoe" nr={t.waaromNr} titel={t.waaromTitel}>
+        <ZRaster items={t.waarom} />
       </ZSectie>
 
-      <ZSectie nr="zo werkt het" titel="van gesprek tot eerste boeking.">
-        <ZTijdlijn items={stappen} />
+      <ZSectie nr={t.stappenNr} titel={t.stappenTitel}>
+        <ZTijdlijn items={t.stappen} />
       </ZSectie>
 
       <section className="z-sectie" data-mw-reveal>
         <div className="z-tegels">
           <div>
-            <span className="z-nr">de tools erachter</span>
-            <span className="z-h3">kalender, prijzen, gastberichten</span>
-            <p className="z-tekst">Via de tools van onze partners in moroww hub.</p>
-            <Link href="https://hub.moroww.com" className="z-link" style={{ fontSize: 16 }}>naar moroww hub →</Link>
+            <span className="z-nr">{t.toolsNr}</span>
+            <span className="z-h3">{t.toolsTitel}</span>
+            <p className="z-tekst">{t.toolsTekst}</p>
+            <a href={hubAdres(l)} className="z-link" style={{ fontSize: 16 }}>{t.toolsLink}</a>
           </div>
         </div>
       </section>
 
       <ZSectieTwee
         id="aanvraag"
-        nr="aanvraag"
-        titel="vertel ons over je huis."
+        nr={t.aanvraagNr}
+        titel={t.aanvraagTitel}
         tekst={`${site.contact.naam} · ${site.contact.telefoon}`}
       >
         <ContactForm
           merk="how"
           soort="website"
-          knop="vraag een website aan"
+          knop={t.knop}
+          taal={l}
           velden={[
-            { naam: 'naam', label: 'naam', verplicht: true },
-            { naam: 'email', label: 'e-mail', type: 'email', verplicht: true },
-            { naam: 'adres', label: 'waar staat je huis', verplicht: true },
-            { naam: 'kanalen', label: 'waar verhuur je vandaag', type: 'select', opties: ['Airbnb of Booking.com', 'eigen site', 'nog niet'] },
-            { naam: 'bericht', label: 'iets dat we moeten weten', type: 'textarea' },
+            { naam: 'naam', label: t.velden.naam, verplicht: true },
+            { naam: 'email', label: t.velden.email, type: 'email', verplicht: true },
+            { naam: 'adres', label: t.velden.adres, verplicht: true },
+            { naam: 'kanalen', label: t.velden.kanalen, type: 'select', opties: t.velden.kanalenOpties },
+            { naam: 'bericht', label: t.velden.bericht, type: 'textarea' },
           ]}
         />
       </ZSectieTwee>

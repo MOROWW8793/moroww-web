@@ -99,8 +99,6 @@ const nextConfig = {
       { source: "/how/:path*", destination: "/advisory/:path*", permanent: true },
       { source: "/en/how", destination: "/advisory", permanent: true },
       { source: "/en/how/:path*", destination: "/advisory/:path*", permanent: true },
-      { source: "/en/advisory", destination: "/advisory", permanent: false },
-      { source: "/en/advisory/:path*", destination: "/advisory/:path*", permanent: false },
       { source: "/en/hub", destination: "https://hub.moroww.com", permanent: false },
       { source: "/en/hub/:path*", destination: "/hub/:path*", permanent: false },
       // Slug-fix Anna-Helena: oude URL bewaart permanent 301 → nieuwe URL.

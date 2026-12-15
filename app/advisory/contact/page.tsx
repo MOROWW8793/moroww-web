@@ -1,17 +1,34 @@
 import type { Metadata } from 'next';
 import { ContactForm } from '@/components/merk/ContactForm';
 import { site } from '@/lib/merk/site';
+import { advisoryTekst } from '@/lib/eigenaars/advisory';
+import { eigenaarsPad } from '@/lib/eigenaars/taal';
+import { taalVanVerzoek } from '@/lib/eigenaars/verzoek';
 
-export const metadata: Metadata = { alternates: { canonical: '/advisory/contact' }, title: 'vertel je vraag', description: 'Vertel waar je tegenaan loopt. We stellen voor wat nodig is.' };
+const talen = (sleutel: 'advisory' | 'advisoryWebsite' | 'advisoryContact') => ({
+  'nl-BE': eigenaarsPad(sleutel, 'nl'), en: eigenaarsPad(sleutel, 'en'), fr: eigenaarsPad(sleutel, 'fr'), 'x-default': eigenaarsPad(sleutel, 'nl'),
+});
 
-export default function HowContact() {
+export async function generateMetadata(): Promise<Metadata> {
+  const l = await taalVanVerzoek();
+  const t = advisoryTekst(l).contact;
+  return {
+    alternates: { canonical: eigenaarsPad('advisoryContact', l), languages: talen('advisoryContact') },
+    title: t.metaTitel,
+    description: t.metaBeschrijving,
+  };
+}
+
+export default async function HowContact() {
+  const l = await taalVanVerzoek();
+  const t = advisoryTekst(l).contact;
   return (
     <div className="wrap">
       <section className="z-held" style={{ alignItems: 'flex-start' }} data-mw-reveal>
         <div className="z-smal" style={{ gap: 28 }}>
-          <span className="z-nr">je vraag</span>
-          <h1 className="z-h2" style={{ fontSize: 'clamp(2.6rem, 5vw, 4.4rem)' }}>vertel waar je tegenaan loopt.</h1>
-          <p className="z-tekst" style={{ fontSize: 18 }}>In een paar zinnen, of met de documenten die er al zijn. Een kort gesprek binnen twee werkdagen.</p>
+          <span className="z-nr">{t.nr}</span>
+          <h1 className="z-h2" style={{ fontSize: 'clamp(2.6rem, 5vw, 4.4rem)' }}>{t.titel}</h1>
+          <p className="z-tekst" style={{ fontSize: 18 }}>{t.tekst}</p>
           <p className="z-tekst" style={{ fontWeight: 400, lineHeight: 1.7 }}>
             {site.contact.naam}
             <br />
@@ -24,13 +41,14 @@ export default function HowContact() {
           <ContactForm
             merk="how"
             soort="vraag"
+            taal={l}
             velden={[
-              { naam: 'naam', label: 'naam', verplicht: true },
-              { naam: 'email', label: 'e-mail', type: 'email', verplicht: true },
-              { naam: 'telefoon', label: 'telefoon', type: 'tel' },
-              { naam: 'adres', label: 'adres van het huis (als het om een huis gaat)' },
-              { naam: 'onderwerp', label: 'waar gaat het over', type: 'select', opties: ['vergunning en regels', 'opstart van het huis', 'een eigen boekingswebsite', 'cijfers en prijzen', 'het volledige beheer', 'iets anders'] },
-              { naam: 'bericht', label: 'je vraag', type: 'textarea', verplicht: true },
+              { naam: 'naam', label: t.velden.naam, verplicht: true },
+              { naam: 'email', label: t.velden.email, type: 'email', verplicht: true },
+              { naam: 'telefoon', label: t.velden.telefoon, type: 'tel' },
+              { naam: 'adres', label: t.velden.adres },
+              { naam: 'onderwerp', label: t.velden.onderwerp, type: 'select', opties: t.velden.onderwerpOpties },
+              { naam: 'bericht', label: t.velden.bericht, type: 'textarea', verplicht: true },
             ]}
           />
         </div>
