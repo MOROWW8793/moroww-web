@@ -60,8 +60,8 @@ export async function generateMetadata({
       ? 'moroww — geselecteerde vakantiewoningen in België'
       : isFr ? 'moroww — maisons de vacances choisies en Belgique' : 'moroww — selected holiday homes in Belgium',
     beschrijving: isNl
-      ? 'Twee collecties, één standaard. Elke woning persoonlijk bezocht voor ze in de collectie komt.'
-      : isFr ? 'Deux collections, un seul standard. Chaque maison est visitée en personne avant d\'entrer dans la collection.' : 'Two collections, one standard. Every home visited in person before it joins the collection.',
+      ? 'Vakantiewoningen met karakter, aan de kust en in het binnenland. Eén standaard: elke woning is persoonlijk bezocht voor ze in de collectie komt.'
+      : isFr ? 'Des maisons de vacances de caractère, à la côte et dans les terres. Un seul standard : chaque maison est visitée en personne avant d\'entrer dans la collection.' : 'Holiday homes with character, on the coast and inland. One standard: every home is visited in person before it joins the collection.',
     pad: isNl ? '/' : isFr ? '/fr' : '/en',
     locale: isNl ? 'nl' : isFr ? 'fr' : 'en',
     hreflang: { nl: '/', en: '/en', fr: '/fr' },

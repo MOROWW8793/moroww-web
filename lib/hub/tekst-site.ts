@@ -60,7 +60,7 @@ export function hubSiteTekst(l: Locale): HubSiteTekst {
     return {
       layout: {
         titel: 'moroww hub · for those who rent out or manage homes', sjabloon: '%s · moroww hub',
-        beschrijving: 'moroww hub brings owners, managers and hotels together with the professionals and the software that strengthen their home and raise revenue, and with brands looking for a location for shoots and product experiences. A question between two guests? moroww solves it.',
+        beschrijving: 'moroww hub brings owners, managers and hotels together with the craftspeople, software and brands around their home. A question between guests? moroww solves it.',
         dienst: 'Platform for owners, managers and hotels: ask what your home needs and moroww schedules a partner nearby, with follow-up and a photo. With brands, the academy and the members’ letter.',
         soort: 'services for holiday homes', htmlLang: 'en',
       },
@@ -183,7 +183,7 @@ export function hubSiteTekst(l: Locale): HubSiteTekst {
     return {
       layout: {
         titel: 'moroww hub · pour ceux qui louent ou gèrent des maisons', sjabloon: '%s · moroww hub',
-        beschrijving: 'moroww hub réunit propriétaires, gestionnaires et hôtels avec les professionnels et les logiciels qui renforcent leur maison et augmentent les revenus, et avec des marques qui cherchent un lieu pour des shootings et des expériences produit. Une demande entre deux voyageurs ? moroww s’en occupe.',
+        beschrijving: 'moroww hub réunit propriétaires, gestionnaires et hôtels avec les artisans, logiciels et marques autour de leur maison. Entre deux voyageurs, moroww s’en occupe.',
         dienst: 'Plateforme pour propriétaires, gestionnaires et hôtels : demandez ce dont votre maison a besoin et moroww planifie un partenaire à proximité, avec suivi et photo. Avec des marques, l’academy et la lettre aux membres.',
         soort: 'services pour maisons de vacances', htmlLang: 'fr-BE',
       },
@@ -305,7 +305,7 @@ export function hubSiteTekst(l: Locale): HubSiteTekst {
   return {
     layout: {
       titel: 'moroww hub · voor wie huizen verhuurt of beheert', sjabloon: '%s · moroww hub',
-      beschrijving: 'moroww hub brengt eigenaars, beheerders en hotels samen met de professionals en de software die hun huis versterken en de opbrengst verhogen, en met merken die een locatie zoeken voor shoots en productbeleving. Een vraag tussen twee gasten? moroww lost het op.',
+      beschrijving: 'moroww hub brengt eigenaars, beheerders en hotels samen met de vakmensen, de software en de merken rond hun huis. Een vraag tussen twee gasten? moroww lost het op.',
       dienst: 'Platform voor eigenaars, beheerders en hotels met het moroww-label: vraag wat je huis nodig heeft en moroww plant een partner in de buurt in, met opvolging en foto. Met merken, de academy en de ledenbrief.',
       soort: 'diensten voor vakantiewoningen', htmlLang: 'nl-BE',
     },

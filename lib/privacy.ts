@@ -18,7 +18,7 @@ export interface PrivacyTekst {
 
 const en: PrivacyTekst = {
   metaTitel: 'Privacy policy',
-  metaBeschrijving: 'The moroww privacy policy: how we handle your personal data.',
+  metaBeschrijving: 'The moroww privacy policy: which personal data we process and why, how long we keep it, which cookies we place and which rights you have.',
   label: 'Privacy policy',
   titel: 'Your data, clearly explained.',
   versie: 'Version 1.5 — Last updated: 16 December 2026',
@@ -179,7 +179,7 @@ const en: PrivacyTekst = {
 
 const fr: PrivacyTekst = {
   metaTitel: 'Politique de confidentialité',
-  metaBeschrijving: 'La politique de confidentialité de moroww : comment nous traitons vos données à caractère personnel.',
+  metaBeschrijving: 'La politique de confidentialité de moroww : quelles données nous traitons et pourquoi, leur durée de conservation, nos cookies et vos droits.',
   label: 'Politique de confidentialité',
   titel: 'Vos données, expliquées clairement.',
   versie: 'Version 1.5 — Dernière mise à jour : 16 décembre 2026',

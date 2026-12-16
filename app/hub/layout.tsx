@@ -20,7 +20,8 @@ import '@/components/merk/merk.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = hubSiteTekst(await taalVanVerzoek()).layout;
-  return { title: { default: t.titel, template: t.sjabloon }, description: t.beschrijving };
+  // msvalidate.01: eigendomsbewijs van hub.moroww.com voor Bing Webmaster Tools. Laten staan.
+  return { title: { default: t.titel, template: t.sjabloon }, description: t.beschrijving, verification: { other: { 'msvalidate.01': 'B3468B1C9B11EF2C88DD3BC9355688D2' } } };
 }
 
 export default async function HubLayout({ children }: { children: React.ReactNode }) {

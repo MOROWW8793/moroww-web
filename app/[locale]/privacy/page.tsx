@@ -17,7 +17,7 @@ export async function generateMetadata({
   return siteMetadata({
     titel: 'Privacybeleid',
     beschrijving:
-      'Het privacybeleid van moroww — hoe wij omgaan met uw persoonsgegevens.',
+      'Het privacybeleid van moroww: welke persoonsgegevens we verwerken en waarom, hoe lang we ze bewaren, welke cookies we plaatsen en welke rechten u hebt.',
     pad: '/privacy',
     locale: 'nl',
     hreflang,

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { BadgeCheck, Bath, BedDouble, CalendarCheck, Check, Grid2x2, Handshake, Maximize2, Users } from "lucide-react";
-import { woningen, liveWoningen, lw, lwArr, type Locale } from "@/lib/woningen";
+import { woningen, liveWoningen, lw, lwArr, type Locale, type Woning } from "@/lib/woningen";
 import { boekbareWoning, boekPaginaUrl } from "@/lib/boeking";
 import { labelAlsWoning, labelPaginaIds } from "@/lib/labelPagina";
 import { boekbaarLabelHuis, labelAanvraagHuis, labelAnnulering, labelMaxGasten } from "@/lib/labelBoeken";
@@ -146,6 +146,15 @@ const woningMeta: Record<
   },
 };
 
+// Huizen zonder eigen meta-beschrijving (de labelhuizen): de introductie is
+// één zin, te kort voor een zoekresultaat. De kerncijfers van het huis komen erbij.
+function kerncijfers(w: Woning, locale: Locale) {
+  if (!w.maxGasten || !w.slaapkamers) return ''
+  if (locale === 'fr') return `Pour ${w.maxGasten} voyageurs, ${w.slaapkamers} ${w.slaapkamers === 1 ? 'chambre' : 'chambres'}. À réserver en direct chez moroww.`
+  if (locale === 'en') return `Sleeps ${w.maxGasten}, ${w.slaapkamers} ${w.slaapkamers === 1 ? 'bedroom' : 'bedrooms'}. Book directly with moroww.`
+  return `Voor ${w.maxGasten} gasten, ${w.slaapkamers} ${w.slaapkamers === 1 ? 'slaapkamer' : 'slaapkamers'}. Rechtstreeks te boeken bij moroww.`
+}
+
 export async function generateMetadata({ params }: Props) {
   const p = await params
   const locale = p.locale as Locale
@@ -158,7 +167,7 @@ export async function generateMetadata({ params }: Props) {
   const fallbackTitleEn = `${woning.naam} — holiday home in ${woning.locatie}`
   const fallbackTitleFr = `${woning.naam} — maison de vacances à ${woning.locatie}`
   const pageTitle = meta?.title?.[locale] ?? (isNl ? fallbackTitleNl : isFr ? fallbackTitleFr : fallbackTitleEn)
-  const desc = meta?.description?.[locale] ?? lw(woning.beschrijving, locale)
+  const desc = meta?.description?.[locale] ?? [lw(woning.beschrijving, locale), kerncijfers(woning, locale)].filter(Boolean).join(' ')
   return siteMetadata({
     titel: pageTitle,
     beschrijving: desc,

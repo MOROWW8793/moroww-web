@@ -55,7 +55,7 @@ const tekst = (l: Locale): Tekst => {
     return {
       metaTitel: 'For owners · hub, advisory and full management',
       metaBeschrijving:
-        'moroww brings owners and managers together with the right people around their home: partners who keep your home running, someone who already knows the way, and guests who fit your home.',
+        'For owners and managers: partners who keep your holiday home running, someone who already knows the way, and guests who fit your home.',
       badge: 'For owners and managers',
       h1: 'The right people around your home.',
       lead: 'Partners who keep your home running, someone who already knows the way, and guests who fit your home. You choose how much you hand over.',
@@ -104,7 +104,7 @@ const tekst = (l: Locale): Tekst => {
     return {
       metaTitel: 'Pour les propriétaires · hub, advisory et gestion complète',
       metaBeschrijving:
-        'moroww réunit les propriétaires et les gestionnaires avec les bonnes personnes autour de leur maison : des partenaires qui la font tourner, quelqu’un qui connaît déjà le chemin, et des voyageurs qui lui correspondent.',
+        'Pour propriétaires et gestionnaires : des partenaires qui font tourner votre maison, quelqu’un qui connaît le chemin, et des voyageurs qui lui correspondent.',
       badge: 'Pour les propriétaires et les gestionnaires',
       h1: 'Les bonnes personnes autour de votre maison.',
       lead: 'Des partenaires qui font tourner votre maison, quelqu’un qui connaît déjà le chemin, et des voyageurs qui correspondent à votre maison. Vous choisissez ce que vous confiez.',
@@ -152,7 +152,7 @@ const tekst = (l: Locale): Tekst => {
   return {
     metaTitel: 'Voor eigenaars · hub, advisory en volledig beheer',
     metaBeschrijving:
-      'moroww brengt eigenaars en beheerders samen met de juiste mensen rond hun huis: partners die je huis draaiende houden, iemand die de weg al kent, en gasten die bij je huis passen.',
+      'Voor eigenaars en beheerders: partners die je vakantiewoning draaiende houden, iemand die de weg al kent, en gasten die bij je huis passen.',
     badge: 'Voor eigenaars en beheerders',
     h1: 'De juiste mensen rond je huis.',
     lead: 'Partners die je huis draaiende houden, iemand die de weg al kent, en gasten die bij je huis passen. Jij kiest hoeveel je uit handen geeft.',

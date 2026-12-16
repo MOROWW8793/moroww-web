@@ -45,7 +45,7 @@ export function advisoryTekst(l: Locale): AdvisoryTekst {
     return {
       layout: {
         titel: 'moroww advisory · every question, a plan', sjabloon: '%s · moroww advisory',
-        beschrijving: 'moroww advisory helps anyone who wants to rent out a holiday home or is stuck somewhere: a permit, the start-up, your prices, photos or texts. A plan per question, in black and white.',
+        beschrijving: 'moroww advisory helps anyone who wants to rent out a holiday home or is stuck: permit, start-up, prices, photos or texts. A plan on paper per question.',
         dienst: 'Tailored advice for owners of a holiday home in Belgium: permit and rules, start-up, prices, photos, texts and your own booking website. A plan on paper per question: what, who, when and what it costs.',
         soort: 'advice for holiday rentals', cta: 'Tell us your question', ogLocale: 'en_US', htmlLang: 'en',
       },
@@ -130,7 +130,7 @@ export function advisoryTekst(l: Locale): AdvisoryTekst {
         velden: { naam: 'name', email: 'email', adres: 'where is your home', kanalen: 'where do you rent out today', kanalenOpties: ['Airbnb or Booking.com', 'own site', 'not yet'], bericht: 'anything we should know' },
       },
       contact: {
-        metaTitel: 'tell us your question', metaBeschrijving: 'Tell us what you are running into. We propose what is needed.',
+        metaTitel: 'tell us your question', metaBeschrijving: 'Tell us what you are running into with your holiday home: permit, start-up, prices or your own booking site. A short conversation within two working days.',
         nr: 'your question', titel: 'tell us what you are running into.',
         tekst: 'In a few sentences, or with the documents you already have. A short conversation within two working days.',
         velden: {
@@ -144,7 +144,7 @@ export function advisoryTekst(l: Locale): AdvisoryTekst {
     return {
       layout: {
         titel: 'moroww advisory · à chaque question, un plan', sjabloon: '%s · moroww advisory',
-        beschrijving: 'moroww advisory aide ceux qui veulent louer une maison de vacances ou qui sont bloqués quelque part : une autorisation, le lancement, vos prix, vos photos ou vos textes. Un plan par question, noir sur blanc.',
+        beschrijving: 'moroww advisory aide ceux qui veulent louer une maison de vacances ou sont bloqués : autorisation, lancement, prix, photos ou textes. Un plan écrit par question.',
         dienst: 'Conseil sur mesure pour les propriétaires d’une maison de vacances en Belgique : autorisation et règles, lancement, prix, photos, textes et site de réservation propre. Un plan écrit par question : quoi, qui, quand et à quel coût.',
         soort: 'conseil en location de vacances', cta: 'Posez votre question', ogLocale: 'fr_BE', htmlLang: 'fr-BE',
       },
@@ -229,7 +229,7 @@ export function advisoryTekst(l: Locale): AdvisoryTekst {
         velden: { naam: 'nom', email: 'e-mail', adres: 'où se trouve votre maison', kanalen: 'où louez-vous aujourd’hui', kanalenOpties: ['Airbnb ou Booking.com', 'site propre', 'pas encore'], bericht: 'quelque chose que nous devons savoir' },
       },
       contact: {
-        metaTitel: 'posez votre question', metaBeschrijving: 'Dites-nous à quoi vous vous heurtez. Nous proposons ce qu’il faut.',
+        metaTitel: 'posez votre question', metaBeschrijving: 'Dites-nous à quoi vous vous heurtez avec votre maison de vacances : autorisation, lancement, prix ou site de réservation. Un entretien dans les deux jours ouvrables.',
         nr: 'votre question', titel: 'dites-nous à quoi vous vous heurtez.',
         tekst: 'En quelques phrases, ou avec les documents que vous avez déjà. Un bref entretien dans les deux jours ouvrables.',
         velden: {
@@ -242,7 +242,7 @@ export function advisoryTekst(l: Locale): AdvisoryTekst {
   return {
     layout: {
       titel: 'moroww advisory · elke vraag, een plan', sjabloon: '%s · moroww advisory',
-      beschrijving: 'moroww advisory helpt wie een vakantiewoning wil verhuren of ergens op vastloopt: een vergunning, de opstart, je prijzen, foto\'s of teksten. Per vraag een plan, zwart op wit.',
+      beschrijving: 'moroww advisory helpt wie een vakantiewoning wil verhuren of ergens op vastloopt: vergunning, opstart, prijzen, foto\'s of teksten. Per vraag een plan op papier.',
       dienst: 'Advies op maat voor eigenaars van een vakantiewoning in België: vergunning en regels, opstart, prijzen, foto\'s, teksten en een eigen boekingswebsite. Per vraag een plan op papier: wat, wie, wanneer en wat het kost.',
       soort: 'advies voor vakantieverhuur', cta: 'Vertel je vraag', ogLocale: 'nl_BE', htmlLang: 'nl-BE',
     },
@@ -327,7 +327,7 @@ export function advisoryTekst(l: Locale): AdvisoryTekst {
       velden: { naam: 'naam', email: 'e-mail', adres: 'waar staat je huis', kanalen: 'waar verhuur je vandaag', kanalenOpties: ['Airbnb of Booking.com', 'eigen site', 'nog niet'], bericht: 'iets dat we moeten weten' },
     },
     contact: {
-      metaTitel: 'vertel je vraag', metaBeschrijving: 'Vertel waar je tegenaan loopt. We stellen voor wat nodig is.',
+      metaTitel: 'vertel je vraag', metaBeschrijving: 'Vertel waar je tegenaan loopt met je vakantiewoning: vergunning, opstart, prijzen of een eigen boekingssite. Een kort gesprek binnen twee werkdagen.',
       nr: 'je vraag', titel: 'vertel waar je tegenaan loopt.',
       tekst: 'In een paar zinnen, of met de documenten die er al zijn. Een kort gesprek binnen twee werkdagen.',
       velden: {

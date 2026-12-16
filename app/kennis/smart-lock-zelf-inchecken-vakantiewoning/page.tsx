@@ -13,7 +13,7 @@ const GEPUBLICEERD = '2026-12-15'
 export const metadata = kennisMetadata({
   titel: 'Smart lock en zelf inchecken in je vakantiewoning · wat mag en wat werkt',
   beschrijving:
-    'Zelf inchecken met een code of slim slot: de registratie van je gasten blijft verplicht, camera\'s hebben eigen regels en je hebt een plan nodig als de techniek uitvalt.',
+    'Zelf inchecken met een code of slim slot: de registratie van je gasten blijft verplicht, camera\'s hebben eigen regels en je hebt een plan B nodig.',
   pad: '/kennis/smart-lock-zelf-inchecken-vakantiewoning',
   gepubliceerd: GEPUBLICEERD,
 })

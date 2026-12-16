@@ -51,7 +51,7 @@ const TEKST: Record<Locale, Tekst> = {
   nl: {
     metaTitel: 'Volledig beheer van je vakantiewoning',
     metaBeschrijving:
-      'Volledig beheer van je vakantiewoning door moroww, samen met zijn gecertificeerde partner: listings, prijzen, gasten, schoonmaak en onderhoud. moroww bewaakt de standaard.',
+      'Volledig beheer van je vakantiewoning door moroww, samen met zijn gecertificeerde partner: listings, prijzen, gasten, schoonmaak en onderhoud.',
     dienstNaam: 'volledig beheer via moroww',
     dienstBeschrijving:
       'moroww neemt, samen met zijn gecertificeerde partner, het beheer van een vakantiewoning volledig over: listings, prijzen, gastencommunicatie, schoonmaak, linnen en onderhoud. moroww bewaakt de standaard over het beheer. De eigenaar volgt alles in een eigen portaal.',
@@ -105,7 +105,7 @@ const TEKST: Record<Locale, Tekst> = {
   en: {
     metaTitel: 'Full management of your holiday home',
     metaBeschrijving:
-      'Full management of your holiday home by moroww, together with its certified partner: listings, prices, guests, cleaning and maintenance. moroww guards the standard.',
+      'Full management of your holiday home by moroww, together with its certified partner: listings, prices, guests, cleaning and maintenance.',
     dienstNaam: 'full management through moroww',
     dienstBeschrijving:
       'moroww, together with its certified partner, takes over the management of a holiday home entirely: listings, prices, guest communication, cleaning, linen and maintenance. moroww guards the standard over the management. The owner follows everything in a portal of their own.',
@@ -159,7 +159,7 @@ const TEKST: Record<Locale, Tekst> = {
   fr: {
     metaTitel: 'Gestion complète de votre maison de vacances',
     metaBeschrijving:
-      'Gestion complète de votre maison de vacances par moroww, avec son partenaire certifié : annonces, prix, voyageurs, nettoyage et entretien. moroww veille au standard.',
+      'Gestion complète de votre maison de vacances par moroww, avec son partenaire certifié : annonces, prix, voyageurs, nettoyage et entretien.',
     dienstNaam: 'gestion complète via moroww',
     dienstBeschrijving:
       'moroww, avec son partenaire certifié, reprend entièrement la gestion d’une maison de vacances : annonces, prix, communication avec les voyageurs, nettoyage, linge et entretien. moroww veille au standard de la gestion. Le propriétaire suit tout dans son propre portail.',
