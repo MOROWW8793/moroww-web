@@ -70,8 +70,9 @@ const nextConfig = {
         { source: `/collectie/${oud}`, destination: `/collectie/${nieuw}`, permanent: true },
         { source: `/en/collection/${oud}`, destination: `/en/collection/${nieuw}`, permanent: true },
       ]),
-      { source: "/nl", destination: "/", permanent: true },
-      { source: "/nl/:path*", destination: "/:path*", permanent: true },
+      // Niet op de hub: daar wist /nl/... de taalkeuze van het platform (middleware.ts).
+      { source: "/nl", destination: "/", permanent: true, missing: [{ type: "host", value: "hub\\..*" }] },
+      { source: "/nl/:path*", destination: "/:path*", permanent: true, missing: [{ type: "host", value: "hub\\..*" }] },
       // Het label wordt niet meer aan eigenaars verkocht (dec 2026): de oude
       // landingspagina gaat naar het overzicht voor eigenaars (NL-only).
       { source: "/eigenaar-worden", destination: "/voor-eigenaars", permanent: true },
