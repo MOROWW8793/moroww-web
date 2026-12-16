@@ -21,7 +21,7 @@ const en: PrivacyTekst = {
   metaBeschrijving: 'The moroww privacy policy: how we handle your personal data.',
   label: 'Privacy policy',
   titel: 'Your data, clearly explained.',
-  versie: 'Version 1.4 — Last updated: 15 December 2026',
+  versie: 'Version 1.5 — Last updated: 16 December 2026',
   intro:
     'This policy explains which personal data moroww processes, why, with whom we share it, how long we keep it and which rights you have. It applies to guests, owners and hosts, prospective hosts and visitors of moroww.com.',
   secties: [
@@ -142,9 +142,10 @@ const en: PrivacyTekst = {
           ul: [
             '**Necessary cookies:** your language choice (NEXT_LOCALE, and on hub.moroww.com hub_taal, 1 year) and your cookie choice (moroww_toestemming, 6 months). Without these the site does not work as it should; they require no consent.',
             '**Partner link** (moroww_partner, up to 18 months), only with your consent. If you arrive through the link of a partner, such as a real estate agency, this cookie contains the name of that partner and the time of your first visit. If you book within 18 months of that visit, we note with your reservation through which partner you came. Because some browsers delete a cookie after about 13 months, we renew it at each visit, but never beyond those 18 months.',
+            '**Statistics** (Google Analytics: _ga and _ga_8MZYWYW0N0, up to 2 years), only with your consent. With these we measure which pages are visited and how the site is used. The data goes to Google (see point 6).',
           ],
         },
-        { p: 'At your first visit we ask for your choice. If you refuse, we place only the necessary cookies. We remember your choice for 6 months and then ask again. You can always change it via "cookie settings" at the bottom of every page. If you withdraw your consent, we delete the partner cookie immediately.' },
+        { p: 'At your first visit we ask for your choice. If you refuse, we place only the necessary cookies. We remember your choice for 6 months and then ask again. You can always change it via "cookie settings" at the bottom of every page. If you withdraw your consent, we delete the partner cookie and the Google Analytics cookies immediately.' },
       ],
     },
     {
@@ -181,7 +182,7 @@ const fr: PrivacyTekst = {
   metaBeschrijving: 'La politique de confidentialité de moroww : comment nous traitons vos données à caractère personnel.',
   label: 'Politique de confidentialité',
   titel: 'Vos données, expliquées clairement.',
-  versie: 'Version 1.4 — Dernière mise à jour : 15 décembre 2026',
+  versie: 'Version 1.5 — Dernière mise à jour : 16 décembre 2026',
   intro:
     'Cette politique explique quelles données à caractère personnel moroww traite, pourquoi, avec qui nous les partageons, combien de temps nous les conservons et quels sont vos droits. Elle s’applique aux voyageurs, aux propriétaires et hôtes, aux candidats hôtes et aux visiteurs de moroww.com.',
   secties: [
@@ -302,9 +303,10 @@ const fr: PrivacyTekst = {
           ul: [
             '**Cookies nécessaires :** votre choix de langue (NEXT_LOCALE, et sur hub.moroww.com hub_taal, 1 an) et votre choix en matière de cookies (moroww_toestemming, 6 mois). Sans eux, le site ne fonctionne pas comme il le devrait ; ils ne requièrent pas de consentement.',
             '**Lien partenaire** (moroww_partner, jusqu’à 18 mois), uniquement avec votre consentement. Si vous arrivez par le lien d’un partenaire, comme une agence immobilière, ce cookie contient le nom de ce partenaire et le moment de votre première visite. Si vous réservez dans les 18 mois suivant cette visite, nous notons avec votre réservation par quel partenaire vous êtes venu. Comme certains navigateurs effacent un cookie après environ 13 mois, nous le renouvelons à chaque visite, mais jamais au-delà de ces 18 mois.',
+            '**Statistiques** (Google Analytics : _ga et _ga_8MZYWYW0N0, jusqu’à 2 ans), uniquement avec votre consentement. Ils nous permettent de mesurer quelles pages sont visitées et comment le site est utilisé. Les données sont transmises à Google (voir point 6).',
           ],
         },
-        { p: 'Lors de votre première visite, nous vous demandons votre choix. Si vous refusez, nous ne plaçons que les cookies nécessaires. Nous retenons votre choix pendant 6 mois, puis nous vous le redemandons. Vous pouvez toujours le modifier via « paramètres des cookies » au bas de chaque page. Si vous retirez votre consentement, nous supprimons immédiatement le cookie partenaire.' },
+        { p: 'Lors de votre première visite, nous vous demandons votre choix. Si vous refusez, nous ne plaçons que les cookies nécessaires. Nous retenons votre choix pendant 6 mois, puis nous vous le redemandons. Vous pouvez toujours le modifier via « paramètres des cookies » au bas de chaque page. Si vous retirez votre consentement, nous supprimons immédiatement le cookie partenaire et les cookies de Google Analytics.' },
       ],
     },
     {

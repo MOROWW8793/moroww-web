@@ -506,7 +506,7 @@
   "cookies": {
     "label": "paramètres des cookies",
     "via_partner": "Vous arrivez via {partner}.",
-    "intro": "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous en utilisons aussi un pour retenir par quel partenaire vous êtes arrivé chez nous.",
+    "intro": "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous mesurons aussi l'utilisation du site et retenons par quel partenaire vous êtes arrivé chez nous.",
     "meer": "confidentialité",
     "weigeren": "refuser",
     "aanvaarden": "accepter",
@@ -516,6 +516,8 @@
     "noodzakelijk_uitleg": "Votre choix de langue et votre choix de cookies.",
     "altijd_aan": "toujours actifs",
     "doel_partner_titel": "lien partenaire",
-    "doel_partner_uitleg": "Retient jusqu'à {maanden} mois par quel partenaire vous êtes arrivé, afin qu'il soit reconnu si vous réservez. Le partenaire ne reçoit aucune donnée permettant de vous identifier."
+    "doel_partner_uitleg": "Retient jusqu'à {maanden} mois par quel partenaire vous êtes arrivé, afin qu'il soit reconnu si vous réservez. Le partenaire ne reçoit aucune donnée permettant de vous identifier.",
+    "doel_statistiek_titel": "statistiques",
+    "doel_statistiek_uitleg": "Google Analytics mesure quelles pages sont visitées, afin que nous puissions améliorer le site. Les données sont transmises à Google."
   }
 }

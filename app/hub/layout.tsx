@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { OrganizationJsonLd, ServiceJsonLd } from '@/components/JsonLd';
 import { Analytics } from '@vercel/analytics/next';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { MotionIn } from '@/components/MotionIn';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { hubSiteTekst } from '@/lib/hub/tekst-site';
@@ -40,6 +41,7 @@ export default async function HubLayout({ children }: { children: React.ReactNod
         <SmoothScroll />
         <MotionIn />
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

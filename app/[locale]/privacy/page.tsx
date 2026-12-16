@@ -127,7 +127,7 @@ export default async function PrivacyPage({
           Uw gegevens, helder uitgelegd.
         </h1>
         <p className="text-sm text-moroww-black/40 mb-10">
-          Versie 1.4 — Laatst bijgewerkt: 15 december 2026
+          Versie 1.5 — Laatst bijgewerkt: 16 december 2026
         </p>
 
         <P>
@@ -304,12 +304,18 @@ export default async function PrivacyPage({
               browsers een cookie na ongeveer 13 maanden wissen, vernieuwen we ze bij elk bezoek,
               maar nooit voorbij die 18 maanden.
             </Li>
+            <Li>
+              <B>Statistieken</B> (Google Analytics: _ga en _ga_8MZYWYW0N0, tot 2 jaar), alleen met
+              uw toestemming. Hiermee meten we welke pagina&apos;s bezocht worden en hoe de site
+              gebruikt wordt. De gegevens gaan naar Google (zie punt 6).
+            </Li>
           </Ul>
           <P>
             Bij uw eerste bezoek vragen we uw keuze. Weigert u, dan plaatsen we alleen de
             noodzakelijke cookies. We onthouden uw keuze 6 maanden en vragen ze daarna opnieuw. U
             kunt ze altijd wijzigen via &ldquo;cookie-instellingen&rdquo; onderaan elke pagina. Trekt
-            u uw toestemming in, dan verwijderen we de partnercookie meteen.
+            u uw toestemming in, dan verwijderen we de partnercookie en de cookies van
+            Google Analytics meteen.
           </P>
         </Section>
 

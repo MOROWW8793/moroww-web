@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { Analytics } from '@vercel/analytics/next'
+import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { routing } from '@/i18n/routing'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
@@ -63,6 +64,7 @@ export default async function LocaleLayout({
         <SmoothScroll />
         <MotionIn />
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   )

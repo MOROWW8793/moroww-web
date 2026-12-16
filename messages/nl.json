@@ -506,7 +506,7 @@
   "cookies": {
     "label": "cookie-instellingen",
     "via_partner": "Je komt via {partner}.",
-    "intro": "We gebruiken cookies die nodig zijn om de site te laten werken. Met je toestemming gebruiken we er ook een om te onthouden via welke partner je bij ons kwam.",
+    "intro": "We gebruiken cookies die nodig zijn om de site te laten werken. Met je toestemming meten we ook hoe de site gebruikt wordt en onthouden we via welke partner je bij ons kwam.",
     "meer": "privacy",
     "weigeren": "weigeren",
     "aanvaarden": "aanvaarden",
@@ -516,6 +516,8 @@
     "noodzakelijk_uitleg": "Je taalkeuze en je cookiekeuze.",
     "altijd_aan": "altijd aan",
     "doel_partner_titel": "partnerlink",
-    "doel_partner_uitleg": "Onthoudt tot {maanden} maanden via welke partner je kwam, zodat die erkenning krijgt als je boekt. De partner krijgt geen gegevens waarmee je herkend kunt worden."
+    "doel_partner_uitleg": "Onthoudt tot {maanden} maanden via welke partner je kwam, zodat die erkenning krijgt als je boekt. De partner krijgt geen gegevens waarmee je herkend kunt worden.",
+    "doel_statistiek_titel": "statistieken",
+    "doel_statistiek_uitleg": "Google Analytics meet welke pagina's bezocht worden, zodat we de site kunnen verbeteren. De gegevens gaan naar Google."
   }
 }

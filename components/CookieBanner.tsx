@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { PARTNERS, PARTNER_MAANDEN, isPartner, type PartnerSlug } from '@/lib/partner'
-import { DOELEN, TOESTEMMING_COOKIE, leesToestemming, type Doel } from '@/lib/toestemming'
+import { DOELEN, TOESTEMMING_COOKIE, TOESTEMMING_GEWIJZIGD, leesToestemming, type Doel } from '@/lib/toestemming'
 
 export const OPEN_COOKIE_INSTELLINGEN = 'moroww:cookie-instellingen'
 
@@ -60,6 +60,7 @@ export function CookieBanner() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ doelen, partner }),
     })
+    window.dispatchEvent(new Event(TOESTEMMING_GEWIJZIGD))
   }
 
   function wissel(doel: Doel) {

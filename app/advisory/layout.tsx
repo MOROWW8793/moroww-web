@@ -5,6 +5,7 @@ import { advisoryTekst } from '@/lib/eigenaars/advisory';
 import { eigenaarsPad } from '@/lib/eigenaars/taal';
 import { taalVanVerzoek } from '@/lib/eigenaars/verzoek';
 import { Analytics } from '@vercel/analytics/next';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { MotionIn } from '@/components/MotionIn';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import '@fontsource/fraunces/300.css';
@@ -58,6 +59,7 @@ export default async function AdvisoryLayout({ children }: { children: React.Rea
         <SmoothScroll />
         <MotionIn />
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

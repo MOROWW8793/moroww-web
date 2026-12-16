@@ -11,6 +11,7 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { Analytics } from '@vercel/analytics/next'
+import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { EigenaarsKop, EigenaarsVoet } from '@/components/merk/EigenaarsKader'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { CookieBanner } from '@/components/CookieBanner'
@@ -33,6 +34,7 @@ export default async function KennisLayout({ children }: { children: ReactNode }
           <CookieBanner />
         </NextIntlClientProvider>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   )
