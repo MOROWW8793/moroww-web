@@ -3,6 +3,7 @@ import { Logo, BLAADJES } from '@/components/merk/Logo'
 import { SITE_URL } from '@/lib/hub/adres'
 import { eigenaarsPad, hubAdres, type EigenaarsPad } from '@/lib/eigenaars/taal'
 import type { Locale } from '@/lib/woningen'
+import { TaalWissel } from '@/components/merk/TaalWissel'
 import '@/components/hub/product.css'
 import '@/components/merk/eigenaars.css'
 
@@ -70,11 +71,12 @@ export function EigenaarsKop({ actief, cta, warm = false, locale = 'nl' }: { act
           <span>{t.balk}</span>
           <Naar naar="gasten">{t.naarHuizen}</Naar>
           {actief !== 'kennis' && (
-            <span className="ve-talen">
-              {(['nl', 'en', 'fr'] as const).filter((code) => code !== locale).map((code) => (
-                <a key={code} href={opHub ? hubAdres(code) : eigenaarsPad(actief === 'advisory' ? 'advisory' : actief === 'beheer' ? 'beheer' : 'overzicht', code)} lang={code} hrefLang={code}>{code.toUpperCase()}</a>
-              ))}
-            </span>
+            <TaalWissel
+              talen={(['nl', 'en', 'fr'] as const).filter((code) => code !== locale).map((code) => ({
+                code,
+                href: opHub ? hubAdres(code) : eigenaarsPad(actief === 'advisory' ? 'advisory' : actief === 'beheer' ? 'beheer' : 'overzicht', code),
+              }))}
+            />
           )}
         </div>
       </div>
