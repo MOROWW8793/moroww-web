@@ -34,7 +34,6 @@ export function OrganizationJsonLd() {
           sameAs: [
             'https://www.instagram.com/moroww.com_/',
             'https://www.linkedin.com/company/moroww/',
-            'https://book.moroww.com',
           ],
           areaServed: [
             { '@type': 'Country', name: 'Belgium' },

@@ -3,7 +3,7 @@ import { getCalendar, GuestyBookingError } from "@/lib/guesty-booking";
 import { boekbareWoning, type KalenderDag } from "@/lib/boeking";
 import { isLabelWoning, labelKalender, LabelKalenderFout } from "@/lib/labelKalender";
 import { aanvraagKalender, isAanvraagWoning } from "@/lib/aanvraagKalender";
-import { boekbaarLabelHuis } from "@/lib/labelBoeken";
+import { boekbaarViaHostaway } from "@/lib/labelBoeken";
 import { hostawayKalender, HostawayFout } from "@/lib/hostaway";
 
 const DAGEN_VOORUIT = 365;
@@ -16,9 +16,10 @@ export async function GET(req: NextRequest) {
   const id = req.nextUrl.searchParams.get("woning");
   const woning = boekbareWoning(id);
 
-  // Labelhuis dat via moroww te boeken is: kalender live uit Hostaway, met
-  // minimumduur en aankomstdagen. Antwoordt Hostaway niet, dan de iCal-feed.
-  const viaMoroww = boekbaarLabelHuis(id);
+  // Huis dat via moroww te boeken is (labelhuis of eigen collectie): kalender
+  // live uit Hostaway, met minimumduur en aankomstdagen. Antwoordt Hostaway
+  // niet, dan voor een labelhuis de iCal-feed.
+  const viaMoroww = boekbaarViaHostaway(id);
   if (viaMoroww) {
     const van = new Date();
     const tot = new Date(van.getTime() + DAGEN_VOORUIT * 86_400_000);
@@ -52,6 +53,8 @@ export async function GET(req: NextRequest) {
   }
 
   if (!woning) return NextResponse.json({ error: "onbekende woning" }, { status: 404 });
+  // Eigen huis dat in Hostaway staat: daar is geen Guesty meer achter.
+  if (viaMoroww) return NextResponse.json({ error: "kalender niet beschikbaar" }, { status: 503 });
 
   const van = new Date();
   const tot = new Date(van.getTime() + DAGEN_VOORUIT * 86_400_000);

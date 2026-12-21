@@ -4,9 +4,8 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { BadgeCheck, Bath, BedDouble, CalendarCheck, Check, Grid2x2, Handshake, Maximize2, Users } from "lucide-react";
 import { woningen, liveWoningen, lw, lwArr, type Locale, type Woning } from "@/lib/woningen";
-import { boekbareWoning, boekPaginaUrl } from "@/lib/boeking";
 import { labelAlsWoning, labelPaginaIds } from "@/lib/labelPagina";
-import { boekbaarLabelHuis, labelAanvraagHuis, labelAnnulering, labelMaxGasten } from "@/lib/labelBoeken";
+import { boekbaarViaHostaway, labelAanvraagHuis, labelAnnulering, labelMaxGasten } from "@/lib/labelBoeken";
 import { alleWoningen } from "@/lib/collectie";
 import { BoekWidget } from "./BoekWidget";
 import { MobielBoekBalk, NaarBoekenKnop } from "./MobielBoekBalk";
@@ -204,11 +203,13 @@ async function BoekingsPaneel({
   locale: Locale
 }) {
   const t = await getTranslations({ locale, namespace: 'property' })
-  const boekbaar = boekbareWoning(woning.id)
+  // Eigen collectie: sinds dec 2026 kalender en prijs uit Hostaway, betalen via moroww.
+  const boekbaar = woning.externBoeken ? null : boekbaarViaHostaway(woning.id)
+  const eigenRegeling = boekbaar ? await labelAnnulering(woning.id, locale) : null
   const opAanvraag = !!woning.opAanvraag && !woning.comingSoon && !!woning.maxGasten
 
   // Labelhuis dat de gast via moroww boekt en betaalt (Studio Rippple, dec 2026).
-  const viaMoroww = woning.externBoeken ? boekbaarLabelHuis(woning.id) : null
+  const viaMoroww = woning.externBoeken ? boekbaarViaHostaway(woning.id) : null
   if (viaMoroww) {
     const nl = locale === 'nl'
     const fr = locale === 'fr'
@@ -381,15 +382,17 @@ async function BoekingsPaneel({
         <BoekWidget
           woningId={boekbaar.id}
           maxGasten={boekbaar.maxGasten}
-          uitwegUrl={boekPaginaUrl(boekbaar.listingId, locale)}
+          viaMoroww
         />
       )}
       {boekbaar && (
         <ul className="mt-mw-4 space-y-mw-2 border-t border-moroww-rule pt-mw-4 text-sm text-moroww-ink-2">
-          <li className="flex gap-3">
-            <CalendarCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
-            {t('trust_cancel')}
-          </li>
+          {eigenRegeling && (
+            <li className="flex gap-3">
+              <CalendarCheck className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
+              {eigenRegeling.kort}
+            </li>
+          )}
           <li className="flex gap-3">
             <Handshake className="h-4 w-4 shrink-0 mt-0.5 text-moroww-label-tekst" aria-hidden />
             {t('trust_direct')}
@@ -426,11 +429,11 @@ export default async function WoningDetailPage({ params }: Props) {
     { name: woning.naam, url: pandUrl },
   ]
 
-  const boekbaar = boekbareWoning(woning.id)
+  const boekbaar = woning.externBoeken ? null : boekbaarViaHostaway(woning.id)
   const opAanvraag = !!woning.opAanvraag && !woning.comingSoon && !!woning.maxGasten
   // Labelhuis via moroww: dezelfde weg als de eigen collectie (kalender, prijs, betalen).
-  const labelViaMoroww = woning.externBoeken ? !!boekbaarLabelHuis(woning.id) : false
-  const labelRegeling = labelViaMoroww ? await labelAnnulering(woning.id, locale) : null
+  const labelViaMoroww = woning.externBoeken ? !!boekbaarViaHostaway(woning.id) : false
+  const labelRegeling = labelViaMoroww || boekbaar ? await labelAnnulering(woning.id, locale) : null
   // Zolang afrekenen via moroww uit staat: een boekingsaanvraag naar moroww.
   const labelAanvraag = !labelViaMoroww && !!woning.externBoeken && labelAanvraagHuis(woning.id)
   const kiesData = !!boekbaar || opAanvraag || labelViaMoroww || labelAanvraag

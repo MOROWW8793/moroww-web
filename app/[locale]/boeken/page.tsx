@@ -3,10 +3,9 @@ import { setRequestLocale } from 'next-intl/server'
 import { Register } from '@/components/Register'
 import { Beschikbaarheid, type ZoekWoning, type ZoekBegin } from '@/components/sections/Beschikbaarheid'
 import { liveWoningen, sortForCollectie } from '@/lib/woningen'
-import { listingIdVoor } from '@/lib/boeking'
 import { liveLabelWoningen, labelPlaats } from '@/lib/labelWoningen'
 import { siteMetadata } from '@/lib/seo/siteMetadata'
-import { boekbaarLabelHuis, labelAanvraagHuis } from '@/lib/labelBoeken'
+import { boekbaarViaHostaway, labelAanvraagHuis } from '@/lib/labelBoeken'
 import { isNieuw } from '@/lib/nieuw'
 
 // Boeken op data, over de hele collectie (nov 2026). Eigen pagina zodat de
@@ -94,7 +93,7 @@ export default async function BoekenPagina({
       prijs: w.prijs,
       foto: w.heroFoto,
       nieuw: !!w.nieuw,
-      boekbaar: !w.comingSoon && (listingIdVoor(w) !== null || !!w.opAanvraag),
+      boekbaar: !w.comingSoon && (!!boekbaarViaHostaway(w.id) || !!w.opAanvraag),
       opAanvraag: !!w.opAanvraag,
     }))
   // Huizen waar de gast op de website van de eigenaar boekt.
@@ -113,7 +112,7 @@ export default async function BoekenPagina({
       boekbaar: true,
       // Afrekenen via moroww als dat aan staat; anders een aanvraag via moroww
       // (huizen van de beheerder), en enkel voor de rest de site van de eigenaar.
-      ...(boekbaarLabelHuis(w.id) ? {} : labelAanvraagHuis(w.id) ? { opAanvraag: true } : { externUrl: w.eigenBoekingsUrl }),
+      ...(boekbaarViaHostaway(w.id) ? {} : labelAanvraagHuis(w.id) ? { opAanvraag: true } : { externUrl: w.eigenBoekingsUrl }),
     }))
   const woningen = [...eigen, ...label]
 

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db, mailBoeking, type LabelBoeking } from '@/lib/labelBoeken'
-import { liveLabelWoningen } from '@/lib/labelWoningen'
+import { db, huisNaam, mailBoeking, type LabelBoeking } from '@/lib/labelBoeken'
 import { hostawayReservatie, hostawayVrij } from '@/lib/hostaway'
 import { betaalTerug, leesWebhook } from '@/lib/stripe'
 
@@ -36,7 +35,7 @@ export async function POST(req: NextRequest) {
   if (!geclaimd) return NextResponse.json({ ok: true })
 
   const b = geclaimd as LabelBoeking
-  const huis = liveLabelWoningen().find((w) => w.id === b.woning_id)?.naam ?? b.woning_id
+  const huis = huisNaam(b.woning_id)
 
   try {
     if (!(await hostawayVrij(b.listing_id, b.aankomst, b.vertrek))) throw new Error('data niet meer vrij')

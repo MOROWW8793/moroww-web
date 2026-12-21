@@ -29,6 +29,15 @@ export const HOSTAWAY_LISTINGS: Record<string, number> = {
   'bastide-garriga': 590036,
   // Nog niet in lib/labelWoningen.ts (geen boekingswebsite, geen beeld).
   'visserskapel': 634969,
+  // De eigen collectie (lib/woningen.ts). Sinds dec 2026 staan deze huizen
+  // in de Hostaway van de beheerder; het Guesty-abonnement is stopgezet.
+  'anna-helena-ursel': 662448,
+  'zeedijk-nieuwpoort': 662449,
+  'moroww-oostende': 662450,
+  'house-1783-11': 662451,
+  'penthouse-v8b': 662452,
+  'nosso-knokke': 662453,
+  'cozy-relax-beernem': 662454,
 }
 
 export class LabelKalenderFout extends Error {}

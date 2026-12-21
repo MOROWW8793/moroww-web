@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createQuote, GuestyBookingError } from "@/lib/guesty-booking";
 import { boekbareWoning, isIsoDatum, offerteVan } from "@/lib/boeking";
-import { boekbaarLabelHuis } from "@/lib/labelBoeken";
+import { boekbaarViaHostaway } from "@/lib/labelBoeken";
 import { hostawayPrijs, HostawayFout } from "@/lib/hostaway";
 
 export async function POST(req: NextRequest) {
   const { woningId, aankomst, vertrek, gasten, kortingscode } = await req.json();
 
-  // Labelhuis via moroww: prijs uit Hostaway, zonder kortingscodes.
-  const label = boekbaarLabelHuis(woningId);
+  // Via moroww (labelhuis of eigen collectie): prijs uit Hostaway, zonder kortingscodes.
+  const label = boekbaarViaHostaway(woningId);
   if (label) {
     if (!isIsoDatum(aankomst) || !isIsoDatum(vertrek) || aankomst >= vertrek) {
       return NextResponse.json({ error: "ongeldige data" }, { status: 400 });

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { Register } from '@/components/Register'
 import { Link } from '@/i18n/navigation'
-import { db, type LabelBoeking, type LabelWoningBoekbaar } from '@/lib/labelBoeken'
+import { db, type HostawayHuis, type LabelBoeking } from '@/lib/labelBoeken'
 import { demoAan } from '@/lib/demo'
 
 // Bevestiging na betaling van een labelhuis via moroww. De Stripe-webhook zet
@@ -14,7 +14,7 @@ export async function LabelBevestiging({
   locale,
   demo,
 }: {
-  woning: LabelWoningBoekbaar
+  woning: Pick<HostawayHuis, 'id' | 'naam' | 'listingId' | 'heroFoto'>
   sessie: string
   locale: string
   /** Demomodus: de boeking komt uit de link, niet uit de database. */

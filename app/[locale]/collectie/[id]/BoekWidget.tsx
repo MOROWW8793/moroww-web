@@ -203,12 +203,14 @@ export function BoekWidget({
       <div className="mt-mw-4">
         <p className="text-body text-moroww-ink-2">{t('calendar_fallback')}</p>
         <FoutMelden fout="kalender niet beschikbaar" context={`boekwidget ${woningId}`} taal={locale} className="mt-2" />
+        {uitwegUrl && (
         <a
           href={uitwegUrl}
           className="mt-mw-4 flex w-full justify-center rounded-full px-mw-4 py-3 font-semibold bg-moroww-orange text-moroww-dark hover:bg-moroww-orange/85 transition-colors"
         >
           {t('calendar_fallback_cta')}
         </a>
+        )}
       </div>
     )
   }

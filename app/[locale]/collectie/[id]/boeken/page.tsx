@@ -4,8 +4,7 @@ import { lw, type Locale } from "@/lib/woningen";
 import { boekbareWoning, isIsoDatum } from "@/lib/boeking";
 import { Checkout } from "./Checkout";
 import { LabelCheckout } from "./LabelCheckout";
-import { boekbaarLabelHuis, labelAnnulering } from "@/lib/labelBoeken";
-import { labelPlaats } from "@/lib/labelWoningen";
+import { boekbaarViaHostaway, labelAnnulering } from "@/lib/labelBoeken";
 import { huisregels } from "@/lib/huisregels";
 
 interface Props {
@@ -19,8 +18,8 @@ export default async function BoekenPage({ params, searchParams }: Props) {
   const { id, locale } = await params;
   const q = await searchParams;
 
-  // Labelhuis via moroww: eigen, eenvoudige afrekenstap.
-  const label = boekbaarLabelHuis(id);
+  // Via moroww (labelhuis of eigen collectie): prijs uit Hostaway, betalen met Stripe.
+  const label = boekbaarViaHostaway(id);
   if (label) {
     const g = Number(q.gasten);
     if (!isIsoDatum(q.aankomst) || !isIsoDatum(q.vertrek) || q.aankomst >= q.vertrek || !Number.isInteger(g) || g < 1 || g > label.maxGasten) {
@@ -31,7 +30,7 @@ export default async function BoekenPage({ params, searchParams }: Props) {
     return (
       <Register kant="gast">
         <LabelCheckout
-          woning={{ id: label.id, naam: label.naam, plaats: labelPlaats(label, locale), heroFoto: label.heroFoto, huisregels: huisregels(label, locale), annulering: regeling.regels }}
+          woning={{ id: label.id, naam: label.naam, plaats: label.plaats(locale), heroFoto: label.heroFoto, huisregels: huisregels(label, locale), annulering: regeling.regels }}
           aankomst={q.aankomst}
           vertrek={q.vertrek}
           gasten={g}

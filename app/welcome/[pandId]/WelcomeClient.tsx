@@ -18,12 +18,8 @@ type Tip = {
 
 const LANG_LABELS: Record<Lang, string> = { nl: 'NL', fr: 'FR', en: 'EN' }
 
-const BOEK_URLS: Record<string, string> = {
-  'nosso-knokke':       'https://book.moroww.com/nl/properties/698c63ff3d9a2d0013fefd72?minOccupancy=1',
-  'anna-helena-ursel':  'https://book.moroww.com/nl/properties/696b49bf47f69b0013026516?minOccupancy=1',
-  'moroww-oostende':    'https://book.moroww.com/nl/properties/695140859e91eb0014db3eb1?minOccupancy=1',
-  'cozy-relax-beernem': 'https://book.moroww.com/nl/properties/690781db69d1700012bf6dd3?minOccupancy=1',
-}
+// Opnieuw boeken gaat via moroww.com zelf: book.moroww.com (Guesty) bestaat niet meer.
+const EIGEN_HUIZEN = ['nosso-knokke', 'anna-helena-ursel', 'moroww-oostende', 'cozy-relax-beernem', 'zeedijk-nieuwpoort', 'penthouse-v8b', 'house-1783-11']
 
 const labels = {
   nl: {
@@ -185,7 +181,7 @@ export function WelcomeClient({
     })
   }
 
-  const boekUrl = BOEK_URLS[pandId] ?? 'https://book.moroww.com/nl/properties?minOccupancy=1'
+  const boekUrl = EIGEN_HUIZEN.includes(pandId) ? `https://www.moroww.com/collectie/${pandId}` : 'https://www.moroww.com/boeken'
   const l = labels[lang] ?? labels.nl
 
   const tipsByCategorie = tips.reduce<Record<string, Tip[]>>((acc, tip) => {

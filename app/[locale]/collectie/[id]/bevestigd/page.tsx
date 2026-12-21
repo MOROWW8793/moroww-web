@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Register } from "@/components/Register";
 import { Link } from "@/i18n/navigation";
 import { boekbareWoning, isIsoDatum } from "@/lib/boeking";
-import { boekbaarLabelHuis } from "@/lib/labelBoeken";
+import { boekbaarViaHostaway } from "@/lib/labelBoeken";
 import { LabelBevestiging } from "./LabelBevestiging";
 
 interface Props {
@@ -20,7 +20,7 @@ export default async function BevestigdPage({ params, searchParams }: Props) {
   const { code, aankomst, sessie } = q;
 
   // Labelhuis betaald via moroww (Stripe Checkout): status uit label_boekingen.
-  const label = boekbaarLabelHuis(id);
+  const label = boekbaarViaHostaway(id);
   if (label && sessie && /^cs_[A-Za-z0-9_]{10,200}$/.test(sessie)) {
     return <LabelBevestiging woning={label} sessie={sessie} locale={locale} demo={q} />;
   }

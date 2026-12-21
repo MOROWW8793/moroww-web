@@ -45,18 +45,9 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
   blokken.push({ sleutel: 'regels', titel: nl ? 'huisregels' : fr ? 'règlement de la maison' : 'house rules', regels: huisregels(w, locale) })
 
   // Annuleren
-  if (wijze === 'eigen') {
-    blokken.push({
-      sleutel: 'annuleren',
-      titel: nl ? 'annuleren' : fr ? 'annulation' : 'cancellation',
-      regels: nl
-        ? ['Volledig terug tot 30 dagen voor aankomst', 'Daarna de helft terug', 'Niet komen opdagen: niets terug']
-        : fr
-          ? ['Remboursement intégral jusqu\'à 30 jours avant l\'arrivée', 'Ensuite, la moitié est remboursée', 'Non-présentation : aucun remboursement']
-          : ['Full refund up to 30 days before arrival', 'Half refunded after that', 'No-show: no refund'],
-      link: { href: '/voorwaarden', tekst: nl ? 'alle voorwaarden' : fr ? 'conditions complètes' : 'full terms' },
-    })
-  } else if (wijze === 'label') {
+  // Eigen collectie en labelhuizen via moroww: de regeling komt live uit
+  // Hostaway en verschilt per huis (dec 2026: ook de eigen huizen staan daar).
+  if (wijze === 'eigen' || wijze === 'label') {
     if (!regeling) ontbrekend.push('annuleringsregeling uit Hostaway (niet op te halen)')
     blokken.push({
       sleutel: 'annuleren',
@@ -86,10 +77,10 @@ export function goedOmTeWeten(w: Woning, wijze: Boekwijze, locale: string, regel
       sleutel: 'prijs',
       titel: nl ? 'prijs en betalen' : fr ? 'prix et paiement' : 'price and payment',
       regels: nl
-        ? ['Schoonmaak, btw en toeristenbelasting inbegrepen', 'De helft bij boeking, de rest 30 dagen voor aankomst', 'Betalen met je kaart']
+        ? ['Schoonmaak inbegrepen', 'Geen servicekosten', 'Alles bij boeking, met je kaart']
         : fr
-          ? ['Nettoyage, TVA et taxe de séjour inclus', 'La moitié à la réservation, le reste 30 jours avant l\'arrivée', 'Paiement par carte']
-          : ['Cleaning, VAT and tourist tax included', 'Half when booking, the rest 30 days before arrival', 'Pay by card'],
+          ? ['Nettoyage inclus', 'Sans frais de service', 'Paiement intégral à la réservation, par carte']
+          : ['Cleaning included', 'No service fees', 'Paid in full when booking, by card'],
     })
   } else if (wijze === 'label') {
     blokken.push({

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isIsoDatum } from '@/lib/boeking'
-import { boekbaarLabelHuis, db, labelAnnulering, nachtenTussen } from '@/lib/labelBoeken'
+import { boekbaarViaHostaway, db, labelAnnulering, nachtenTussen } from '@/lib/labelBoeken'
 import { hostawayPrijs, hostawayVrij, HostawayFout } from '@/lib/hostaway'
 import { maakCheckoutSessie, StripeFout } from '@/lib/stripe'
 import { demoAan } from '@/lib/demo'
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   const { woningId, aankomst, vertrek, gasten, gast, locale, akkoord, gezelschap, reden } = await req.json().catch(() => ({}))
   const taal: 'nl' | 'en' | 'fr' = locale === 'en' ? 'en' : locale === 'fr' ? 'fr' : 'nl'
 
-  const woning = boekbaarLabelHuis(woningId)
+  const woning = boekbaarViaHostaway(woningId)
   if (!woning) return NextResponse.json({ error: 'onbekende woning' }, { status: 404 })
   if (!isIsoDatum(aankomst) || !isIsoDatum(vertrek) || aankomst >= vertrek) {
     return NextResponse.json({ error: 'ongeldige data' }, { status: 400 })

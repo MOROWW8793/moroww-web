@@ -1,5 +1,8 @@
 // ALLEEN SERVER: importeer dit bestand nooit in een client component.
 //
+// Sinds dec 2026 lopen ook de huizen van de eigen collectie langs deze weg:
+// ze staan in dezelfde Hostaway, het Guesty-abonnement is stopgezet.
+//
 // Labelhuizen die gasten rechtstreeks via moroww boeken en betalen
 // (akkoord Studio Rippple, dec 2026). Flow:
 //   1. kalender en prijs komen live uit Hostaway (lib/hostaway.ts)
@@ -14,7 +17,8 @@
 
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
-import { liveLabelWoningen, type LabelWoning } from '@/lib/labelWoningen'
+import { labelPlaats, liveLabelWoningen, type LabelWoning } from '@/lib/labelWoningen'
+import { liveWoningen } from '@/lib/woningen'
 import { HOSTAWAY_LISTINGS } from '@/lib/labelKalender'
 import { hostawayAnnulering, hostawayIngesteld } from '@/lib/hostaway'
 import { stripeIngesteld } from '@/lib/stripe'
@@ -37,7 +41,43 @@ export function boekbaarLabelHuis(id: unknown): LabelWoningBoekbaar | null {
   return { ...w, listingId, maxGasten: w.maxGasten }
 }
 
-/** Annuleringsregeling van een labelhuis, live uit Hostaway. Null als ze niet op
+/** Een huis dat de gast via moroww boekt en betaalt, met kalender en prijs uit
+ *  Hostaway: een labelhuis van de beheerder of een huis van de eigen collectie. */
+export interface HostawayHuis {
+  id: string
+  naam: string
+  listingId: number
+  maxGasten: number
+  heroFoto: string
+  prijs?: number
+  geluidssensor?: boolean
+  /** Plaats zoals ze bij het huis staat; bij een labelhuis buiten België met het land erachter. */
+  plaats: (locale: string) => string
+}
+
+export function boekbaarViaHostaway(id: unknown): HostawayHuis | null {
+  const label = boekbaarLabelHuis(id)
+  if (label) return { id: label.id, naam: label.naam, listingId: label.listingId, maxGasten: label.maxGasten, heroFoto: label.heroFoto, prijs: label.prijs, plaats: (locale) => labelPlaats(label, locale) }
+  if (!labelCheckoutAan() || typeof id !== 'string') return null
+  const w = liveWoningen().find((x) => x.id === id)
+  const listingId = HOSTAWAY_LISTINGS[id]
+  if (!w || !listingId || w.comingSoon || w.opAanvraag || !w.maxGasten) return null
+  return { id: w.id, naam: w.naam, listingId, maxGasten: w.maxGasten, heroFoto: w.heroFoto, prijs: w.prijs, geluidssensor: w.geluidssensor, plaats: () => w.locatie }
+}
+
+/** Alle huizen met een listing in Hostaway die op de site staan, voor overzichten. */
+export function hostawayHuizen(): { id: string; naam: string; locatie: string; listingId: number; prijs?: number }[] {
+  return [...liveLabelWoningen(), ...liveWoningen()]
+    .filter((w) => HOSTAWAY_LISTINGS[w.id])
+    .map((w) => ({ id: w.id, naam: w.naam, locatie: w.locatie, listingId: HOSTAWAY_LISTINGS[w.id], prijs: w.prijs }))
+}
+
+/** Naam van een huis voor mails en overzichten; onbekend = het id zelf. */
+export function huisNaam(id: string): string {
+  return liveLabelWoningen().find((w) => w.id === id)?.naam ?? liveWoningen().find((w) => w.id === id)?.naam ?? id
+}
+
+/** Annuleringsregeling van een huis in Hostaway, live. Null als ze niet op
  *  te halen is: de pagina toont dan niets en afrekenen gaat niet door, want de
  *  gast moet de regeling zien voor hij betaalt. */
 export async function labelAnnulering(woningId: string, taal: 'nl' | 'en' | 'fr'): Promise<Annulering | null> {

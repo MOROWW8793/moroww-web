@@ -4,9 +4,8 @@ import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { Sectie, Kop } from '@/components/merk/Shell'
 import { hubSessie, hubBeheerClient, tekst } from '@/lib/hub/supabase'
-import { liveLabelWoningen } from '@/lib/labelWoningen'
 import { HOSTAWAY_LISTINGS } from '@/lib/labelKalender'
-import { labelCheckoutAan, mailBoeking, nachtenTussen, type LabelBoeking } from '@/lib/labelBoeken'
+import { hostawayHuizen, huisNaam, labelCheckoutAan, mailBoeking, nachtenTussen, type LabelBoeking } from '@/lib/labelBoeken'
 import { hostawayAnnuleer, hostawayIngesteld, hostawayReservaties, type HostawayReservatie } from '@/lib/hostaway'
 import { betaalTerug } from '@/lib/stripe'
 import { demoAan, demoBoekingen } from '@/lib/demo'
@@ -97,7 +96,7 @@ async function annuleer(formData: FormData) {
   }
   const status = fout ? 'fout' : 'geannuleerd'
   await db.from('label_boekingen').update({ status, fout, geannuleerd_op: new Date().toISOString() }).eq('id', b.id)
-  const huis = liveLabelWoningen().find((w) => w.id === b.woning_id)?.naam ?? b.woning_id
+  const huis = huisNaam(b.woning_id)
   await mailBoeking({ ...b, status, fout }, huis, { alleenIntern: !!fout })
   revalidatePath('/hub/beheer/reservaties')
   redirect(
@@ -119,7 +118,8 @@ export default async function Reservaties({
   const van = voorbij ? plus(vandaag, -90) : vandaag
   const tot = voorbij ? vandaag : plus(vandaag, 90)
 
-  const huizen = liveLabelWoningen().filter((w) => HOSTAWAY_LISTINGS[w.id])
+  // Labelhuizen en de eigen collectie: alles wat in Hostaway staat.
+  const huizen = hostawayHuizen()
   const naamVoorListing = new Map(huizen.map((w) => [HOSTAWAY_LISTINGS[w.id], w.naam]))
   const idVoorListing = new Map(huizen.map((w) => [HOSTAWAY_LISTINGS[w.id], w.id]))
   const huisFilter = huizen.find((w) => w.id === q.huis) ?? null
@@ -238,7 +238,7 @@ export default async function Reservaties({
               <tbody>
                 {viaMoroww.map((b) => (
                   <tr key={b.id}>
-                    <td>{liveLabelWoningen().find((w) => w.id === b.woning_id)?.naam ?? b.woning_id}<br /><span className="hub-meta">Geboekt {new Date(b.aangemaakt_op).toLocaleDateString('nl-BE')}</span></td>
+                    <td>{huisNaam(b.woning_id)}<br /><span className="hub-meta">Geboekt {new Date(b.aangemaakt_op).toLocaleDateString('nl-BE')}</span></td>
                     <td>{b.voornaam} {b.achternaam}<br /><span className="hub-meta">{b.email} · {b.telefoon}</span></td>
                     <td>{dag(b.aankomst)} – {dag(b.vertrek)}<br /><span className="hub-meta">{nachtenTussen(b.aankomst, b.vertrek)} nachten · {b.gasten} gasten{b.gezelschap ? ` · ${b.gezelschap}` : ''}</span>{b.reden ? <><br /><span className="hub-meta">“{b.reden}”</span></> : null}</td>
                     <td>{euro(Number(b.bedrag))}</td>
