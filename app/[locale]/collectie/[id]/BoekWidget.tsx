@@ -171,7 +171,10 @@ export function BoekWidget({
         setVertrek(datum)
         return
       }
-      if (!kanAankomen(datum)) {
+      // Te kort verblijf: de aankomst blijft staan en de gast leest waarom.
+      // Vroeger sprong de aankomst stil naar de aangeklikte dag.
+      const min = zonderKalender ? 1 : kalender?.get(aankomst)?.minNachten ?? 1
+      if (nachten(aankomst, datum) < min || !kanAankomen(datum)) {
         setMelding(probleem)
         return
       }
@@ -179,6 +182,9 @@ export function BoekWidget({
     if (!kanAankomen(datum)) return
     setAankomst(datum)
     setVertrek(null)
+    // Meteen zeggen hoeveel nachten deze aankomstdag minstens vraagt.
+    const min = zonderKalender ? 1 : kalender?.get(datum)?.minNachten ?? 1
+    if (min > 1) setMelding(t('min_nights', { count: min }))
   }
 
   // Kosteloos annuleren tot 30 dagen vóór aankomst (voorwaarden art. 5.2).
@@ -276,7 +282,7 @@ export function BoekWidget({
         })}
       </div>
 
-      {melding && <p className="mt-mw-2 text-sm text-moroww-ink-2">{melding}</p>}
+      {melding && <p className="mt-mw-2 text-sm text-moroww-dark" role="status">{melding}</p>}
 
       <label className="mt-mw-4 flex items-center justify-between text-body text-moroww-dark">
         <span>{t('guests')}</span>

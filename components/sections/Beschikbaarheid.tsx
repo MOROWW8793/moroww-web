@@ -35,6 +35,7 @@ const COPY = {
     streek: 'waar', alles: 'de hele collectie', aankomst: 'aankomst', vertrek: 'vertrek', gasten: 'gasten',
     zoek: 'bekijk beschikbaarheid', zoeken: 'even kijken…',
     vrij: (n: number, t: number) => `${n} van ${t} huizen vrij op die data`,
+    teKort: (n: number, min: number) => (n === 1 ? `1 huis is vrij, maar vraagt een verblijf van minstens ${min} nachten.` : `${n} huizen zijn vrij, maar vragen een langer verblijf (minstens ${min} nachten).`),
     geen: 'Op die data is er geen huis vrij dat bij je gezelschap past. Probeer een paar dagen vroeger of later.',
     nachten: (n: number) => (n === 1 ? '1 nacht' : `${n} nachten`),
     vanaf: 'vanaf', perNacht: '/ nacht', boek: 'boek dit huis', vraagAan: 'vraag dit huis aan', opAanvraag: 'beschikbaarheid op aanvraag', bekijk: 'bekijk de data',
@@ -54,6 +55,7 @@ const COPY = {
     streek: 'where', alles: 'the whole collection', aankomst: 'arrival', vertrek: 'departure', gasten: 'guests',
     zoek: 'check availability', zoeken: 'checking…',
     vrij: (n: number, t: number) => `${n} of ${t} homes available on those dates`,
+    teKort: (n: number, min: number) => (n === 1 ? `1 home is free, but asks for a stay of at least ${min} nights.` : `${n} homes are free, but ask for a longer stay (at least ${min} nights).`),
     geen: 'No home that fits your party is free on those dates. Try a few days earlier or later.',
     nachten: (n: number) => (n === 1 ? '1 night' : `${n} nights`),
     vanaf: 'from', perNacht: '/ night', boek: 'book this home', vraagAan: 'request this home', opAanvraag: 'availability on request', bekijk: 'see the dates',
@@ -73,6 +75,7 @@ const COPY = {
     streek: 'où', alles: 'toute la collection', aankomst: 'arrivée', vertrek: 'départ', gasten: 'voyageurs',
     zoek: 'voir les disponibilités', zoeken: 'un instant…',
     vrij: (n: number, t: number) => `${n} maisons sur ${t} libres à ces dates`,
+    teKort: (n: number, min: number) => (n === 1 ? `1 maison est libre, mais demande un séjour d'au moins ${min} nuits.` : `${n} maisons sont libres, mais demandent un séjour plus long (au moins ${min} nuits).`),
     geen: 'Aucune maison adaptée à votre groupe n\'est libre à ces dates. Essayez quelques jours plus tôt ou plus tard.',
     nachten: (n: number) => (n === 1 ? '1 nuit' : `${n} nuits`),
     vanaf: 'à partir de', perNacht: '/ nuit', boek: 'réserver cette maison', vraagAan: 'demander cette maison', opAanvraag: 'disponibilité sur demande', bekijk: 'voir les dates',
@@ -97,12 +100,14 @@ function plusDagen(iso: string, n: number) {
 function nachten(van: string, tot: string) {
   return Math.round((Date.parse(tot) - Date.parse(van)) / 86_400_000)
 }
-function vrijOp(kal: Map<string, KalenderDag>, van: string, tot: string) {
+/** 'vrij', of het minimum aantal nachten als alle nachten vrij zijn maar het verblijf te kort is. */
+function vrijOp(kal: Map<string, KalenderDag>, van: string, tot: string): boolean | { minNachten: number } {
   const a = kal.get(van)
   if (!a || !a.vrij || a.geenAankomst) return false
   if (kal.get(tot)?.geenVertrek) return false
   for (let x = van; x < tot; x = plusDagen(x, 1)) if (!kal.get(x)?.vrij) return false
-  return nachten(van, tot) >= (a.minNachten || 1)
+  const min = a.minNachten || 1
+  return nachten(van, tot) >= min ? true : { minNachten: min }
 }
 
 type Uitslag = { woning: ZoekWoning; status: 'vrij' | 'onbekend' }
@@ -127,7 +132,7 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
   const [gasten, setGasten] = useState(begin?.gasten ?? 2)
   const [bezig, setBezig] = useState(false)
   const [melding, setMelding] = useState<string | null>(null)
-  const [uitslag, setUitslag] = useState<{ lijst: Uitslag[]; totaal: number } | null>(null)
+  const [uitslag, setUitslag] = useState<{ lijst: Uitslag[]; totaal: number; teKort: number[] } | null>(null)
   const cache = useRef(new Map<string, Map<string, KalenderDag> | null>())
 
   async function kalender(id: string) {
@@ -156,16 +161,20 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
       (w) => w.boekbaar && w.maxGasten >= gasten && (stad === 'alles' || w.stad === stad),
     )
     const lijst: Uitslag[] = []
+    // Minimumnachten van de huizen die vrij zijn maar een langer verblijf vragen.
+    const teKort: number[] = []
     await Promise.all(
       kandidaten.map(async (w) => {
         const kal = await kalender(w.id)
-        if (kal === null) lijst.push({ woning: w, status: 'onbekend' })
-        else if (vrijOp(kal, aankomst, vertrek)) lijst.push({ woning: w, status: 'vrij' })
+        if (kal === null) return void lijst.push({ woning: w, status: 'onbekend' })
+        const vrij = vrijOp(kal, aankomst, vertrek)
+        if (vrij === true) lijst.push({ woning: w, status: 'vrij' })
+        else if (vrij) teKort.push(vrij.minNachten)
       }),
     )
     const volgorde = new Map(woningen.map((w, i) => [w.id, i]))
     lijst.sort((a, b) => (a.status === b.status ? volgorde.get(a.woning.id)! - volgorde.get(b.woning.id)! : a.status === 'vrij' ? -1 : 1))
-    setUitslag({ lijst, totaal: kandidaten.length })
+    setUitslag({ lijst, totaal: kandidaten.length, teKort })
     setBezig(false)
   }
 
@@ -282,6 +291,9 @@ export function Beschikbaarheid({ woningen, locale, begin }: { woningen: ZoekWon
             <p className="text-body text-moroww-ink-2">
               {vrijeAantal > 0 ? c.vrij(vrijeAantal, uitslag.totaal) : ''}
             </p>
+            {uitslag.teKort.length > 0 && (
+              <p className="mt-mw-2 text-body text-moroww-dark">{c.teKort(uitslag.teKort.length, Math.min(...uitslag.teKort))}</p>
+            )}
             {uitslag.lijst.length === 0 ? (
               <p className="mt-mw-3 text-body-lg text-moroww-dark max-w-[52ch]">{c.geen}</p>
             ) : (
