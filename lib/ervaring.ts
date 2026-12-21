@@ -136,9 +136,9 @@ const ERVARING: Record<string, HoofdstukInvoer[]> = {
       'Une salle de bain en marbre.', 'Avec baignoire, douche pluie et double lavabo. La chambre 1 a sa propre douche.'),
   ],
   'house-1783-11': [
-    h('aankomen', 0, 'De fietsen beneden, de lift naar boven.', 'In de afgesloten berging staan drie private fietsplaatsen klaar.',
-      'Bikes downstairs, the lift upstairs.', 'Three private bike spaces are ready in the locked storage room.',
-      'Les vélos en bas, l\'ascenseur pour monter.', 'Trois places de vélo privées vous attendent dans le local fermé.'),
+    h('aankomen', 0, 'Met de lift naar boven.', 'Het strand ligt op twee minuten te voet.',
+      'Take the lift up.', 'The beach is a two-minute walk away.',
+      'L\'ascenseur pour monter.', 'La plage est à deux minutes à pied.'),
     h('overdag', 4, 'Zicht op een kleine kapel.', 'Vanop het voorterras kijk je over de straat naar een bakstenen kapel.',
       'A view of a small chapel.', 'From the front terrace you look across the street at a brick chapel.',
       'Vue sur une petite chapelle.', 'Depuis la terrasse avant, vous regardez par-delà la rue une chapelle en briques.'),
