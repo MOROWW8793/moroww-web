@@ -205,6 +205,23 @@ export async function hostawayAnnulering(listingId: number): Promise<AnnuleringT
   return annuleringUitHostaway(listingId)
 }
 
+export interface HostawayPraktisch {
+  straat: string
+  postcode: string
+  plaats: string
+  landCode: string
+  /** Uur van de dag, zoals de beheerder het instelt. */
+  aankomstVanaf: number | null
+  vertrekTot: number | null
+}
+
+/** Adres en uren van een listing, voor de bevestigingsmail. Het veld `address`
+ *  slaan we over: daar zet Hostaway er soms een eigen aanduiding achter. */
+export async function hostawayPraktisch(listingId: number): Promise<HostawayPraktisch> {
+  const l = await api<{ street: string; zipcode: string; city: string; countryCode: string; checkInTimeStart: number | null; checkOutTime: number | null }>(`/listings/${listingId}`, { cache: 'no-store' })
+  return { straat: l.street, postcode: l.zipcode, plaats: l.city, landCode: l.countryCode, aankomstVanaf: l.checkInTimeStart, vertrekTot: l.checkOutTime }
+}
+
 export interface NieuweReservatie {
   listingId: number
   aankomst: string

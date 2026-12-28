@@ -20,7 +20,8 @@ import { Resend } from 'resend'
 import { labelPlaats, liveLabelWoningen, type LabelWoning } from '@/lib/labelWoningen'
 import { liveWoningen } from '@/lib/woningen'
 import { HOSTAWAY_LISTINGS } from '@/lib/labelKalender'
-import { hostawayAnnulering, hostawayIngesteld } from '@/lib/hostaway'
+import { hostawayAnnulering, hostawayIngesteld, hostawayPraktisch } from '@/lib/hostaway'
+import { gastMail, huisUrl, type MailHuis, type MailVerblijf } from '@/lib/boekingMail'
 import { stripeIngesteld } from '@/lib/stripe'
 import { demoAan } from '@/lib/demo'
 import { annuleringTekst, type Annulering } from '@/lib/boekingsvoorwaarden'
@@ -156,6 +157,37 @@ export function nachtenTussen(van: string, tot: string) {
   return Math.round((Date.parse(tot) - Date.parse(van)) / 86_400_000)
 }
 
+/** Het huis zoals de mail het toont: beeld, plaats en tint van de collectie. */
+function mailHuis(id: string, naam: string, taal: 'nl' | 'en' | 'fr'): MailHuis | null {
+  const label = liveLabelWoningen().find((w) => w.id === id)
+  if (label) return { id, naam, plaats: labelPlaats(label, taal), collectie: label.collectie, heroFoto: label.heroFoto }
+  const w = liveWoningen().find((x) => x.id === id)
+  return w ? { id, naam, plaats: w.locatie, collectie: w.collectie, heroFoto: w.heroFoto, slogan: w.slogan[taal] } : null
+}
+
+const uur = (u: number | null) => (u === null ? undefined : `${String(u).padStart(2, '0')}:00`)
+
+/** Adres, uren en annuleringsregeling voor de bevestiging. De uren van de eigen
+ *  collectie komen uit lib/woningen.ts, zodat mail en pandpagina hetzelfde zeggen. */
+async function praktisch(b: LabelBoeking): Promise<Pick<MailVerblijf, 'adres' | 'aankomstVanaf' | 'vertrekTot' | 'annulering'>> {
+  const eigen = liveWoningen().find((w) => w.id === b.woning_id)
+  const [l, annulering] = await Promise.all([
+    hostawayPraktisch(b.listing_id).catch((err) => {
+      console.error('[label/mail] adres', b.woning_id, err instanceof Error ? err.message : err)
+      return null
+    }),
+    labelAnnulering(b.woning_id, b.taal),
+  ])
+  const land = l && l.landCode !== 'BE' ? new Intl.DisplayNames([b.taal], { type: 'region' }).of(l.landCode) : undefined
+  const regels = l ? [l.straat, `${l.postcode} ${l.plaats}`, ...(land ? [land] : [])] : []
+  return {
+    adres: l ? { regels, kaart: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(regels.join(', '))}` } : undefined,
+    aankomstVanaf: eigen?.inCheckin ?? uur(l?.aankomstVanaf ?? null),
+    vertrekTot: eigen?.uitCheckin ?? uur(l?.vertrekTot ?? null),
+    annulering: annulering?.regels,
+  }
+}
+
 /** Mail naar de gast en naar moroww. Faalt stil: de boeking zelf staat al vast. */
 export async function mailBoeking(b: LabelBoeking, huisNaam: string, opties: { alleenIntern?: boolean } = {}) {
   if (!process.env.RESEND_API_KEY) return
@@ -187,6 +219,41 @@ export async function mailBoeking(b: LabelBoeking, huisNaam: string, opties: { a
             : fr ? `Bonjour ${b.voornaam},\n\nVos dates à ${huisNaam} viennent d'être réservées par quelqu'un d'autre. Votre paiement de ${bedrag} a été remboursé et arrive sur votre compte dans quelques jours ouvrables.\n\nNous vous aidons volontiers pour d'autres dates ou une autre maison : répondez simplement à cet e-mail.\n\nBien cordialement,\nmoroww` : `Hi ${b.voornaam},\n\nYour dates at ${huisNaam} were just booked by someone else. Your payment of ${bedrag} has been refunded and reaches your account within a few working days.\n\nWe are happy to help with other dates or another home: just reply to this email.\n\nWarm regards,\nmoroww`,
         }
 
+  // De opgemaakte versie, in het kleed van het huis. De platte tekst hierboven
+  // blijft mee: mailprogramma's zonder beeld tonen die.
+  const huis = opties.alleenIntern ? null : mailHuis(b.woning_id, huisNaam, b.taal)
+  let html: string | undefined
+  let tekst = gast.tekst
+  if (huis) {
+    const [, ...alineas] = gast.tekst.split('\n\n').slice(0, -1)
+    const aanhef = gast.tekst.split('\n\n')[0]
+    if (b.status === 'bevestigd') {
+      const extra = await praktisch(b)
+      const verblijf: MailVerblijf = {
+        aankomst: datumFmt(b.aankomst, b.taal),
+        vertrek: datumFmt(b.vertrek, b.taal),
+        nachten: nachtenTussen(b.aankomst, b.vertrek),
+        gasten: b.gasten,
+        bedrag,
+        referentie: b.hostaway_id,
+        ...extra,
+      }
+      const binnen = alineas[alineas.length - 1]
+      html = gastMail({ taal: b.taal, huis, boven: nl ? 'je verblijf staat vast' : fr ? 'votre séjour est confirmé' : 'your stay is confirmed', alineas: [aanhef], verblijf, slot: [binnen, nl ? 'Vragen? Antwoord gewoon op deze mail.' : fr ? 'Des questions ? Répondez simplement à cet e-mail.' : 'Questions? Just reply to this email.'] })
+      const regels = [
+        extra.aankomstVanaf && (nl ? `aankomst vanaf ${extra.aankomstVanaf}` : fr ? `arrivée à partir de ${extra.aankomstVanaf}` : `arrival from ${extra.aankomstVanaf}`),
+        extra.vertrekTot && (nl ? `vertrek tot ${extra.vertrekTot}` : fr ? `départ jusqu'à ${extra.vertrekTot}` : `departure by ${extra.vertrekTot}`),
+        extra.adres && extra.adres.regels.join(', '),
+        b.hostaway_id && (nl ? `reservatienummer: ${b.hostaway_id}` : fr ? `numéro de réservation : ${b.hostaway_id}` : `booking number: ${b.hostaway_id}`),
+        ...(extra.annulering ?? []),
+        huisUrl(b.woning_id, b.taal),
+      ].filter(Boolean)
+      tekst = gast.tekst.replace(`${binnen}\n\n`, `${regels.join('\n')}\n\n${binnen}\n\n`)
+    } else {
+      html = gastMail({ taal: b.taal, huis, boven: b.status === 'geannuleerd' ? (nl ? 'geannuleerd' : fr ? 'annulé' : 'cancelled') : nl ? 'niet gelukt' : fr ? 'non abouti' : 'not completed', alineas: [aanhef, ...alineas] })
+    }
+  }
+
   const intern = [
     `huis: ${huisNaam} (${b.woning_id}, Hostaway ${b.listing_id})`,
     `status: ${b.status}`,
@@ -210,7 +277,8 @@ export async function mailBoeking(b: LabelBoeking, huisNaam: string, opties: { a
           to: b.email,
           replyTo: 'info@moroww.com',
           subject: gast.onderwerp,
-          text: gast.tekst,
+          text: tekst,
+          ...(html ? { html } : {}),
         }),
     resend.emails.send({
       from: 'moroww <info@moroww.com>',
