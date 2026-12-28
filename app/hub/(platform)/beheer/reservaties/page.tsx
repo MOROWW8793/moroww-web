@@ -97,11 +97,18 @@ async function annuleer(formData: FormData) {
   const status = fout ? 'fout' : 'geannuleerd'
   await db.from('label_boekingen').update({ status, fout, geannuleerd_op: new Date().toISOString() }).eq('id', b.id)
   const huis = huisNaam(b.woning_id)
-  await mailBoeking({ ...b, status, fout }, huis, { alleenIntern: !!fout })
+  // Betaald op de Stripe-account van het huis: moroww kan daar niet terugbetalen.
+  // De mail aan de gast belooft een terugbetaling, dus die gaat dan niet uit.
+  const viaHostaway = !b.stripe_betaling
+  await mailBoeking({ ...b, status, fout }, huis, { alleenIntern: !!fout || viaHostaway })
   revalidatePath('/hub/beheer/reservaties')
   redirect(
     `/beheer/reservaties?melding=${encodeURIComponent(
-      fout ? 'Geannuleerd in Hostaway, maar de terugbetaling mislukte. Doe ze in Stripe.' : 'Geannuleerd en terugbetaald. De gast kreeg een mail.',
+      fout
+        ? 'Geannuleerd in Hostaway, maar de terugbetaling mislukte. Doe ze in Stripe.'
+        : viaHostaway
+          ? 'Geannuleerd in Hostaway. De betaling liep via het huis: betaal terug in Hostaway (Guest Payments) en verwittig de gast zelf.'
+          : 'Geannuleerd en terugbetaald. De gast kreeg een mail.',
     )}`,
   )
 }
@@ -259,9 +266,11 @@ export default async function Reservaties({
                               <input type="hidden" name="id" value={b.id} />
                               <label className="hub-meta" style={{ display: 'flex', gap: 6 }}>
                                 <input type="checkbox" name="zeker" value="ja" required />
-                                Annuleer in Hostaway en betaal {euro(Number(b.bedrag))} volledig terug. Kan niet ongedaan.
+                                {b.stripe_betaling
+                                  ? `Annuleer in Hostaway en betaal ${euro(Number(b.bedrag))} volledig terug. Kan niet ongedaan.`
+                                  : 'Annuleer in Hostaway. Betaald via het huis: de terugbetaling doe je daarna zelf in Hostaway. Kan niet ongedaan.'}
                               </label>
-                              <button type="submit" className="hub-knopklein primair">Annuleer en betaal terug</button>
+                              <button type="submit" className="hub-knopklein primair">{b.stripe_betaling ? 'Annuleer en betaal terug' : 'Annuleer'}</button>
                             </form>
                           </details>
                         )}

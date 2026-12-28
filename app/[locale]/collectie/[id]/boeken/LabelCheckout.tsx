@@ -8,6 +8,7 @@ import { CalendarCheck, Lock, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Offerte } from '@/lib/boeking'
 import { GEZELSCHAPPEN, GEZELSCHAP_KEUZE } from '@/lib/gezelschap'
+import { HuisBetaling, terugVanBank, type HuisBetalingStart } from './HuisBetaling'
 
 // Laatste stap voor een labelhuis dat de gast via moroww boekt. Eén scherm:
 // links je gegevens, rechts wat je boekt en wat het kost. Daarna betaal je
@@ -40,6 +41,13 @@ export function LabelCheckout({
   const [offerteFout, setOfferteFout] = useState(false)
   const [ik, setIk] = useState<{ email: string; voornaam?: string; achternaam?: string; telefoon?: string } | null>(null)
   const [status, setStatus] = useState<'idle' | 'bezig' | 'fout' | 'bezet'>('idle')
+  // Betalen op de Stripe-account van het huis: tweede stap op dezelfde pagina.
+  const [betaling, setBetaling] = useState<(HuisBetalingStart & { hervat?: boolean }) | null>(null)
+
+  useEffect(() => {
+    const terug = terugVanBank()
+    if (terug) setBetaling({ ...terug, hervat: true })
+  }, [])
 
   useEffect(() => {
     fetch('/api/boeking/offerte', {
@@ -89,6 +97,11 @@ export function LabelCheckout({
       const body = await r.json().catch(() => ({}))
       if (r.ok && body.url) {
         window.location.href = body.url
+        return
+      }
+      if (r.ok && body.clientSecret && body.publishableKey && body.boekingId) {
+        setBetaling({ boekingId: body.boekingId, clientSecret: body.clientSecret, publishableKey: body.publishableKey })
+        setStatus('idle')
         return
       }
       setStatus(r.status === 409 ? 'bezet' : 'fout')
@@ -190,7 +203,17 @@ export function LabelCheckout({
           </p>
         )}
 
-        <form onSubmit={betaal} className="mt-mw-5 space-y-mw-4" key={ik?.email ?? 'gast'}>
+        {betaling && (
+          <HuisBetaling
+            start={betaling}
+            hervat={betaling.hervat}
+            woningId={woning.id}
+            taal={nl ? 'nl' : fr ? 'fr' : 'en'}
+            bedrag={offerte ? fmt(offerte.totaal) : ''}
+          />
+        )}
+
+        <form onSubmit={betaal} className="mt-mw-5 space-y-mw-4" key={ik?.email ?? 'gast'} hidden={!!betaling}>
           <div className="grid gap-mw-3 sm:grid-cols-2">
             <label className="block text-sm text-moroww-ink-2">
               {nl ? 'Voornaam' : fr ? 'Prénom' : 'First name'}

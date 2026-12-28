@@ -215,9 +215,11 @@ export interface NieuweReservatie {
   email: string
   telefoon: string
   totaal: number
+  /** false: Hostaway int het bedrag zelf, op de Stripe-account van het huis. */
+  betaald?: boolean
 }
 
-/** Zet een betaalde directe boeking in Hostaway. Geeft het reservatie-id terug. */
+/** Zet een directe boeking in Hostaway. Geeft het reservatie-id terug. */
 export async function hostawayReservatie(r: NieuweReservatie): Promise<number> {
   if (demoAan()) return 800000 + r.listingId
   const res = await api<{ id: number }>('/reservations', {
@@ -238,11 +240,54 @@ export async function hostawayReservatie(r: NieuweReservatie): Promise<number> {
       arrivalDate: r.aankomst,
       departureDate: r.vertrek,
       totalPrice: r.totaal,
-      isPaid: 1,
+      isPaid: r.betaald === false ? 0 : 1,
       currency: 'EUR',
     }),
   })
   return res.id
+}
+
+// Betalen op de Stripe-account van het huis (dec 2026). In Hostaway hangt aan
+// elke listing een eigen Stripe-account. De gast geeft zijn kaart op in de
+// browser, rechtstreeks aan Stripe, met de publieke sleutel van dat account;
+// moroww ziet de kaart nooit. Hostaway bewaart de betaalmethode bij de
+// reservatie en int het bedrag met zijn automatische betaalregel.
+
+/** Publieke Stripe-sleutel van het account dat aan de listing hangt. */
+export async function hostawayStripeSleutel(listingId: number): Promise<string> {
+  const res = await api<{ stripePublishableApiKey: string | null }>(`/stripe/publishableKey/${listingId}`, { cache: 'no-store' })
+  if (!res?.stripePublishableApiKey) throw new HostawayFout(404, `geen Stripe-account voor listing ${listingId}`)
+  return res.stripePublishableApiKey
+}
+
+/** Start bij Stripe het opgeven van een betaalmethode, op het account van de listing. */
+export async function hostawaySetupIntent(listingId: number): Promise<string> {
+  const res = await api<{ clientSecret: string | null }>(`/stripe/createSetupIntent/${listingId}`, { method: 'POST', cache: 'no-store' })
+  if (!res?.clientSecret) throw new HostawayFout(502, `geen setup intent voor listing ${listingId}`)
+  return res.clientSecret
+}
+
+/** Hangt de betaalmethode van de gast (pm_...) aan de reservatie. */
+export async function hostawayBetaalmethode(reservatieId: number, paymentMethodId: string): Promise<void> {
+  await api(`/paymentCards/${reservatieId}/addPaymentMethodId`, {
+    method: 'POST',
+    cache: 'no-store',
+    body: JSON.stringify({ paymentMethodId }),
+  })
+}
+
+export interface HostawayCharge {
+  id: number
+  type: 'charge' | 'preAuth' | 'refund'
+  status: string
+  amount: number
+  paymentMethod: string | null
+  paymentProviderMessage: string | null
+}
+
+/** Wat Hostaway voor deze reservatie aanrekent of al aanrekende. */
+export async function hostawayCharges(reservatieId: number): Promise<HostawayCharge[]> {
+  return api<HostawayCharge[]>(`/guestPayments/charges?reservationIds=${reservatieId}`, { cache: 'no-store' })
 }
 
 /** Annuleert een reservatie, bijvoorbeeld als de betaling teruggaat. */

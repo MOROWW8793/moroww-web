@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isIsoDatum } from '@/lib/boeking'
-import { boekbaarViaHostaway, db, labelAnnulering, nachtenTussen } from '@/lib/labelBoeken'
-import { hostawayPrijs, hostawayVrij, HostawayFout } from '@/lib/hostaway'
+import { betalenViaHostaway, boekbaarViaHostaway, db, labelAnnulering, nachtenTussen } from '@/lib/labelBoeken'
+import { hostawayPrijs, hostawaySetupIntent, hostawayStripeSleutel, hostawayVrij, HostawayFout } from '@/lib/hostaway'
 import { maakCheckoutSessie, StripeFout } from '@/lib/stripe'
 import { demoAan } from '@/lib/demo'
 import { gastSessie } from '@/lib/gast'
@@ -110,6 +110,23 @@ export async function POST(req: NextRequest) {
   if (error || !boeking) {
     console.error('[label/checkout] opslaan', error?.message)
     return NextResponse.json({ error: 'even niet beschikbaar' }, { status: 503 })
+  }
+
+  // Betalen op de Stripe-account van het huis: de gast geeft zijn kaart op de
+  // afrekenpagina zelf op. Het id van de setup intent dient later om de
+  // boeking op de bevestigingspagina terug te vinden.
+  if (betalenViaHostaway()) {
+    try {
+      const [clientSecret, publishableKey] = await Promise.all([hostawaySetupIntent(woning.listingId), hostawayStripeSleutel(woning.listingId)])
+      const setupIntent = clientSecret.split('_secret_')[0]
+      await db().from('label_boekingen').update({ stripe_sessie: setupIntent }).eq('id', boeking.id)
+      return NextResponse.json({ boekingId: boeking.id, clientSecret, publishableKey })
+    } catch (err) {
+      if (!(err instanceof HostawayFout)) throw err
+      console.error('[label/checkout] hostaway stripe', err.message)
+      await db().from('label_boekingen').update({ status: 'fout', fout: err.message.slice(0, 500) }).eq('id', boeking.id)
+      return NextResponse.json({ error: 'betaling niet beschikbaar' }, { status: 503 })
+    }
   }
 
   const basis = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin

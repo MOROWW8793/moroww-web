@@ -21,7 +21,7 @@ export default async function BevestigdPage({ params, searchParams }: Props) {
 
   // Labelhuis betaald via moroww (Stripe Checkout): status uit label_boekingen.
   const label = boekbaarViaHostaway(id);
-  if (label && sessie && /^cs_[A-Za-z0-9_]{10,200}$/.test(sessie)) {
+  if (label && sessie && /^(cs|seti)_[A-Za-z0-9_]{10,200}$/.test(sessie)) {
     return <LabelBevestiging woning={label} sessie={sessie} locale={locale} demo={q} />;
   }
 

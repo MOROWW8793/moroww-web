@@ -27,7 +27,14 @@ import { annuleringTekst, type Annulering } from '@/lib/boekingsvoorwaarden'
 
 export function labelCheckoutAan(): boolean {
   if (demoAan()) return true
-  return process.env.LABEL_CHECKOUT === 'aan' && hostawayIngesteld() && stripeIngesteld()
+  // Int Hostaway de betaling, dan is de eigen Stripe van moroww niet nodig.
+  return process.env.LABEL_CHECKOUT === 'aan' && hostawayIngesteld() && (stripeIngesteld() || process.env.HOSTAWAY_BETALEN === 'aan')
+}
+
+/** Betalen op de Stripe-account van het huis, via Hostaway (HOSTAWAY_BETALEN=aan).
+ *  Staat de schakelaar uit, dan int moroww zelf via Stripe Checkout. */
+export function betalenViaHostaway(): boolean {
+  return !demoAan() && process.env.HOSTAWAY_BETALEN === 'aan'
 }
 
 export type LabelWoningBoekbaar = LabelWoning & { listingId: number; maxGasten: number }
@@ -188,7 +195,7 @@ export async function mailBoeking(b: LabelBoeking, huisNaam: string, opties: { a
     b.reden ? `bericht van de gast: ${b.reden}` : '',
     `gast: ${b.voornaam} ${b.achternaam} · ${b.email} · ${b.telefoon}`,
     `bedrag: ${bedrag}`,
-    `stripe: ${b.stripe_betaling ?? b.stripe_sessie ?? '-'}`,
+    b.stripe_betaling ? `stripe (moroww): ${b.stripe_betaling}` : `betaling: via Hostaway, op de Stripe-account van het huis (${b.stripe_sessie ?? '-'})`,
     `hostaway-reservatie: ${b.hostaway_id ?? '-'}`,
     b.fout ? `fout: ${b.fout}` : '',
   ]
